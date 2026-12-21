@@ -1,0 +1,348 @@
+{
+ "settings": {
+  "threshold_dE": 15.0,
+  "min_area_px": 40,
+  "grow_px": 2,
+  "keep_out_px": 8
+ },
+ "visible_frames": [
+  0,
+  1,
+  2
+ ],
+ "visible_intervals": [
+  [
+   0,
+   2
+  ]
+ ],
+ "partly_visible_frames": [],
+ "max_pixel_occupancy": 0.02040816326530612,
+ "background_is_valid": true,
+ "frames": [
+  {
+   "frame": 0,
+   "visible": true,
+   "area_px": 634,
+   "centre": [
+    207.42902208201892,
+    53.45583596214511
+   ],
+   "box": [
+    195,
+    36,
+    26,
+    33
+   ],
+   "touches_edge": false,
+   "other_regions": 0
+  },
+  {
+   "frame": 1,
+   "visible": true,
+   "area_px": 661,
+   "centre": [
+    207.75340393343419,
+    87.06656580937972
+   ],
+   "box": [
+    195,
+    69,
+    26,
+    34
+   ],
+   "touches_edge": false,
+   "other_regions": 0
+  },
+  {
+   "frame": 2,
+   "visible": true,
+   "area_px": 493,
+   "centre": [
+    208.51724137931035,
+    131.12170385395538
+   ],
+   "box": [
+    196,
+    116,
+    26,
+    27
+   ],
+   "touches_edge": false,
+   "other_regions": 0
+  },
+  {
+   "frame": 3,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 4,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 5,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 6,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 7,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 8,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 9,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 10,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 11,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 12,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 13,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 14,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 15,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 16,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 17,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 18,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 19,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 20,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 21,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 22,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 23,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 24,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 25,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 26,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 27,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 28,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 29,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 30,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 31,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 32,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 33,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 34,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 35,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 36,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 37,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 38,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 39,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 40,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 41,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 42,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 43,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 44,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 45,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 46,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 47,
+   "visible": false,
+   "max_region_px": 0
+  },
+  {
+   "frame": 48,
+   "visible": false,
+   "max_region_px": 0
+  }
+ ],
+ "region_errors": [
+  {
+   "frame": 0,
+   "object_px": 844,
+   "object_mae": 2.2176145339652447,
+   "object_psnr": 37.82406473426494,
+   "object_max": 23.0,
+   "object_dE": 2.4070987701416016,
+   "background_mae": 0.8312097246631517,
+   "background_psnr": 46.14961392808199,
+   "background_dE": 0.9516032338142395
+  },
+  {
+   "frame": 1,
+   "object_px": 876,
+   "object_mae": 5.498858447488584,
+   "object_psnr": 30.26908804056537,
+   "object_max": 36.0,
+   "object_dE": 5.476972579956055,
+   "background_mae": 1.0462939716015287,
+   "background_psnr": 44.79704968493928,
+   "background_dE": 1.073911428451538
+  },
+  {
+   "frame": 2,
+   "object_px": 687,
+   "object_mae": 5.239689471130519,
+   "object_psnr": 30.837764237365576,
+   "object_max": 43.0,
+   "object_dE": 5.059030532836914,
+   "background_mae": 0.9716294250564901,
+   "background_psnr": 45.16005771116311,
+   "background_dE": 1.0683025121688843
+  }
+ ],
+ "region_totals": {
+  "object_mae": 4.274338734247334,
+  "object_psnr": 31.970288202175944,
+  "background_mae": 0.8067875488968707,
+  "background_psnr": 46.35095349564626,
+  "background_px_per_frame": 95592,
+  "object_frames": 3
+ }
+}

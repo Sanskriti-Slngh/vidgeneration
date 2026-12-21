@@ -1,0 +1,1142 @@
+{
+ "used_s": 114.42877419991419,
+ "weights": "random",
+ "block": {
+  "480p, 9 frames": {
+   "tokens": 4680,
+   "frames": 9,
+   "grid": [
+    3,
+    30,
+    52
+   ],
+   "total_ms": 13.239328384399414,
+   "plain_ms": [
+    13.197312355041504,
+    12.545023918151855,
+    13.285920143127441,
+    12.527071952819824,
+    13.281344413757324,
+    12.575039863586426,
+    13.330495834350586,
+    13.484800338745117
+   ],
+   "marked_ms": [
+    14.648096084594727,
+    13.791935920715332,
+    14.624768257141113,
+    14.10371208190918,
+    14.289631843566895,
+    14.777983665466309,
+    15.933440208435059,
+    15.616000175476074
+   ],
+   "parts_ms": {
+    "attention kernel": 4.485136032104492,
+    "attention projections": 1.0911680161952972,
+    "query/key norm and rotary positions": 1.4498880505561829,
+    "cross-attention": 1.7079840302467346,
+    "feed-forward": 2.879423975944519,
+    "norms, modulation, residual adds": 1.899391993880272
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 1.905375987291336,
+     "attention projections": 1.9776000380516052,
+     "query/key norm and rotary positions": 1.923840045928955,
+     "attention kernel": 3.5491840839385986,
+     "cross-attention": 1.7080320119857788,
+     "feed-forward": 3.5819520950317383,
+     "end": 0.0021120000164955854
+    },
+    {
+     "norms, modulation, residual adds": 1.8992959558963776,
+     "attention projections": 2.089983969926834,
+     "query/key norm and rotary positions": 1.686079978942871,
+     "attention kernel": 3.5392000675201416,
+     "cross-attention": 1.6940159797668457,
+     "feed-forward": 2.8813118934631348,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 1.8967999815940857,
+     "attention projections": 1.0891519784927368,
+     "query/key norm and rotary positions": 2.4371840953826904,
+     "attention kernel": 3.885119915008545,
+     "cross-attention": 1.7079360485076904,
+     "feed-forward": 3.6065280437469482,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 1.9008320569992065,
+     "attention projections": 1.0882560014724731,
+     "query/key norm and rotary positions": 1.4457279443740845,
+     "attention kernel": 5.0851521492004395,
+     "cross-attention": 1.7018879652023315,
+     "feed-forward": 2.8789119720458984,
+     "end": 0.0029440000653266907
+    },
+    {
+     "norms, modulation, residual adds": 1.8980159759521484,
+     "attention projections": 1.0891199707984924,
+     "query/key norm and rotary positions": 1.445024013519287,
+     "attention kernel": 5.28000020980835,
+     "cross-attention": 1.6998080015182495,
+     "feed-forward": 2.8756160736083984,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 1.8985919654369354,
+     "attention projections": 1.0985599756240845,
+     "query/key norm and rotary positions": 1.4518400430679321,
+     "attention kernel": 5.733248233795166,
+     "cross-attention": 1.7135679721832275,
+     "feed-forward": 2.8799359798431396,
+     "end": 0.002240000059828162
+    },
+    {
+     "norms, modulation, residual adds": 2.8790400624275208,
+     "attention projections": 1.0916160345077515,
+     "query/key norm and rotary positions": 1.4448319673538208,
+     "attention kernel": 3.5676159858703613,
+     "cross-attention": 4.071231842041016,
+     "feed-forward": 2.876768112182617,
+     "end": 0.0023360000923275948
+    },
+    {
+     "norms, modulation, residual adds": 1.8994880318641663,
+     "attention projections": 1.090719997882843,
+     "query/key norm and rotary positions": 1.4479360580444336,
+     "attention kernel": 5.877535820007324,
+     "cross-attention": 2.4248321056365967,
+     "feed-forward": 2.873215913772583,
+     "end": 0.0022720000706613064
+    }
+   ],
+   "model_gb": 2.67808198928833,
+   "peak_gb": 2.929077625274658
+  },
+  "480p, 17 frames": {
+   "tokens": 7800,
+   "frames": 17,
+   "grid": [
+    5,
+    30,
+    52
+   ],
+   "total_ms": 27.8328800201416,
+   "plain_ms": [
+    27.54115104675293,
+    27.58246421813965,
+    28.083295822143555,
+    28.732799530029297,
+    25.960575103759766,
+    27.08880043029785,
+    28.76006317138672,
+    28.623008728027344
+   ],
+   "marked_ms": [
+    27.618783950805664,
+    27.34454345703125,
+    27.771039962768555,
+    27.70921516418457,
+    27.091936111450195,
+    26.8799991607666,
+    27.455167770385742,
+    27.64361572265625
+   ],
+   "parts_ms": {
+    "attention kernel": 10.43008041381836,
+    "attention projections": 1.5607360303401947,
+    "query/key norm and rotary positions": 2.3565759658813477,
+    "cross-attention": 2.583248019218445,
+    "feed-forward": 5.800352096557617,
+    "norms, modulation, residual adds": 3.128623992204666
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 3.127295970916748,
+     "attention projections": 2.3200639486312866,
+     "query/key norm and rotary positions": 2.3574719429016113,
+     "attention kernel": 11.499615669250488,
+     "cross-attention": 2.6120638847351074,
+     "feed-forward": 5.699840068817139,
+     "end": 0.0024319998919963837
+    },
+    {
+     "norms, modulation, residual adds": 3.1299520134925842,
+     "attention projections": 1.5597440302371979,
+     "query/key norm and rotary positions": 2.353087902069092,
+     "attention kernel": 10.438912391662598,
+     "cross-attention": 4.243711948394775,
+     "feed-forward": 5.6168317794799805,
+     "end": 0.0023040000814944506
+    },
+    {
+     "norms, modulation, residual adds": 3.126815974712372,
+     "attention projections": 1.5535999834537506,
+     "query/key norm and rotary positions": 2.347007989883423,
+     "attention kernel": 10.32915210723877,
+     "cross-attention": 2.576479911804199,
+     "feed-forward": 7.835328102111816,
+     "end": 0.002655999967828393
+    },
+    {
+     "norms, modulation, residual adds": 3.137152075767517,
+     "attention projections": 1.556479960680008,
+     "query/key norm and rotary positions": 2.3511040210723877,
+     "attention kernel": 10.348544120788574,
+     "cross-attention": 2.583008050918579,
+     "feed-forward": 7.730879783630371,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 3.1263999938964844,
+     "attention projections": 1.5617280304431915,
+     "query/key norm and rotary positions": 2.969696044921875,
+     "attention kernel": 10.421248435974121,
+     "cross-attention": 2.5834879875183105,
+     "feed-forward": 6.426527976989746,
+     "end": 0.002848000032827258
+    },
+    {
+     "norms, modulation, residual adds": 3.131327986717224,
+     "attention projections": 2.9482239484786987,
+     "query/key norm and rotary positions": 2.707456111907959,
+     "attention kernel": 9.596927642822266,
+     "cross-attention": 3.1964800357818604,
+     "feed-forward": 5.297664165496826,
+     "end": 0.0019199999514967203
+    },
+    {
+     "norms, modulation, residual adds": 3.1264959573745728,
+     "attention projections": 1.5629120171070099,
+     "query/key norm and rotary positions": 2.356544017791748,
+     "attention kernel": 11.930303573608398,
+     "cross-attention": 2.5759999752044678,
+     "feed-forward": 5.900864124298096,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 3.730848014354706,
+     "attention projections": 1.5572799742221832,
+     "query/key norm and rotary positions": 2.3566079139709473,
+     "attention kernel": 11.874943733215332,
+     "cross-attention": 2.5669760704040527,
+     "feed-forward": 5.554687976837158,
+     "end": 0.0022720000706613064
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 3.0887303352355957
+  },
+  "480p, 33 frames": {
+   "tokens": 14040,
+   "frames": 33,
+   "grid": [
+    9,
+    30,
+    52
+   ],
+   "total_ms": 62.28900718688965,
+   "plain_ms": [
+    62.067710876464844,
+    62.14883041381836,
+    62.520511627197266,
+    63.03401565551758,
+    62.01811218261719,
+    63.53305435180664,
+    62.42918395996094,
+    62.10559844970703
+   ],
+   "marked_ms": [
+    62.94937515258789,
+    62.474239349365234,
+    62.959617614746094,
+    62.98009490966797,
+    63.38252639770508,
+    62.56486511230469,
+    62.65427017211914,
+    62.25743865966797
+   ],
+   "parts_ms": {
+    "attention kernel": 34.475263595581055,
+    "attention projections": 2.838415890932083,
+    "query/key norm and rotary positions": 4.179967880249023,
+    "cross-attention": 4.5564799308776855,
+    "feed-forward": 9.773119926452637,
+    "norms, modulation, residual adds": 5.961408078670502
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 6.355104088783264,
+     "attention projections": 3.606848120689392,
+     "query/key norm and rotary positions": 4.171775817871094,
+     "attention kernel": 35.094207763671875,
+     "cross-attention": 4.5404157638549805,
+     "feed-forward": 9.17692756652832,
+     "end": 0.004095999989658594
+    },
+    {
+     "norms, modulation, residual adds": 6.212319850921631,
+     "attention projections": 2.8202880024909973,
+     "query/key norm and rotary positions": 4.163839817047119,
+     "attention kernel": 34.43967819213867,
+     "cross-attention": 4.549312114715576,
+     "feed-forward": 10.286751747131348,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 5.586079835891724,
+     "attention projections": 2.82726389169693,
+     "query/key norm and rotary positions": 4.871456146240234,
+     "attention kernel": 34.73686218261719,
+     "cross-attention": 4.561279773712158,
+     "feed-forward": 10.374624252319336,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 5.962784051895142,
+     "attention projections": 2.813695967197418,
+     "query/key norm and rotary positions": 4.774655818939209,
+     "attention kernel": 34.277374267578125,
+     "cross-attention": 5.890048027038574,
+     "feed-forward": 9.259488105773926,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 5.960032105445862,
+     "attention projections": 2.811583995819092,
+     "query/key norm and rotary positions": 4.1724162101745605,
+     "attention kernel": 33.996734619140625,
+     "cross-attention": 5.875711917877197,
+     "feed-forward": 10.564000129699707,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 6.229599952697754,
+     "attention projections": 2.8495678901672363,
+     "query/key norm and rotary positions": 5.154816150665283,
+     "attention kernel": 34.81804656982422,
+     "cross-attention": 4.968224048614502,
+     "feed-forward": 8.542304039001465,
+     "end": 0.0023040000814944506
+    },
+    {
+     "norms, modulation, residual adds": 5.577087998390198,
+     "attention projections": 4.669888138771057,
+     "query/key norm and rotary positions": 4.179967880249023,
+     "attention kernel": 34.51084899902344,
+     "cross-attention": 4.542463779449463,
+     "feed-forward": 9.172096252441406,
+     "end": 0.0019199999514967203
+    },
+    {
+     "norms, modulation, residual adds": 5.5812801122665405,
+     "attention projections": 2.875744044780731,
+     "query/key norm and rotary positions": 4.179967880249023,
+     "attention kernel": 34.139808654785156,
+     "cross-attention": 4.551680088043213,
+     "feed-forward": 10.925472259521484,
+     "end": 0.003488000016659498
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 3.406677722930908
+  },
+  "448p, 61 frames (VSA)": {
+   "tokens": 23296,
+   "frames": 61,
+   "grid": [
+    16,
+    28,
+    52
+   ],
+   "total_ms": 148.74005126953125,
+   "plain_ms": [
+    150.33609008789062,
+    146.44393920898438,
+    149.73965454101562,
+    147.67514038085938,
+    148.58026123046875,
+    148.89984130859375,
+    151.48736572265625,
+    147.78367614746094
+   ],
+   "marked_ms": [
+    148.12413024902344,
+    148.99798583984375,
+    150.42898559570312,
+    148.61666870117188,
+    149.88668823242188,
+    147.75900268554688,
+    146.808837890625,
+    148.02291870117188
+   ],
+   "parts_ms": {
+    "attention kernel": 97.10470581054688,
+    "attention projections": 4.920912086963654,
+    "query/key norm and rotary positions": 7.072256088256836,
+    "cross-attention": 7.680768013000488,
+    "feed-forward": 19.79851245880127,
+    "norms, modulation, residual adds": 10.203168034553528
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 9.212991952896118,
+     "attention projections": 6.6908159255981445,
+     "query/key norm and rotary positions": 7.632768154144287,
+     "attention kernel": 97.48492431640625,
+     "cross-attention": 7.388671875,
+     "feed-forward": 19.711776733398438,
+     "end": 0.002176000038161874
+    },
+    {
+     "norms, modulation, residual adds": 12.38969624042511,
+     "attention projections": 5.860415935516357,
+     "query/key norm and rotary positions": 6.884352207183838,
+     "attention kernel": 97.69344329833984,
+     "cross-attention": 7.323488235473633,
+     "feed-forward": 18.84432029724121,
+     "end": 0.0022720000706613064
+    },
+    {
+     "norms, modulation, residual adds": 9.212000012397766,
+     "attention projections": 4.548895835876465,
+     "query/key norm and rotary positions": 9.172703742980957,
+     "attention kernel": 97.02777862548828,
+     "cross-attention": 8.1080961227417,
+     "feed-forward": 22.356128692626953,
+     "end": 0.0033919999841600657
+    },
+    {
+     "norms, modulation, residual adds": 10.775296211242676,
+     "attention projections": 4.954816102981567,
+     "query/key norm and rotary positions": 6.882880210876465,
+     "attention kernel": 96.41004943847656,
+     "cross-attention": 9.704895973205566,
+     "feed-forward": 19.8852481842041,
+     "end": 0.003488000016659498
+    },
+    {
+     "norms, modulation, residual adds": 10.712928175926208,
+     "attention projections": 4.88700807094574,
+     "query/key norm and rotary positions": 7.260159969329834,
+     "attention kernel": 97.1878433227539,
+     "cross-attention": 7.972864151000977,
+     "feed-forward": 21.862688064575195,
+     "end": 0.0031999999191612005
+    },
+    {
+     "norms, modulation, residual adds": 9.979360103607178,
+     "attention projections": 4.434272050857544,
+     "query/key norm and rotary positions": 8.7359037399292,
+     "attention kernel": 96.36300659179688,
+     "cross-attention": 7.356192111968994,
+     "feed-forward": 20.88751983642578,
+     "end": 0.0027520000003278255
+    },
+    {
+     "norms, modulation, residual adds": 10.426975965499878,
+     "attention projections": 4.45308792591095,
+     "query/key norm and rotary positions": 6.868000030517578,
+     "attention kernel": 96.88137817382812,
+     "cross-attention": 9.66972827911377,
+     "feed-forward": 18.507360458374023,
+     "end": 0.0023040000814944506
+    },
+    {
+     "norms, modulation, residual adds": 9.9612797498703,
+     "attention projections": 6.988735795021057,
+     "query/key norm and rotary positions": 6.874527931213379,
+     "attention kernel": 97.18163299560547,
+     "cross-attention": 7.311135768890381,
+     "feed-forward": 19.703807830810547,
+     "end": 0.0017920000245794654
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 3.8771252632141113
+  },
+  "480p, 81 frames": {
+   "tokens": 32760,
+   "frames": 81,
+   "grid": [
+    21,
+    30,
+    52
+   ],
+   "total_ms": 259.7584228515625,
+   "plain_ms": [
+    260.9645690917969,
+    258.1270446777344,
+    260.266845703125,
+    260.1175537109375,
+    259.2772521972656,
+    258.4658508300781,
+    259.3992919921875,
+    263.6100769042969
+   ],
+   "marked_ms": [
+    262.16680908203125,
+    261.57464599609375,
+    259.8727722167969,
+    261.4822998046875,
+    261.92694091796875,
+    264.143310546875,
+    262.0231628417969,
+    260.88201904296875
+   ],
+   "parts_ms": {
+    "attention kernel": 196.02567291259766,
+    "attention projections": 6.589055955410004,
+    "query/key norm and rotary positions": 11.011648178100586,
+    "cross-attention": 11.771008014678955,
+    "feed-forward": 21.27388858795166,
+    "norms, modulation, residual adds": 14.44320011138916
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 15.801344394683838,
+     "attention projections": 6.49513578414917,
+     "query/key norm and rotary positions": 10.416095733642578,
+     "attention kernel": 195.87596130371094,
+     "cross-attention": 11.395903587341309,
+     "feed-forward": 22.180095672607422,
+     "end": 0.0022720000706613064
+    },
+    {
+     "norms, modulation, residual adds": 15.519423961639404,
+     "attention projections": 6.586624026298523,
+     "query/key norm and rotary positions": 12.42240047454834,
+     "attention kernel": 193.9442596435547,
+     "cross-attention": 12.80953598022461,
+     "feed-forward": 20.290367126464844,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 15.61017632484436,
+     "attention projections": 6.591487884521484,
+     "query/key norm and rotary positions": 11.574496269226074,
+     "attention kernel": 194.90792846679688,
+     "cross-attention": 10.94700813293457,
+     "feed-forward": 20.23961639404297,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 13.72108769416809,
+     "attention projections": 6.539263963699341,
+     "query/key norm and rotary positions": 10.448800086975098,
+     "attention kernel": 198.12156677246094,
+     "cross-attention": 10.269023895263672,
+     "feed-forward": 22.3786563873291,
+     "end": 0.003903999924659729
+    },
+    {
+     "norms, modulation, residual adds": 12.961151838302612,
+     "attention projections": 7.620639801025391,
+     "query/key norm and rotary positions": 9.656031608581543,
+     "attention kernel": 198.67471313476562,
+     "cross-attention": 10.869664192199707,
+     "feed-forward": 22.142240524291992,
+     "end": 0.002495999913662672
+    },
+    {
+     "norms, modulation, residual adds": 14.461344003677368,
+     "attention projections": 8.07478392124176,
+     "query/key norm and rotary positions": 9.639488220214844,
+     "attention kernel": 197.7490234375,
+     "cross-attention": 12.146112442016602,
+     "feed-forward": 22.070432662963867,
+     "end": 0.0021120000164955854
+    },
+    {
+     "norms, modulation, residual adds": 14.425056219100952,
+     "attention projections": 7.151968240737915,
+     "query/key norm and rotary positions": 12.035967826843262,
+     "attention kernel": 195.26658630371094,
+     "cross-attention": 12.77132797241211,
+     "feed-forward": 20.36947250366211,
+     "end": 0.0027840000111609697
+    },
+    {
+     "norms, modulation, residual adds": 12.949440002441406,
+     "attention projections": 6.391648054122925,
+     "query/key norm and rotary positions": 12.023903846740723,
+     "attention kernel": 196.17538452148438,
+     "cross-attention": 12.862015724182129,
+     "feed-forward": 20.477344512939453,
+     "end": 0.0022720000706613064
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 4.360397815704346
+  },
+  "720p, 49 frames": {
+   "tokens": 46800,
+   "frames": 49,
+   "grid": [
+    13,
+    45,
+    80
+   ],
+   "total_ms": 505.51629638671875,
+   "plain_ms": [
+    500.9715270996094,
+    506.0915832519531,
+    504.9410095214844,
+    504.2580871582031,
+    504.5606384277344,
+    509.42156982421875,
+    507.0643615722656,
+    509.3719482421875
+   ],
+   "marked_ms": [
+    511.35693359375,
+    505.2536315917969,
+    503.1921691894531,
+    507.1204528808594,
+    506.89227294921875,
+    504.3763427734375,
+    507.0848083496094,
+    503.7724304199219
+   ],
+   "parts_ms": {
+    "attention kernel": 409.3367004394531,
+    "attention projections": 10.932431936264038,
+    "query/key norm and rotary positions": 15.090464115142822,
+    "cross-attention": 16.945968627929688,
+    "feed-forward": 34.3120174407959,
+    "norms, modulation, residual adds": 19.70803189277649
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 22.519839763641357,
+     "attention projections": 12.62614369392395,
+     "query/key norm and rotary positions": 14.536191940307617,
+     "attention kernel": 412.2173767089844,
+     "cross-attention": 15.240960121154785,
+     "feed-forward": 34.21388626098633,
+     "end": 0.0025279999244958162
+    },
+    {
+     "norms, modulation, residual adds": 18.437952041625977,
+     "attention projections": 10.340288162231445,
+     "query/key norm and rotary positions": 16.234943389892578,
+     "attention kernel": 408.8808898925781,
+     "cross-attention": 16.97747230529785,
+     "feed-forward": 34.379425048828125,
+     "end": 0.002655999967828393
+    },
+    {
+     "norms, modulation, residual adds": 20.189184188842773,
+     "attention projections": 11.431967735290527,
+     "query/key norm and rotary positions": 14.462495803833008,
+     "attention kernel": 404.5251770019531,
+     "cross-attention": 17.879968643188477,
+     "feed-forward": 34.70131301879883,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 21.13363242149353,
+     "attention projections": 10.80403208732605,
+     "query/key norm and rotary positions": 14.411231994628906,
+     "attention kernel": 411.17547607421875,
+     "cross-attention": 15.349087715148926,
+     "feed-forward": 34.24460983276367,
+     "end": 0.002368000103160739
+    },
+    {
+     "norms, modulation, residual adds": 19.226879596710205,
+     "attention projections": 9.976159811019897,
+     "query/key norm and rotary positions": 15.644736289978027,
+     "attention kernel": 409.8785400390625,
+     "cross-attention": 17.021503448486328,
+     "feed-forward": 35.142112731933594,
+     "end": 0.002368000103160739
+    },
+    {
+     "norms, modulation, residual adds": 18.442880392074585,
+     "attention projections": 11.060831785202026,
+     "query/key norm and rotary positions": 16.580543518066406,
+     "attention kernel": 406.6219177246094,
+     "cross-attention": 16.914464950561523,
+     "feed-forward": 34.75260925292969,
+     "end": 0.003103999886661768
+    },
+    {
+     "norms, modulation, residual adds": 21.93183946609497,
+     "attention projections": 12.4071364402771,
+     "query/key norm and rotary positions": 13.764608383178711,
+     "attention kernel": 409.7925109863281,
+     "cross-attention": 15.387007713317871,
+     "feed-forward": 33.79884719848633,
+     "end": 0.002848000032827258
+    },
+    {
+     "norms, modulation, residual adds": 19.184544324874878,
+     "attention projections": 10.212608098983765,
+     "query/key norm and rotary positions": 16.454015731811523,
+     "attention kernel": 407.6506652832031,
+     "cross-attention": 17.048032760620117,
+     "feed-forward": 33.21923065185547,
+     "end": 0.0033279999624937773
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 5.078457355499268
+  },
+  "720p, 81 frames (DSA, Google)": {
+   "tokens": 75600,
+   "frames": 81,
+   "grid": [
+    21,
+    45,
+    80
+   ],
+   "total_ms": 1291.8819580078125,
+   "plain_ms": [
+    1287.7576904296875,
+    1291.8819580078125,
+    1301.5120849609375,
+    1289.0460205078125,
+    1294.4342041015625
+   ],
+   "marked_ms": [
+    1289.5682373046875,
+    1278.7486572265625,
+    1295.16845703125,
+    1290.687744140625,
+    1297.28515625
+   ],
+   "parts_ms": {
+    "attention kernel": 1133.3328857421875,
+    "attention projections": 17.532927989959717,
+    "query/key norm and rotary positions": 24.747711181640625,
+    "cross-attention": 26.023935317993164,
+    "feed-forward": 56.01174545288086,
+    "norms, modulation, residual adds": 34.24534368515015
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 31.345216274261475,
+     "attention projections": 18.365920066833496,
+     "query/key norm and rotary positions": 22.86150360107422,
+     "attention kernel": 1133.3328857421875,
+     "cross-attention": 26.580991744995117,
+     "feed-forward": 57.07932662963867,
+     "end": 0.002400000113993883
+    },
+    {
+     "norms, modulation, residual adds": 35.26732778549194,
+     "attention projections": 15.733439445495605,
+     "query/key norm and rotary positions": 24.747711181640625,
+     "attention kernel": 1121.7117919921875,
+     "cross-attention": 25.975744247436523,
+     "feed-forward": 55.3098258972168,
+     "end": 0.002816000021994114
+    },
+    {
+     "norms, modulation, residual adds": 35.40796899795532,
+     "attention projections": 15.619167566299438,
+     "query/key norm and rotary positions": 24.600576400756836,
+     "attention kernel": 1136.3626708984375,
+     "cross-attention": 26.023935317993164,
+     "feed-forward": 57.152095794677734,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 34.24534368515015,
+     "attention projections": 17.532927989959717,
+     "query/key norm and rotary positions": 25.482879638671875,
+     "attention kernel": 1131.99755859375,
+     "cross-attention": 25.413951873779297,
+     "feed-forward": 56.01174545288086,
+     "end": 0.0033599999733269215
+    },
+    {
+     "norms, modulation, residual adds": 34.14854383468628,
+     "attention projections": 20.065248012542725,
+     "query/key norm and rotary positions": 25.533952713012695,
+     "attention kernel": 1136.825927734375,
+     "cross-attention": 26.701631546020508,
+     "feed-forward": 54.007808685302734,
+     "end": 0.002047999994829297
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 6.546780109405518
+  },
+  "480p, 81 frames, 64-bit positions": {
+   "tokens": 32760,
+   "frames": 81,
+   "grid": [
+    21,
+    30,
+    52
+   ],
+   "total_ms": 277.26812744140625,
+   "plain_ms": [
+    279.1563720703125,
+    274.2742919921875,
+    277.4527893066406,
+    275.93890380859375,
+    277.5177307128906,
+    277.0834655761719,
+    275.9700622558594,
+    277.68011474609375
+   ],
+   "marked_ms": [
+    274.092041015625,
+    273.0557556152344,
+    274.7991638183594,
+    273.1222839355469,
+    277.6596374511719,
+    273.6374206542969,
+    276.5517578125,
+    276.6684265136719
+   ],
+   "parts_ms": {
+    "attention kernel": 201.86106872558594,
+    "attention projections": 7.465568006038666,
+    "query/key norm and rotary positions": 16.91312026977539,
+    "cross-attention": 11.235055923461914,
+    "feed-forward": 22.512351989746094,
+    "norms, modulation, residual adds": 14.39691174030304
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 13.739455938339233,
+     "attention projections": 6.591775894165039,
+     "query/key norm and rotary positions": 18.367328643798828,
+     "attention kernel": 200.9292755126953,
+     "cross-attention": 12.152352333068848,
+     "feed-forward": 22.309280395507812,
+     "end": 0.0025599999353289604
+    },
+    {
+     "norms, modulation, residual adds": 15.519200325012207,
+     "attention projections": 6.971711874008179,
+     "query/key norm and rotary positions": 16.502784729003906,
+     "attention kernel": 201.78504943847656,
+     "cross-attention": 10.550432205200195,
+     "feed-forward": 21.724512100219727,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 12.907935857772827,
+     "attention projections": 9.311839818954468,
+     "query/key norm and rotary positions": 16.41302490234375,
+     "attention kernel": 202.5779266357422,
+     "cross-attention": 11.19820785522461,
+     "feed-forward": 22.38819122314453,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 12.888223886489868,
+     "attention projections": 7.262336015701294,
+     "query/key norm and rotary positions": 17.323455810546875,
+     "attention kernel": 199.76821899414062,
+     "cross-attention": 13.241472244262695,
+     "feed-forward": 22.636512756347656,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 15.13859224319458,
+     "attention projections": 7.668799996376038,
+     "query/key norm and rotary positions": 18.307231903076172,
+     "attention kernel": 201.95123291015625,
+     "cross-attention": 12.435744285583496,
+     "feed-forward": 22.1560001373291,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 15.054367542266846,
+     "attention projections": 6.6317442655563354,
+     "query/key norm and rotary positions": 16.38422393798828,
+     "attention kernel": 201.68716430664062,
+     "cross-attention": 11.145024299621582,
+     "feed-forward": 22.732799530029297,
+     "end": 0.0020800000056624413
+    },
+    {
+     "norms, modulation, residual adds": 15.461472272872925,
+     "attention projections": 9.349056124687195,
+     "query/key norm and rotary positions": 15.614175796508789,
+     "attention kernel": 202.1576690673828,
+     "cross-attention": 10.370911598205566,
+     "feed-forward": 23.596223831176758,
+     "end": 0.002240000059828162
+    },
+    {
+     "norms, modulation, residual adds": 12.907072305679321,
+     "attention projections": 9.519296169281006,
+     "query/key norm and rotary positions": 18.340959548950195,
+     "attention kernel": 201.9370880126953,
+     "cross-attention": 11.271903991699219,
+     "feed-forward": 22.690048217773438,
+     "end": 0.002047999994829297
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 4.376026630401611
+  },
+  "480p, 81 frames, repeated": {
+   "tokens": 32760,
+   "frames": 81,
+   "grid": [
+    21,
+    30,
+    52
+   ],
+   "total_ms": 270.91661071777344,
+   "plain_ms": [
+    272.9247131347656,
+    270.127197265625,
+    272.5949401855469,
+    268.9741516113281,
+    271.15679931640625,
+    270.7804260253906,
+    269.13348388671875,
+    271.05279541015625
+   ],
+   "marked_ms": [
+    269.0466613769531,
+    271.8470764160156,
+    267.72747802734375,
+    270.83447265625,
+    273.7938232421875,
+    271.6033630371094,
+    269.65863037109375,
+    270.5870666503906
+   ],
+   "parts_ms": {
+    "attention kernel": 203.39620208740234,
+    "attention projections": 7.2434399127960205,
+    "query/key norm and rotary positions": 11.11734390258789,
+    "cross-attention": 11.952272415161133,
+    "feed-forward": 22.889023780822754,
+    "norms, modulation, residual adds": 14.575647830963135
+   },
+   "parts_all": [
+    {
+     "norms, modulation, residual adds": 16.497984170913696,
+     "attention projections": 7.522304058074951,
+     "query/key norm and rotary positions": 9.656319618225098,
+     "attention kernel": 203.88864135742188,
+     "cross-attention": 10.489855766296387,
+     "feed-forward": 20.989503860473633,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 15.660224437713623,
+     "attention projections": 7.460639953613281,
+     "query/key norm and rotary positions": 11.703776359558105,
+     "attention kernel": 202.7587127685547,
+     "cross-attention": 11.213248252868652,
+     "feed-forward": 23.048479080200195,
+     "end": 0.0019839999731630087
+    },
+    {
+     "norms, modulation, residual adds": 14.687583923339844,
+     "attention projections": 7.478880047798157,
+     "query/key norm and rotary positions": 9.659584045410156,
+     "attention kernel": 203.4833526611328,
+     "cross-attention": 11.315168380737305,
+     "feed-forward": 21.10086441040039,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 13.684384107589722,
+     "attention projections": 6.827103853225708,
+     "query/key norm and rotary positions": 11.731200218200684,
+     "attention kernel": 200.4151611328125,
+     "cross-attention": 13.068096160888672,
+     "feed-forward": 25.10643196105957,
+     "end": 0.0020800000056624413
+    },
+    {
+     "norms, modulation, residual adds": 14.463711738586426,
+     "attention projections": 7.02623987197876,
+     "query/key norm and rotary positions": 10.524064064025879,
+     "attention kernel": 206.0068817138672,
+     "cross-attention": 12.589376449584961,
+     "feed-forward": 23.1810245513916,
+     "end": 0.0025279999244958162
+    },
+    {
+     "norms, modulation, residual adds": 14.019840002059937,
+     "attention projections": 6.885056018829346,
+     "query/key norm and rotary positions": 12.497119903564453,
+     "attention kernel": 200.8309783935547,
+     "cross-attention": 13.27337646484375,
+     "feed-forward": 24.094560623168945,
+     "end": 0.0024319998919963837
+    },
+    {
+     "norms, modulation, residual adds": 13.680416107177734,
+     "attention projections": 7.817023992538452,
+     "query/key norm and rotary positions": 10.554783821105957,
+     "attention kernel": 204.35215759277344,
+     "cross-attention": 10.522624015808105,
+     "feed-forward": 22.729568481445312,
+     "end": 0.002047999994829297
+    },
+    {
+     "norms, modulation, residual adds": 14.817888021469116,
+     "attention projections": 6.882144093513489,
+     "query/key norm and rotary positions": 11.679903984069824,
+     "attention kernel": 203.30905151367188,
+     "cross-attention": 13.088800430297852,
+     "feed-forward": 20.80601692199707,
+     "end": 0.003263999940827489
+    }
+   ],
+   "model_gb": 2.68699312210083,
+   "peak_gb": 4.360397815704346
+  }
+ },
+ "full": {
+  "480p, 17 frames": {
+   "tokens": 7800,
+   "ms": [
+    897.597412109375,
+    900.72021484375
+   ],
+   "finite": true,
+   "peak_gb": 3.0926427841186523
+  },
+  "480p, 81 frames": {
+   "tokens": 32760,
+   "ms": [
+    8331.1591796875,
+    8356.3779296875
+   ],
+   "finite": true,
+   "peak_gb": 4.376025199890137
+  }
+ },
+ "decoder": {
+  "480p FP32": {
+   "latent": [
+    60,
+    104
+   ],
+   "ms": [
+    [
+     455.10235595703125,
+     1546.911865234375,
+     1572.806640625,
+     1573.9085693359375,
+     1572.9227294921875
+    ],
+    [
+     455.76446533203125,
+     1551.122314453125,
+     1570.1107177734375,
+     1579.6087646484375,
+     1575.2843017578125
+    ]
+   ],
+   "peak_gb": 7.028993606567383
+  },
+  "480p FP16": {
+   "latent": [
+    60,
+    104
+   ],
+   "ms": [
+    [
+     237.41116333007812,
+     679.3175048828125,
+     686.6410522460938,
+     697.9725341796875,
+     681.6566162109375
+    ],
+    [
+     240.69827270507812,
+     674.134033203125,
+     685.2976684570312,
+     681.3671875,
+     692.5654296875
+    ]
+   ],
+   "peak_gb": 11.081358909606934
+  }
+ },
+ "numeric": {
+  "fp16_error": 0.0005689943791367114,
+  "finite": true,
+  "weights": "random"
+ },
+ "state": [
+  [
+   4,
+   "28, 300, 7.51, 1422, 0x0000000000000001"
+  ],
+  [
+   7,
+   "34, 1950, 70.19, 4876, 0x0000000000000000"
+  ],
+  [
+   8,
+   "38, 1950, 219.81, 5112, 0x0000000000000004"
+  ],
+  [
+   9,
+   "40, 1935, 274.66, 5574, 0x0000000000000004"
+  ],
+  [
+   12,
+   "42, 1920, 276.93, 6283, 0x0000000000000004"
+  ],
+  [
+   17,
+   "44, 1890, 272.98, 6854, 0x0000000000000004"
+  ],
+  [
+   26,
+   "49, 1905, 283.38, 7832, 0x0000000000000004"
+  ],
+  [
+   42,
+   "53, 1905, 145.04, 9862, 0x0000000000000000"
+  ],
+  [
+   45,
+   "55, 1905, 195.16, 5104, 0x0000000000000000"
+  ],
+  [
+   70,
+   "64, 1875, 272.13, 6847, 0x0000000000000004"
+  ],
+  [
+   75,
+   "65, 1860, 254.95, 7556, 0x0000000000000004"
+  ],
+  [
+   79,
+   "66, 1875, 273.52, 16373, 0x0000000000000004"
+  ],
+  [
+   84,
+   "67, 1860, 265.22, 6852, 0x0000000000000004"
+  ],
+  [
+   105,
+   "68, 1875, 176.97, 12731, 0x0000000000000004"
+  ],
+  [
+   114,
+   "70, 1860, 230.11, 17621, 0x0000000000000004"
+  ]
+ ],
+ "skipped": [],
+ "env": {
+  "torch": "2.9.1+cu126",
+  "cuda": "12.6",
+  "gpu": "NVIDIA TITAN RTX",
+  "smoke": false
+ },
+ "load_s": 6.462096200091764
+}

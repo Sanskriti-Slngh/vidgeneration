@@ -1,0 +1,91 @@
+{
+ "checks": {
+  "software": [
+   "PASS",
+   "Python 3.10.2, PyTorch 2.9.1+cu126, CUDA 12.6, Windows-10-10.0.19045-SP0"
+  ],
+  "GPU": [
+   "PASS",
+   "NVIDIA TITAN RTX, sm_75, 24.0 GiB"
+  ],
+  "PyTorch built for it": [
+   "PASS",
+   "sm_50 sm_60 sm_61 sm_70 sm_75 sm_80 sm_86 sm_90"
+  ],
+  "free memory": [
+   "PASS",
+   "22.8 GiB free; 20 wanted"
+  ],
+  "driver and state": [
+   "PASS",
+   "driver 560.94, 27 C, 1350 of 2100 MHz, 15.86 of 280.00 W"
+  ],
+  "GPU idle": [
+   "WARN",
+   "18% in use before the test"
+  ],
+  "FP16, not BF16": [
+   "PASS",
+   "native BF16: False. The benchmark uses FP16 either way"
+  ],
+  "matrix speed": [
+   "PASS",
+   "FP16 74, FP32 14.0, FP64 0.45 trillion operations/s; memory 519 GB/s"
+  ],
+  "FlashAttention-2 kernel": [
+   "PASS",
+   "not available, as expected on Turing"
+  ],
+  "memory-efficient attention, FP16": [
+   "PASS",
+   "runs; error against 64-bit arithmetic 0.03%"
+  ],
+  "attention speed": [
+   "PASS",
+   "34 trillion operations/s; 194 ms at 32,768 tokens, so about 1.03 s per block at 75,600"
+  ],
+  "expected benchmark time": [
+   "PASS",
+   "about 4 min, plus 0.6 min for one full 720p pass if time allows. bench.py stops itself at 25 min"
+  ]
+ },
+ "python": "3.10.2",
+ "torch": "2.9.1+cu126",
+ "cuda": "12.6",
+ "os": "Windows-10-10.0.19045-SP0",
+ "gpu": "NVIDIA TITAN RTX",
+ "capability": [
+  7,
+  5
+ ],
+ "vram_gb": 23.99957275390625,
+ "smi": [
+  "560.94",
+  "27",
+  "1350",
+  "2100",
+  "15.86",
+  "280.00",
+  "18"
+ ],
+ "bf16_native": false,
+ "tflops": {
+  "fp16": 73.70862939637742,
+  "fp32": 13.968633192028397,
+  "fp64": 0.45319346006197314
+ },
+ "memory_gb_s": 518.989140462539,
+ "attention_flash": null,
+ "attention_efficient": 0.0002844653688929521,
+ "attention_math": 0.00020754816069611798,
+ "attention_s": {
+  "8192": 0.012836750014685094,
+  "16384": 0.05063634994439781,
+  "32768": 0.19391600007656962
+ },
+ "attention_tflops": 34.02024466290086,
+ "estimate_s": [
+  252.9712398643872,
+  36.72202670786957
+ ]
+}
