@@ -1,0 +1,138 @@
+{
+ "verdict": "NO CONCLUSION: failed: repeats within 5% of the median (7,800 tokens and more)",
+ "shares": {
+  "480p, 9 frames": {
+   "kernel": 0.3319128731275192,
+   "self": 0.5199582777387718,
+   "all": 0.6463539729144017,
+   "ffn": 0.2130855960592957,
+   "other": 0.1405604310263027
+  },
+  "480p, 17 frames": {
+   "kernel": 0.403334690077481,
+   "self": 0.5548184521623406,
+   "all": 0.654713515084804,
+   "ffn": 0.22430155112762643,
+   "other": 0.12098493378756957
+  },
+  "480p, 33 frames": {
+   "kernel": 0.5579907086418484,
+   "self": 0.671584994096529,
+   "all": 0.7453327540953442,
+   "ffn": 0.1581803746992109,
+   "other": 0.09648687120544493
+  },
+  "448p, 61 frames (VSA)": {
+   "kernel": 0.6615648757397863,
+   "self": 0.7432731590545619,
+   "all": 0.7956014812887136,
+   "ffn": 0.1348853315120888,
+   "other": 0.06951318719919768
+  },
+  "480p, 81 frames": {
+   "kernel": 0.750726951630709,
+   "self": 0.8181330355603169,
+   "all": 0.863212911237727,
+   "ffn": 0.0814734176991462,
+   "other": 0.05531367106312674
+  },
+  "720p, 49 frames": {
+   "kernel": 0.8084455709043845,
+   "self": 0.8598411458241978,
+   "all": 0.8933096651805774,
+   "ffn": 0.0677667028121963,
+   "other": 0.03892363200722631
+  },
+  "720p, 81 frames (DSA, Google)": {
+   "kernel": 0.8772642366941086,
+   "self": 0.909991860780939,
+   "all": 0.9301358696945826,
+   "ffn": 0.04335628281751283,
+   "other": 0.026507847487904544
+  }
+ },
+ "claims": {
+  "R1. Self-attention is at least 70% of a block at 75,600 tokens (DSA: 79%)": [
+   "91%",
+   true
+  ],
+  "R2. Its share grows with every size, and is over half at 32,760 tokens": [
+   "52% 55% 67% 74% 82% 86% 91%",
+   true
+  ],
+  "R3. Attention kernel grows as tokens^1.8 to 2.1 (from 23,296), feed-forward as tokens^0.9 to 1.1": [
+   "2.09, 0.99",
+   true
+  ],
+  "R4. Still at least half at 75,600 tokens if the kernel were 2.19 times faster": [
+   "83%",
+   true
+  ],
+  "R5. Decoder under 10% of a 50-step run at every size, over 20% of a 4-step run at 7,800 tokens": [
+   "50 steps: up to 8%; 4 steps: 67%",
+   true
+  ]
+ },
+ "checks": {
+  "repeats within 5% of the median (7,800 tokens and more)": [
+   "largest 6.7%",
+   false
+  ],
+  "time marks change the total by at most 3%": [
+   "largest -1.1%",
+   true
+  ],
+  "30 x one block within 10% of the whole transformer": [
+   "7,800: -7.1%, 32,760: -6.6%",
+   true
+  ],
+  "same size measured again later within 5%": [
+   "+4.3%",
+   true
+  ],
+  "FP16 finite and within 2% of 32 bits": [
+   "0.06% (random weights)",
+   true
+  ]
+ },
+ "decoder": {
+  "480p, 9 frames": {
+   "decode_s": 3.581888041178386,
+   "branch_s": 0.39717985153198243,
+   "d50": 0.08272282981289579,
+   "d4": 0.6927402781358716
+  },
+  "480p, 17 frames": {
+   "decode_s": 6.731890563964844,
+   "branch_s": 0.834986400604248,
+   "d50": 0.07460768009874907,
+   "d4": 0.6683876159974492
+  },
+  "480p, 33 frames": {
+   "decode_s": 13.031895609537763,
+   "branch_s": 1.8686702156066894,
+   "d50": 0.06519242722281268,
+   "d4": 0.6354983547524017
+  },
+  "448p, 61 frames (VSA)": {
+   "decode_s": 22.453110810004343,
+   "branch_s": 4.462201538085938,
+   "d50": 0.047907812339746905,
+   "d4": 0.5571226507905584
+  },
+  "480p, 81 frames": {
+   "decode_s": 31.931910746256513,
+   "branch_s": 7.792752685546875,
+   "d50": 0.03936344692335411,
+   "d4": 0.5060290394336842
+  }
+ },
+ "crossing_self": [
+  "below 4,680",
+  4680
+ ],
+ "slopes": {
+  "kernel": 2.0865969926087535,
+  "ffn": 0.9946216999158031
+ }
+}

@@ -1,0 +1,14 @@
+﻿    7s  480p, 9 frames                               4680 tokens  block     13.2 ms  attention kernel 33%  feed-forward 21%  peak 2.9 GiB
+    8s  480p, 17 frames                              7800 tokens  block     27.8 ms  attention kernel 40%  feed-forward 22%  peak 3.1 GiB
+    9s  480p, 33 frames                             14040 tokens  block     62.3 ms  attention kernel 56%  feed-forward 16%  peak 3.4 GiB
+   12s  448p, 61 frames (VSA)                       23296 tokens  block    148.7 ms  attention kernel 66%  feed-forward 13%  peak 3.9 GiB
+   17s  480p, 81 frames                             32760 tokens  block    259.8 ms  attention kernel 75%  feed-forward 8%  peak 4.4 GiB
+   26s  720p, 49 frames                             46800 tokens  block    505.5 ms  attention kernel 81%  feed-forward 7%  peak 5.1 GiB
+   42s  720p, 81 frames (DSA, Google)               75600 tokens  block   1291.9 ms  attention kernel 88%  feed-forward 4%  peak 6.5 GiB
+   45s  whole transformer, 480p, 17 frames: 0.90 s, peak 3.1 GiB
+   70s  whole transformer, 480p, 81 frames: 8.34 s, peak 4.4 GiB
+   75s  480p, 81 frames, 64-bit positions           32760 tokens  block    277.3 ms  attention kernel 74%  feed-forward 8%  peak 4.4 GiB
+   79s  FP16 against 32 bits: 0.06%, finite: True
+   84s  480p, 81 frames, repeated                   32760 tokens  block    270.9 ms  attention kernel 75%  feed-forward 8%  peak 4.4 GiB
+  105s  decoder 480p FP32: 1575 ms per 4 video frames, peak 7.0 GiB
+  114s  decoder 480p FP16: 693 ms per 4 video frames, peak 11.1 GiB
