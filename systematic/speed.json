@@ -1,0 +1,198 @@
+[
+ {
+  "part": "all 7 scenes",
+  "set": "Nano slow script",
+  "share": 0.5961538461538461,
+  "median": 2.2166666666666663,
+  "n": 52
+ },
+ {
+  "part": "all 7 scenes",
+  "set": "Nano WPM",
+  "share": 0.8870967741935484,
+  "median": 3.3125,
+  "n": 62
+ },
+ {
+  "part": "all 7 scenes",
+  "set": "Nano state",
+  "share": 0.4727272727272727,
+  "median": 1.7857142857142858,
+  "n": 55
+ },
+ {
+  "part": "all 7 scenes",
+  "set": "Super event",
+  "share": 0.423728813559322,
+  "median": 1.5833333333333335,
+  "n": 59
+ },
+ {
+  "part": "all 7 scenes",
+  "set": "Super state",
+  "share": 0.42857142857142855,
+  "median": 1.5416666666666665,
+  "n": 56
+ },
+ {
+  "part": "all 7 scenes",
+  "set": "Seedance timed",
+  "share": 0.7833333333333333,
+  "median": 3.261904761904762,
+  "n": 60
+ },
+ {
+  "part": "all 7 scenes",
+  "set": "H3 timed",
+  "share": 0.7868852459016393,
+  "median": 2.7499999999999996,
+  "n": 61
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "Nano slow script",
+  "share": 0.6451612903225806,
+  "median": 2.322222222222222,
+  "n": 31
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "Nano WPM",
+  "share": 0.868421052631579,
+  "median": 3.093055555555556,
+  "n": 38
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "Nano state",
+  "share": 0.28125,
+  "median": 1.4917582417582418,
+  "n": 32
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "Super event",
+  "share": 0.4722222222222222,
+  "median": 1.8089869281045752,
+  "n": 36
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "Super state",
+  "share": 0.38235294117647056,
+  "median": 1.5416666666666665,
+  "n": 34
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "Seedance timed",
+  "share": 0.7777777777777778,
+  "median": 3.0330882352941178,
+  "n": 36
+ },
+ {
+  "part": "clean-control scenes",
+  "set": "H3 timed",
+  "share": 0.7567567567567568,
+  "median": 2.5333333333333337,
+  "n": 37
+ },
+ {
+  "part": "rolling",
+  "set": "Nano slow script",
+  "share": 0.5641025641025641,
+  "median": 2.0055555555555555,
+  "n": 39
+ },
+ {
+  "part": "rolling",
+  "set": "Nano WPM",
+  "share": 0.8913043478260869,
+  "median": 3.030555555555556,
+  "n": 46
+ },
+ {
+  "part": "rolling",
+  "set": "Nano state",
+  "share": 0.4358974358974359,
+  "median": 1.6888888888888889,
+  "n": 39
+ },
+ {
+  "part": "rolling",
+  "set": "Super event",
+  "share": 0.38636363636363635,
+  "median": 1.5416666666666667,
+  "n": 44
+ },
+ {
+  "part": "rolling",
+  "set": "Super state",
+  "share": 0.4878048780487805,
+  "median": 1.7857142857142858,
+  "n": 41
+ },
+ {
+  "part": "rolling",
+  "set": "Seedance timed",
+  "share": 0.7045454545454546,
+  "median": 2.8786764705882355,
+  "n": 44
+ },
+ {
+  "part": "rolling",
+  "set": "H3 timed",
+  "share": 0.7777777777777778,
+  "median": 2.5333333333333337,
+  "n": 45
+ },
+ {
+  "part": "falling",
+  "set": "Nano slow script",
+  "share": 0.6923076923076923,
+  "median": 4.0,
+  "n": 13
+ },
+ {
+  "part": "falling",
+  "set": "Nano WPM",
+  "share": 0.875,
+  "median": 4.0,
+  "n": 16
+ },
+ {
+  "part": "falling",
+  "set": "Nano state",
+  "share": 0.5625,
+  "median": 2.0,
+  "n": 16
+ },
+ {
+  "part": "falling",
+  "set": "Super event",
+  "share": 0.5333333333333333,
+  "median": 2.0,
+  "n": 15
+ },
+ {
+  "part": "falling",
+  "set": "Super state",
+  "share": 0.26666666666666666,
+  "median": 1.5,
+  "n": 15
+ },
+ {
+  "part": "falling",
+  "set": "Seedance timed",
+  "share": 1.0,
+  "median": 7.25,
+  "n": 16
+ },
+ {
+  "part": "falling",
+  "set": "H3 timed",
+  "share": 0.8125,
+  "median": 3.75,
+  "n": 16
+ }
+]

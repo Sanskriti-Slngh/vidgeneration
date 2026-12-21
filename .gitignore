@@ -1,0 +1,27 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+*.err
+
+# downloaded or regenerated: videos, model weights, latents, text encodings
+/data/
+/figures/sheets/
+/bottleneck/pilot/weights/
+/bottleneck/pilot/decoder/
+/bottleneck/pilot/tokenizer/
+/bottleneck/pilot/text_neg/
+/bottleneck/pilot/text_rcm/
+/bottleneck/pilot/text_fastvideo/
+/bottleneck/pilot/latents/**/*.npy
+/bottleneck/schedules/latents/**/*.npy
+*.safetensors
+
+# other people's papers, web pages and data sets
+/bottleneck/papers/
+/bottleneck/web/
+/search/papers/
+/search/ext/
+/search/yongyizang_files.json

@@ -1,0 +1,11 @@
+{
+ "tensors": 52,
+ "values": 26055040,
+ "identical": 26055040,
+ "not_identical": [],
+ "decoder": {
+  "tensors_found_identical": 44,
+  "values": 19363264,
+  "tensors_at_least_1000_values": 72
+ }
+}

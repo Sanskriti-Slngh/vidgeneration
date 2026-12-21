@@ -1,0 +1,125 @@
+calibration: 16-bit matrix product 7.6 T multiply-adds/s, memory 124 GB/s, forcing a result 0.26 ms
+load over the run, total CPU % (100 = one core): [137.7, 143.1, 129.9, 30.6, 22.9, 25.0, 51.7, 50.2, 113.8, 74.1, 22.4, 118.2, 45.0, 18.9, 39.2, 25.6, 24.8]
+
+# 1. One transformer block, one guidance branch: share of arithmetic (analytical) against share of time (measured)
+
+3600 tokens: block 48.6 ms (middle half 48.2-49.1); parts add up to 1.032 of it
+   attention  arithmetic   20%   time   13%       6.8 ms   rate   5.9 T multiply-adds/s
+   attn_proj  arithmetic   17%   time   11%       5.4 ms   rate   6.3 T multiply-adds/s
+   cross      arithmetic   12%   time    9%       4.7 ms   rate   4.8 T multiply-adds/s
+   ffn        arithmetic   51%   time   41%      20.8 ms   rate   4.8 T multiply-adds/s
+   small      arithmetic    0%   time   25%      12.5 ms   rate   0.0 T multiply-adds/s
+   inside 'small': {'norm_mod': '4.8 ms', 'rope': '7.7 ms'}
+   attention 6.4 ms full; {'0.1 tile': '7.9 ms = 0.81x', '0.1 frame': '2.7 ms = 2.39x', '0.2 tile': '14.7 ms = 0.44x', '0.2 frame': '4.4 ms = 1.47x', '0.5 tile': '35.5 ms = 0.18x', '0.5 frame': '9.3 ms = 0.69x'}
+
+7800 tokens: block 116.4 ms (middle half 116.0-118.9); parts add up to 1.023 of it
+   attention  arithmetic   36%   time   25%      29.2 ms   rate   6.4 T multiply-adds/s
+   attn_proj  arithmetic   14%   time    9%      11.2 ms   rate   6.6 T multiply-adds/s
+   cross      arithmetic    9%   time    8%      10.1 ms   rate   4.9 T multiply-adds/s
+   ffn        arithmetic   41%   time   36%      42.4 ms   rate   5.1 T multiply-adds/s
+   small      arithmetic    0%   time   22%      26.2 ms   rate   0.0 T multiply-adds/s
+   inside 'small': {'norm_mod': '10.0 ms', 'rope': '16.3 ms'}
+   attention 29.1 ms full; {'0.1 tile': '31.8 ms = 0.92x', '0.1 frame': '6.7 ms = 4.36x', '0.2 tile': '67.6 ms = 0.43x', '0.2 frame': '11.9 ms = 2.45x', '0.5 tile': '163.0 ms = 0.18x', '0.5 frame': '26.5 ms = 1.10x'}
+
+14040 tokens: block 253.6 ms (middle half 253.3-255.1); parts add up to 1.008 of it
+   attention  arithmetic   50%   time   39%      98.5 ms   rate   6.1 T multiply-adds/s
+   attn_proj  arithmetic   11%   time    8%      20.6 ms   rate   6.4 T multiply-adds/s
+   cross      arithmetic    7%   time    7%      18.5 ms   rate   4.8 T multiply-adds/s
+   ffn        arithmetic   32%   time   28%      71.3 ms   rate   5.4 T multiply-adds/s
+   small      arithmetic    0%   time   18%      46.6 ms   rate   0.0 T multiply-adds/s
+   inside 'small': {'norm_mod': '17.2 ms', 'rope': '29.4 ms'}
+   attention 97.2 ms full; {'0.1 tile': '113.1 ms = 0.86x', '0.1 frame': '19.9 ms = 4.90x', '0.2 tile': '213.4 ms = 0.46x', '0.2 frame': '36.5 ms = 2.66x', '0.5 tile': '529.0 ms = 0.18x', '0.5 frame': '88.8 ms = 1.09x'}
+
+32760 tokens: block 1007.6 ms (middle half 997.0-1122.3); parts add up to 1.003 of it
+   attention  arithmetic   70%   time   61%     616.5 ms   rate   5.3 T multiply-adds/s
+   attn_proj  arithmetic    7%   time    5%      50.0 ms   rate   6.2 T multiply-adds/s
+   cross      arithmetic    4%   time    4%      44.0 ms   rate   4.7 T multiply-adds/s
+   ffn        arithmetic   19%   time   18%     184.9 ms   rate   4.9 T multiply-adds/s
+   small      arithmetic    0%   time   11%     115.4 ms   rate   0.0 T multiply-adds/s
+   inside 'small': {'norm_mod': '43.5 ms', 'rope': '71.9 ms'}
+   attention 623.4 ms full; {'0.1 tile': '595.7 ms = 1.05x', '0.1 frame': '108.8 ms = 5.73x', '0.2 tile': '1180.4 ms = 0.53x', '0.2 frame': '208.9 ms = 2.98x', '0.5 tile': '2949.1 ms = 0.21x', '0.5 frame': '492.1 ms = 1.27x'}
+
+self-attention proper, share of time: {3600: '13%', 7800: '25%', 14040: '39%', 32760: '61%'}
+
+# 2. Other ways to run the same block, 7,800 tokens
+   original                121.4 ms (121.3-122.0)  1.00x   change in output 0.0e+00
+   two guidance branches   243.9 ms (243.6-244.2)  0.50x   change in output 0.0e+00
+   weights 10x smaller     121.5 ms (121.3-122.3)  1.00x   change in output 0.0e+00
+   compiled                103.2 ms (103.0-103.9)  1.18x   change in output 0.0e+00
+   8-bit weights           125.9 ms (125.2-126.5)  0.96x   change in output 8.5e-03
+   4-bit weights           125.7 ms (125.5-126.1)  0.97x   change in output 8.5e-02
+   16-bit stream           113.3 ms (113.0-113.6)  1.07x   change in output 6.9e-02
+
+# 3. Whole model, 7,800 tokens
+   guided step 7.44 s; 30 blocks x 2 branches predicts 6.98 s; with small operations fused 6.36 s = 1.17x, largest output difference 0.0
+   12 steps in a row: [7.17, 7.2, 7.24, 7.25, 7.31, 7.3, 7.32, 7.32, 7.33, 7.34, 7.35, 7.35] last three against first three: 1.02
+   one branch: 3.69 s | guided step at 14,040 tokens: 16.32 s; 60 blocks predict 15.21
+   memory peak, GB: {'peak 3600': 0.9, 'peak 7800': 1.4, 'peak 14040': 1.7, 'peak 32760': 3.7, 'peak model': 5.0} decoder {'peak 5': 6.0, 'peak 9': 6.1}
+
+# 4. Other stages: text encoder 1.1 s of arithmetic for two prompts (loading its 11 GB is not measured); decoder {7800: 12.5, 14040: 28.0} s; small decoder {7800: 0.31, 14040: 0.56} s
+   complete 4-step run with decoder: measured 42.7 s, sum of parts 42.3 s, error -0.8%
+
+# 5. Whole pipeline: text (cached prompts excluded) + steps + decoder. Speedup against the original, estimated from the measured parts
+
+7800 tokens, 50 steps: 386 s; steps 96%, decoder 3%, text 0%
+   fuse small operations (same output)           1.16x
+   sparse attention 20%, as measured             1.15x
+   sparse attention 20%, ideal                   1.22x
+   small decoder                                 1.03x
+   both exact and cheap: fuse + small decoder    1.21x
+   fuse + small decoder + sparse                 1.44x
+   skip half the steps                           1.93x
+   no guidance in half the steps                 1.32x
+
+7800 tokens, 12 steps: 103 s; steps 87%, decoder 12%, text 1%
+   fuse small operations (same output)           1.14x
+   sparse attention 20%, as measured             1.14x
+   sparse attention 20%, ideal                   1.19x
+   small decoder                                 1.13x
+   both exact and cheap: fuse + small decoder    1.32x
+   fuse + small decoder + sparse                 1.58x
+   skip half the steps                           1.77x
+   no guidance in half the steps                 1.28x
+
+7800 tokens, 4 steps: 43 s; steps 69%, decoder 29%, text 3%
+   fuse small operations (same output)           1.11x
+   sparse attention 20%, as measured             1.11x
+   sparse attention 20%, ideal                   1.15x
+   small decoder                                 1.39x
+   both exact and cheap: fuse + small decoder    1.62x
+   fuse + small decoder + sparse                 1.91x
+   skip half the steps                           1.52x
+   no guidance in half the steps                 1.21x
+
+14040 tokens, 50 steps: 845 s; steps 97%, decoder 3%, text 0%
+   fuse small operations (same output)           1.16x
+   sparse attention 20%, as measured             1.27x
+   sparse attention 20%, ideal                   1.38x
+   small decoder                                 1.03x
+   both exact and cheap: fuse + small decoder    1.21x
+   fuse + small decoder + sparse                 1.63x
+   skip half the steps                           1.93x
+   no guidance in half the steps                 1.32x
+
+14040 tokens, 12 steps: 225 s; steps 87%, decoder 12%, text 0%
+   fuse small operations (same output)           1.14x
+   sparse attention 20%, as measured             1.24x
+   sparse attention 20%, ideal                   1.33x
+   small decoder                                 1.14x
+   both exact and cheap: fuse + small decoder    1.33x
+   fuse + small decoder + sparse                 1.79x
+   skip half the steps                           1.77x
+   no guidance in half the steps                 1.28x
+
+14040 tokens, 4 steps: 94 s; steps 69%, decoder 30%, text 1%
+   fuse small operations (same output)           1.11x
+   sparse attention 20%, as measured             1.18x
+   sparse attention 20%, ideal                   1.25x
+   small decoder                                 1.41x
+   both exact and cheap: fuse + small decoder    1.64x
+   fuse + small decoder + sparse                 2.20x
+   skip half the steps                           1.53x
+   no guidance in half the steps                 1.21x
+
+attention reaches half of the time at about 22375 tokens (scaled from 14,040) or 20956 (from 32,760)
+# Predictions: {'P1': True, 'P2': False, 'P3': True, 'P4': True, 'P5': True, 'P6': True, 'P7': True}

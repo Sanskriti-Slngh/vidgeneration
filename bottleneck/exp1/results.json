@@ -1,0 +1,205 @@
+{
+ "sizes": {
+  "3600": {
+   "block": 0.048558999988017604,
+   "parts": {
+    "norm_mod": 0.004775499997776933,
+    "qkv": 0.00404362499830313,
+    "rope": 0.00772295800561551,
+    "attention": 0.006758749994332902,
+    "out": 0.0013395830028457567,
+    "cross": 0.004688040993642062,
+    "ffn": 0.020784958003787324
+   },
+   "share": {
+    "attention": 0.13486907637069695,
+    "attn_proj": 0.10742049811504473,
+    "cross": 0.09354862353698812,
+    "ffn": 0.4147583637100052,
+    "small": 0.24940343826726502
+   },
+   "dense": 0.0064264160027960315,
+   "sparse": {
+    "0.1 tile": 0.007896916009485722,
+    "0.1 frame": 0.0026941669930238277,
+    "0.2 tile": 0.014680332998977974,
+    "0.2 frame": 0.0043811670038849115,
+    "0.5 tile": 0.03550145799817983,
+    "0.5 frame": 0.0093252500082599
+   }
+  },
+  "7800": {
+   "block": 0.11640100000659004,
+   "parts": {
+    "norm_mod": 0.009983875002944842,
+    "qkv": 0.008552458995836787,
+    "rope": 0.016251166991423815,
+    "attention": 0.029193583002779633,
+    "out": 0.0026272079994669184,
+    "cross": 0.010117541998624802,
+    "ffn": 0.04238608400919475
+   },
+   "share": {
+    "attention": 0.24509371935991392,
+    "attn_proj": 0.09385850872855744,
+    "cross": 0.08494147494629158,
+    "ffn": 0.3558509066162306,
+    "small": 0.22025539034900646
+   },
+   "dense": 0.029114874996594153,
+   "sparse": {
+    "0.1 tile": 0.03179808300046716,
+    "0.1 frame": 0.006678082994767465,
+    "0.2 tile": 0.06761987500067335,
+    "0.2 frame": 0.011894707989995368,
+    "0.5 tile": 0.16300979199877474,
+    "0.5 frame": 0.026531832991167903
+   }
+  },
+  "14040": {
+   "block": 0.25357987500319723,
+   "parts": {
+    "norm_mod": 0.01722591699217446,
+    "qkv": 0.0161448750004638,
+    "rope": 0.029420166989439167,
+    "attention": 0.09852320900245104,
+    "out": 0.0044792499975301325,
+    "cross": 0.01845366699853912,
+    "ffn": 0.07128883399127517
+   },
+   "share": {
+    "attention": 0.3855552260474802,
+    "attn_proj": 0.08070929942441497,
+    "cross": 0.07221555025526699,
+    "ffn": 0.2789777432389926,
+    "small": 0.18254218103384523
+   },
+   "dense": 0.09719108299759682,
+   "sparse": {
+    "0.1 tile": 0.11307512498751748,
+    "0.1 frame": 0.019850249998853542,
+    "0.2 tile": 0.21343175000220072,
+    "0.2 frame": 0.0365350829961244,
+    "0.5 tile": 0.5290245000069262,
+    "0.5 frame": 0.0887892920000013
+   }
+  },
+  "32760": {
+   "block": 1.007621291995747,
+   "parts": {
+    "norm_mod": 0.04350216701277532,
+    "qkv": 0.03900712500035297,
+    "rope": 0.07192912499886006,
+    "attention": 0.6165278330008732,
+    "out": 0.011029957997379825,
+    "cross": 0.04403074999572709,
+    "ffn": 0.18488699999579694
+   },
+   "share": {
+    "attention": 0.6098717186767705,
+    "attn_proj": 0.04949687616999489,
+    "cross": 0.04355538831688601,
+    "ffn": 0.18289093600137438,
+    "small": 0.11418508083497428
+   },
+   "dense": 0.6233718750008848,
+   "sparse": {
+    "0.1 tile": 0.5956508340022992,
+    "0.1 frame": 0.1087625000072876,
+    "0.2 tile": 1.1804477920086356,
+    "0.2 frame": 0.20889941698987968,
+    "0.5 tile": 2.9490659160073847,
+    "0.5 frame": 0.4920719579968136
+   }
+  }
+ },
+ "e2e": {
+  "7800 50": {
+   "base": 385.5316665581922,
+   "fuse small operations (same output)": 1.1628285240492024,
+   "sparse attention 20%, as measured": 1.1547318437532315,
+   "sparse attention 20%, ideal": 1.221366637709776,
+   "small decoder": 1.032776239214436,
+   "both exact and cheap: fuse + small decoder": 1.2073853729510664,
+   "fuse + small decoder + sparse": 1.4404284198641866,
+   "skip half the steps": 1.9315727162492549,
+   "no guidance in half the steps": 1.3177723380647157
+  },
+  "7800 12": {
+   "base": 102.90746930822206,
+   "fuse small operations (same output)": 1.144038977655021,
+   "sparse attention 20%, as measured": 1.136986677815212,
+   "sparse attention 20%, ideal": 1.1946911238564137,
+   "small decoder": 1.1349393783696375,
+   "both exact and cheap: fuse + small decoder": 1.3241518025044074,
+   "fuse + small decoder + sparse": 1.5755023176972178,
+   "skip half the steps": 1.765663787615314,
+   "no guidance in half the steps": 1.27684630035074
+  },
+  "7800 4": {
+   "base": 43.40763830822834,
+   "fuse small operations (same output)": 1.1104872802691115,
+   "sparse attention 20%, as measured": 1.1052288049383263,
+   "sparse attention 20%, ideal": 1.1478163239968182,
+   "small decoder": 1.392502924318829,
+   "both exact and cheap: fuse + small decoder": 1.6164569978880985,
+   "fuse + small decoder + sparse": 1.9104862307066404,
+   "skip half the steps": 1.5213305395418912,
+   "no guidance in half the steps": 1.2067680263915788
+  },
+  "14040 50": {
+   "base": 844.9721705663105,
+   "fuse small operations (same output)": 1.1630270534167026,
+   "sparse attention 20%, as measured": 1.2744598119951496,
+   "sparse attention 20%, ideal": 1.3813199675642827,
+   "small decoder": 1.0335237250452864,
+   "both exact and cheap: fuse + small decoder": 1.2086215003749157,
+   "fuse + small decoder + sparse": 1.6338933514745007,
+   "skip half the steps": 1.9334609537652903,
+   "no guidance in half the steps": 1.3182114807313634
+  },
+  "14040 12": {
+   "base": 224.89356975826377,
+   "fuse small operations (same output)": 1.1446884148239103,
+   "sparse attention 20%, as measured": 1.2409889571977424,
+   "sparse attention 20%, ideal": 1.3314283623913754,
+   "small decoder": 1.138783688169778,
+   "both exact and cheap: fuse + small decoder": 1.330264731912376,
+   "fuse + small decoder + sparse": 1.7935964597167535,
+   "skip half the steps": 1.7710048503753137,
+   "no guidance in half the steps": 1.2782401662959508
+  },
+  "14040 4": {
+   "base": 94.35070643025392,
+   "fuse small operations (same output)": 1.1116404103836295,
+   "sparse attention 20%, as measured": 1.1824394545013681,
+   "sparse attention 20%, ideal": 1.2465409350750982,
+   "small decoder": 1.4094205910467443,
+   "both exact and cheap: fuse + small decoder": 1.6418126651176042,
+   "fuse + small decoder + sparse": 2.198806634130892,
+   "skip half the steps": 1.5288134295353375,
+   "no guidance in half the steps": 1.2091152409106374
+  }
+ },
+ "step": 7.437478874999215,
+ "fused": 6.357774499992956,
+ "decoder": {
+  "7800": 12.546520791991497,
+  "14040": 27.968072750009014
+ },
+ "tiny": {
+  "7800": 0.3112682289938675,
+  "14040": 0.5602696870046202
+ },
+ "text": 1.1112020162399858,
+ "run4": 42.65861708299781,
+ "checks": {
+  "P1": true,
+  "P2": false,
+  "P3": true,
+  "P4": true,
+  "P5": true,
+  "P6": true,
+  "P7": true
+ }
+}

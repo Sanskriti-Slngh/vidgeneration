@@ -1,0 +1,50 @@
+45 scenarios without a ball
+
+                      progress    back  ago         category  passes
+scene                                                               
+silk-cover              0.3830  0.7458  0.7  Solid Mechanics    True
+cut-paper               0.2900  0.6628  1.5  Solid Mechanics    True
+siphon                  0.2299  1.0000  1.3   Fluid Dynamics    True
+weight-on-paper         0.1584  0.6750  1.5  Solid Mechanics    True
+napkin-soak             0.1092  0.2512  0.3   Fluid Dynamics   False
+teapot-rotates          0.1006  0.6845  1.5  Solid Mechanics    True
+weight-on-pillow        0.0885  0.6281  1.4  Solid Mechanics    True
+weight-on-ceramic       0.0826  0.9915  1.5  Solid Mechanics    True
+match-blows-balloon     0.0655  1.0000  0.6   Thermodynamics    True
+cut-orange              0.0628  0.8266  1.5  Solid Mechanics    True
+light-on-mug-block      0.0627  0.9393  1.5           Optics    True
+light-on-statue         0.0622  0.6120  1.5           Optics    True
+potato-in-water         0.0550  0.7693  1.3   Fluid Dynamics    True
+double-cradle           0.0493  0.8150  1.5  Solid Mechanics    True
+mirror-teapot-rotate    0.0481  0.6484  1.5           Optics    True
+unstable-block-stack    0.0421  0.8492  1.4  Solid Mechanics    True
+domino-in-juice         0.0418  0.6818  1.5   Fluid Dynamics    True
+paint-on-glass          0.0387  0.7442  1.5   Fluid Dynamics    True
+light-on-mug            0.0378  0.7201  1.5           Optics    True
+single-cradle           0.0333  0.8126  0.9  Solid Mechanics    True
+mug-breaks              0.0320  0.5348  1.1  Solid Mechanics   False
+paper-fall-water        0.0317  0.7882  1.5   Fluid Dynamics    True
+match                   0.0254  0.8790  1.5   Fluid Dynamics    True
+block-domino            0.0249  0.6241  1.5  Solid Mechanics    True
+blow-balloon            0.0188  0.9994  1.5   Fluid Dynamics    True
+stable-blocks           0.0182  0.8091  1.1  Solid Mechanics    True
+duck-falls-in-box       0.0154  0.5393  1.4  Solid Mechanics   False
+dominos-with-space      0.0142  0.6442  1.5  Solid Mechanics    True
+paper-in-water          0.0141  0.9620  1.0   Fluid Dynamics    True
+fill-glass-red-drink    0.0123  0.9464  1.5   Fluid Dynamics    True
+magnet-domino           0.0118  0.6298  1.5        Magnetism    True
+liquid-overfill         0.0112  0.9374  1.5   Fluid Dynamics    True
+light-on-block          0.0112  0.5917  1.5           Optics   False
+weight-protects-duck    0.0103  0.5082  0.3  Solid Mechanics   False
+duck-and-dominos        0.0089  0.6235  1.3  Solid Mechanics    True
+magnet-wrench           0.0081  0.6017  1.5        Magnetism    True
+paper-smoke             0.0074  0.4553  1.5   Thermodynamics   False
+water-in-juice          0.0066  0.9048  1.5   Fluid Dynamics    True
+liquid-on-duck          0.0056  0.7721  0.9   Fluid Dynamics    True
+marble-run-y            0.0045  0.8414  1.1  Solid Mechanics    True
+juice-in-water          0.0040  0.9861  1.5   Fluid Dynamics    True
+marble-run-x            0.0008  0.0088  1.2  Solid Mechanics   False
+lit-candle              0.0000  1.0000  NaN   Thermodynamics   False
+glass-stays-same        0.0000  1.0000  NaN   Fluid Dynamics   False
+duck-static             0.0000  1.0000  NaN  Solid Mechanics   False
+.venv/bin/python validation/select_scenes.py  318.76s user 23.80s system 449% cpu 1:16.24 total

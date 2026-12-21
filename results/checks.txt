@@ -1,0 +1,54 @@
+# slow motion, control: real clips flagged as 2x slower than the other take: 3 of 36 -> [('ball-and-block-fall', 'center'), ('ball-and-block-fall', 'right'), ('ball-train', 'right')]
+scenes whose control is clean: ['ball-rolls-off', 'duck-falls-in-box', 'roll-behind-box', 'roll-front-box']
+2x slower in those scenes only: 74% [67, 80] median 3.54 n 110
+                        share>=2x  median   n
+model                                        
+Cosmos 3 Nano                0.60    2.41  10
+Dream-X-World                1.00    3.75   5
+Dreamina Seedance 2.5        1.00    4.45  12
+FLUX 3 Max                   0.82    4.01  11
+Gemini Omni 1.1 Flash        0.83    4.54  12
+Grok Imagine Video 1.5       0.90    4.44  10
+Happy Wan                    0.92    4.19  12
+Kling 4.0                    0.60    2.31  10
+MiniMax H3                   0.25    1.83  12
+Pixverse V5.6                0.71    4.00   7
+Vidu Q3 Pro                  0.56    2.00   9
+
+# duplicates: measured against my eye (second matching object in the anonymous sheets)
+count  False  True 
+code               
+False     22     21
+True       1      4
+clips flagged but not seen by eye: [['A02', 'ball-in-sand', 'Gemini Omni 1.1 Flash', 0.05], ['A05', 'ball-rolls-off', 'Dream-X-World', 0.09], ['A07', 'ball-and-block-fall', 'Dreamina Seedance 2.5', 0.03], ['A08', 'roll-behind-box', 'FLUX 3 Max', 0.01], ['A10', 'ball-and-block-fall', 'FLUX 3 Max', 0.03], ['A11', 'roll-behind-box', 'Gemini Omni 1.1 Flash', 0.01], ['A13', 'roll-front-box', 'Dream-X-World', 0.08], ['A17', 'roll-front-box', 'Cosmos 3 Nano', 0.02], ['A25', 'ball-in-sand', 'Grok Imagine Video 1.5', 0.09], ['A26', 'ball-and-block-fall', 'Cosmos 3 Nano', 0.05], ['A28', 'roll-behind-box', 'Grok Imagine Video 1.5', 0.04], ['A29', 'ball-in-sand', 'FLUX 3 Max', 0.04], ['A31', 'ball-and-block-fall', 'FLUX 3 Max', 0.03], ['A33', 'roll-behind-box', 'Dream-X-World', 0.11], ['A36', 'ball-rolls-off', 'Vidu Q3 Pro', 0.17], ['A39', 'ball-and-block-fall', 'Gemini Omni 1.1 Flash', 0.04], ['A42', 'ball-and-block-fall', 'Vidu Q3 Pro', 0.04], ['A48', 'ball-and-block-fall', 'Grok Imagine Video 1.5', 0.03], ['A50', 'ball-in-sand', 'Vidu Q3 Pro', 0.04], ['A51', 'ball-in-sand', 'FLUX 3 Max', 0.06], ['A54', 'ball-rolls-off', 'Cosmos 3 Nano', 0.03]]
+
+# is the object really at the mark when the tracker says so? -> check_mark.jpg
+
+# exploratory: is the fall possible at all? A dropped object covers D in at most sqrt(2D/g), however it was released downwards. Tennis ball = 6.7 cm.
+real clips that break the limit: 0 of 12 | generated: 38 of 66 58% [41, 71] | time taken / limit, median: 1.64 real 0.59
+strongest gravity compatible with the generated fall (with 1.5 frames of slack), median m/s2: 5.87
+                        impossible  n  g_max
+model                                       
+AlayaWorld                    0.75  4   2.34
+Cosmos 3 Nano                 0.50  2   8.41
+Dream-X-World                 0.67  6   6.11
+Dreamina Seedance 2.5         0.83  6   0.83
+FLUX 3 Max                    0.67  6   7.25
+Gemini Omni 1.1 Flash         0.83  6   5.47
+Grok Imagine Video 1.5        0.50  6   7.68
+Happy Wan                     1.00  6   4.03
+Kling 4.0                     0.83  6   2.61
+MiniMax H3                    0.00  6  26.09
+Pixverse V5.6                 0.00  6  43.24
+Vidu Q3 Pro                   0.33  6  12.24
+
+# exploratory: does a clip continue the motion it was given? (no restart AND arrives AND within 2x of the real speed)
+rolling scenes, correct continuation: 15% [10, 19] | by model {'AlayaWorld': 0.0, 'Cosmos 3 Nano': 0.25, 'Dream-X-World': 0.17, 'Dreamina Seedance 2.5': 0.0, 'FLUX 3 Max': 0.17, 'Gemini Omni 1.1 Flash': 0.17, 'Grok Imagine Video 1.5': 0.08, 'Happy Wan': 0.0, 'Kling 4.0': 0.42, 'MiniMax H3': 0.5, 'Pixverse V5.6': 0.0, 'Vidu Q3 Pro': 0.0}
+votes, blind: win share of correct continuations minus the others: -0.001 [-0.059, 0.057]
+votes, ref: win share of correct continuations minus the others: 0.093 [-0.004, 0.181]
+
+# the registered rule (control <= 5%; at least 25% of clips in at least 9 of 12 models; 3 scenes and all cameras; confirmation at least half of discovery)
+restart, all 7 scenes: control 0/42; models at 25% or more: 8 of 12; scenes 7
+restart, 4 rolling scenes (chosen afterwards): control 0/24; models at 25% or more: 11 of 12; scenes 4
+2x slower, scenes with a clean control: control 0/24; models at 25% or more: 11 of 11; scenes 4
+second object: control 0/36; models at 25% or more: 7 of 12; scenes 6

@@ -1,0 +1,9 @@
+import json, os, matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); C = json.load(open("runs_cat.json"))["cases"]; X = (2, 4, 8, 11); ink, mute = "#1f1f1d", "#6b6a66"
+plt.rcParams.update({"font.family": "Helvetica Neue", "font.size": 11, "text.color": ink, "axes.labelcolor": mute, "xtick.color": mute, "ytick.color": mute}); f, a = plt.subplots(figsize=(8.2, 4.7), dpi=170); f.patch.set_facecolor("#fcfcfb"); a.set_facecolor("#fcfcfb")
+y = {k: [100 * C[f"{k}@{i}"]["final"] for i in X] for k in ("skip3.0%", "scrambled3.0%", "random3.0%", "floor0.001%")}
+for k, c, m, t, dy in (("skip3.0%", "#2a78d6", "o", "real caching error", 0), ("scrambled3.0%", "#eb6834", "s", "same frequencies,\nscrambled pattern", 5), ("random3.0%", "#1baf7a", "^", "plain random noise", -7)):
+    a.plot(X, y[k], color=c, lw=2, marker=m, ms=8, mec="#fcfcfb", mew=1.5, label=t.replace("\n", " ")); a.annotate(t, (11, y[k][-1]), (12, dy), textcoords="offset points", va="center", fontsize=10)
+a.fill_between(X, .7, y["floor0.001%"], color="#898781", alpha=.16, lw=0); a.text(2.1, .86, "cannot be told apart from a 0.001% change", color=mute, fontsize=10)
+a.set_yscale("log"); a.set_ylim(.7, 90); a.set_yticks([1, 3, 10, 30], ["1%", "3%", "10%", "30%"]); a.minorticks_off(); a.set_xticks(X, [f"step {i}" for i in X]); a.set_xlim(1.7, 13.6); a.grid(axis="y", color="#e1e0d9", lw=.8); a.set_axisbelow(True); [s.set_visible(False) for s in a.spines.values()]; a.tick_params(length=0); a.legend(frameon=False, loc="upper right", fontsize=9.5)
+a.set_title("The same 3% error does far more damage when it comes from caching", loc="left", fontsize=13, pad=26); a.text(0, 1.03, "Change in the final latent, by the step where the error is added. One clip, 12 steps. Log scale.", transform=a.transAxes, color=mute, fontsize=10); f.tight_layout(); f.savefig("../../figures/error_propagation.png")

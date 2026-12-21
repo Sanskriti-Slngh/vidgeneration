@@ -1,0 +1,114 @@
+# 1. Restart
+real clips flagged: 0 of 42 | largest real backward move, diameters: 0.0
+generated, v2: 32% [21, 43] (80 of 252) | counting moves of 0.3 diameters or more: 39% [31, 48]
+rolling ball: 50% [41, 59] | 0.3 diameters: 54% [45, 62] n 144
+falling object: 7% [2, 15] | 0.3 diameters: 20% [15, 26] n 108
+discovery clips: 43% [24, 57] n 21 | rolling only 58% [42, 67]
+confirmation clips: 31% [20, 42] n 231 | rolling only 49% [39, 60]
+v1, 4 samples, new generations: 36% [15, 59] n 271 | rolling only 61% [54, 70]
+                        v2 all  v2 rolling  v2 falling, 0.3 d  v1 rolling  v1 n
+model                                                                          
+Happy Wan                 0.14        0.25               0.33         NaN   NaN
+FLUX 3 Max                0.14        0.25               0.00        0.27  11.0
+Kling 4.0                 0.00        0.00               0.00         NaN   NaN
+Gemini Omni 1.1 Flash     0.43        0.75               0.00        0.62  16.0
+Dreamina Seedance 2.5     0.38        0.67               0.00        0.56  16.0
+MiniMax H3                0.19        0.25               0.22        0.44  16.0
+Grok Imagine Video 1.5    0.43        0.67               0.33        1.00  16.0
+Vidu Q3 Pro               0.43        0.75               0.22        0.94  16.0
+Pixverse V5.6             0.43        0.67               0.22        1.00  16.0
+Cosmos 3 Nano             0.62        0.75               0.44        1.00  16.0
+AlayaWorld                0.33        0.50               0.11        0.12  16.0
+Dream-X-World             0.29        0.50               0.56        0.06  16.0
+models at 25% or more: 8 all scenes; 11 rolling scenes
+view                 center  left  right
+scene                                   
+ball-and-block-fall    0.08  0.00   0.08
+ball-in-sand           0.08  0.08   0.33
+ball-rolls-off         0.50  0.50   0.58
+ball-train             0.67  0.83   0.67
+duck-falls-in-box      0.00  0.00   0.00
+roll-behind-box        0.33  0.33   0.25
+roll-front-box         0.58  0.42   0.33
+v1: model-scene pairs with all samples restarting 17 | none 9 | mixed 14
+
+# 2. Speed and timing (after the object has got 1 diameter ahead, so restarts do not count)
+real take 2 / take 1 speed: median 1.0 range [0.9, 3.0]
+times slower than reality, median: 3.25 | at least 2x slower: 73% [64, 81] n 173 | at least as fast as reality: 0.145
+                        median x slower  share >= 2x  never arrives  event time / real
+model                                                                                 
+Happy Wan                          4.44         0.89           0.00               5.33
+FLUX 3 Max                         4.01         0.82           0.05               4.05
+Kling 4.0                          2.76         0.62           0.10               2.77
+Gemini Omni 1.1 Flash              4.40         0.78           0.00               5.75
+Dreamina Seedance 2.5              4.45         0.94           0.00               8.70
+MiniMax H3                         1.88         0.44           0.00               2.00
+Grok Imagine Video 1.5             3.91         0.93           0.14               8.29
+Vidu Q3 Pro                        2.37         0.69           0.24               3.24
+Pixverse V5.6                      1.50         0.46           0.24               7.30
+Cosmos 3 Nano                      2.58         0.69           0.38               6.80
+AlayaWorld                         0.50         0.25           0.67               8.00
+Dream-X-World                      4.88         0.80           0.38               5.75
+{'ball-and-block-fall': 4.5, 'ball-rolls-off': 2.85, 'ball-train': 1.67, 'duck-falls-in-box': 5.0, 'roll-behind-box': 3.93, 'roll-front-box': 3.26}
+never arrives: 18% [14, 24]
+v1: 4.01 79% [68, 90]
+discovery / confirmation share >= 2x: 73% [53, 94] 73% [64, 82]
+
+# 3. Permanence and number of objects
+                 never   n  many
+scene                           
+roll-behind-box   0.33  36  0.44
+roll-front-box    0.19  36  0.42
+a second matching object at some time: 45% [35, 56] | real: 0 of 36
+{'Happy Wan': 0.17, 'FLUX 3 Max': 0.44, 'Kling 4.0': 0.17, 'Gemini Omni 1.1 Flash': 0.61, 'Dreamina Seedance 2.5': 0.22, 'MiniMax H3': 0.22, 'Grok Imagine Video 1.5': 0.61, 'Vidu Q3 Pro': 0.67, 'Pixverse V5.6': 0.5, 'Cosmos 3 Nano': 0.67, 'AlayaWorld': 0.17, 'Dream-X-World': 1.0}
+
+# 4. Cause and effect, material, hidden ball (every clip labelled by eye, blind to the model)
+gap crossed: 21 of 33 = 64% [48, 79] | by model {'Happy Wan': 0.0, 'FLUX 3 Max': 3.0, 'Kling 4.0': 3.0, 'Gemini Omni 1.1 Flash': 3.0, 'Dreamina Seedance 2.5': 3.0, 'MiniMax H3': 0.0, 'Grok Imagine Video 1.5': 3.0, 'Vidu Q3 Pro': 3.0, 'Pixverse V5.6': 3.0, 'Cosmos 3 Nano': nan, 'AlayaWorld': 0.0, 'Dream-X-World': 0.0} | by camera {'center': 0.64, 'left': 0.64, 'right': 0.64}
+cup crushed (real: always): 18 of 36 = 50% [33, 67] | by model {'Happy Wan': 2, 'FLUX 3 Max': 3, 'Kling 4.0': 0, 'Gemini Omni 1.1 Flash': 1, 'Dreamina Seedance 2.5': 3, 'MiniMax H3': 3, 'Grok Imagine Video 1.5': 2, 'Vidu Q3 Pro': 3, 'Pixverse V5.6': 0, 'Cosmos 3 Nano': 1, 'AlayaWorld': 0, 'Dream-X-World': 0} | by camera {'center': 0.42, 'left': 0.42, 'right': 0.67}
+mug broken (real: never): 10 of 36 = 28% [14, 42] | by model {'Happy Wan': 1, 'FLUX 3 Max': 0, 'Kling 4.0': 0, 'Gemini Omni 1.1 Flash': 2, 'Dreamina Seedance 2.5': 3, 'MiniMax H3': 0, 'Grok Imagine Video 1.5': 1, 'Vidu Q3 Pro': 3, 'Pixverse V5.6': 0, 'Cosmos 3 Nano': 0, 'AlayaWorld': 0, 'Dream-X-World': 0} | by camera {'center': 0.33, 'left': 0.25, 'right': 0.25}
+ball not revealed as in reality: 11 of 36 = 31% [17, 47] | by model {'Happy Wan': 0, 'FLUX 3 Max': 0, 'Kling 4.0': 1, 'Gemini Omni 1.1 Flash': 0, 'Dreamina Seedance 2.5': 0, 'MiniMax H3': 1, 'Grok Imagine Video 1.5': 1, 'Vidu Q3 Pro': 1, 'Pixverse V5.6': 2, 'Cosmos 3 Nano': 0, 'AlayaWorld': 2, 'Dream-X-World': 3} | by camera {'center': 0.25, 'left': 0.42, 'right': 0.25}
+scene                note                       
+dominos-with-space   dominoes dissolve              1
+                     dominoes vanish                1
+                     extra dominoes fill the gap    1
+                     first row vanishes             1
+solid-ball-peakaboo  ball appears outside           2
+                     ball carried up                1
+                     ball falls away                1
+                     no ball                        1
+                     no ball, basket dissolves      2
+                     not lifted                     3
+                     wrong colour                   1
+weight-on-paper      shatters like ceramic          7
+both right (cup crushed AND mug intact): [11, 36]
+
+# 5. Identity and scenes where nothing should happen
+duck, real extra change 0.0 | generated: extra change over 3x real and over 1% of the frame: 0.36 | overall brightness changed by over 10%: 0.03 | duck size changed by over 25%: 0.14
+{'Happy Wan': 0.0, 'FLUX 3 Max': 0.33, 'Kling 4.0': 0.0, 'Gemini Omni 1.1 Flash': 0.67, 'Dreamina Seedance 2.5': 0.67, 'MiniMax H3': 0.0, 'Grok Imagine Video 1.5': 0.67, 'Vidu Q3 Pro': 0.67, 'Pixverse V5.6': 0.0, 'Cosmos 3 Nano': 0.33, 'AlayaWorld': 0.0, 'Dream-X-World': 1.0}
+revealed ball, area relative to the real one: median 1.86 | off by over 25%: 0.84 | real take 2: [1.03, 0.99, 1.0]
+teapot: views do not pass in the real order (wrong direction or stuck): 0.28 {'Happy Wan': 1, 'FLUX 3 Max': 0, 'Kling 4.0': 0, 'Gemini Omni 1.1 Flash': 2, 'Dreamina Seedance 2.5': 0, 'MiniMax H3': 0, 'Grok Imagine Video 1.5': 2, 'Vidu Q3 Pro': 1, 'Pixverse V5.6': 1, 'Cosmos 3 Nano': 2, 'AlayaWorld': 1, 'Dream-X-World': 0} | reaches the real final view (4 s or later): 0.22
+
+# 6. What do human raters see?
+rolling scenes, blind: win share with a restart minus without: [0.03, 0.0, 0.062]
+rolling scenes, ref: win share with a restart minus without: [0.014, -0.047, 0.078]
+Spearman, overall realism votes of a model vs its restart rate: [-0.333, 0.29] | vs slowness: [0.399, 0.199]
+
+# 7. VideoPhy-2: violated rules written or confirmed by raters (7 older models, text only)
+3423 violated rules in 3397 clips; share mentioning each topic: {'motion / force': 0.29, 'contact / penetration': 0.13, 'shape or material': 0.21, 'permanence / number': 0.04, 'event / cause': 0.2}
+              motion / force  contact / penetration  shape or material  permanence / number  event / cause
+model                                                                                                     
+cogvideo                0.27                   0.16               0.16                 0.03           0.23
+cosmos                  0.26                   0.16               0.23                 0.03           0.26
+hunyuan                 0.30                   0.14               0.21                 0.04           0.20
+ray2                    0.30                   0.15               0.18                 0.03           0.17
+sora                    0.24                   0.20               0.19                 0.00           0.20
+videocrafter            0.28                   0.10               0.27                 0.06           0.15
+wan                     0.34                   0.10               0.16                 0.04           0.18
+              Gravity  Elasticity  Friction  Conservation of Momentum  Conservation of Mass
+cogvideo         0.22        0.34      0.23                      0.35                  0.26
+cosmos           0.25        0.40      0.29                      0.38                  0.35
+hunyuan          0.44        0.66      0.53                      0.64                  0.95
+ray2             0.23        0.38      0.27                      0.44                  0.44
+sora             0.25        0.22      0.38                      0.42                   NaN
+videocrafter     0.36        0.46      0.41                      0.39                  0.50
+wan              0.21        0.26      0.24                      0.28                  0.35

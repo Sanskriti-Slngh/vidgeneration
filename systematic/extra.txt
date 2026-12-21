@@ -1,0 +1,25 @@
+restart measure against eye labels, 36 new clips:
+eye      False  True 
+restart              
+False       18      0
+True         3     15
+   code         model            scene      back  vanished_back
+6   R06    Wan 2.2 5B   ball-rolls-off  1.059153          False
+13  R13  Wan 2.2 A14B  roll-behind-box  2.883768          False
+29  R29  Wan 2.2 A14B  roll-behind-box  2.209129           True
+
+duck scene, E = crosses, N = chain runs and stops at the duck
+r                       E  N  U  chain never runs
+model                                            
+AlayaWorld              0  0  0                 3
+Dream-X-World           0  0  0                 3
+Dreamina Seedance 2.5   3  0  0                 0
+FLUX 3 Max              2  1  0                 0
+Gemini Omni 1.1 Flash   3  0  0                 0
+Grok Imagine Video 1.5  3  0  0                 0
+Happy Wan               0  2  1                 0
+Kling 4.0               0  3  0                 0
+MiniMax H3              0  0  0                 3
+Pixverse V5.6           3  0  0                 0
+Vidu Q3 Pro             3  0  0                 0
+{'E': 17, 'chain never runs': 9, 'N': 6, 'U': 1}

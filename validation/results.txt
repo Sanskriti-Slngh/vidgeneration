@@ -1,0 +1,79 @@
+# Experiment 1
+hidden real controls labelled R: 0 of 15
+irreversible scenes: 16 of 94 = 17% [6, 29] (interval over scenes), 17% [10, 24] (over models)
+without the two re-gripped-only clips: 15% [5, 26]
+                               sum  size
+family   scene                          
+cutting  cut-orange              0    12
+         cut-paper               1    12
+dropping domino-in-juice         4    11
+         potato-in-water         4    12
+pouring  fill-glass-red-drink    0    12
+         liquid-overfill         1    12
+toppling block-domino            5    12
+         dominos-with-space      1    11
+by family: {'cutting': 0.04, 'dropping': 0.35, 'pouring': 0.04, 'toppling': 0.26}
+all labels: label                 A  C  L  R  T
+scene                              
+block-domino          0  3  0  5  4
+cut-orange            1  9  0  0  2
+cut-paper             0  5  1  1  5
+domino-in-juice       0  4  0  4  3
+dominos-with-space    0  2  0  1  8
+fill-glass-red-drink  0  7  0  0  5
+liquid-overfill       2  3  0  1  6
+potato-in-water       0  6  0  4  2
+silk-cover            0  5  6  0  1
+siphon                1  1  0  8  2
+by model, scenes with a restart: {'Gemini Omni 1.1 Flash': 3, 'Happy Wan': 3, 'Dream-X-World': 2, 'Pixverse V5.6': 2, 'Vidu Q3 Pro': 2, 'Dreamina Seedance 2.5': 1, 'FLUX 3 Max': 1, 'Grok Imagine Video 1.5': 1, 'MiniMax H3': 1, 'AlayaWorld': 0, 'Cosmos 3 Nano': 0, 'Kling 4.0': 0}
+restart is followed by a replay of the stage: 13 of 16
+rules (a) control, (b) rate, (c) families, (d) models: {'a': True, 'b': False, 'c': False, 'd': False} -> PARTLY GENERAL
+tool-driven scenes: label       A  C  L  R  T
+scene                    
+silk-cover  0  5  6  0  1
+siphon      1  1  0  8  2
+
+automatic score (looks more like the real past): real take 2, all cameras: max -0.09 | agreement with the labels, area under the curve: 0.92
+share above every real control (0.25), by camera: {'center': 0.2, 'left': 0.29, 'right': 0.26} | by scene: {'block-domino': 0.25, 'cut-orange': 0.14, 'cut-paper': 0.22, 'domino-in-juice': 0.33, 'dominos-with-space': 0.09, 'fill-glass-red-drink': 0.0, 'liquid-overfill': 0.5, 'potato-in-water': 0.44}
+of clips labelled R, above the threshold: 0.68 | of others: 0.08
+
+# Experiment 2, rolling scenes, automatic measure
+        model     prompt  restart  n          rate                               note
+Cosmos 3 Nano      event       22 24 92% [75, 100]                           2 scenes
+Cosmos 3 Nano      state       18 24  75% [62, 88]                      same 2 scenes
+Cosmos 3 Nano    neutral        0 24     0% [0, 0]                     other 2 scenes
+Cosmos 3 Nano     state         6 24   25% [0, 50]                same other 2 scenes
+Cosmos 3 Nano state, all       24 48  50% [29, 69]                           4 scenes
+ Seedance 2.5 event (v2)        8 12  67% [42, 92]                                   
+ Seedance 2.5 event (v1)        9 16  56% [25, 88] other event wording, centre camera
+ Seedance 2.5      mixed       18 48  38% [21, 54]                event sentence kept
+   MiniMax H3 event (v2)        3 12   25% [0, 50]                                   
+   MiniMax H3 event (v1)        7 16   44% [0, 88] other event wording, centre camera
+   MiniMax H3      mixed        0 48     0% [0, 0]          event sentence kept, LoRA
+Cosmos 3 Nano event (v2)        9 12 75% [50, 100]                  plain text prompt
+model            Cosmos3-Nano event  Cosmos3-Nano state  MiniMax H3 state  Seedance 2.5 state
+scene                                                                                        
+ball-rolls-off                 0.00                0.50               0.0                0.50
+ball-train                     0.00                0.00               0.0                0.33
+roll-behind-box                1.00                0.67               0.0                0.25
+roll-front-box                 0.83                0.83               0.0                0.42
+Cosmos, event minus state on the same 6 recordings: points 17 [-0.12, 0.38]
+
+Cosmos on the other events, by eye: label                                    A  C  L  R  T
+scene                model                            
+block-domino         Cosmos3-Nano event  0  2  0  0  0
+                     Cosmos3-Nano state  0  1  0  0  1
+cut-orange           Cosmos3-Nano event  0  2  0  0  0
+                     Cosmos3-Nano state  0  2  0  0  0
+cut-paper            Cosmos3-Nano event  0  2  0  0  0
+                     Cosmos3-Nano state  0  1  1  0  0
+domino-in-juice      Cosmos3-Nano event  0  0  0  1  1
+                     Cosmos3-Nano state  0  2  0  0  0
+dominos-with-space   Cosmos3-Nano event  0  0  0  0  2
+                     Cosmos3-Nano state  0  0  0  0  2
+fill-glass-red-drink Cosmos3-Nano event  0  2  0  0  0
+                     Cosmos3-Nano state  0  2  0  0  0
+liquid-overfill      Cosmos3-Nano event  1  1  0  0  0
+                     Cosmos3-Nano state  0  2  0  0  0
+potato-in-water      Cosmos3-Nano event  0  0  0  2  0
+                     Cosmos3-Nano state  0  2  0  0  0

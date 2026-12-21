@@ -1,0 +1,82 @@
+code,scene,view,model,sample,small
+A300-00,ball-rolls-on-glass,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/REAL_take_1__center__0.mp4
+A300-01,ball-rolls-on-glass,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Dreamina_Seedance_2.5__center__0.mp4
+A300-02,ball-rolls-on-glass,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/FLUX_3_Max__center__0.mp4
+A300-03,ball-rolls-on-glass,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Gemini_Omni_1.1_Flash__center__0.mp4
+A300-04,ball-rolls-on-glass,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Happy_Wan__center__0.mp4
+A300-05,ball-rolls-on-glass,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/MiniMax_H3__center__0.mp4
+A300-06,ball-rolls-on-glass,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Grok_Imagine_Video_1.5__center__0.mp4
+A300-07,ball-rolls-on-glass,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/AlayaWorld__center__0.mp4
+A300-08,ball-rolls-on-glass,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Kling_4.0__center__0.mp4
+A300-09,ball-rolls-on-glass,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Vidu_Q3_Pro__center__0.mp4
+A300-10,ball-rolls-on-glass,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Dream-X-World__center__0.mp4
+A300-11,ball-rolls-on-glass,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/REAL_take_2__center__0.mp4
+A300-12,ball-rolls-on-glass,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Pixverse_V5.6__center__0.mp4
+A300-13,ball-rolls-on-glass,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Cosmos_3_Nano__center__0.mp4
+A301-00,ball-rolls-on-glass,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Kling_4.0__left__0.mp4
+A301-01,ball-rolls-on-glass,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Dreamina_Seedance_2.5__left__0.mp4
+A301-02,ball-rolls-on-glass,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/AlayaWorld__left__0.mp4
+A301-03,ball-rolls-on-glass,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Cosmos_3_Nano__left__0.mp4
+A301-04,ball-rolls-on-glass,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/FLUX_3_Max__left__0.mp4
+A301-05,ball-rolls-on-glass,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Dream-X-World__left__0.mp4
+A301-06,ball-rolls-on-glass,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Pixverse_V5.6__left__0.mp4
+A301-07,ball-rolls-on-glass,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Grok_Imagine_Video_1.5__left__0.mp4
+A301-08,ball-rolls-on-glass,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/MiniMax_H3__left__0.mp4
+A301-09,ball-rolls-on-glass,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Gemini_Omni_1.1_Flash__left__0.mp4
+A301-10,ball-rolls-on-glass,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/REAL_take_2__left__0.mp4
+A301-11,ball-rolls-on-glass,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Happy_Wan__left__0.mp4
+A301-12,ball-rolls-on-glass,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Vidu_Q3_Pro__left__0.mp4
+A302-00,ball-rolls-on-glass,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Dreamina_Seedance_2.5__right__0.mp4
+A302-01,ball-rolls-on-glass,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Happy_Wan__right__0.mp4
+A302-02,ball-rolls-on-glass,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Kling_4.0__right__0.mp4
+A302-03,ball-rolls-on-glass,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Pixverse_V5.6__right__0.mp4
+A302-04,ball-rolls-on-glass,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/MiniMax_H3__right__0.mp4
+A302-05,ball-rolls-on-glass,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Cosmos_3_Nano__right__0.mp4
+A302-06,ball-rolls-on-glass,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/AlayaWorld__right__0.mp4
+A302-07,ball-rolls-on-glass,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/REAL_take_2__right__0.mp4
+A302-08,ball-rolls-on-glass,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Dream-X-World__right__0.mp4
+A302-09,ball-rolls-on-glass,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Gemini_Omni_1.1_Flash__right__0.mp4
+A302-10,ball-rolls-on-glass,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Grok_Imagine_Video_1.5__right__0.mp4
+A302-11,ball-rolls-on-glass,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/REAL_take_1__right__0.mp4
+A302-12,ball-rolls-on-glass,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/Vidu_Q3_Pro__right__0.mp4
+A302-13,ball-rolls-on-glass,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/ball-rolls-on-glass/FLUX_3_Max__right__0.mp4
+A303-00,rolling-reflection,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/AlayaWorld__center__0.mp4
+A303-01,rolling-reflection,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/MiniMax_H3__center__0.mp4
+A303-02,rolling-reflection,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/REAL_take_2__center__0.mp4
+A303-03,rolling-reflection,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Cosmos_3_Nano__center__0.mp4
+A303-04,rolling-reflection,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Dreamina_Seedance_2.5__center__0.mp4
+A303-05,rolling-reflection,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/FLUX_3_Max__center__0.mp4
+A303-06,rolling-reflection,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Grok_Imagine_Video_1.5__center__0.mp4
+A303-07,rolling-reflection,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Dream-X-World__center__0.mp4
+A303-08,rolling-reflection,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Happy_Wan__center__0.mp4
+A303-09,rolling-reflection,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Gemini_Omni_1.1_Flash__center__0.mp4
+A303-10,rolling-reflection,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Kling_4.0__center__0.mp4
+A303-11,rolling-reflection,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Vidu_Q3_Pro__center__0.mp4
+A303-12,rolling-reflection,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Pixverse_V5.6__center__0.mp4
+A304-00,rolling-reflection,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Dreamina_Seedance_2.5__left__0.mp4
+A304-01,rolling-reflection,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Grok_Imagine_Video_1.5__left__0.mp4
+A304-02,rolling-reflection,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Cosmos_3_Nano__left__0.mp4
+A304-03,rolling-reflection,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/REAL_take_2__left__0.mp4
+A304-04,rolling-reflection,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Gemini_Omni_1.1_Flash__left__0.mp4
+A304-05,rolling-reflection,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Happy_Wan__left__0.mp4
+A304-06,rolling-reflection,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/FLUX_3_Max__left__0.mp4
+A304-07,rolling-reflection,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Dream-X-World__left__0.mp4
+A304-08,rolling-reflection,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Kling_4.0__left__0.mp4
+A304-09,rolling-reflection,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/REAL_take_1__left__0.mp4
+A304-10,rolling-reflection,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Vidu_Q3_Pro__left__0.mp4
+A304-11,rolling-reflection,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/AlayaWorld__left__0.mp4
+A304-12,rolling-reflection,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/MiniMax_H3__left__0.mp4
+A304-13,rolling-reflection,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Pixverse_V5.6__left__0.mp4
+A305-00,rolling-reflection,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Dream-X-World__right__0.mp4
+A305-01,rolling-reflection,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Kling_4.0__right__0.mp4
+A305-02,rolling-reflection,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Dreamina_Seedance_2.5__right__0.mp4
+A305-03,rolling-reflection,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/REAL_take_2__right__0.mp4
+A305-04,rolling-reflection,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/AlayaWorld__right__0.mp4
+A305-05,rolling-reflection,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/FLUX_3_Max__right__0.mp4
+A305-06,rolling-reflection,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Happy_Wan__right__0.mp4
+A305-07,rolling-reflection,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Vidu_Q3_Pro__right__0.mp4
+A305-08,rolling-reflection,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Pixverse_V5.6__right__0.mp4
+A305-09,rolling-reflection,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Gemini_Omni_1.1_Flash__right__0.mp4
+A305-10,rolling-reflection,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Grok_Imagine_Video_1.5__right__0.mp4
+A305-11,rolling-reflection,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/MiniMax_H3__right__0.mp4
+A305-12,rolling-reflection,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/rolling-reflection/Cosmos_3_Nano__right__0.mp4

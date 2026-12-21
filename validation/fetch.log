@@ -1,0 +1,6 @@
+val_clips.parquet 414 failed 0 []
+{'AlayaWorld': 30, 'Cosmos 3 Nano': 24, 'Dream-X-World': 30, 'Dreamina Seedance 2.5': 30, 'FLUX 3 Max': 30, 'Gemini Omni 1.1 Flash': 30, 'Grok Imagine Video 1.5': 30, 'Happy Wan': 30, 'Kling 4.0': 30, 'MiniMax H3': 30, 'Pixverse V5.6': 30, 'REAL take 1': 30, 'REAL take 2': 30, 'Vidu Q3 Pro': 30}
+val_prompt_clips.parquet 224 failed 0 []
+{'Cosmos3-Nano event': 64, 'Cosmos3-Nano state': 64, 'MiniMax H3 state': 48, 'Seedance 2.5 state': 48}
+real timelines ready
+.venv/bin/python validation/fetch.py  642.11s user 57.05s system 216% cpu 5:23.00 total

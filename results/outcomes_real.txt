@@ -1,0 +1,56 @@
+solid-ball-peakaboo
+  view       model  progress  extra  brightness  balls  ball_area  t_event  t_real  ball_shift
+  left REAL take 1     1.000  0.000       0.948    1.0      1.000      0.5     0.5       0.000
+center REAL take 1     1.000  0.000       0.975    1.0      1.000      0.5     0.5       0.000
+ right REAL take 1     1.000  0.000       1.000    2.0      1.000      0.4     0.4       0.000
+  left REAL take 2     0.908  0.012       0.952    1.0      1.026      0.3     0.5       0.091
+center REAL take 2     0.857  0.033       0.975    1.0      0.994      0.3     0.5       0.187
+ right REAL take 2     0.940  0.005       1.000    2.0      0.998      0.3     0.4       0.070
+dominos-with-space
+  view       model  progress  extra  brightness  beyond_gap
+  left REAL take 1     1.000    0.0         1.0       0.000
+center REAL take 1     1.000    0.0         1.0       0.000
+ right REAL take 1     1.000    0.0         1.0       0.001
+  left REAL take 2     0.978    0.0         1.0       0.000
+center REAL take 2     0.982    0.0         1.0       0.000
+ right REAL take 2     0.985    0.0         1.0       0.000
+block-domino
+  view       model  progress  extra  brightness
+  left REAL take 1     1.000  0.000       1.016
+center REAL take 1     1.000  0.000       1.010
+ right REAL take 1     1.000  0.000       1.000
+  left REAL take 2     0.969  0.000       1.022
+center REAL take 2     0.984  0.000       1.011
+ right REAL take 2     0.986  0.001       1.008
+weight-on-paper
+  view       model  progress  extra  brightness
+  left REAL take 1     1.000  0.000       1.069
+center REAL take 1     1.000  0.000       1.117
+ right REAL take 1     1.000  0.000       1.145
+  left REAL take 2     0.813  0.024       1.061
+center REAL take 2     0.919  0.024       1.094
+ right REAL take 2     0.873  0.027       1.092
+weight-on-ceramic
+  view       model  progress  extra  brightness  area  height  shift  pieces  colour
+  left REAL take 1     1.000  0.000       1.057 0.997   0.986  0.004     1.0   1.000
+center REAL take 1     1.000  0.000       1.083 0.984   1.000  0.002     3.0   1.414
+ right REAL take 1     1.000  0.000       1.046 0.974   1.013  0.010     2.0   0.000
+  left REAL take 2     0.488  0.017       1.043 0.988   0.985  0.006     1.0   1.000
+center REAL take 2     0.838  0.015       1.055 0.998   1.000  0.005     3.0   0.000
+ right REAL take 2     1.164  0.013       1.074 0.984   1.000  0.001     1.0   1.414
+duck-static
+  view       model  extra  brightness  area  height  shift  pieces  colour
+  left REAL take 1    0.0         1.0 0.896   0.880  0.055     6.0   7.071
+center REAL take 1    0.0         1.0 0.918   0.964  0.037    12.0   1.414
+ right REAL take 1    0.0         1.0 0.958   0.960  0.024     1.0   0.000
+  left REAL take 2    0.0         1.0 0.896   0.880  0.055     6.0   7.071
+center REAL take 2    0.0         1.0 0.918   0.964  0.037    12.0   1.414
+ right REAL take 2    0.0         1.0 0.958   0.960  0.024     1.0   0.000
+teapot-rotates
+  view       model  progress  extra  brightness  pot_real_time  pot_mismatch  pot_order
+  left REAL take 1       1.0    0.0       1.000            4.7           0.0        1.0
+center REAL take 1       1.0    0.0       0.994            4.7           0.0        1.0
+ right REAL take 1       1.0    0.0       1.000            4.7           0.0        1.0
+  left REAL take 2       1.0    0.0       1.000            4.7           0.0        1.0
+center REAL take 2       1.0    0.0       0.994            4.7           0.0        1.0
+ right REAL take 2       1.0    0.0       1.000            4.7           0.0        1.0

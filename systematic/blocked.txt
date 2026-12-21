@@ -1,0 +1,37 @@
+# A3 restarts where no pipe is mentioned or shown: 4/72 = 6% [1, 11] | real 0 of 9
+# B2, 7 new scenes: 41/246 = 17% [7, 27] | real 0 of 32
+                      sum  size
+scene                          
+ball-hits-nothing       0    36
+duck-and-dominos       17    33
+glass-stays-same       20    36
+magnet-domino           0    33
+stable-blocks           0    36
+two-balls-pass          4    36
+weight-protects-duck    0    36
+models at 25% or more over the 7 scenes: 4 of 12
+tap and duck scenes only, by model:                         sum  size
+model                            
+AlayaWorld                0     6
+Cosmos 3 Nano             2     3
+Dream-X-World             1     6
+Dreamina Seedance 2.5     5     6
+FLUX 3 Max                2     6
+Gemini Omni 1.1 Flash     6     6
+Grok Imagine Video 1.5    6     6
+Happy Wan                 0     6
+Kling 4.0                 0     6
+MiniMax H3                3     6
+Pixverse V5.6             6     6
+Vidu Q3 Pro               6     6
+tap scene: without a hand 14 | a hand opens it 6 of 36
+
+# wording test | real 0 of 9
+model              H3 timed Nano WPM Nano state Seedance timed Super event Super state
+scene                                                                                 
+dominos-with-space      6/6      4/6        4/6            6/6         5/6         1/6
+duck-and-dominos        4/6      5/6        2/6            5/6         1/6         3/6
+glass-stays-same        4/6      3/6        1/6            0/6         0/6         2/6
+prompt states or implies the right outcome, dominos-with-space 21/30 = 70% [70, 70]
+prompt states or implies the right outcome, duck-and-dominos 20/36 = 56% [42, 75]
+prompt states or implies the right outcome, glass-stays-same 10/36 = 28% [17, 42]

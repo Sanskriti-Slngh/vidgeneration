@@ -1,0 +1,4 @@
+prompts matched: 6 clips: 271
+failed []
+identified 271 of 271
+{('ball-and-block-fall', 'center'): 39, ('ball-in-sand', 'center'): 39, ('ball-rolls-off', 'center'): 38, ('ball-train', 'center'): 39, ('duck-falls-in-box', 'center'): 38, ('roll-behind-box', 'center'): 39, ('roll-front-box', 'center'): 39}

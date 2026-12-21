@@ -1,0 +1,102 @@
+{
+ "restart_all": [
+  0.317,
+  0.21,
+  0.429
+ ],
+ "restart_rolling": [
+  0.5,
+  0.41,
+  0.59
+ ],
+ "restart_falling": [
+  0.074,
+  0.019,
+  0.148
+ ],
+ "restart discovery clips": [
+  0.429,
+  0.238,
+  0.571
+ ],
+ "restart confirmation clips": [
+  0.307,
+  0.198,
+  0.423
+ ],
+ "restart v1, 4 samples, new generations": [
+  0.365,
+  0.154,
+  0.586
+ ],
+ "models_over_25pct_rolling": 11,
+ "models_over_25pct_all": 8,
+ "slow_median": 3.25,
+ "slow_over2": [
+  0.728,
+  0.642,
+  0.81
+ ],
+ "slow_models_over25": 12,
+ "never": [
+  0.183,
+  0.135,
+  0.238
+ ],
+ "slow_v1": [
+  4.01,
+  [
+   0.792,
+   0.685,
+   0.898
+  ]
+ ],
+ "duplicate": [
+  0.454,
+  0.347,
+  0.56
+ ],
+ "dominos-with-space": [
+  0.636,
+  0.485,
+  0.788
+ ],
+ "weight-on-paper": [
+  0.5,
+  0.333,
+  0.667
+ ],
+ "weight-on-ceramic": [
+  0.278,
+  0.139,
+  0.417
+ ],
+ "solid-ball-peakaboo": [
+  0.306,
+  0.167,
+  0.472
+ ],
+ "paper_crushed_and_mug_intact": [
+  11,
+  36
+ ],
+ "teapot_wrong": 0.28,
+ "votes_restart_blind": [
+  0.03,
+  0.0,
+  0.062
+ ],
+ "votes_restart_ref": [
+  0.014,
+  -0.047,
+  0.078
+ ],
+ "quality_vs_restart": [
+  -0.333,
+  0.29
+ ],
+ "quality_vs_slow": [
+  0.399,
+  0.199
+ ]
+}

@@ -1,0 +1,5 @@
+# Exploratory: does a clip pass the mark (60-80% of the real path) inside the time window its own prompt states?
+Seedance timed all: misses the stated window 8/36 = 22% [0, 44] | real time to the mark, median 0.10 s, clip 0.60 s | by scene {'ball-and-block-fall': 0.0, 'ball-rolls-off': 0.67, 'ball-train': 0.0}
+Seedance timed without restarts: misses the stated window 2/26 = 8% [0, 20] | real time to the mark, median 0.10 s, clip 0.37 s | by scene {'ball-and-block-fall': 0.0, 'ball-rolls-off': 0.33, 'ball-train': 0.0}
+H3 timed all: misses the stated window 12/60 = 20% [7, 35] | real time to the mark, median 0.38 s, clip 0.70 s | by scene {'ball-and-block-fall': 0.0, 'ball-rolls-off': 0.17, 'ball-train': 0.0, 'roll-behind-box': 0.67, 'roll-front-box': 0.17}
+H3 timed without restarts: misses the stated window 12/60 = 20% [7, 35] | real time to the mark, median 0.38 s, clip 0.70 s | by scene {'ball-and-block-fall': 0.0, 'ball-rolls-off': 0.17, 'ball-train': 0.0, 'roll-behind-box': 0.67, 'roll-front-box': 0.17}

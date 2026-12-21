@@ -1,0 +1,54 @@
+{
+ "3600": {
+  "gmacs_per_forward": 5865.79968,
+  "shares": {
+   "attention": 0.20361990950226244,
+   "attn_proj": 0.17375565610859728,
+   "cross": 0.1158371040723982,
+   "ffn": 0.5067873303167421
+  },
+  "gbytes_moved_per_forward": 77.635584,
+  "best_forward_speedup_if_attention_at_20pct_is_perfect": 1.1945945945945946,
+  "if_attention_free": 1.2556818178607632,
+  "if_ffn_free": 2.02752293369649
+ },
+ "7800": {
+  "gmacs_per_forward": 15728.39424,
+  "shares": {
+   "attention": 0.35648994515539306,
+   "attn_proj": 0.14040219378427787,
+   "cross": 0.09360146252285192,
+   "ffn": 0.40950639853747717
+  },
+  "gbytes_moved_per_forward": 168.210432,
+  "best_forward_speedup_if_attention_at_20pct_is_perfect": 1.3989769820971867,
+  "if_attention_free": 1.5539772718664049,
+  "if_ffn_free": 1.6934984508379454
+ },
+ "14040": {
+  "gmacs_per_forward": 36385.210368,
+  "shares": {
+   "attention": 0.4992887624466572,
+   "attn_proj": 0.10924608819345662,
+   "cross": 0.07283072546230442,
+   "ffn": 0.3186344238975818
+  },
+  "gbytes_moved_per_forward": 302.7787776,
+  "best_forward_speedup_if_attention_at_20pct_is_perfect": 1.6650876361913785,
+  "if_attention_free": 1.9971590889176059,
+  "if_ffn_free": 1.4676409178940468
+ },
+ "32760": {
+  "gmacs_per_forward": 141417.529344,
+  "shares": {
+   "attention": 0.6994022203245089,
+   "attn_proj": 0.06558497011101623,
+   "cross": 0.04372331340734415,
+   "ffn": 0.19128949615713065
+  },
+  "gbytes_moved_per_forward": 706.4838144,
+  "best_forward_speedup_if_attention_at_20pct_is_perfect": 2.270259790616518,
+  "if_attention_free": 3.3267045377142868,
+  "if_ffn_free": 1.2365364305417272
+ }
+}

@@ -1,0 +1,166 @@
+code,scene,model,sample,small
+A00,block-domino,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/AlayaWorld__center__0.mp4
+A01,block-domino,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dream-X-World__center__0.mp4
+A02,block-domino,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_state__center__0.mp4
+A03,block-domino,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Happy_Wan__center__0.mp4
+A04,block-domino,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_2__center__0.mp4
+A05,block-domino,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_event__center__1.mp4
+A06,block-domino,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/MiniMax_H3__center__0.mp4
+A07,block-domino,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_state__center__1.mp4
+A08,block-domino,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Kling_4.0__center__0.mp4
+A09,block-domino,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Grok_Imagine_Video_1.5__center__0.mp4
+A10,block-domino,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dreamina_Seedance_2.5__center__0.mp4
+A11,block-domino,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Gemini_Omni_1.1_Flash__center__0.mp4
+A12,block-domino,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos_3_Nano__center__0.mp4
+A13,block-domino,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_1__center__0.mp4
+A14,block-domino,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_event__center__2.mp4
+A15,block-domino,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Pixverse_V5.6__center__0.mp4
+A16,block-domino,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/FLUX_3_Max__center__0.mp4
+A17,block-domino,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Vidu_Q3_Pro__center__0.mp4
+B00,dominos-with-space,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_event__center__2.mp4
+B01,dominos-with-space,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/FLUX_3_Max__center__0.mp4
+B02,dominos-with-space,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Gemini_Omni_1.1_Flash__center__0.mp4
+B03,dominos-with-space,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_event__center__1.mp4
+B04,dominos-with-space,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Kling_4.0__center__0.mp4
+B05,dominos-with-space,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/MiniMax_H3__center__0.mp4
+B06,dominos-with-space,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_2__center__0.mp4
+B07,dominos-with-space,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_state__center__0.mp4
+B08,dominos-with-space,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Grok_Imagine_Video_1.5__center__0.mp4
+B09,dominos-with-space,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/AlayaWorld__center__0.mp4
+B10,dominos-with-space,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dream-X-World__center__0.mp4
+B11,dominos-with-space,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Vidu_Q3_Pro__center__0.mp4
+B12,dominos-with-space,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Pixverse_V5.6__center__0.mp4
+B13,dominos-with-space,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dreamina_Seedance_2.5__center__0.mp4
+B14,dominos-with-space,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Happy_Wan__center__0.mp4
+B15,dominos-with-space,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_state__center__1.mp4
+C00,fill-glass-red-drink,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_2__center__0.mp4
+C01,fill-glass-red-drink,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Grok_Imagine_Video_1.5__center__0.mp4
+C02,fill-glass-red-drink,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Kling_4.0__center__0.mp4
+C03,fill-glass-red-drink,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/MiniMax_H3__center__0.mp4
+C04,fill-glass-red-drink,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/FLUX_3_Max__center__0.mp4
+C05,fill-glass-red-drink,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Happy_Wan__center__0.mp4
+C06,fill-glass-red-drink,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_state__center__1.mp4
+C07,fill-glass-red-drink,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Gemini_Omni_1.1_Flash__center__0.mp4
+C08,fill-glass-red-drink,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Pixverse_V5.6__center__0.mp4
+C09,fill-glass-red-drink,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos_3_Nano__center__0.mp4
+C10,fill-glass-red-drink,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Vidu_Q3_Pro__center__0.mp4
+C11,fill-glass-red-drink,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/AlayaWorld__center__0.mp4
+C12,fill-glass-red-drink,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dream-X-World__center__0.mp4
+C13,fill-glass-red-drink,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_state__center__0.mp4
+C14,fill-glass-red-drink,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_event__center__2.mp4
+C15,fill-glass-red-drink,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dreamina_Seedance_2.5__center__0.mp4
+C16,fill-glass-red-drink,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_event__center__1.mp4
+C17,fill-glass-red-drink,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_1__center__0.mp4
+D00,liquid-overfill,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_event__center__1.mp4
+D01,liquid-overfill,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_2__center__0.mp4
+D02,liquid-overfill,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/FLUX_3_Max__center__0.mp4
+D03,liquid-overfill,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dream-X-World__center__0.mp4
+D04,liquid-overfill,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Happy_Wan__center__0.mp4
+D05,liquid-overfill,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Grok_Imagine_Video_1.5__center__0.mp4
+D06,liquid-overfill,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/AlayaWorld__center__0.mp4
+D07,liquid-overfill,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_event__center__2.mp4
+D08,liquid-overfill,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_state__center__1.mp4
+D09,liquid-overfill,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/MiniMax_H3__center__0.mp4
+D10,liquid-overfill,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dreamina_Seedance_2.5__center__0.mp4
+D11,liquid-overfill,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Pixverse_V5.6__center__0.mp4
+D12,liquid-overfill,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_state__center__0.mp4
+D13,liquid-overfill,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Kling_4.0__center__0.mp4
+D14,liquid-overfill,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Gemini_Omni_1.1_Flash__center__0.mp4
+D15,liquid-overfill,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos_3_Nano__center__0.mp4
+D16,liquid-overfill,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Vidu_Q3_Pro__center__0.mp4
+E00,cut-orange,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Happy_Wan__center__0.mp4
+E01,cut-orange,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dreamina_Seedance_2.5__center__0.mp4
+E02,cut-orange,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_event__center__2.mp4
+E03,cut-orange,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_event__center__1.mp4
+E04,cut-orange,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos_3_Nano__center__0.mp4
+E05,cut-orange,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_state__center__1.mp4
+E06,cut-orange,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_state__center__0.mp4
+E07,cut-orange,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Pixverse_V5.6__center__0.mp4
+E08,cut-orange,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/FLUX_3_Max__center__0.mp4
+E09,cut-orange,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_1__center__0.mp4
+E10,cut-orange,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Gemini_Omni_1.1_Flash__center__0.mp4
+E11,cut-orange,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Kling_4.0__center__0.mp4
+E12,cut-orange,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Vidu_Q3_Pro__center__0.mp4
+E13,cut-orange,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/MiniMax_H3__center__0.mp4
+E14,cut-orange,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dream-X-World__center__0.mp4
+E15,cut-orange,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/AlayaWorld__center__0.mp4
+E16,cut-orange,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_2__center__0.mp4
+E17,cut-orange,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Grok_Imagine_Video_1.5__center__0.mp4
+F00,cut-paper,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/AlayaWorld__center__0.mp4
+F01,cut-paper,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Gemini_Omni_1.1_Flash__center__0.mp4
+F02,cut-paper,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/FLUX_3_Max__center__0.mp4
+F03,cut-paper,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Vidu_Q3_Pro__center__0.mp4
+F04,cut-paper,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_event__center__2.mp4
+F05,cut-paper,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dreamina_Seedance_2.5__center__0.mp4
+F06,cut-paper,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_state__center__0.mp4
+F07,cut-paper,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_event__center__1.mp4
+F08,cut-paper,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dream-X-World__center__0.mp4
+F09,cut-paper,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Happy_Wan__center__0.mp4
+F10,cut-paper,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Kling_4.0__center__0.mp4
+F11,cut-paper,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_state__center__1.mp4
+F12,cut-paper,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Grok_Imagine_Video_1.5__center__0.mp4
+F13,cut-paper,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos_3_Nano__center__0.mp4
+F14,cut-paper,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Pixverse_V5.6__center__0.mp4
+F15,cut-paper,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/MiniMax_H3__center__0.mp4
+F16,cut-paper,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_2__center__0.mp4
+G00,potato-in-water,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Kling_4.0__center__0.mp4
+G01,potato-in-water,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_state__center__0.mp4
+G02,potato-in-water,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_2__center__0.mp4
+G03,potato-in-water,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Happy_Wan__center__0.mp4
+G04,potato-in-water,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_1__center__0.mp4
+G05,potato-in-water,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/MiniMax_H3__center__0.mp4
+G06,potato-in-water,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_event__center__2.mp4
+G07,potato-in-water,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Vidu_Q3_Pro__center__0.mp4
+G08,potato-in-water,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dreamina_Seedance_2.5__center__0.mp4
+G09,potato-in-water,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Grok_Imagine_Video_1.5__center__0.mp4
+G10,potato-in-water,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dream-X-World__center__0.mp4
+G11,potato-in-water,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/FLUX_3_Max__center__0.mp4
+G12,potato-in-water,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos_3_Nano__center__0.mp4
+G13,potato-in-water,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_state__center__1.mp4
+G14,potato-in-water,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Gemini_Omni_1.1_Flash__center__0.mp4
+G15,potato-in-water,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/AlayaWorld__center__0.mp4
+G16,potato-in-water,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Pixverse_V5.6__center__0.mp4
+G17,potato-in-water,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_event__center__1.mp4
+H00,domino-in-juice,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Grok_Imagine_Video_1.5__center__0.mp4
+H01,domino-in-juice,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Gemini_Omni_1.1_Flash__center__0.mp4
+H02,domino-in-juice,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Vidu_Q3_Pro__center__0.mp4
+H03,domino-in-juice,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dreamina_Seedance_2.5__center__0.mp4
+H04,domino-in-juice,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/MiniMax_H3__center__0.mp4
+H05,domino-in-juice,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Kling_4.0__center__0.mp4
+H06,domino-in-juice,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_state__center__1.mp4
+H07,domino-in-juice,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/AlayaWorld__center__0.mp4
+H08,domino-in-juice,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_event__center__1.mp4
+H09,domino-in-juice,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_event__center__2.mp4
+H10,domino-in-juice,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/FLUX_3_Max__center__0.mp4
+H11,domino-in-juice,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Happy_Wan__center__0.mp4
+H12,domino-in-juice,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Pixverse_V5.6__center__0.mp4
+H13,domino-in-juice,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dream-X-World__center__0.mp4
+H14,domino-in-juice,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_2__center__0.mp4
+H15,domino-in-juice,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_state__center__0.mp4
+I00,silk-cover,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Kling_4.0__center__0.mp4
+I01,silk-cover,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Happy_Wan__center__0.mp4
+I02,silk-cover,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Vidu_Q3_Pro__center__0.mp4
+I03,silk-cover,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_1__center__0.mp4
+I04,silk-cover,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Cosmos_3_Nano__center__0.mp4
+I05,silk-cover,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Grok_Imagine_Video_1.5__center__0.mp4
+I06,silk-cover,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dream-X-World__center__0.mp4
+I07,silk-cover,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/AlayaWorld__center__0.mp4
+I08,silk-cover,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Gemini_Omni_1.1_Flash__center__0.mp4
+I09,silk-cover,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dreamina_Seedance_2.5__center__0.mp4
+I10,silk-cover,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/MiniMax_H3__center__0.mp4
+I11,silk-cover,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_2__center__0.mp4
+I12,silk-cover,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Pixverse_V5.6__center__0.mp4
+I13,silk-cover,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/FLUX_3_Max__center__0.mp4
+J00,siphon,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Happy_Wan__center__0.mp4
+J01,siphon,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Vidu_Q3_Pro__center__0.mp4
+J02,siphon,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dream-X-World__center__0.mp4
+J03,siphon,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Cosmos_3_Nano__center__0.mp4
+J04,siphon,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Gemini_Omni_1.1_Flash__center__0.mp4
+J05,siphon,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/AlayaWorld__center__0.mp4
+J06,siphon,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/FLUX_3_Max__center__0.mp4
+J07,siphon,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Grok_Imagine_Video_1.5__center__0.mp4
+J08,siphon,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dreamina_Seedance_2.5__center__0.mp4
+J09,siphon,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_2__center__0.mp4
+J10,siphon,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Kling_4.0__center__0.mp4
+J11,siphon,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/MiniMax_H3__center__0.mp4
+J12,siphon,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Pixverse_V5.6__center__0.mp4

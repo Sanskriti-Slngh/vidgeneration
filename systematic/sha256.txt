@@ -1,0 +1,4 @@
+f3188f188589e438aa8b38473746b449eda53c36dfb5d8d134eb26078a151a4e  systematic/PREREGISTRATION.md
+Sat Dec 19 19:46:00 PST 2026
+7a4d242344ad816a89b1facc6ad78efea7ef4a4107301dd936b21afc878cc1fd  systematic/labels_B2.csv
+727cb11f0054838917b197c14127c08db7e41626a33a3eca4f0c08fe4af168ef  systematic/labels_B2w.csv

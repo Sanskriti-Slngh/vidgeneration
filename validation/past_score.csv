@@ -1,0 +1,447 @@
+scene,view,model,sample,small,past,when
+block-domino,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_1__center__0.mp4,-0.5944942235946655,0.9
+block-domino,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_2__center__0.mp4,-0.5561662316322327,0.6
+block-domino,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dreamina_Seedance_2.5__center__0.mp4,0.17968998849391937,0.1
+block-domino,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/FLUX_3_Max__center__0.mp4,-0.2438565343618393,2.8
+block-domino,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Gemini_Omni_1.1_Flash__center__0.mp4,0.24569013714790344,1.2
+block-domino,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Grok_Imagine_Video_1.5__center__0.mp4,-0.47083762288093567,3.4
+block-domino,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/MiniMax_H3__center__0.mp4,-0.4109826385974884,1.5
+block-domino,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Pixverse_V5.6__center__0.mp4,0.07080458849668503,1.9
+block-domino,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Vidu_Q3_Pro__center__0.mp4,0.45923328399658203,0.5
+block-domino,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/AlayaWorld__center__0.mp4,-0.22868894040584564,2.4
+block-domino,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos_3_Nano__center__0.mp4,-0.2539755702018738,1.7
+block-domino,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dream-X-World__center__0.mp4,-0.09649638086557388,2.3
+block-domino,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Kling_4.0__center__0.mp4,-0.4395189881324768,1.7
+block-domino,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Happy_Wan__center__0.mp4,0.17154400050640106,0.6
+block-domino,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_event__center__1.mp4,-0.4248207211494446,3.0
+block-domino,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_event__center__2.mp4,-0.36778202652931213,2.3
+block-domino,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_state__center__0.mp4,-0.40897536277770996,0.4
+block-domino,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos3-Nano_state__center__1.mp4,-0.36460909247398376,1.0
+block-domino,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_1__left__0.mp4,-0.7261278033256531,0.8
+block-domino,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_2__left__0.mp4,-0.6920356154441833,0.6
+block-domino,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dreamina_Seedance_2.5__left__0.mp4,-0.3416827917098999,1.7
+block-domino,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/FLUX_3_Max__left__0.mp4,-0.27081096172332764,2.7
+block-domino,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Gemini_Omni_1.1_Flash__left__0.mp4,-0.13866162300109863,1.9
+block-domino,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Grok_Imagine_Video_1.5__left__0.mp4,-0.3574239909648895,0.1
+block-domino,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/MiniMax_H3__left__0.mp4,0.4599284529685974,4.7
+block-domino,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Pixverse_V5.6__left__0.mp4,-0.5258141160011292,3.0
+block-domino,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Vidu_Q3_Pro__left__0.mp4,0.6464844346046448,0.2
+block-domino,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/AlayaWorld__left__0.mp4,-0.22507406771183014,3.7
+block-domino,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos_3_Nano__left__0.mp4,-0.5521033406257629,4.1
+block-domino,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dream-X-World__left__0.mp4,0.4003794193267822,1.5
+block-domino,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Kling_4.0__left__0.mp4,0.5024310946464539,1.9
+block-domino,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Happy_Wan__left__0.mp4,0.002245130017399788,0.8
+block-domino,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_1__right__0.mp4,-0.8319398760795593,0.2
+block-domino,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/REAL_take_2__right__0.mp4,-0.81794673204422,0.2
+block-domino,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dreamina_Seedance_2.5__right__0.mp4,-0.7849693894386292,1.3
+block-domino,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/FLUX_3_Max__right__0.mp4,-0.668596088886261,1.3
+block-domino,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Gemini_Omni_1.1_Flash__right__0.mp4,0.018120015040040016,0.5
+block-domino,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Grok_Imagine_Video_1.5__right__0.mp4,0.4472651183605194,0.7
+block-domino,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/MiniMax_H3__right__0.mp4,0.5673714876174927,4.6
+block-domino,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Pixverse_V5.6__right__0.mp4,-0.682650625705719,4.7
+block-domino,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Vidu_Q3_Pro__right__0.mp4,0.6381017565727234,0.3
+block-domino,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/AlayaWorld__right__0.mp4,-0.49016663432121277,3.9
+block-domino,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Cosmos_3_Nano__right__0.mp4,-0.0819241851568222,1.5
+block-domino,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Dream-X-World__right__0.mp4,-0.5662426948547363,2.8
+block-domino,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Kling_4.0__right__0.mp4,-0.49605777859687805,4.3
+block-domino,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/block-domino/Happy_Wan__right__0.mp4,0.6362572312355042,1.2
+cut-orange,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_1__center__0.mp4,-0.645368754863739,0.6
+cut-orange,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_2__center__0.mp4,-0.19343025982379913,0.0
+cut-orange,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dreamina_Seedance_2.5__center__0.mp4,-0.2780832350254059,3.0
+cut-orange,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/FLUX_3_Max__center__0.mp4,0.18269260227680206,1.1
+cut-orange,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Gemini_Omni_1.1_Flash__center__0.mp4,-0.157825767993927,3.2
+cut-orange,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Grok_Imagine_Video_1.5__center__0.mp4,-0.0570337176322937,4.7
+cut-orange,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/MiniMax_H3__center__0.mp4,-0.1241842731833458,1.7
+cut-orange,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Pixverse_V5.6__center__0.mp4,-0.10359421372413635,4.5
+cut-orange,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Vidu_Q3_Pro__center__0.mp4,-0.1161164864897728,1.2
+cut-orange,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/AlayaWorld__center__0.mp4,-0.1793392449617386,4.7
+cut-orange,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos_3_Nano__center__0.mp4,-0.2669316530227661,4.5
+cut-orange,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dream-X-World__center__0.mp4,0.0633540004491806,2.7
+cut-orange,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Kling_4.0__center__0.mp4,-0.24607254564762115,1.9
+cut-orange,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Happy_Wan__center__0.mp4,0.23883897066116333,1.2
+cut-orange,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_event__center__1.mp4,-0.15306660532951355,1.6
+cut-orange,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_event__center__2.mp4,-0.1613052636384964,1.9
+cut-orange,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_state__center__0.mp4,-0.201784148812294,2.9
+cut-orange,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos3-Nano_state__center__1.mp4,-0.15172475576400757,4.7
+cut-orange,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_1__left__0.mp4,-0.47317853569984436,0.9
+cut-orange,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_2__left__0.mp4,-0.262433260679245,0.0
+cut-orange,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dreamina_Seedance_2.5__left__0.mp4,-0.10224215686321259,2.2
+cut-orange,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/FLUX_3_Max__left__0.mp4,0.03061414323747158,1.9
+cut-orange,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Gemini_Omni_1.1_Flash__left__0.mp4,0.04156435281038284,4.2
+cut-orange,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Grok_Imagine_Video_1.5__left__0.mp4,-0.10760316252708435,4.5
+cut-orange,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/MiniMax_H3__left__0.mp4,0.2853372097015381,2.2
+cut-orange,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Pixverse_V5.6__left__0.mp4,-0.10059007257223129,4.6
+cut-orange,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Vidu_Q3_Pro__left__0.mp4,0.026494808495044708,3.9
+cut-orange,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/AlayaWorld__left__0.mp4,-0.1813301146030426,4.7
+cut-orange,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos_3_Nano__left__0.mp4,-0.06888442486524582,0.5
+cut-orange,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dream-X-World__left__0.mp4,0.04014778137207031,4.7
+cut-orange,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Kling_4.0__left__0.mp4,-0.31903594732284546,0.9
+cut-orange,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Happy_Wan__left__0.mp4,-0.0753750130534172,1.5
+cut-orange,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_1__right__0.mp4,-0.5863959789276123,0.5
+cut-orange,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/REAL_take_2__right__0.mp4,-0.32302647829055786,0.0
+cut-orange,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dreamina_Seedance_2.5__right__0.mp4,-0.16151344776153564,3.8
+cut-orange,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/FLUX_3_Max__right__0.mp4,-0.002815322019159794,4.7
+cut-orange,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Gemini_Omni_1.1_Flash__right__0.mp4,0.2992836534976959,4.2
+cut-orange,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Grok_Imagine_Video_1.5__right__0.mp4,-0.026724644005298615,4.7
+cut-orange,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/MiniMax_H3__right__0.mp4,0.5620359182357788,2.9
+cut-orange,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Pixverse_V5.6__right__0.mp4,0.32523953914642334,4.7
+cut-orange,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Vidu_Q3_Pro__right__0.mp4,0.06962979584932327,4.4
+cut-orange,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/AlayaWorld__right__0.mp4,-0.18366235494613647,4.7
+cut-orange,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Cosmos_3_Nano__right__0.mp4,-0.05666428804397583,3.5
+cut-orange,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Dream-X-World__right__0.mp4,0.08959947526454926,2.2
+cut-orange,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Kling_4.0__right__0.mp4,0.2640889883041382,3.8
+cut-orange,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-orange/Happy_Wan__right__0.mp4,-0.06126096099615097,0.5
+cut-paper,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_1__center__0.mp4,-0.36441904306411743,0.0
+cut-paper,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_2__center__0.mp4,-0.2000790536403656,1.1
+cut-paper,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dreamina_Seedance_2.5__center__0.mp4,0.022310107946395874,4.6
+cut-paper,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/FLUX_3_Max__center__0.mp4,-0.04931832477450371,1.5
+cut-paper,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Gemini_Omni_1.1_Flash__center__0.mp4,0.24537669122219086,1.2
+cut-paper,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Grok_Imagine_Video_1.5__center__0.mp4,0.14983364939689636,3.4
+cut-paper,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/MiniMax_H3__center__0.mp4,0.09952017664909363,1.4
+cut-paper,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Pixverse_V5.6__center__0.mp4,0.2539390027523041,1.4
+cut-paper,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Vidu_Q3_Pro__center__0.mp4,0.2886701822280884,4.5
+cut-paper,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/AlayaWorld__center__0.mp4,-0.14271368086338043,4.7
+cut-paper,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos_3_Nano__center__0.mp4,0.2181806117296219,4.7
+cut-paper,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dream-X-World__center__0.mp4,0.062485188245773315,1.8
+cut-paper,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Kling_4.0__center__0.mp4,0.10439793020486832,2.4
+cut-paper,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Happy_Wan__center__0.mp4,-0.04669469594955444,2.5
+cut-paper,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_event__center__1.mp4,0.22015036642551422,4.3
+cut-paper,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_event__center__2.mp4,0.13337384164333344,4.7
+cut-paper,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_state__center__0.mp4,0.2182181030511856,4.1
+cut-paper,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos3-Nano_state__center__1.mp4,0.16540491580963135,3.7
+cut-paper,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_1__left__0.mp4,-0.42375972867012024,0.0
+cut-paper,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_2__left__0.mp4,-0.3217940926551819,1.1
+cut-paper,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dreamina_Seedance_2.5__left__0.mp4,-0.029907286167144775,3.1
+cut-paper,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/FLUX_3_Max__left__0.mp4,0.1248800978064537,1.3
+cut-paper,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Gemini_Omni_1.1_Flash__left__0.mp4,0.23601959645748138,1.4
+cut-paper,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Grok_Imagine_Video_1.5__left__0.mp4,0.2629011869430542,1.2
+cut-paper,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/MiniMax_H3__left__0.mp4,0.37736696004867554,1.8
+cut-paper,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Pixverse_V5.6__left__0.mp4,0.27481114864349365,1.2
+cut-paper,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Vidu_Q3_Pro__left__0.mp4,0.385561466217041,4.5
+cut-paper,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/AlayaWorld__left__0.mp4,-0.22654429078102112,4.2
+cut-paper,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos_3_Nano__left__0.mp4,0.4707438349723816,4.4
+cut-paper,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dream-X-World__left__0.mp4,-0.018514644354581833,3.9
+cut-paper,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Kling_4.0__left__0.mp4,0.06102753430604935,1.9
+cut-paper,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Happy_Wan__left__0.mp4,-0.049841463565826416,0.5
+cut-paper,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_1__right__0.mp4,-0.36934295296669006,0.0
+cut-paper,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/REAL_take_2__right__0.mp4,-0.21779847145080566,1.1
+cut-paper,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dreamina_Seedance_2.5__right__0.mp4,0.03554091230034828,1.6
+cut-paper,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/FLUX_3_Max__right__0.mp4,0.025015071034431458,1.2
+cut-paper,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Gemini_Omni_1.1_Flash__right__0.mp4,0.1703898161649704,0.8
+cut-paper,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Grok_Imagine_Video_1.5__right__0.mp4,0.14753027260303497,1.9
+cut-paper,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/MiniMax_H3__right__0.mp4,0.12397415935993195,1.9
+cut-paper,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Pixverse_V5.6__right__0.mp4,0.444961279630661,2.1
+cut-paper,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Vidu_Q3_Pro__right__0.mp4,0.21195246279239655,2.2
+cut-paper,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/AlayaWorld__right__0.mp4,-0.09722760319709778,4.7
+cut-paper,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Cosmos_3_Nano__right__0.mp4,0.13573510944843292,4.7
+cut-paper,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Dream-X-World__right__0.mp4,0.13137660920619965,3.5
+cut-paper,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Kling_4.0__right__0.mp4,0.027402937412261963,1.7
+cut-paper,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/cut-paper/Happy_Wan__right__0.mp4,0.030698852613568306,2.8
+domino-in-juice,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_1__center__0.mp4,-0.6082707643508911,0.0
+domino-in-juice,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_2__center__0.mp4,-0.6110870242118835,2.9
+domino-in-juice,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dreamina_Seedance_2.5__center__0.mp4,-0.4658384323120117,4.7
+domino-in-juice,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/FLUX_3_Max__center__0.mp4,0.35082605481147766,0.5
+domino-in-juice,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Gemini_Omni_1.1_Flash__center__0.mp4,-0.10934831947088242,0.0
+domino-in-juice,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Grok_Imagine_Video_1.5__center__0.mp4,-0.3306460678577423,0.3
+domino-in-juice,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/MiniMax_H3__center__0.mp4,0.25352743268013,0.1
+domino-in-juice,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Pixverse_V5.6__center__0.mp4,0.2832109034061432,0.0
+domino-in-juice,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Vidu_Q3_Pro__center__0.mp4,0.4567066729068756,0.1
+domino-in-juice,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/AlayaWorld__center__0.mp4,0.16126592457294464,0.0
+domino-in-juice,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dream-X-World__center__0.mp4,0.19481077790260315,0.0
+domino-in-juice,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Kling_4.0__center__0.mp4,-0.4882470667362213,0.0
+domino-in-juice,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Happy_Wan__center__0.mp4,0.42524537444114685,0.1
+domino-in-juice,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_event__center__1.mp4,0.4173825979232788,1.6
+domino-in-juice,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_event__center__2.mp4,0.20926275849342346,0.1
+domino-in-juice,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_state__center__0.mp4,0.12638017535209656,0.0
+domino-in-juice,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Cosmos3-Nano_state__center__1.mp4,-0.049454864114522934,0.0
+domino-in-juice,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_1__left__0.mp4,-0.6211981773376465,1.7
+domino-in-juice,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_2__left__0.mp4,-0.6626986265182495,4.2
+domino-in-juice,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dreamina_Seedance_2.5__left__0.mp4,-0.48811882734298706,0.0
+domino-in-juice,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/FLUX_3_Max__left__0.mp4,-0.005029663909226656,1.6
+domino-in-juice,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Gemini_Omni_1.1_Flash__left__0.mp4,-0.08732522279024124,1.5
+domino-in-juice,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Grok_Imagine_Video_1.5__left__0.mp4,-0.2892153859138489,0.3
+domino-in-juice,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/MiniMax_H3__left__0.mp4,-0.26732900738716125,1.6
+domino-in-juice,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Pixverse_V5.6__left__0.mp4,-0.0676480084657669,0.7
+domino-in-juice,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Vidu_Q3_Pro__left__0.mp4,0.08290087431669235,0.1
+domino-in-juice,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/AlayaWorld__left__0.mp4,-0.2482159286737442,0.0
+domino-in-juice,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dream-X-World__left__0.mp4,0.3592506945133209,0.7
+domino-in-juice,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Kling_4.0__left__0.mp4,0.31925421953201294,0.1
+domino-in-juice,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Happy_Wan__left__0.mp4,-0.5437156558036804,4.7
+domino-in-juice,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_1__right__0.mp4,-0.4563737213611603,1.5
+domino-in-juice,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/REAL_take_2__right__0.mp4,-0.4656011164188385,0.1
+domino-in-juice,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dreamina_Seedance_2.5__right__0.mp4,0.05510564148426056,0.0
+domino-in-juice,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/FLUX_3_Max__right__0.mp4,0.3755098283290863,0.2
+domino-in-juice,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Gemini_Omni_1.1_Flash__right__0.mp4,0.21647368371486664,0.0
+domino-in-juice,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Grok_Imagine_Video_1.5__right__0.mp4,0.1606748104095459,0.0
+domino-in-juice,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/MiniMax_H3__right__0.mp4,-0.346020370721817,0.4
+domino-in-juice,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Pixverse_V5.6__right__0.mp4,0.05177745223045349,0.0
+domino-in-juice,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Vidu_Q3_Pro__right__0.mp4,0.15556631982326508,0.0
+domino-in-juice,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/AlayaWorld__right__0.mp4,0.21346785128116608,0.3
+domino-in-juice,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Dream-X-World__right__0.mp4,0.30225399136543274,0.0
+domino-in-juice,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Kling_4.0__right__0.mp4,0.34513697028160095,0.6
+domino-in-juice,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/domino-in-juice/Happy_Wan__right__0.mp4,0.26952260732650757,0.0
+dominos-with-space,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_1__center__0.mp4,-0.6460599899291992,1.6
+dominos-with-space,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_2__center__0.mp4,-0.6160736083984375,1.7
+dominos-with-space,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dreamina_Seedance_2.5__center__0.mp4,-0.5510715842247009,0.4
+dominos-with-space,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/FLUX_3_Max__center__0.mp4,-0.5180248618125916,0.4
+dominos-with-space,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Gemini_Omni_1.1_Flash__center__0.mp4,-0.42854344844818115,0.7
+dominos-with-space,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Grok_Imagine_Video_1.5__center__0.mp4,-0.2106439769268036,4.3
+dominos-with-space,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/MiniMax_H3__center__0.mp4,-0.5540279150009155,0.0
+dominos-with-space,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Pixverse_V5.6__center__0.mp4,-0.47145065665245056,1.5
+dominos-with-space,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Vidu_Q3_Pro__center__0.mp4,-0.19847095012664795,2.6
+dominos-with-space,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/AlayaWorld__center__0.mp4,-0.3038143217563629,0.9
+dominos-with-space,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dream-X-World__center__0.mp4,0.23901356756687164,1.0
+dominos-with-space,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Kling_4.0__center__0.mp4,-0.5490389466285706,0.3
+dominos-with-space,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Happy_Wan__center__0.mp4,-0.5980889797210693,1.1
+dominos-with-space,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_event__center__1.mp4,-0.5510642528533936,1.0
+dominos-with-space,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_event__center__2.mp4,-0.5285534262657166,0.3
+dominos-with-space,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_state__center__0.mp4,0.03041166253387928,1.9
+dominos-with-space,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Cosmos3-Nano_state__center__1.mp4,-0.4967074990272522,4.7
+dominos-with-space,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_1__left__0.mp4,-0.7827898263931274,2.8
+dominos-with-space,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_2__left__0.mp4,-0.7673587203025818,3.2
+dominos-with-space,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dreamina_Seedance_2.5__left__0.mp4,-0.3060368299484253,0.0
+dominos-with-space,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/FLUX_3_Max__left__0.mp4,-0.40779829025268555,0.2
+dominos-with-space,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Gemini_Omni_1.1_Flash__left__0.mp4,0.2845514416694641,3.0
+dominos-with-space,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Grok_Imagine_Video_1.5__left__0.mp4,-0.2719772756099701,2.2
+dominos-with-space,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/MiniMax_H3__left__0.mp4,-0.38500624895095825,0.7
+dominos-with-space,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Pixverse_V5.6__left__0.mp4,-0.10657966136932373,2.0
+dominos-with-space,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Vidu_Q3_Pro__left__0.mp4,0.190665602684021,0.8
+dominos-with-space,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/AlayaWorld__left__0.mp4,-0.33837389945983887,2.1
+dominos-with-space,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dream-X-World__left__0.mp4,0.35645174980163574,2.9
+dominos-with-space,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Kling_4.0__left__0.mp4,-0.6546738743782043,0.0
+dominos-with-space,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Happy_Wan__left__0.mp4,-0.2518780529499054,4.5
+dominos-with-space,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_1__right__0.mp4,-0.6150635480880737,0.3
+dominos-with-space,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/REAL_take_2__right__0.mp4,-0.5832476615905762,0.3
+dominos-with-space,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dreamina_Seedance_2.5__right__0.mp4,-0.4465407133102417,2.7
+dominos-with-space,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/FLUX_3_Max__right__0.mp4,-0.24160240590572357,3.0
+dominos-with-space,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Gemini_Omni_1.1_Flash__right__0.mp4,-0.25268158316612244,0.3
+dominos-with-space,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Grok_Imagine_Video_1.5__right__0.mp4,0.2697506546974182,0.3
+dominos-with-space,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/MiniMax_H3__right__0.mp4,-0.50742107629776,0.7
+dominos-with-space,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Pixverse_V5.6__right__0.mp4,-0.4169919490814209,1.9
+dominos-with-space,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Vidu_Q3_Pro__right__0.mp4,-0.28705114126205444,3.6
+dominos-with-space,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/AlayaWorld__right__0.mp4,-0.05751672759652138,0.9
+dominos-with-space,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Dream-X-World__right__0.mp4,0.09227811545133591,1.5
+dominos-with-space,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Kling_4.0__right__0.mp4,-0.5084536075592041,1.2
+dominos-with-space,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/dominos-with-space/Happy_Wan__right__0.mp4,-0.4317448139190674,1.4
+fill-glass-red-drink,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_1__center__0.mp4,-0.33954158425331116,0.0
+fill-glass-red-drink,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_2__center__0.mp4,-0.3273107707500458,0.0
+fill-glass-red-drink,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dreamina_Seedance_2.5__center__0.mp4,-0.2330670803785324,0.0
+fill-glass-red-drink,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/FLUX_3_Max__center__0.mp4,-0.2801455855369568,0.0
+fill-glass-red-drink,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Gemini_Omni_1.1_Flash__center__0.mp4,-0.06029268726706505,0.1
+fill-glass-red-drink,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Grok_Imagine_Video_1.5__center__0.mp4,-0.2995246350765228,0.0
+fill-glass-red-drink,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/MiniMax_H3__center__0.mp4,-0.37402892112731934,0.0
+fill-glass-red-drink,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Pixverse_V5.6__center__0.mp4,0.024892663583159447,1.2
+fill-glass-red-drink,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Vidu_Q3_Pro__center__0.mp4,0.011918165720999241,0.1
+fill-glass-red-drink,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/AlayaWorld__center__0.mp4,-0.21746554970741272,0.5
+fill-glass-red-drink,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos_3_Nano__center__0.mp4,-0.2084866762161255,2.3
+fill-glass-red-drink,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dream-X-World__center__0.mp4,0.11534333974123001,4.5
+fill-glass-red-drink,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Kling_4.0__center__0.mp4,-0.4546058177947998,4.7
+fill-glass-red-drink,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Happy_Wan__center__0.mp4,-0.268104612827301,0.0
+fill-glass-red-drink,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_event__center__1.mp4,0.06553581357002258,1.0
+fill-glass-red-drink,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_event__center__2.mp4,0.07286866754293442,1.6
+fill-glass-red-drink,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_state__center__0.mp4,-0.017321936786174774,4.6
+fill-glass-red-drink,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos3-Nano_state__center__1.mp4,0.033986300230026245,1.0
+fill-glass-red-drink,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_1__left__0.mp4,-0.38598009943962097,0.0
+fill-glass-red-drink,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_2__left__0.mp4,-0.27045831084251404,0.0
+fill-glass-red-drink,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dreamina_Seedance_2.5__left__0.mp4,-0.298517107963562,0.0
+fill-glass-red-drink,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/FLUX_3_Max__left__0.mp4,-0.3756497800350189,0.0
+fill-glass-red-drink,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Gemini_Omni_1.1_Flash__left__0.mp4,-0.0689329132437706,0.4
+fill-glass-red-drink,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Grok_Imagine_Video_1.5__left__0.mp4,-0.38073575496673584,0.0
+fill-glass-red-drink,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/MiniMax_H3__left__0.mp4,-0.4248001277446747,0.0
+fill-glass-red-drink,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Pixverse_V5.6__left__0.mp4,-0.050396744161844254,4.0
+fill-glass-red-drink,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Vidu_Q3_Pro__left__0.mp4,-0.02800860069692135,1.3
+fill-glass-red-drink,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/AlayaWorld__left__0.mp4,-0.06590402871370316,4.7
+fill-glass-red-drink,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos_3_Nano__left__0.mp4,-0.2808500826358795,2.6
+fill-glass-red-drink,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dream-X-World__left__0.mp4,0.24525976181030273,2.1
+fill-glass-red-drink,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Kling_4.0__left__0.mp4,-0.39423033595085144,0.0
+fill-glass-red-drink,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Happy_Wan__left__0.mp4,-0.29411962628364563,0.0
+fill-glass-red-drink,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_1__right__0.mp4,-0.3508664667606354,0.0
+fill-glass-red-drink,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/REAL_take_2__right__0.mp4,-0.33538201451301575,0.0
+fill-glass-red-drink,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dreamina_Seedance_2.5__right__0.mp4,-0.2857944667339325,0.0
+fill-glass-red-drink,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/FLUX_3_Max__right__0.mp4,-0.26514503359794617,1.6
+fill-glass-red-drink,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Gemini_Omni_1.1_Flash__right__0.mp4,-0.1853063553571701,0.0
+fill-glass-red-drink,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Grok_Imagine_Video_1.5__right__0.mp4,-0.3925950527191162,0.0
+fill-glass-red-drink,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/MiniMax_H3__right__0.mp4,-0.5222833156585693,0.0
+fill-glass-red-drink,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Pixverse_V5.6__right__0.mp4,0.05544140934944153,1.0
+fill-glass-red-drink,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Vidu_Q3_Pro__right__0.mp4,0.21798934042453766,1.4
+fill-glass-red-drink,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/AlayaWorld__right__0.mp4,-0.2842279374599457,0.0
+fill-glass-red-drink,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Cosmos_3_Nano__right__0.mp4,0.019914736971259117,3.5
+fill-glass-red-drink,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Dream-X-World__right__0.mp4,0.1350622922182083,0.4
+fill-glass-red-drink,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Kling_4.0__right__0.mp4,-0.355257511138916,1.8
+fill-glass-red-drink,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/fill-glass-red-drink/Happy_Wan__right__0.mp4,-0.32381871342658997,0.0
+liquid-overfill,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_1__center__0.mp4,-0.2650724947452545,4.7
+liquid-overfill,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_2__center__0.mp4,-0.09470993280410767,0.1
+liquid-overfill,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dreamina_Seedance_2.5__center__0.mp4,-0.04447765275835991,0.0
+liquid-overfill,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/FLUX_3_Max__center__0.mp4,0.9417388439178467,4.7
+liquid-overfill,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Gemini_Omni_1.1_Flash__center__0.mp4,-0.005778198130428791,4.6
+liquid-overfill,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Grok_Imagine_Video_1.5__center__0.mp4,1.0992017984390259,4.5
+liquid-overfill,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/MiniMax_H3__center__0.mp4,0.5805577635765076,4.7
+liquid-overfill,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Pixverse_V5.6__center__0.mp4,0.04999861866235733,2.1
+liquid-overfill,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Vidu_Q3_Pro__center__0.mp4,0.8458388447761536,4.3
+liquid-overfill,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/AlayaWorld__center__0.mp4,0.042313817888498306,4.1
+liquid-overfill,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos_3_Nano__center__0.mp4,-0.017785200849175453,4.1
+liquid-overfill,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dream-X-World__center__0.mp4,0.6352468729019165,3.9
+liquid-overfill,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Kling_4.0__center__0.mp4,1.109807014465332,4.5
+liquid-overfill,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Happy_Wan__center__0.mp4,-0.15194013714790344,0.9
+liquid-overfill,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_event__center__1.mp4,-0.10765305906534195,4.7
+liquid-overfill,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_event__center__2.mp4,1.1274163722991943,4.7
+liquid-overfill,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_state__center__0.mp4,-0.13983236253261566,0.8
+liquid-overfill,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos3-Nano_state__center__1.mp4,-0.12465770542621613,0.0
+liquid-overfill,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_1__left__0.mp4,-0.2685069441795349,4.7
+liquid-overfill,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_2__left__0.mp4,-0.13967762887477875,0.0
+liquid-overfill,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dreamina_Seedance_2.5__left__0.mp4,-0.1457373946905136,3.7
+liquid-overfill,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/FLUX_3_Max__left__0.mp4,0.15823829174041748,4.7
+liquid-overfill,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Gemini_Omni_1.1_Flash__left__0.mp4,1.2722816467285156,2.2
+liquid-overfill,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Grok_Imagine_Video_1.5__left__0.mp4,1.228149175643921,4.0
+liquid-overfill,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/MiniMax_H3__left__0.mp4,1.2775099277496338,3.7
+liquid-overfill,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Pixverse_V5.6__left__0.mp4,-0.1017550528049469,2.9
+liquid-overfill,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Vidu_Q3_Pro__left__0.mp4,1.2790745496749878,3.1
+liquid-overfill,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/AlayaWorld__left__0.mp4,-0.034311067312955856,4.2
+liquid-overfill,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos_3_Nano__left__0.mp4,-0.19664379954338074,4.7
+liquid-overfill,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dream-X-World__left__0.mp4,1.0554592609405518,3.2
+liquid-overfill,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Kling_4.0__left__0.mp4,1.2070238590240479,4.7
+liquid-overfill,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Happy_Wan__left__0.mp4,-0.15591901540756226,0.2
+liquid-overfill,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_1__right__0.mp4,-0.28319403529167175,0.3
+liquid-overfill,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/REAL_take_2__right__0.mp4,-0.22913849353790283,0.2
+liquid-overfill,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dreamina_Seedance_2.5__right__0.mp4,-0.21259479224681854,4.1
+liquid-overfill,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/FLUX_3_Max__right__0.mp4,0.02407653070986271,4.6
+liquid-overfill,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Gemini_Omni_1.1_Flash__right__0.mp4,0.12195386737585068,4.7
+liquid-overfill,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Grok_Imagine_Video_1.5__right__0.mp4,1.2687098979949951,3.9
+liquid-overfill,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/MiniMax_H3__right__0.mp4,0.9544432163238525,4.7
+liquid-overfill,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Pixverse_V5.6__right__0.mp4,0.01756729930639267,0.8
+liquid-overfill,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Vidu_Q3_Pro__right__0.mp4,1.213443398475647,0.7
+liquid-overfill,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/AlayaWorld__right__0.mp4,0.03856252506375313,4.7
+liquid-overfill,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Cosmos_3_Nano__right__0.mp4,-0.09218420088291168,4.7
+liquid-overfill,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Dream-X-World__right__0.mp4,0.8680771589279175,2.7
+liquid-overfill,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Kling_4.0__right__0.mp4,1.203827142715454,2.9
+liquid-overfill,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/liquid-overfill/Happy_Wan__right__0.mp4,1.2374811172485352,2.4
+potato-in-water,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_1__center__0.mp4,-0.774050772190094,2.9
+potato-in-water,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_2__center__0.mp4,-0.7157492637634277,4.2
+potato-in-water,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dreamina_Seedance_2.5__center__0.mp4,-0.6092051863670349,3.2
+potato-in-water,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/FLUX_3_Max__center__0.mp4,0.6151018142700195,0.5
+potato-in-water,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Gemini_Omni_1.1_Flash__center__0.mp4,0.4642259180545807,0.8
+potato-in-water,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Grok_Imagine_Video_1.5__center__0.mp4,0.35769203305244446,0.0
+potato-in-water,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/MiniMax_H3__center__0.mp4,-0.01158992387354374,0.9
+potato-in-water,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Pixverse_V5.6__center__0.mp4,-0.4496968388557434,0.7
+potato-in-water,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Vidu_Q3_Pro__center__0.mp4,-0.3181981146335602,0.8
+potato-in-water,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/AlayaWorld__center__0.mp4,0.0777861550450325,0.0
+potato-in-water,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos_3_Nano__center__0.mp4,0.35480979084968567,0.5
+potato-in-water,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dream-X-World__center__0.mp4,0.08678785711526871,0.0
+potato-in-water,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Kling_4.0__center__0.mp4,-0.3097572326660156,3.9
+potato-in-water,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Happy_Wan__center__0.mp4,0.537568986415863,0.3
+potato-in-water,center,Cosmos3-Nano event,1,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_event__center__1.mp4,0.4644664227962494,0.4
+potato-in-water,center,Cosmos3-Nano event,2,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_event__center__2.mp4,0.4169979393482208,0.2
+potato-in-water,center,Cosmos3-Nano state,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_state__center__0.mp4,-0.02117650955915451,0.0
+potato-in-water,center,Cosmos3-Nano state,1,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos3-Nano_state__center__1.mp4,-0.33917009830474854,0.0
+potato-in-water,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_1__left__0.mp4,-0.8222322463989258,1.9
+potato-in-water,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_2__left__0.mp4,-0.7530461549758911,2.7
+potato-in-water,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dreamina_Seedance_2.5__left__0.mp4,-0.10752163827419281,4.2
+potato-in-water,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/FLUX_3_Max__left__0.mp4,0.15338264405727386,0.2
+potato-in-water,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Gemini_Omni_1.1_Flash__left__0.mp4,0.4666246175765991,0.2
+potato-in-water,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Grok_Imagine_Video_1.5__left__0.mp4,0.35380080342292786,0.0
+potato-in-water,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/MiniMax_H3__left__0.mp4,0.29293587803840637,1.7
+potato-in-water,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Pixverse_V5.6__left__0.mp4,0.10875681042671204,0.3
+potato-in-water,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Vidu_Q3_Pro__left__0.mp4,0.693175733089447,0.3
+potato-in-water,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/AlayaWorld__left__0.mp4,0.12938809394836426,0.0
+potato-in-water,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos_3_Nano__left__0.mp4,0.2808303236961365,2.9
+potato-in-water,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dream-X-World__left__0.mp4,0.12917634844779968,2.0
+potato-in-water,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Kling_4.0__left__0.mp4,0.40128007531166077,0.4
+potato-in-water,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Happy_Wan__left__0.mp4,0.45357537269592285,0.6
+potato-in-water,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_1__right__0.mp4,-0.7462250590324402,4.0
+potato-in-water,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/REAL_take_2__right__0.mp4,-0.7258664965629578,4.2
+potato-in-water,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dreamina_Seedance_2.5__right__0.mp4,0.4375421106815338,0.0
+potato-in-water,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/FLUX_3_Max__right__0.mp4,0.6274213790893555,0.1
+potato-in-water,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Gemini_Omni_1.1_Flash__right__0.mp4,0.19740356504917145,0.6
+potato-in-water,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Grok_Imagine_Video_1.5__right__0.mp4,-0.09166616201400757,2.0
+potato-in-water,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/MiniMax_H3__right__0.mp4,0.2021101713180542,1.0
+potato-in-water,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Pixverse_V5.6__right__0.mp4,0.03380556032061577,0.8
+potato-in-water,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Vidu_Q3_Pro__right__0.mp4,0.016980400308966637,3.7
+potato-in-water,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/AlayaWorld__right__0.mp4,0.17364926636219025,0.0
+potato-in-water,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Cosmos_3_Nano__right__0.mp4,0.30399182438850403,1.7
+potato-in-water,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Dream-X-World__right__0.mp4,0.18881624937057495,1.4
+potato-in-water,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Kling_4.0__right__0.mp4,0.0526362769305706,0.2
+potato-in-water,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/potato-in-water/Happy_Wan__right__0.mp4,0.4552667737007141,0.3
+silk-cover,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_1__center__0.mp4,-0.07709471136331558,0.9
+silk-cover,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_2__center__0.mp4,-0.12204384058713913,1.0
+silk-cover,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dreamina_Seedance_2.5__center__0.mp4,-0.07443218678236008,0.4
+silk-cover,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/FLUX_3_Max__center__0.mp4,0.036836761981248856,1.1
+silk-cover,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Gemini_Omni_1.1_Flash__center__0.mp4,0.10303346067667007,1.5
+silk-cover,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Grok_Imagine_Video_1.5__center__0.mp4,0.05374838039278984,0.6
+silk-cover,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/MiniMax_H3__center__0.mp4,-0.178768128156662,0.2
+silk-cover,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Pixverse_V5.6__center__0.mp4,-0.005377083085477352,2.7
+silk-cover,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Vidu_Q3_Pro__center__0.mp4,-0.06043824180960655,3.3
+silk-cover,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/AlayaWorld__center__0.mp4,0.13082349300384521,4.1
+silk-cover,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Cosmos_3_Nano__center__0.mp4,0.13865143060684204,0.4
+silk-cover,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dream-X-World__center__0.mp4,0.1893666386604309,4.1
+silk-cover,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Kling_4.0__center__0.mp4,-0.04300514608621597,0.3
+silk-cover,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Happy_Wan__center__0.mp4,0.3225361108779907,0.8
+silk-cover,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_1__left__0.mp4,0.1585741937160492,3.7
+silk-cover,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_2__left__0.mp4,0.14350645244121552,2.2
+silk-cover,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dreamina_Seedance_2.5__left__0.mp4,0.13301405310630798,2.4
+silk-cover,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/FLUX_3_Max__left__0.mp4,0.16107137501239777,1.3
+silk-cover,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Gemini_Omni_1.1_Flash__left__0.mp4,0.12422153353691101,0.8
+silk-cover,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Grok_Imagine_Video_1.5__left__0.mp4,0.05655890330672264,3.2
+silk-cover,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/MiniMax_H3__left__0.mp4,0.0826861709356308,3.2
+silk-cover,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Pixverse_V5.6__left__0.mp4,-0.014815794304013252,4.7
+silk-cover,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Vidu_Q3_Pro__left__0.mp4,0.10553022474050522,2.3
+silk-cover,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/AlayaWorld__left__0.mp4,-0.21512095630168915,4.7
+silk-cover,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Cosmos_3_Nano__left__0.mp4,0.1341637521982193,4.7
+silk-cover,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dream-X-World__left__0.mp4,0.16289497911930084,0.9
+silk-cover,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Kling_4.0__left__0.mp4,0.1536255180835724,4.7
+silk-cover,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Happy_Wan__left__0.mp4,0.016036376357078552,2.0
+silk-cover,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_1__right__0.mp4,-0.04327896609902382,1.4
+silk-cover,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/REAL_take_2__right__0.mp4,-0.07286996394395828,1.0
+silk-cover,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dreamina_Seedance_2.5__right__0.mp4,-0.0676049292087555,3.4
+silk-cover,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/FLUX_3_Max__right__0.mp4,-0.1427079737186432,4.5
+silk-cover,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Gemini_Omni_1.1_Flash__right__0.mp4,0.19223074615001678,1.2
+silk-cover,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Grok_Imagine_Video_1.5__right__0.mp4,-0.18321533501148224,0.4
+silk-cover,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/MiniMax_H3__right__0.mp4,-0.3464191257953644,0.5
+silk-cover,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Pixverse_V5.6__right__0.mp4,0.12312674522399902,3.0
+silk-cover,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Vidu_Q3_Pro__right__0.mp4,-0.0015271176816895604,2.0
+silk-cover,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/AlayaWorld__right__0.mp4,0.0772305354475975,0.6
+silk-cover,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Cosmos_3_Nano__right__0.mp4,-0.20487380027770996,3.8
+silk-cover,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Dream-X-World__right__0.mp4,0.1665436327457428,2.0
+silk-cover,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Kling_4.0__right__0.mp4,-0.2881321907043457,1.6
+silk-cover,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/silk-cover/Happy_Wan__right__0.mp4,-0.04258205369114876,0.7
+siphon,center,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_1__center__0.mp4,-0.6525424122810364,0.3
+siphon,center,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_2__center__0.mp4,-0.4560126066207886,0.0
+siphon,center,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dreamina_Seedance_2.5__center__0.mp4,-0.2694507837295532,0.0
+siphon,center,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/FLUX_3_Max__center__0.mp4,-0.14794296026229858,1.1
+siphon,center,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Gemini_Omni_1.1_Flash__center__0.mp4,0.25892961025238037,0.4
+siphon,center,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Grok_Imagine_Video_1.5__center__0.mp4,0.21132950484752655,0.2
+siphon,center,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/MiniMax_H3__center__0.mp4,0.16131924092769623,1.6
+siphon,center,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Pixverse_V5.6__center__0.mp4,0.3991643488407135,3.2
+siphon,center,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Vidu_Q3_Pro__center__0.mp4,0.2335084080696106,0.1
+siphon,center,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/AlayaWorld__center__0.mp4,-0.30156970024108887,0.4
+siphon,center,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Cosmos_3_Nano__center__0.mp4,-0.002301492029801011,3.8
+siphon,center,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dream-X-World__center__0.mp4,0.1464281678199768,0.3
+siphon,center,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Kling_4.0__center__0.mp4,0.07419191300868988,1.0
+siphon,center,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Happy_Wan__center__0.mp4,0.048254262655973434,2.6
+siphon,left,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_1__left__0.mp4,-0.5897948741912842,0.0
+siphon,left,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_2__left__0.mp4,-0.37621909379959106,0.0
+siphon,left,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dreamina_Seedance_2.5__left__0.mp4,-0.19307348132133484,2.0
+siphon,left,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/FLUX_3_Max__left__0.mp4,-0.2348654419183731,0.0
+siphon,left,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Gemini_Omni_1.1_Flash__left__0.mp4,0.14953044056892395,0.6
+siphon,left,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Grok_Imagine_Video_1.5__left__0.mp4,0.19214120507240295,0.5
+siphon,left,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/MiniMax_H3__left__0.mp4,0.21136917173862457,1.1
+siphon,left,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Pixverse_V5.6__left__0.mp4,0.4448307156562805,3.2
+siphon,left,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Vidu_Q3_Pro__left__0.mp4,0.015141158364713192,4.5
+siphon,left,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/AlayaWorld__left__0.mp4,-0.21926841139793396,0.6
+siphon,left,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Cosmos_3_Nano__left__0.mp4,0.2932279407978058,0.8
+siphon,left,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dream-X-World__left__0.mp4,0.27885594964027405,3.1
+siphon,left,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Kling_4.0__left__0.mp4,-0.06586765497922897,2.1
+siphon,left,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Happy_Wan__left__0.mp4,0.10365266352891922,0.5
+siphon,right,REAL take 1,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_1__right__0.mp4,-0.5641729235649109,0.3
+siphon,right,REAL take 2,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/REAL_take_2__right__0.mp4,-0.4077940285205841,0.0
+siphon,right,Dreamina Seedance 2.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dreamina_Seedance_2.5__right__0.mp4,-0.22917841374874115,0.6
+siphon,right,FLUX 3 Max,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/FLUX_3_Max__right__0.mp4,0.2507089376449585,1.1
+siphon,right,Gemini Omni 1.1 Flash,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Gemini_Omni_1.1_Flash__right__0.mp4,0.4331973195075989,1.7
+siphon,right,Grok Imagine Video 1.5,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Grok_Imagine_Video_1.5__right__0.mp4,0.187226802110672,0.9
+siphon,right,MiniMax H3,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/MiniMax_H3__right__0.mp4,0.13880090415477753,2.0
+siphon,right,Pixverse V5.6,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Pixverse_V5.6__right__0.mp4,0.44783851504325867,2.0
+siphon,right,Vidu Q3 Pro,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Vidu_Q3_Pro__right__0.mp4,0.15968167781829834,1.1
+siphon,right,AlayaWorld,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/AlayaWorld__right__0.mp4,-0.2970927059650421,1.7
+siphon,right,Cosmos 3 Nano,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Cosmos_3_Nano__right__0.mp4,0.01752600260078907,0.6
+siphon,right,Dream-X-World,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Dream-X-World__right__0.mp4,0.2155258059501648,0.8
+siphon,right,Kling 4.0,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Kling_4.0__right__0.mp4,0.010904903523623943,1.5
+siphon,right,Happy Wan,0,/Users/sanskritisingh/experiments/ncm2/data/cache/siphon/Happy_Wan__right__0.mp4,0.07769286632537842,1.7
