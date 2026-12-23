@@ -1,0 +1,25 @@
+data ready
+direct seed 0: done in 207 s (best step 2119, 0.93M parameters); total 3.4 min
+C3 seed 0: done in 146 s (best step 1500, 0.93M parameters); total 5.9 min
+control seed 0: done in 144 s (best step 1500, 0.93M parameters); total 8.3 min
+oracle seed 0: done in 123 s (best step 1500, 0.93M parameters); total 10.3 min
+free seed 0: done in 123 s (best step 1500, 0.93M parameters); total 12.4 min
+direct seed 1: done in 172 s (best step 2119, 0.93M parameters); total 15.3 min
+C3 seed 1: done in 123 s (best step 1500, 0.93M parameters); total 17.3 min
+control seed 1: done in 123 s (best step 1500, 0.93M parameters); total 19.4 min
+oracle seed 1: done in 123 s (best step 1500, 0.93M parameters); total 21.4 min
+free seed 1: done in 123 s (best step 1500, 0.93M parameters); total 23.5 min
+direct seed 2: done in 172 s (best step 2119, 0.93M parameters); total 26.3 min
+C3 seed 2: done in 123 s (best step 1500, 0.93M parameters); total 28.4 min
+control seed 2: done in 123 s (best step 1500, 0.93M parameters); total 30.5 min
+oracle seed 2: done in 127 s (best step 1500, 0.93M parameters); total 32.6 min
+free seed 2: done in 127 s (best step 1500, 0.93M parameters); total 34.7 min
+price_codes seed 0: done in 37 s (best step 1250, 0.64M parameters); total 35.3 min
+price_codes seed 1: done in 37 s (best step 1250, 0.64M parameters); total 35.9 min
+price_codes seed 2: done in 37 s (best step 1250, 0.64M parameters); total 36.5 min
+price_ctrl seed 0: done in 36 s (best step 750, 0.64M parameters); total 37.1 min
+price_ctrl seed 1: done in 36 s (best step 750, 0.64M parameters); total 37.7 min
+price_ctrl seed 2: done in 36 s (best step 750, 0.64M parameters); total 38.3 min
+shuffled seed 0: done in 128 s (best step 1500, 0.93M parameters); total 40.5 min
+C1 seed 0: done in 125 s (best step 1500, 0.93M parameters); total 42.6 min
+C2 seed 0: done in 126 s (best step 1500, 0.93M parameters); total 44.7 min

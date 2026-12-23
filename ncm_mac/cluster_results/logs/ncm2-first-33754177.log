@@ -1,0 +1,61 @@
+== Sat Dec 19 18:22:34 EST 2026 node3505 mit_normal_gpu NVIDIA L40S, 595.112.07
+................................                                         [100%]
+32 passed in 9.98s
+NVIDIA L40S
+{"compiled": false, "model": "ncm", "D": 256, "L": 6, "batch": 16, "videos_per_s": 291, "gb": 3.1, "loss": 6.14}
+{"compiled": false, "model": "ncm", "D": 256, "L": 6, "batch": 64, "videos_per_s": 189, "gb": 12.1, "loss": 6.421}
+{"compiled": false, "model": "ncm", "D": 256, "L": 6, "batch": 256, "error": "out of memory"}
+{"compiled": false, "model": "ncm", "D": 512, "L": 8, "batch": 64, "videos_per_s": 73, "gb": 30.9, "loss": 5.83}
+{"compiled": false, "model": "ncm", "D": 768, "L": 12, "batch": 64, "error": "out of memory"}
+{"compiled": false, "model": "maskgit", "D": 256, "L": 6, "batch": 16, "videos_per_s": 744, "gb": 1.6, "loss": 5.682}
+{"compiled": false, "model": "maskgit", "D": 256, "L": 6, "batch": 64, "videos_per_s": 599, "gb": 5.9, "loss": 5.877}
+{"compiled": false, "model": "maskgit", "D": 256, "L": 6, "batch": 256, "videos_per_s": 522, "gb": 23.1, "loss": 5.91}
+{"compiled": false, "model": "maskgit", "D": 512, "L": 8, "batch": 64, "videos_per_s": 240, "gb": 14.9, "loss": 5.394}
+{"compiled": false, "model": "maskgit", "D": 768, "L": 12, "batch": 64, "videos_per_s": 104, "gb": 33.2, "loss": 5.634}
+{"compiled": true, "model": "ncm", "D": 256, "L": 6, "batch": 16, "videos_per_s": 472, "gb": 3.1, "loss": 6.14}
+{"compiled": true, "model": "ncm", "D": 256, "L": 6, "batch": 64, "videos_per_s": 403, "gb": 10.6, "loss": 6.421}
+{"compiled": true, "model": "ncm", "D": 256, "L": 6, "batch": 256, "videos_per_s": 374, "gb": 42.1, "loss": 6.516}
+{"compiled": true, "model": "ncm", "D": 512, "L": 8, "batch": 64, "videos_per_s": 174, "gb": 27.2, "loss": 5.829}
+{"compiled": true, "model": "ncm", "D": 768, "L": 12, "batch": 64, "error": "out of memory"}
+{"compiled": true, "model": "maskgit", "D": 256, "L": 6, "batch": 16, "videos_per_s": 960, "gb": 1.4, "loss": 5.682}
+{"compiled": true, "model": "maskgit", "D": 256, "L": 6, "batch": 64, "videos_per_s": 804, "gb": 5.1, "loss": 5.877}
+{"compiled": true, "model": "maskgit", "D": 256, "L": 6, "batch": 256, "videos_per_s": 729, "gb": 20.0, "loss": 5.91}
+{"compiled": true, "model": "maskgit", "D": 512, "L": 8, "batch": 64, "videos_per_s": 360, "gb": 13.1, "loss": 5.394}
+{"compiled": true, "model": "maskgit", "D": 768, "L": 12, "batch": 64, "videos_per_s": 157, "gb": 29.5, "loss": 5.634}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 3}, "fvd": 64.49, "n_fvd": 2048, "ms_per_video": 1.235, "ssim_best": 0.6834, "psnr_best": 14.387, "ssim_mean": 0.6411, "psnr_mean": 13.57, "k": 
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 1.0}, "fvd": 194.24, "n_fvd": 2048, "ms_per_video": 1.108, "ssim_best": 0.6685, "psnr_best": 14.211, "ssim_mean": 0.6272, "psnr_mean": 13.441, "k": 10, "n_ssim": 256, "ssim_bes
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 1.0}, "fvd": 79.81, "n_fvd": 2048, "ms_per_video": 3.044, "ssim_best": 0.6612, "psnr_best": 13.833, "ssim_mean": 0.6208, "psnr_mean": 13.1, "k": 10, "n_ssim": 256, "ssim_best
+{"step": 250, "identity_loss": 3.4288, "position_error": 2.364}
+{"step": 500, "identity_loss": 2.3604, "position_error": 1.769}
+{"step": 750, "identity_loss": 1.2901, "position_error": 1.831}
+{"step": 1000, "identity_loss": 1.1104, "position_error": 1.585}
+{"step": 1250, "identity_loss": 1.1909, "position_error": 1.844}
+{"step": 1500, "identity_loss": 1.1475, "position_error": 1.435}
+{"step": 1750, "identity_loss": 1.0983, "position_error": 1.458}
+{"step": 2000, "identity_loss": 1.0492, "position_error": 1.369}
+{"step": 2250, "identity_loss": 0.7913, "position_error": 1.223}
+{"step": 2500, "identity_loss": 1.0024, "position_error": 1.346}
+{"step": 2750, "identity_loss": 0.6809, "position_error": 1.192}
+{"step": 3000, "identity_loss": 0.8145, "position_error": 1.136}
+{"step": 3250, "identity_loss": 0.7516, "position_error": 1.218}
+{"step": 3500, "identity_loss": 0.7097, "position_error": 1.145}
+{"step": 3750, "identity_loss": 0.723, "position_error": 1.072}
+{"step": 4000, "identity_loss": 0.809, "position_error": 1.128}
+{"raw": {"identity": 0.959, "position_error": 0.884}, "multiscale recon": {"identity": 0.9371, "position_error": 1.026}, "single-scale recon": {"identity": 0.9417, "position_error": 0.98}}
+{"name": "control: true futures", "split": "test", "n": 512, "k": 10, "det_err": 1.5287, "det_spread": 0.7109, "free_spread": 10.1935, "true_free_spread": 10.4688, "illegal": 1.4628, "energy": 1.6197, "energy_det": 2.3465, "energy_free": 0.8049, "fit": 1.0, "identity": 0.9718, "identity_per_frame": [0.976, 0.975, 0.969, 0.971, 0.972, 0.976, 0.966, 0.969, 0.973, 0.971]}
+{"name": "control: true futures through the multiscale tokenizer", "split": "test", "n": 512, "k": 10, "det_err": 1.7665, "det_spread": 1.1048, "free_spread": 10.2993, "true_free_spread": 10.4688, "illegal": 1.6269, "energy": 1.6764, "energy_det": 2.4282, "energy_free": 0.8337, "fit": 0.9448, "identity": 0.9492, "identity_per_frame": [0.952, 0.957, 0.945, 0.946, 0.95, 0.946, 0.951, 0.945, 0.952, 0.947]}
+{"name": "control: true futures through the single-scale tokenizer", "split": "test", "n": 512, "k": 10, "det_err": 1.7418, "det_spread": 0.8589, "free_spread": 10.2085, "true_free_spread": 10.4688, "illegal": 1.5874, "energy": 1.7912, "energy_det": 2.6247, "energy_free": 0.8569, "fit": 0.9498, "identity": 0.9557, "identity_per_frame": [0.959, 0.958, 0.952, 0.949, 0.961, 0.956, 0.957, 0.954, 0.962, 0.948]}
+{"name": "control: true paths, wrong digits", "split": "test", "n": 512, "k": 10, "det_err": 1.6159, "det_spread": 0.6737, "free_spread": 10.2428, "true_free_spread": 10.4688, "illegal": 1.5182, "energy": 1.7332, "energy_det": 2.5581, "energy_free": 0.8086, "fit": 0.2359, "identity": 0.1888, "identity_per_frame": [0.193, 0.188, 0.189, 0.186, 0.186, 0.189, 0.189, 0.188, 0.19, 0.19]}
+{"name": "control: true paths, digits blended with other digits", "split": "test", "n": 512, "k": 10, "det_err": 1.5644, "det_spread": 0.6734, "free_spread": 10.2171, "true_free_spread": 10.4688, "illegal": 1.5479, "energy": 1.7095, "energy_det": 2.4554, "energy_free": 0.8734, "fit": 0.698, "identity": 0.5093, "identity_per_frame": [0.504, 0.511, 0.51, 0.5, 0.51, 0.512, 0.514, 0.512, 0.51, 0.511]}
+{"name": "control: right digits, another video's path", "split": "test", "n": 512, "k": 10, "det_err": 15.7264, "det_spread": 3.3167, "free_spread": 7.2794, "true_free_spread": 10.4688, "illegal": 9.2179, "energy": 21.9953, "energy_det": 28.1361, "energy_free": 15.1117, "fit": 1.0, "identity": 0.9704, "identity_per_frame": [0.976, 0.973, 0.97, 0.969, 0.968, 0.966, 0.97, 0.971, 0.969, 0.973]}
+{"name": "control: repeat last frame", "split": "test", "n": 512, "k": 10, "det_err": 10.4969, "det_spread": 0.0, "free_spread": 0.0, "true_free_spread": 10.4688, "illegal": 6.7206, "energy": 18.7404, "energy_det": 20.9938, "energy_free": 16.2143, "fit": 1.0, "identity": 0.9795, "identity_per_frame": [0.979, 0.979, 0.979, 0.979, 0.979, 0.979, 0.979, 0.979, 0.979, 0.979]}
+{"name": "NCM 160k, first 3 random", "split": "test", "run": "runs/gen_ncm_10k", "sampler": {"random_levels": [0, 1, 2]}, "n": 512, "k": 10, "det_err": 5.5304, "det_spread": 4.3793, "free_spread": 8.9661, "true_free_spread": 10.4688, "illegal": 4.2121, "energy": 4.8217, "energy_det": 6.6814, "energy_free": 2.7371, "fit": 0.5629, "identity": 0.5131, "identity_per_frame": [0.655, 0.616, 0.567, 0.526, 0.508, 0.49, 0.466, 0.456, 0.438, 0.409]}
+{"name": "NCM 160k, all random", "split": "test", "run": "runs/gen_ncm_10k", "sampler": {"temperature": 1.0}, "n": 512, "k": 10, "det_err": 5.83, "det_spread": 5.0944, "free_spread": 9.3705, "true_free_spread": 10.4688, "illegal": 4.3655, "energy": 4.6698, "energy_det": 6.5657, "energy_free": 2.5446, "fit": 0.468, "identity": 0.4201, "identity_per_frame": [0.538, 0.499, 0.464, 0.432, 0.413, 0.403, 0.385, 0.374, 0.363, 0.33]}
+{"name": "NCM 160k, fully soft", "split": "test", "run": "runs/gen_ncm_10k", "sampler": {"random_levels": []}, "n": 512, "k": 10, "det_err": 4.6824, "det_spread": 0.0, "free_spread": 0.0, "true_free_spread": 10.4688, "illegal": 3.323, "energy": 9.1841, "energy_det": 9.3649, "energy_free": 8.9815, "fit": 0.609, "identity": 0.5345, "identity_per_frame": [0.666, 0.646, 0.601, 0.562, 0.526, 0.52, 0.49, 0.463, 0.455, 0.416]}
+{"name": "NCM 72k, first 3 random", "split": "test", "run": "runs/gen_ncm", "sampler": {"random_levels": [0, 1, 2]}, "n": 512, "k": 10, "det_err": 7.8906, "det_spread": 6.453, "free_spread": 9.9594, "true_free_spread": 10.4688, "illegal": 5.4093, "energy": 6.5394, "energy_det": 9.3281, "energy_free": 3.4133, "fit": 0.4099, "identity": 0.359, "identity_per_frame": [0.448, 0.429, 0.398, 0.364, 0.346, 0.339, 0.327, 0.32, 0.312, 0.306]}
+{"name": "NCM 72k, all random", "split": "test", "run": "runs/gen_ncm", "sampler": {"temperature": 1.0}, "n": 512, "k": 10, "det_err": 7.444, "det_spread": 6.7188, "free_spread": 10.2845, "true_free_spread": 10.4688, "illegal": 5.2165, "energy": 5.6748, "energy_det": 8.1691, "energy_free": 2.8788, "fit": 0.2915, "identity": 0.2678, "identity_per_frame": [0.302, 0.299, 0.278, 0.277, 0.266, 0.261, 0.263, 0.25, 0.249, 0.232]}
+{"name": "MaskGIT 160k, 8 steps T=1", "split": "test", "run": "runs/gen_maskgit", "sampler": {"steps": 8, "temperature": 1.0}, "n": 512, "k": 10, "det_err": 6.5431, "det_spread": 5.5164, "free_spread": 9.1202, "true_free_spread": 10.4688, "illegal": 5.0337, "energy": 5.5691, "energy_det": 7.5699, "energy_free": 3.3264, "fit": 0.4909, "identity": 0.5109, "identity_per_frame": [0.711, 0.653, 0.593, 0.536, 0.488, 0.464, 0.437, 0.423, 0.407, 0.396]}
+{"name": "MaskGIT 160k, 8 steps T=0.7", "split": "test", "run": "runs/gen_maskgit", "sampler": {"steps": 8, "temperature": 0.7}, "n": 512, "k": 10, "det_err": 6.2414, "det_spread": 4.7962, "free_spread": 8.1441, "true_free_spread": 10.4688, "illegal": 4.6641, "energy": 5.8782, "energy_det": 7.6866, "energy_free": 3.8511, "fit": 0.5538, "identity": 0.5174, "identity_per_frame": [0.726, 0.678, 0.604, 0.545, 0.497, 0.463, 0.438, 0.419, 0.41, 0.394]}
+{"name": "MaskGIT 160k, 32 steps T=1", "split": "test", "run": "runs/gen_maskgit", "sampler": {"steps": 32, "temperature": 1.0}, "n": 512, "k": 10, "det_err": 6.8705, "det_spread": 6.1195, "free_spread": 10.2134, "true_free_spread": 10.4688, "illegal": 5.1553, "energy": 5.6109, "energy_det": 7.6215, "energy_free": 3.357, "fit": 0.525, "identity": 0.5056, "identity_per_frame": [0.709, 0.652, 0.582, 0.528, 0.481, 0.452, 0.427, 0.42, 0.403, 0.402]}
+{"name": "MaskGIT 72k, 8 steps T=1", "split": "test", "run": "runs/gen_maskgit_4500", "sampler": {"steps": 8, "temperature": 1.0}, "n": 512, "k": 10, "det_err": 7.3278, "det_spread": 5.7196, "free_spread": 8.4226, "true_free_spread": 10.4688, "illegal": 5.2121, "energy": 6.4679, "energy_det": 8.9359, "energy_free": 3.7013, "fit": 0.3659, "identity": 0.3696, "identity_per_frame": [0.502, 0.463, 0.417, 0.376, 0.35, 0.339, 0.33, 0.316, 0.307, 0.295]}
+== done Sat Dec 19 18:43:18 EST 2026

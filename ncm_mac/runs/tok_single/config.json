@@ -1,0 +1,20 @@
+{
+ "schedule": "single",
+ "vocab": 1024,
+ "steps": 8000,
+ "batch": 16,
+ "lr": 0.0003,
+ "recon_w": 10.0,
+ "fine_drop": 0.5,
+ "restart": 0.0,
+ "seed": 0,
+ "out": "runs/tok_single",
+ "levels": [
+  [
+   10,
+   8,
+   8
+  ]
+ ],
+ "params_M": 4.848577
+}

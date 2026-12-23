@@ -1,0 +1,66 @@
+{
+ "model": "ncm",
+ "tok": "runs/tok_space",
+ "no_corrupt": false,
+ "alpha": 0.5,
+ "steps": 4500,
+ "batch": 16,
+ "lr": 0.0004,
+ "D": 256,
+ "layers": 6,
+ "heads": 4,
+ "seed": 0,
+ "checkpoint": false,
+ "init": null,
+ "warmup": 500,
+ "accum": 1,
+ "det": false,
+ "fixed": 0,
+ "polite": true,
+ "ckpt_every": 250,
+ "out": "runs/gen_ncm_space",
+ "params_M": 6.89,
+ "tok_levels": [
+  [
+   10,
+   1,
+   1
+  ],
+  [
+   10,
+   2,
+   2
+  ],
+  [
+   10,
+   3,
+   3
+  ],
+  [
+   10,
+   4,
+   4
+  ],
+  [
+   10,
+   5,
+   5
+  ],
+  [
+   10,
+   6,
+   6
+  ],
+  [
+   10,
+   7,
+   7
+  ],
+  [
+   10,
+   8,
+   8
+  ]
+ ],
+ "tokens_per_video": 2040
+}

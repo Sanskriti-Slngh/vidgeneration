@@ -1,0 +1,8 @@
+== Sat Dec 19 18:25:33 EST 2026 node4505 mit_preemptable NVIDIA L40S, 620.70.10
+== train runs/s_maskgit_S_500k_lr4e-4 Sat Dec 19 18:25:33 EST 2026
+}runs/s_maskgit_S_500k_lr4e-4 2.5182 [2.518] 14.1 min
+== train runs/s_maskgit_S_500k_lr8e-4 Sat Dec 19 18:39:41 EST 2026
+}runs/s_maskgit_S_500k_lr8e-4 2.2125 [2.212] 14.0 min
+== train runs/s_maskgit_M_500k_lr3e-4 Sat Dec 19 18:53:46 EST 2026
+}runs/s_maskgit_M_500k_lr3e-4 2.0285 [2.028] 35.1 min
+== train runs/s_maskgit_M_500k_lr6e-4 Sat Dec 19 19:28:57 EST 2026

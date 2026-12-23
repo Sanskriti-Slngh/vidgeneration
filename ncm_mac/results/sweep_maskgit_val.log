@@ -1,0 +1,8 @@
+{"ref": "recon", "tok": "runs/tok_single", "name": "recon-single", "fvd": 28.22, "n_fvd": 1024, "ms_per_video": null, "oracle_levels": 0, "split": "val", "eval_sec": 92.2, "gpu_gb": 0.09}
+/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/functional.py:3059: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:353.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 1.0}, "fvd": 230.25, "n_fvd": 1024, "ms_per_video": 44.537, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 138.8, "gpu_gb": 0.11}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 4, "temperature": 1.0}, "fvd": 229.92, "n_fvd": 1024, "ms_per_video": 25.091, "nfe": 4, "oracle_levels": 0, "split": "val", "eval_sec": 119.3, "gpu_gb": 0.11}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 16, "temperature": 1.0}, "fvd": 236.65, "n_fvd": 1024, "ms_per_video": 88.634, "nfe": 16, "oracle_levels": 0, "split": "val", "eval_sec": 183.8, "gpu_gb": 0.11}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 32, "temperature": 1.0}, "fvd": 234.24, "n_fvd": 1024, "ms_per_video": 169.149, "nfe": 32, "oracle_levels": 0, "split": "val", "eval_sec": 267.2, "gpu_gb": 0.11}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 0.7}, "fvd": 192.87, "n_fvd": 1024, "ms_per_video": 43.584, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 138.4, "gpu_gb": 0.11}

@@ -1,0 +1,82 @@
+== Sat Dec 19 18:25:33 EST 2026 node4505 mit_preemptable NVIDIA L40S, 620.70.10
+== train runs/s_ncm_S_160k_lr4e-4_b16_seed1 Sat Dec 19 18:25:33 EST 2026
+}runs/s_ncm_S_160k_lr4e-4_b16_seed1 4.0411 [2.006, 3.704, 3.598, 3.481, 4.421, 4.225, 4.562, 3.746] 9.5 min
+== train runs/s_maskgit_S_160k_lr4e-4_b16_seed1 Sat Dec 19 18:35:09 EST 2026
+}runs/s_maskgit_S_160k_lr4e-4_b16_seed1 2.607 [2.607] 3.7 min
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2, 3, 4, 5, 6, 7]}, "fvd": 175.94, "n_fvd": 1024, "ms_per_video": 1.258, "nfe
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": []}, "fvd": 67.91, "n_fvd": 1024, "ms_per_video": 1.156, "nfe": 8, "oracle_levels": 
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0]}, "fvd": 66.19, "n_fvd": 1024, "ms_per_video": 1.156, "nfe": 8, "oracle_levels":
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1]}, "fvd": 65.1, "n_fvd": 1024, "ms_per_video": 1.155, "nfe": 8, "oracle_levels
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2]}, "fvd": 63.35, "n_fvd": 1024, "ms_per_video": 1.155, "nfe": 8, "oracle_le
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2, 3]}, "fvd": 69.07, "n_fvd": 1024, "ms_per_video": 1.154, "nfe": 8, "oracle
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2, 3, 4]}, "fvd": 80.8, "n_fvd": 1024, "ms_per_video": 1.15, "nfe": 8, "oracl
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"temperature": 0}, "fvd": 117.68, "n_fvd": 1024, "ms_per_video": 1.019, "nfe": 8, "oracle_levels": 0,
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"temperature": 0.7}, "fvd": 135.58, "n_fvd": 1024, "ms_per_video": 1.109, "nfe": 8, "oracle_levels": 
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2, 3, 4, 5, 6, 7]}, "fvd": 167.89, "n_fvd": 2048, "ms_per_video": 1.182, "ssi
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": []}, "fvd": 66.25, "n_fvd": 2048, "ms_per_video": 1.156, "ssim_best": 0.6716, "psnr_
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0]}, "fvd": 66.08, "n_fvd": 2048, "ms_per_video": 1.156, "ssim_best": 0.6884, "psnr
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1]}, "fvd": 61.44, "n_fvd": 2048, "ms_per_video": 1.156, "ssim_best": 0.6943, "p
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2]}, "fvd": 59.61, "n_fvd": 2048, "ms_per_video": 1.156, "ssim_best": 0.6902,
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2, 3]}, "fvd": 65.08, "n_fvd": 2048, "ms_per_video": 1.154, "ssim_best": 0.68
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"random_levels": [0, 1, 2, 3, 4]}, "fvd": 74.98, "n_fvd": 2048, "ms_per_video": 1.15, "ssim_best": 0.
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"temperature": 0}, "fvd": 114.45, "n_fvd": 2048, "ms_per_video": 1.02, "ssim_best": 0.6641, "psnr_bes
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed1", "name": "s_ncm_S_160k_lr4e-4_b16_seed1", "sampler": {"temperature": 0.7}, "fvd": 126.44, "n_fvd": 2048, "ms_per_video": 1.109, "ssim_best": 0.6878, "psnr_
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 1, "temperature": 0}, "fvd": 101.64, "n_fvd": 1024, "ms_per_video": 0.556, "nfe": 1,
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 4, "temperature": 0.7}, "fvd": 92.61, "n_fvd": 1024, "ms_per_video": 1.627, "nfe": 4
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 8, "temperature": 1.0}, "fvd": 76.78, "n_fvd": 1024, "ms_per_video": 3.031, "nfe": 8
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 8, "temperature": 0.7}, "fvd": 72.14, "n_fvd": 1024, "ms_per_video": 3.03, "nfe": 8,
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 8, "temperature": 0.4}, "fvd": 84.16, "n_fvd": 1024, "ms_per_video": 3.031, "nfe": 8
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 16, "temperature": 1.0}, "fvd": 70.53, "n_fvd": 1024, "ms_per_video": 5.936, "nfe": 
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 16, "temperature": 0.7}, "fvd": 69.26, "n_fvd": 1024, "ms_per_video": 5.938, "nfe": 
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 32, "temperature": 1.0}, "fvd": 67.46, "n_fvd": 1024, "ms_per_video": 11.752, "nfe":
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 32, "temperature": 0.7}, "fvd": 71.86, "n_fvd": 1024, "ms_per_video": 11.751, "nfe":
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 1, "temperature": 0}, "fvd": 99.23, "n_fvd": 2048, "ms_per_video": 0.501, "ssim_best
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 4, "temperature": 0.7}, "fvd": 81.07, "n_fvd": 2048, "ms_per_video": 1.6, "ssim_best
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 8, "temperature": 1.0}, "fvd": 70.75, "n_fvd": 2048, "ms_per_video": 3.031, "ssim_be
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 8, "temperature": 0.7}, "fvd": 64.14, "n_fvd": 2048, "ms_per_video": 3.031, "ssim_be
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 8, "temperature": 0.4}, "fvd": 74.52, "n_fvd": 2048, "ms_per_video": 3.031, "ssim_be
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 16, "temperature": 1.0}, "fvd": 64.09, "n_fvd": 2048, "ms_per_video": 5.938, "ssim_b
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 16, "temperature": 0.7}, "fvd": 61.84, "n_fvd": 2048, "ms_per_video": 5.939, "ssim_b
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 32, "temperature": 1.0}, "fvd": 57.36, "n_fvd": 2048, "ms_per_video": 11.753, "ssim_
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed1", "name": "s_maskgit_S_160k_lr4e-4_b16_seed1", "sampler": {"steps": 32, "temperature": 0.7}, "fvd": 61.94, "n_fvd": 2048, "ms_per_video": 11.752, "ssim_
+== train runs/s_ncm_S_160k_lr4e-4_b16_seed2 Sat Dec 19 18:48:44 EST 2026
+}runs/s_ncm_S_160k_lr4e-4_b16_seed2 4.0827 [2.037, 3.689, 3.598, 3.472, 4.454, 4.27, 4.638, 3.793] 9.5 min
+== train runs/s_maskgit_S_160k_lr4e-4_b16_seed2 Sat Dec 19 18:58:18 EST 2026
+}runs/s_maskgit_S_160k_lr4e-4_b16_seed2 2.6214 [2.621] 3.7 min
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2, 3, 4, 5, 6, 7]}, "fvd": 187.92, "n_fvd": 1024, "ms_per_video": 1.255, "nfe
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": []}, "fvd": 71.13, "n_fvd": 1024, "ms_per_video": 1.157, "nfe": 8, "oracle_levels": 
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0]}, "fvd": 67.97, "n_fvd": 1024, "ms_per_video": 1.157, "nfe": 8, "oracle_levels":
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1]}, "fvd": 65.3, "n_fvd": 1024, "ms_per_video": 1.157, "nfe": 8, "oracle_levels
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2]}, "fvd": 66.99, "n_fvd": 1024, "ms_per_video": 1.156, "nfe": 8, "oracle_le
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2, 3]}, "fvd": 66.89, "n_fvd": 1024, "ms_per_video": 1.154, "nfe": 8, "oracle
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2, 3, 4]}, "fvd": 75.1, "n_fvd": 1024, "ms_per_video": 1.151, "nfe": 8, "orac
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"temperature": 0}, "fvd": 118.61, "n_fvd": 1024, "ms_per_video": 1.02, "nfe": 8, "oracle_levels": 0, 
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"temperature": 0.7}, "fvd": 153.31, "n_fvd": 1024, "ms_per_video": 1.11, "nfe": 8, "oracle_levels": 0
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2, 3, 4, 5, 6, 7]}, "fvd": 185.41, "n_fvd": 2048, "ms_per_video": 1.181, "ssi
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": []}, "fvd": 69.57, "n_fvd": 2048, "ms_per_video": 1.157, "ssim_best": 0.6671, "psnr_
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0]}, "fvd": 69.77, "n_fvd": 2048, "ms_per_video": 1.157, "ssim_best": 0.6852, "psnr
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1]}, "fvd": 61.41, "n_fvd": 2048, "ms_per_video": 1.157, "ssim_best": 0.6893, "p
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2]}, "fvd": 62.07, "n_fvd": 2048, "ms_per_video": 1.156, "ssim_best": 0.6833,
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2, 3]}, "fvd": 67.56, "n_fvd": 2048, "ms_per_video": 1.155, "ssim_best": 0.67
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"random_levels": [0, 1, 2, 3, 4]}, "fvd": 76.71, "n_fvd": 2048, "ms_per_video": 1.151, "ssim_best": 0
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"temperature": 0}, "fvd": 110.02, "n_fvd": 2048, "ms_per_video": 1.02, "ssim_best": 0.6634, "psnr_bes
+{"run": "runs/s_ncm_S_160k_lr4e-4_b16_seed2", "name": "s_ncm_S_160k_lr4e-4_b16_seed2", "sampler": {"temperature": 0.7}, "fvd": 142.06, "n_fvd": 2048, "ms_per_video": 1.109, "ssim_best": 0.6836, "psnr_
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 1, "temperature": 0}, "fvd": 125.84, "n_fvd": 1024, "ms_per_video": 0.554, "nfe": 1,
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 4, "temperature": 0.7}, "fvd": 111.84, "n_fvd": 1024, "ms_per_video": 1.627, "nfe": 
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 8, "temperature": 1.0}, "fvd": 98.43, "n_fvd": 1024, "ms_per_video": 3.033, "nfe": 8
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 8, "temperature": 0.7}, "fvd": 87.29, "n_fvd": 1024, "ms_per_video": 3.032, "nfe": 8
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 8, "temperature": 0.4}, "fvd": 92.6, "n_fvd": 1024, "ms_per_video": 3.031, "nfe": 8,
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 16, "temperature": 1.0}, "fvd": 83.94, "n_fvd": 1024, "ms_per_video": 5.939, "nfe": 
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 16, "temperature": 0.7}, "fvd": 87.25, "n_fvd": 1024, "ms_per_video": 5.94, "nfe": 1
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 32, "temperature": 1.0}, "fvd": 81.85, "n_fvd": 1024, "ms_per_video": 11.75, "nfe": 
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 32, "temperature": 0.7}, "fvd": 81.92, "n_fvd": 1024, "ms_per_video": 11.753, "nfe":
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 1, "temperature": 0}, "fvd": 114.92, "n_fvd": 2048, "ms_per_video": 0.501, "ssim_bes
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 4, "temperature": 0.7}, "fvd": 99.98, "n_fvd": 2048, "ms_per_video": 1.6, "ssim_best
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 8, "temperature": 1.0}, "fvd": 86.54, "n_fvd": 2048, "ms_per_video": 3.031, "ssim_be
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 8, "temperature": 0.7}, "fvd": 79.33, "n_fvd": 2048, "ms_per_video": 3.031, "ssim_be
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 8, "temperature": 0.4}, "fvd": 86.72, "n_fvd": 2048, "ms_per_video": 3.03, "ssim_bes
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 16, "temperature": 1.0}, "fvd": 77.93, "n_fvd": 2048, "ms_per_video": 5.938, "ssim_b
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 16, "temperature": 0.7}, "fvd": 78.14, "n_fvd": 2048, "ms_per_video": 5.938, "ssim_b
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 32, "temperature": 1.0}, "fvd": 72.82, "n_fvd": 2048, "ms_per_video": 11.751, "ssim_
+{"run": "runs/s_maskgit_S_160k_lr4e-4_b16_seed2", "name": "s_maskgit_S_160k_lr4e-4_b16_seed2", "sampler": {"steps": 32, "temperature": 0.7}, "fvd": 76.98, "n_fvd": 2048, "ms_per_video": 11.752, "ssim_
+== done Sat Dec 19 19:11:49 EST 2026

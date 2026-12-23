@@ -1,0 +1,30 @@
+{
+ "own size of a 2 px move, relative to NCM's error": 0.73,
+ "own size of a 4 px move, relative to NCM's error": 1.118,
+ "own size of a 8 px move, relative to NCM's error": 1.35,
+ "damage of NCM's error relative to: NCM fine levels": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "damage of NCM's error relative to: random": [
+  20.133,
+  19.533,
+  20.787
+ ],
+ "damage of NCM's error relative to: digits moved 2 px": [
+  0.841,
+  0.818,
+  0.866
+ ],
+ "damage of NCM's error relative to: digits moved 4 px": [
+  0.645,
+  0.626,
+  0.665
+ ],
+ "damage of NCM's error relative to: digits moved 8 px": [
+  0.528,
+  0.511,
+  0.545
+ ]
+}

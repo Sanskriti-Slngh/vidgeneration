@@ -1,0 +1,51 @@
+/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/functional.py:3059: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:353.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 1.0}, "fvd": 308.23, "n_fvd": 1024, "ms_per_video": 22.192, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 129.1, "gpu_gb": 0.13}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0.8}, "fvd": 255.73, "n_fvd": 1024, "ms_per_video": 21.998, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 127.9, "gpu_gb": 0.13}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0.6}, "fvd": 198.27, "n_fvd": 1024, "ms_per_video": 22.112, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 128.4, "gpu_gb": 0.13}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0.4}, "fvd": 154.75, "n_fvd": 1024, "ms_per_video": 22.374, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 128.6, "gpu_gb": 0.13}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0}, "fvd": 146.32, "n_fvd": 1024, "ms_per_video": 18.112, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 123.2, "gpu_gb": 0.13}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 1.0, "top_p": 0.9}, "fvd": 299.9, "n_fvd": 1024, "ms_per_video": 26.095, "nfe": 8, "oracle_levels": 0, "split": "val", "eval_sec": 133.0, "gpu_gb": 0.13}
+Traceback (most recent call last):
+  File "/Users/sanskritisingh/experiments/ncm/src/evaluate.py", line 171, in <module>
+    main()
+  File "/Users/sanskritisingh/experiments/ncm/src/evaluate.py", line 162, in main
+    r = run_job(job, test, i3d, real_f, n_fvd=a.n_fvd, n_ssim=a.n_ssim, k=a.k, bs=a.bs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/src/evaluate.py", line 109, in run_job
+    p = pred.predict(x, oracle_levels).cpu()
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/src/evaluate.py", line 84, in predict
+    _, zhat = self.g.generate(self.tok, z_ctx, oracle=codes, oracle_levels=oracle_levels, **self.sampler)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 157, in no_grad
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/src/generators.py", line 161, in generate
+    contrib = tok.vq.embed_level(k, c, soft=soft_v)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/src/tokenizer.py", line 27, in wrapped
+    return fn(*a, **k)
+           ^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/src/tokenizer.py", line 146, in embed_level
+    return self.phi[k](self.up(q.contiguous(), k))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1788, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1799, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/src/tokenizer.py", line 109, in forward
+    return h * (1 - self.ratio) + super().forward(h) * self.ratio
+                                  ^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/modules/conv.py", line 735, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/modules/conv.py", line 730, in _conv_forward
+    return F.conv3d(
+           ^^^^^^^^^
+RuntimeError: Input type (c10::BFloat16) and bias type (float) should be the same

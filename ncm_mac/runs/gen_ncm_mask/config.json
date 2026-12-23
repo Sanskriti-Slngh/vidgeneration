@@ -1,0 +1,66 @@
+{
+ "model": "ncm_mask",
+ "tok": "runs/tok_joint",
+ "no_corrupt": false,
+ "alpha": 0.5,
+ "steps": 4500,
+ "batch": 16,
+ "lr": 0.0004,
+ "D": 256,
+ "layers": 6,
+ "heads": 4,
+ "seed": 0,
+ "checkpoint": false,
+ "init": null,
+ "warmup": 500,
+ "accum": 1,
+ "det": false,
+ "fixed": 0,
+ "polite": true,
+ "ckpt_every": 250,
+ "out": "runs/gen_ncm_mask",
+ "params_M": 8.99,
+ "tok_levels": [
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2
+  ],
+  [
+   3,
+   3,
+   3
+  ],
+  [
+   4,
+   4,
+   4
+  ],
+  [
+   5,
+   5,
+   5
+  ],
+  [
+   6,
+   6,
+   6
+  ],
+  [
+   8,
+   7,
+   7
+  ],
+  [
+   10,
+   8,
+   8
+  ]
+ ],
+ "tokens_per_video": 1473
+}

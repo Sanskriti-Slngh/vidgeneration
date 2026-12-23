@@ -1,0 +1,19 @@
+ncm_mac: Moving MNIST NCM + multiscale residual VQ-VAE, copied from the Mac folder ~/experiments/ncm (2026-12-22).
+
+Start with README.md (results, commands at about line 149) and concept_study/RESULTS.md.
+
+Main pieces:
+  src/tokenizer.py, src/train_tok.py      multiscale residual VQ-VAE tokenizer (8 levels, 1x1x1 up to 10x8x8)
+  src/generators.py, src/train_gen.py     NCM (level-wise), NCM variants, MaskGIT baseline
+  src/evaluate.py, src/fvd.py, src/data.py  sampling / evaluation / Stochastic Moving MNIST data
+  runs/tok_joint/tok.pt                   tokenizer used by NCM (levels in config.json)
+  runs/tok_single/tok.pt                  single-level tokenizer used by MaskGIT
+  runs/gen_ncm_10k/gen.pt                 main NCM model (10k steps x batch 16 = 160k videos; test FVD 66)
+  runs/gen_maskgit/gen.pt                 main MaskGIT (10k steps)
+  other runs/*                            ablations (72k-video models, ar / ar2 / mask / space variants)
+  external/hazy-ncm                       reference copy of the original NCM code (text)
+
+Left out (not needed for reading; all can be recreated):
+  .venv (834 MB), concept_study/cache (1.2 GB of cached features), external/pytorch-i3d (370 MB),
+  assets/i3d_rgb_imagenet_k400.pt (49 MB, FVD network), data/MNIST (63 MB, downloads itself),
+  archive/code_results_2026-12-19.tgz (older snapshot), caches.

@@ -1,0 +1,11 @@
+{"name": "true futures", "sampler": null, "split": "test", "n": 256, "k": 10, "spread": 4.14, "spread_last": 8.72, "corr_with_true": 1.0}
+{"name": "true futures, second set", "sampler": null, "split": "test", "n": 256, "k": 10, "spread": 4.22, "spread_last": 8.89, "corr_with_true": 0.941}
+{"name": "NCM (160k videos)", "sampler": {"temperature": 1.0}, "split": "test", "n": 256, "k": 10, "spread": 5.37, "spread_last": 9.15, "corr_with_true": 0.443, "run": "runs/gen_ncm_10k"}
+{"name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true}, "split": "test", "n": 256, "k": 10, "spread": 0.0, "spread_last": 0.0, "corr_with_true": null, "run": "runs/gen_ncm_10k"}
+{"name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 1}, "split": "test", "n": 256, "k": 10, "spread": 2.74, "spread_last": 5.19, "corr_with_true": 0.328, "run": "runs/gen_ncm_10k"}
+{"name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 2}, "split": "test", "n": 256, "k": 10, "spread": 4.72, "spread_last": 8.71, "corr_with_true": 0.442, "run": "runs/gen_ncm_10k"}
+{"name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 3}, "split": "test", "n": 256, "k": 10, "spread": 5.08, "spread_last": 9.12, "corr_with_true": 0.435, "run": "runs/gen_ncm_10k"}
+{"name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 4}, "split": "test", "n": 256, "k": 10, "spread": 5.22, "spread_last": 9.12, "corr_with_true": 0.44, "run": "runs/gen_ncm_10k"}
+{"name": "MaskGIT", "sampler": {"steps": 8, "temperature": 1.0}, "split": "test", "n": 256, "k": 10, "spread": 5.16, "spread_last": 9.1, "corr_with_true": 0.275, "run": "runs/gen_maskgit"}
+{"name": "MaskGIT", "sampler": {"steps": 8, "temperature": 0.7}, "split": "test", "n": 256, "k": 10, "spread": 5.04, "spread_last": 9.22, "corr_with_true": 0.343, "run": "runs/gen_maskgit"}
+{"name": "MaskGIT", "sampler": {"steps": 32, "temperature": 1.0}, "split": "test", "n": 256, "k": 10, "spread": 6.55, "spread_last": 10.82, "corr_with_true": 0.189, "run": "runs/gen_maskgit"}

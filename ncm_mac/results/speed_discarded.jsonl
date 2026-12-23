@@ -1,0 +1,4 @@
+{"note": "measured while another GPU job ran, or (AR v1) with the KV-cache fragmentation bug fixed later; not reported"}
+{"run": "runs/gen_ncm_ar", "name": "NCM-AR v1", "sampler": {"temperature": 1.0}, "slow": true, "bs": 32, "nfe": 1473, "gen_ms_per_video": 3460.996, "decode_ms_per_video": 11.31}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 4, "temperature": 0}, "bs": 32, "nfe": 4, "gen_ms_per_video": 21.757, "decode_ms_per_video": 3.639}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 2, "temperature": 0}, "bs": 32, "nfe": 2, "gen_ms_per_video": 12.403, "decode_ms_per_video": 3.226}

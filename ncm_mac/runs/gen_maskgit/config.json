@@ -1,0 +1,24 @@
+{
+ "model": "maskgit",
+ "tok": "runs/tok_single",
+ "no_corrupt": false,
+ "alpha": 0.5,
+ "steps": 10000,
+ "batch": 16,
+ "lr": 0.0004,
+ "D": 256,
+ "layers": 6,
+ "heads": 4,
+ "seed": 0,
+ "checkpoint": false,
+ "out": "runs/gen_maskgit",
+ "params_M": 5.29,
+ "tok_levels": [
+  [
+   10,
+   8,
+   8
+  ]
+ ],
+ "tokens_per_video": 640
+}

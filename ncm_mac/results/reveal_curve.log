@@ -1,0 +1,12 @@
+/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/functional.py:3059: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:353.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"run": "runs/gen_ncm_mask", "split": "val", "reveal": 0.0, "ce_hidden": [2.262, 4.294, 4.332, 4.398, 5.514, 5.593, 5.835, 4.761]}
+{"run": "runs/gen_ncm_mask", "split": "val", "reveal": 0.25, "ce_hidden": [2.262, 4.249, 4.354, 4.426, 5.517, 5.599, 5.83, 4.733]}
+{"run": "runs/gen_ncm_mask", "split": "val", "reveal": 0.5, "ce_hidden": [2.262, 4.24, 4.376, 4.457, 5.53, 5.608, 5.834, 4.729]}
+{"run": "runs/gen_ncm_mask", "split": "val", "reveal": 0.75, "ce_hidden": [2.262, 4.183, 4.436, 4.478, 5.556, 5.621, 5.853, 4.741]}
+{"run": "runs/gen_ncm_mask", "split": "val", "reveal": 0.9, "ce_hidden": [2.262, 4.256, 4.474, 4.531, 5.583, 5.646, 5.874, 4.762]}
+{"run": "runs/gen_maskgit", "split": "val", "reveal": 0.0, "ce_hidden": [3.955]}
+{"run": "runs/gen_maskgit", "split": "val", "reveal": 0.25, "ce_hidden": [2.06]}
+{"run": "runs/gen_maskgit", "split": "val", "reveal": 0.5, "ce_hidden": [1.885]}
+{"run": "runs/gen_maskgit", "split": "val", "reveal": 0.75, "ce_hidden": [1.819]}
+{"run": "runs/gen_maskgit", "split": "val", "reveal": 0.9, "ce_hidden": [1.809]}

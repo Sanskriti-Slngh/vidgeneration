@@ -1,0 +1,5 @@
+initialised from runs/gen_ncm
+{"model": "ncm", "tok": "runs/tok_joint", "no_corrupt": false, "alpha": 0.5, "steps": 4500, "batch": 16, "lr": 0.0003, "D": 256, "layers": 6, "heads": 4, "seed": 0, "checkpoint": false, "init": "runs/gen_ncm", "warmup": 100, "out": "runs/gen_ncm_2x", "params_M": 6.89, "tok_levels": [[1, 1, 1], [2, 2, 2], [3, 3, 3], [4, 4, 4], [5, 5, 5], [6, 6, 6], [8, 7, 7], [10, 8, 8]], "tokens_per_video": 1473}
+/Users/sanskritisingh/experiments/ncm/.venv/lib/python3.12/site-packages/torch/nn/functional.py:3059: UserWarning: Mismatch dtype between input and weight: input dtype = c10::BFloat16, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/native/layer_norm.cpp:353.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1, "loss": 5.3343, "ce": [2.222, 4.147, 4.489, 4.638, 5.603, 5.718, 5.949, 5.162], "acc": [0.375, 0.164, 0.127, 0.122, 0.051, 0.043, 0.036, 0.083], "gnorm": 1.434, "lr": 6e-06, "sec": 1.2}

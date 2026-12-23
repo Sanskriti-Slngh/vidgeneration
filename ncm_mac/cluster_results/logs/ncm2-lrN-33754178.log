@@ -1,0 +1,4 @@
+== Sat Dec 19 18:22:34 EST 2026 node3506 mit_normal_gpu NVIDIA L40S, 595.112.07
+== train runs/s_ncm_S_500k_lr4e-4 Sat Dec 19 18:22:34 EST 2026
+}runs/s_ncm_S_500k_lr4e-4 3.8766 [1.865, 3.439, 3.376, 3.302, 4.255, 4.044, 4.382, 3.629] 44.9 min
+== train runs/s_ncm_S_500k_lr8e-4 Sat Dec 19 19:07:34 EST 2026

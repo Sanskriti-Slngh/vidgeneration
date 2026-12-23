@@ -1,0 +1,61 @@
+{
+ "model": "ncm",
+ "tok": "runs/tok_joint",
+ "no_corrupt": false,
+ "alpha": 0.5,
+ "steps": 4500,
+ "batch": 16,
+ "lr": 0.0003,
+ "D": 256,
+ "layers": 6,
+ "heads": 4,
+ "seed": 0,
+ "checkpoint": false,
+ "init": "runs/gen_ncm",
+ "warmup": 100,
+ "out": "runs/gen_ncm_2x",
+ "params_M": 6.89,
+ "tok_levels": [
+  [
+   1,
+   1,
+   1
+  ],
+  [
+   2,
+   2,
+   2
+  ],
+  [
+   3,
+   3,
+   3
+  ],
+  [
+   4,
+   4,
+   4
+  ],
+  [
+   5,
+   5,
+   5
+  ],
+  [
+   6,
+   6,
+   6
+  ],
+  [
+   8,
+   7,
+   7
+  ],
+  [
+   10,
+   8,
+   8
+  ]
+ ],
+ "tokens_per_video": 1473
+}

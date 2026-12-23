@@ -1,0 +1,8 @@
+{"control": "shared", "reveal": 0.0, "ln_V": 2.773, "ce_hidden": [2.785, 2.847, 2.763, 2.814, 2.855]}
+{"control": "shared", "reveal": 0.25, "ln_V": 2.773, "ce_hidden": [2.795, 0.165, 0.019, 0.015, 0.013]}
+{"control": "shared", "reveal": 0.5, "ln_V": 2.773, "ce_hidden": [2.792, 0.176, 0.019, 0.016, 0.014]}
+{"control": "shared", "reveal": 0.9, "ln_V": 2.773, "ce_hidden": [2.804, 0.158, 0.02, 0.018, 0.015]}
+{"control": "indep", "reveal": 0.0, "ln_V": 2.773, "ce_hidden": [2.802, 2.781, 2.776, 2.776, 2.774]}
+{"control": "indep", "reveal": 0.25, "ln_V": 2.773, "ce_hidden": [2.775, 2.776, 2.782, 2.777, 2.775]}
+{"control": "indep", "reveal": 0.5, "ln_V": 2.773, "ce_hidden": [2.804, 2.769, 2.785, 2.777, 2.775]}
+{"control": "indep", "reveal": 0.9, "ln_V": 2.773, "ce_hidden": [2.79, 2.771, 2.78, 2.776, 2.774]}

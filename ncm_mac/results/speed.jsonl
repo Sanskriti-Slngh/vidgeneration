@@ -1,0 +1,30 @@
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 1.0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.032, "decode_ms_per_video": 2.578}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0.4}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.024, "decode_ms_per_video": 2.572}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 7.475, "decode_ms_per_video": 2.583}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"soft": true}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.253, "decode_ms_per_video": 2.577}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 0, "max_levels": 6}, "bs": 32, "nfe": 8, "gen_ms_per_video": 3.428, "decode_ms_per_video": 2.573}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 1.0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 22.268, "decode_ms_per_video": 2.571}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 0.4}, "bs": 32, "nfe": 8, "gen_ms_per_video": 22.329, "decode_ms_per_video": 2.602}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 20.451, "decode_ms_per_video": 2.582}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 4, "temperature": 1.0}, "bs": 32, "nfe": 4, "gen_ms_per_video": 11.667, "decode_ms_per_video": 2.582}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 16, "temperature": 1.0}, "bs": 32, "nfe": 16, "gen_ms_per_video": 43.662, "decode_ms_per_video": 2.582}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 32, "temperature": 1.0}, "bs": 32, "nfe": 32, "gen_ms_per_video": 86.272, "decode_ms_per_video": 2.58}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 1, "temperature": 0}, "bs": 32, "nfe": 1, "gen_ms_per_video": 3.432, "decode_ms_per_video": 2.567}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 1, "temperature": 0}, "bs": 32, "nfe": 1, "gen_ms_per_video": 3.411, "decode_ms_per_video": 2.577}
+{"run": "runs/gen_ncm_ar2", "name": "NCM-AR", "sampler": {"temperature": 1.0}, "slow": true, "bs": 32, "nfe": 1481, "gen_ms_per_video": 302.75, "decode_ms_per_video": 2.741}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 1.0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.133, "decode_ms_per_video": 2.625}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 0.4}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.137, "decode_ms_per_video": 2.628}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 7.587, "decode_ms_per_video": 2.634}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"soft": true}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.37, "decode_ms_per_video": 2.627}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 0, "max_levels": 6}, "bs": 32, "nfe": 8, "gen_ms_per_video": 3.498, "decode_ms_per_video": 2.641}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 0.7}, "bs": 32, "nfe": 8, "gen_ms_per_video": 22.527, "decode_ms_per_video": 2.643}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 1.0, "soft": true}, "bs": 32, "nfe": 8, "gen_ms_per_video": 23.151, "decode_ms_per_video": 2.641}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 8, "temperature": 0.4, "soft": true}, "bs": 32, "nfe": 8, "gen_ms_per_video": 23.205, "decode_ms_per_video": 2.656}
+{"run": "runs/gen_maskgit", "name": "MaskGIT", "sampler": {"steps": 1, "temperature": 0, "soft": true}, "bs": 32, "nfe": 1, "gen_ms_per_video": 3.587, "decode_ms_per_video": 2.63}
+{"run": "runs/gen_maskgit_4500", "name": "MaskGIT (72k videos)", "sampler": {"steps": 8, "temperature": 1.0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 22.653, "decode_ms_per_video": 2.659}
+{"run": "runs/gen_maskgit_4500", "name": "MaskGIT (72k videos)", "sampler": {"steps": 8, "temperature": 0.4}, "bs": 32, "nfe": 8, "gen_ms_per_video": 22.692, "decode_ms_per_video": 2.665}
+{"run": "runs/gen_maskgit_4500", "name": "MaskGIT (72k videos)", "sampler": {"steps": 8, "temperature": 0}, "bs": 32, "nfe": 8, "gen_ms_per_video": 20.92, "decode_ms_per_video": 2.694}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 2}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.288, "decode_ms_per_video": 2.588}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 3}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.981, "decode_ms_per_video": 2.888}
+{"run": "runs/gen_ncm", "name": "NCM", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 3}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.264, "decode_ms_per_video": 2.586}
+{"run": "runs/gen_ncm_10k", "name": "NCM (160k videos)", "sampler": {"temperature": 1.0, "soft": true, "soft_from": 3}, "bs": 32, "nfe": 8, "gen_ms_per_video": 8.242, "decode_ms_per_video": 2.59}
