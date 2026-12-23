@@ -1,0 +1,32 @@
+{
+ "true": {
+  "identity": 0.974,
+  "swap_rate_frames_before": 0.0,
+  "swap_rate_frames_after": 0.0662,
+  "share_frames_scored": 0.892
+ },
+ "swapped": {
+  "identity": 0.9812,
+  "swap_rate_frames_before": 0.0,
+  "swap_rate_frames_after": 0.9529,
+  "share_frames_scored": 0.881
+ },
+ "one glyph duplicated": {
+  "identity": 0.5469,
+  "swap_rate_frames_before": 0.5,
+  "swap_rate_frames_after": 0.5515,
+  "share_frames_scored": 0.877
+ },
+ "wrong digits": {
+  "identity": 0.1562,
+  "swap_rate_frames_before": 0.6612,
+  "swap_rate_frames_after": 0.5814,
+  "share_frames_scored": 0.879
+ },
+ "settings": {
+  "n": 48,
+  "swap_at_future_frame": 3,
+  "min_sep_px": 8.0,
+  "device": "cpu"
+ }
+}

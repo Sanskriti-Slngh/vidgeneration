@@ -60,6 +60,9 @@ def g4(g, tok, dev, n=256, bs=32):
 
 def main():
     dev = setup_gpu()
+    from util import used_min, BUDGET_TOTAL_MIN  # audit addendum: budget guard
+    if used_min() + 3 > BUDGET_TOTAL_MIN:
+        print('budget guard: not starting'); sys.exit(2)
     t0 = time.time()
     tok = load_tok(TOK, dev)
     val = eval_set("val", 256, 15)
