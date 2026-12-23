@@ -78,5 +78,15 @@
   "name": "diag_repr",
   "gpu_sec": 26.2,
   "time": "2026-12-23 00:00:43"
+ },
+ {
+  "name": "diag_indep_profile",
+  "gpu_sec": 21.8,
+  "time": "2026-12-23 00:18:47"
+ },
+ {
+  "name": "diag_indep",
+  "gpu_sec": 131.1,
+  "time": "2026-12-23 00:21:08"
  }
 ]

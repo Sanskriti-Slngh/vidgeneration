@@ -1,0 +1,162 @@
+{
+ "label": "EXPLORATORY training-free diagnostic: independent predictions as corrective evidence; fully determined futures; no training; A2 revision frozen (reader only); G3 verdict (FAIL) stands",
+ "status": "complete",
+ "mode": "profile",
+ "stages_done": [
+  "checks"
+ ],
+ "settings": {
+  "pool_seed": 97531,
+  "pool_n": 16384,
+  "maskgit": {
+   "run": "..\\ncm_mac\\runs\\gen_maskgit",
+   "steps": 16,
+   "temperature": 1.0
+  },
+  "independent_ncm": "..\\ncm_mac\\runs\\gen_ncm_10k\\gen.pt",
+  "reader": "runs\\ft_rev\\gen.pt",
+  "passes": {
+   "draft": {
+    "level": 8,
+    "rev": 0,
+    "prefix": 1
+   },
+   "argmax": {
+    "level": 8,
+    "rev": 0,
+    "prefix": 1
+   },
+   "blind": {
+    "level": 8,
+    "rev": 1,
+    "prefix": 1
+   },
+   "own_soft": {
+    "level": 8,
+    "rev": 1,
+    "prefix": 1
+   },
+   "own_hard": {
+    "level": 8,
+    "rev": 1,
+    "prefix": 1
+   },
+   "self_rr": {
+    "level": 11,
+    "rev": 1,
+    "prefix": 1,
+    "note": "5 draft + 3 to complete the draft for its latent + 3 after revision"
+   },
+   "self_rt_rr": {
+    "level": 11,
+    "rev": 1,
+    "prefix": 1,
+    "tokenizer": [
+     "tok_joint decode",
+     "tok_joint encode"
+    ]
+   },
+   "oracle_rr": {
+    "level": 8,
+    "rev": 1,
+    "prefix": 1,
+    "tokenizer": [
+     "tok_joint encode of the TRUE future (oracle)"
+    ]
+   },
+   "ncm_naive": {
+    "level": 16,
+    "rev": 1,
+    "prefix": 2,
+    "note": "A2: 5 + 3 after revision; A0 independent: 8"
+   },
+   "ncm_rr": {
+    "level": 16,
+    "rev": 1,
+    "prefix": 2
+   },
+   "ind_ncm": {
+    "level": 8,
+    "rev": 0,
+    "prefix": 1
+   },
+   "mg_naive": {
+    "level": 8,
+    "rev": 1,
+    "prefix": 1,
+    "maskgit": 16,
+    "tokenizer": [
+     "tok_single encode (context)",
+     "tok_single decode",
+     "tok_joint encode"
+    ]
+   },
+   "mg_rr": {
+    "level": 8,
+    "rev": 1,
+    "prefix": 1,
+    "maskgit": 16,
+    "tokenizer": [
+     "tok_single encode (context)",
+     "tok_single decode",
+     "tok_joint encode"
+    ]
+   },
+   "ind_mg": {
+    "level": 0,
+    "rev": 0,
+    "prefix": 0,
+    "maskgit": 16,
+    "tokenizer": [
+     "tok_single encode (context)",
+     "tok_single decode",
+     "tok_joint encode (scoring codes)"
+    ]
+   }
+  }
+ },
+ "pool": {
+  "n_fully_determined": 380,
+  "share": 0.0232
+ },
+ "checks": {
+  "reresidual_reproduces_true_codes_L3_L4": [
+   1.0,
+   1.0
+  ],
+  "frames_maxdiff_vs_eval_arms": {
+   "draft": 0.0,
+   "argmax": 0.0,
+   "blind": 0.0,
+   "own_soft": 0.0
+  },
+  "ok": true
+ },
+ "profile": {
+  "sec_per_context_sample": 0.114,
+  "gen_sec": 1.51,
+  "score_sec": 0.32,
+  "est_min": {
+   "256x4": 2.35,
+   "256x2": 1.37,
+   "128x4": 1.37,
+   "128x2": 0.89
+  },
+  "pick": [
+   256,
+   4
+  ],
+  "component_sec": {
+   "draft_levels0_4": 0.04100203514099121,
+   "finish_levels5_7": 0.04799818992614746,
+   "revision_read_and_finish": 0.06102180480957031,
+   "self_roundtrip_decode_encode_reresidualize": 0.027054548263549805,
+   "independent_ncm": 0.07302331924438477,
+   "reresidualize": 0.0029997825622558594,
+   "independent_maskgit_with_tokenizers": 0.42180705070495605
+  }
+ },
+ "peak_gib": 1.84,
+ "gpu_sec": 21.8
+}
+status: complete | diag_indep GPU minutes: 0.36
