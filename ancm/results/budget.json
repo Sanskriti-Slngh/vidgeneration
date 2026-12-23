@@ -1,0 +1,199 @@
+{
+ "levels": [
+  1,
+  8,
+  27,
+  64,
+  125,
+  216,
+  392,
+  640
+ ],
+ "concepts": 1473,
+ "D": 256,
+ "params": {
+  "A_original_tokenizer": 5620000,
+  "new_tokenizer": {
+   "patch_encoder_conv": 1166656,
+   "concept_encoder_3L": 1335264,
+   "concept_decoder_3L": 1335264,
+   "conv_decoder": 1176513,
+   "slot_and_pos_embeddings": 405696,
+   "fsq_projections": 13856,
+   "predictor_2L_two_stream_training_only": 2745984,
+   "total_without_predictor": 5433249
+  },
+  "A_generator_measured": 6890000,
+  "two_stream_generator(A-bc,B,C)": {
+   "blocks_6L": 4739840,
+   "tied_code_embedding_and_heads": 2048000,
+   "slot_embeddings": 377088,
+   "prefix_proj": 65792,
+   "query_type": 256,
+   "total": 7230976
+  },
+  "revision_generator(D)": {
+   "blocks_6L": 4739840,
+   "tied_code_embedding_and_heads": 2048000,
+   "slot_embeddings": 377088,
+   "prefix_proj": 65792,
+   "query_type": 256,
+   "total": 7233536,
+   "mask_and_mode_embeddings": 2560
+  },
+  "policy_mlp": 24469
+ },
+ "flops_GF": {
+  "conv_patch_encoder_15f": 7.78960896,
+  "conv_patch_encoder_10f": 5.19307264,
+  "conv_decoder": 7.54188288,
+  "concept_encoder_3L": 16.442901504,
+  "concept_decoder_full": 21.26502528,
+  "concept_decoder_mean_prefix": 12.692071104,
+  "predictor_2L": 12.251083776000002,
+  "tokenizer_train_per_video": 275.117147712,
+  "tokenizer_encode_only_per_video(target+context)": 24.232510464,
+  "two_stream_generator_fwd": 55.20144384,
+  "two_stream_generator_train": 168.20086784000003,
+  "D_advance_full_hierarchy_fwd(cached)": 29.802332160000002,
+  "D_revise_pass_full_hierarchy": 34.531043328,
+  "D_train_mixture": 53.339948902399996,
+  "A_generator_train_measured": 79.88
+ },
+ "inference_GF_per_video": {
+  "A (8 passes, measured)": 26.51,
+  "A-bc/B/C (8 passes, KV cache)": 55.20144384,
+  "D forward only (8 cached advance passes)": 29.802332160000002,
+  "each D revise pass (full hierarchy)": 34.531043328,
+  "concept decode (new tokenizer)": 21.26502528,
+  "decode (tok_joint, measured)": 9.52
+ },
+ "generator_runs": {
+  "A": {
+   "videos": 1010721,
+   "steps": 15000,
+   "batch": 67.4
+  },
+  "A-bc": {
+   "videos": 480000,
+   "steps": 15000,
+   "batch": 32.0
+  },
+  "B": {
+   "videos": 480000,
+   "steps": 15000,
+   "batch": 32.0
+  },
+  "C": {
+   "videos": 480000,
+   "steps": 15000,
+   "batch": 32.0
+  },
+  "D": {
+   "videos": 1513620,
+   "steps": 15000,
+   "batch": 100.9
+  }
+ },
+ "gpu_hours": {
+  "tokenizer A* (tok_joint recipe retrained to the same FLOPs: 1631451 videos)": {
+   "PFLOP": 82.5,
+   "conservative (measured anchor)": 2.49,
+   "optimistic": 1.53
+  },
+  "tokenizer B (300k videos)": {
+   "PFLOP": 82.5,
+   "conservative (measured anchor)": 2.49,
+   "optimistic": 1.53
+  },
+  "tokenizer C (70% of 300k, branches from B at 30%)": {
+   "PFLOP": 57.8,
+   "conservative (measured anchor)": 1.75,
+   "optimistic": 1.07
+  },
+  "code caches B, C (480k videos each) and A-bc": {
+   "PFLOP": 26.5,
+   "conservative (measured anchor)": 0.8,
+   "optimistic": 0.49
+  },
+  "generator A seed 1": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator A-bc seed 1": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator B seed 1": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator C seed 1": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator D seed 1": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator A seed 2": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator A-bc seed 2": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator B seed 2": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator C seed 2": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "generator D seed 2": {
+   "PFLOP": 80.7,
+   "conservative (measured anchor)": 2.44,
+   "optimistic": 1.5
+  },
+  "revision gate + headroom + PPO policy (seed 1)": {
+   "PFLOP": 6.3,
+   "conservative (measured anchor)": 0.19,
+   "optimistic": 0.12
+  },
+  "evaluation, 5 arms x 2 seeds + D schedules": {
+   "PFLOP": 33.2,
+   "conservative (measured anchor)": 1.0,
+   "optimistic": 0.62
+  },
+  "profiling + overfit/learnability checks": {
+   "PFLOP": 16.1,
+   "conservative (measured anchor)": 0.49,
+   "optimistic": 0.3
+  },
+  "TOTAL": {
+   "PFLOP": 1112.4,
+   "conservative (measured anchor)": 33.61,
+   "optimistic": 20.6
+  },
+  "TOTAL, one generator seed": {
+   "PFLOP": 708.7,
+   "conservative (measured anchor)": 21.42,
+   "optimistic": 13.12
+  }
+ },
+ "throughput_TFLOPs": {
+  "conservative (measured anchor)": 9.193112582781456,
+  "optimistic": 15.0
+ }
+}
