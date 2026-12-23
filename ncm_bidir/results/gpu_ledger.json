@@ -88,5 +88,10 @@
   "name": "diag_indep",
   "gpu_sec": 131.1,
   "time": "2026-12-23 00:21:08"
+ },
+ {
+  "name": "selfcorr_gates",
+  "gpu_sec": 17.2,
+  "time": "2026-12-23 01:27:07"
  }
 ]
