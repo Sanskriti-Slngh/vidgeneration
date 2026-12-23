@@ -1,0 +1,10 @@
+{
+ "sec_per_context_sample": 0.0244,
+ "gen_sec": 0.67,
+ "score_sec": 0.11,
+ "codes_sec_for_pool2000_k1_3arms": 2.06,
+ "n_det_in_2000": 44,
+ "est_min_n128_k8_7arms": 2.91,
+ "est_min_codes_pool20000_k2": 0.69,
+ "gpu_sec": 7.2
+}
