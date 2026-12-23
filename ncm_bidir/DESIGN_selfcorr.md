@@ -1,6 +1,6 @@
-# Learned selective self-correction for multiscale NCM: pilot design (for review; nothing implemented or run)
+# Learned selective self-correction for multiscale NCM: pilot design, revision 2 (implemented and CPU-tested; not run on GPU)
 
-Status: proposal. The A2 revision line (G3 FAIL) and the independent-generator diagnostics are closed and their results are kept.
+Status: revision 2 after review, which fixed label validation, residual dependencies, loss consistency, P2, controls, compute and pools. The code is `sc_core.py`, `sc_data.py` and `sc_run.py`; the CPU tests are `test_sc_cpu.py` and `test_sc_run_cpu.py`. The A2 revision line (G3 FAIL) and the independent-generator diagnostics are closed and their results are kept.
 Budget: pilot ≤ 20 GPU minutes (56.0 of 90 used so far). No new downloads, no pretraining, no RL.
 
 ## 1. Literature findings that shape the design
@@ -38,168 +38,223 @@ Budget: pilot ≤ 20 GPU minutes (56.0 of 90 used so far). No new downloads, no 
   - Re-residualized true fine levels (an oracle) improved identity by +15 points and motion by −1.9 px, so coarse and fine content does carry semantics.
 - **Reusable pieces:** the simulator (`sim.simulate`, `determined`), the probe (`locate`, `track`, `identity`), `reresidual`, the matched-seed machinery, the budget and ledger guard, and the incomplete-run handling.
 
-## 3. Mechanism: a lightweight corrector beside the frozen NCM
+## 3. Mechanism: a lightweight corrector beside the frozen NCM (`sc_core.Corrector`)
 
-The corrector is a separate small transformer: 3 layers, width 256, 4 heads, about 2.5M parameters. Its input sequence is built from the draft:
+The corrector is a separate transformer: 3 layers, width 256, 4 heads. The 2-layer CPU-test instance has 2.9M parameters; the 3-layer one is about 3.7M, including 0.8M for the zero-initialized replacer heads and 0.46M for positions.
 
-| block | tokens | per-token input (all from the free-running draft; nothing from the truth) |
+Input sequence, all built from the free-running draft and never from the truth:
+
+| block | tokens | per-token input |
 |---|---|---|
-| P: context | 320 | NCM's last-layer prefix states (frozen, already computed for the draft) |
-| C: coarse | 36 (L0–L2) | Linear(NCM state at that position) + Linear(codebook vector of the **drawn** code) + Linear([entropy, max p, p(drawn), rank of drawn]) + level and position embeddings |
-| F: fine | 1,437 (L3–L7) | Linear(NCM state) + Linear(soft code vector that was used) + Linear([entropy, max p]) + embeddings |
+| P: context | 320 | NCM's last-layer prefix states |
+| C: coarse | 36 (L0–L2) | Linear(NCM state) + Linear(codebook vector of the **drawn** code) + Linear([entropy, max p, p(drawn), log rank]) + type and position embeddings |
+| F: fine | 1,437 (L3–7), or 405 (L3–5) if the profile requires | Linear(NCM state) + Linear(soft code vector used) + Linear([entropy, max p, 0, 0]) + embeddings |
 
 Each coarse token has two outputs:
-- **detector** g = σ(w·h), the probability that this code needs revision;
-- **replacer** logits = NCM's own draft logits at that position + a learned per-level correction head, initialized to zero. At the start, the replacer therefore equals NCM's argmax (the A6 behaviour), which makes "better than argmax" measurable.
+- **detector** g = σ(·);
+- **replacer** = NCM's own draft logits + a learned delta, initialized to zero, so it starts exactly at NCM's argmax.
 
-**Attention masks** (identical parameters and FLOPs in both variants):
-- P queries attend only to P.
-- **Cross-scale variant:** C and F queries attend to P, C and F.
-- **Blind variant:** C queries attend to P and C only; F tokens are present but no coarse query can read them. There is no indirect path, because P never attends to F. An isolation test (perturb F, coarse outputs unchanged) is part of P0.
+**Attention masks** (`Corrector._allow`):
+- P → P only.
+- Cross-scale: C → P, C, F.
+- Blind: C → P, C only.
+- F → everything.
+- Same parameters and FLOPs in both variants. P never attends to F, so blind coarse outputs have no path from F. Tested: perturbing F changes blind outputs by exactly 0.0, and cross outputs by 0.058.
 
 **Inference:**
-1. Draft with the frozen NCM.
-2. Run the corrector once.
-3. At each coarse position with g > 0.5 (fixed in advance, not tuned), replace the code with the replacer's argmax.
-4. Regenerate levels 3–7 with the frozen NCM from the corrected coarse codes. Fine codes are residuals of their coarse codes, so stale fine levels are never reused.
+1. Frozen NCM draft.
+2. One corrector pass.
+3. Flag where g > 0.5 (fixed in advance) and use the replacer's argmax at flagged positions.
+4. Regenerate levels 3–7 with the frozen NCM from the corrected coarse codes (`sc_core.rerun`).
 
-## 4. Training: inputs, labels, targets, losses
+**Exactness, tested on CPU and checked again on GPU in P0:**
+- `draft_feats` reproduces `RevNCM.generate_rev(mode='off')` bit for bit.
+- `rerun` with the drawn codes reproduces the draft bit for bit.
+
+## 4. Labels, targets and residual dependencies
+
+**Code distance (`Equiv`).**
+- `embed_level` is affine (linear upsampling + Phi convolution). So the latent change caused by changing one level-k cell from code a to code b is J_kᵀ(cb_a − cb_b).
+- D_k(a, b) = ‖J_kᵀ(cb_a − cb_b)‖ is that change measured in the latent the decoder reads, not raw codebook distance.
+- Tested: the table equals a directly computed one-cell latent change to within 1e-5.
+
+**Thresholds τ_k** (gates stage, training pool only):
+- For 1,024 training futures, compare each true code with the code of the same future shifted by 1 px (half in x, half in y). The shifted latent is re-residualized against the ORIGINAL parent codes, the same construction the labels use.
+- τ_k = the 90th percentile of D_k.
+- Reported for each level:
+  - τ_k itself;
+  - the share of zero shift distances;
+  - the shift-distance quantiles;
+  - random-pair distance quantiles, for scale;
+  - the mean equivalence-class size.
+
+**Limitations of the distance:**
+- It is a latent distance at one cell, ignoring the decoder's nonlinearity.
+- Phi spreads a cell's change to its neighbours, so the cell boundary is soft.
+- Level 0 is one code for the whole clip.
+- "1 px" is a physical but arbitrary tolerance.
+- The class of a code depends only on its own level.
+- P1 tests empirically whether these labels have decoded meaning.
+
+**Residual dependency (`targets_chain`, mode `rr`).** Fine codes are residuals of their parents, so a level-k target is meaningful only relative to the codes actually used at levels < k. Targets are defined along the trajectory of **ideal selective correction**:
+- t_0 = the true level-0 code.
+- e_0 = D_0(drawn_0, t_0) > τ_0.
+- parent_0 = t_0 where e_0, otherwise drawn_0.
+- t_1 = the tokenizer residual code of the true latent given parent_0; and so on for level 2.
+- Tested: with all codes wrong, the chain reproduces the true codes exactly. A wrong level-0 parent changes 31% of level-1 targets, so the dependency is real.
+- The alternative, mode `true` (targets = true codes, ignoring parents), is compared in P1 (O1_rr vs O1_true). It is reported, not gated; `rr` stays the target by preregistration.
+
+**Remaining approximation.** The corrector decides all levels in one pass. If it misses a level-0 error that the ideal chain would fix, its level-1 targets assumed the fixed parent. The rerun of levels 3–7 is always consistent with whatever coarse codes result, and decoded metrics are the final judge.
+
+## 5. Training (`sc_run.train_step`)
 
 **Data**
-- Training-split MNIST digits only, with a new simulator seed.
-- Only fully determined futures, selected by simulator state (about 2.3% of draws).
-- About 12k contexts, pre-simulated on CPU as positions plus glyph ids and rendered per batch.
-- Evaluation uses the held-out test-digit pool already used in diag_indep (seed 97531), never seen in training.
+- Training-split MNIST digits; seed 20,261,224 + chunk.
+- 12,000 fully determined contexts, filtered by simulator state before rendering. `sc_data.state_simulate` reproduces `sim.simulate` exactly, and rendering reproduces its frames (tested).
+- On-policy: each step, the frozen NCM drafts a fresh sample for each of 32 contexts (no gradient, seeded per step).
+- Both variants train on the same drafts in the same step, from identical initial weights.
 
-**On-policy drafts**
-- Every step, the frozen NCM drafts a fresh sample for each of 32 contexts (no gradient, step-seeded). This is ProSeCo's two-pass scheme with the generator frozen.
-- These are exactly the drafts seen at inference, so the corrector sees no first-attempt distribution shift (SCoRe failure 1).
+**Loss.** Correctness is defined by one set everywhere: E(t), the equivalence class of the target. The four outcomes:
 
-**Equivalence scale, fixed before training from training videos only**
-- For each level k, compute the distance between the true code's codebook vector and that of the same future shifted by 1 px:
-  - d(c, c') = ‖cb_k[c] − cb_k[c']‖;
-  - τ_k = the 90th percentile of these distances.
-- A difference smaller than what a 1-px shift typically causes counts as "the same".
+| case | condition |
+|---|---|
+| c→c | drawn ∈ E(t), and the final code ∈ E(t) |
+| c→i | drawn ∈ E(t), flagged, and the replacement ∉ E(t) |
+| i→c | drawn ∉ E(t), flagged, and the replacement ∈ E(t) |
+| i→i | otherwise |
 
-**Labels and targets**
-- **Error label** e_p = 1 if d(drawn code, true code) > τ_k.
-- **Replacement target** = the true code. Its equivalence set E(t) = the codes within τ_k of the true code; the 1024×1024 distance table per level is precomputed.
-- Targets are the true codes jointly (levels 0–2 together). If a lower level is kept because it is equivalent, the higher-level residual targets are only approximately right. Decoded identity and motion, not codes, are the final judge (section 6).
+e = 1 ⇔ drawn ∉ E(t) ⇔ D(drawn, t) > τ. With qE = Σ_{c∈E(t)} q(c):
+- L_rep = −log qE, on e = 1 positions.
+- L_det = binary cross-entropy of g against e, positives and negatives averaged separately.
+- L_out = (1 − g)·e + g·(1 − qE)·(e + α(1 − e)), with α = 2: the expected error after editing, right→wrong weighted α.
+- The total is weighted over levels with the forward loss's weights (√l_k), normalized.
 
-**Loss** (all weights fixed, no sweeps), averaged over levels with the forward loss's level weights:
-- L_rep = −log Σ_{c∈E(t)} q(c), on error positions only: the replacer learns to fix, and near-equivalent codes aren't penalized.
-- L_det = class-balanced binary cross-entropy of g against e.
-- L_out = expected error after editing:
-  - Σ_p [ (1 − g)·e_p + g·( α·(1 − e_p)·(1 − q(E(drawn))) + e_p·(1 − q(E(t))) ) ], with α = 2.
-  - This is the supervised analogue of SCoRe's shaped reward. Flagging a correct code costs α × the probability of moving it outside its equivalence class (right→wrong). Flagging an error pays off only if the replacement is likely right.
-  - It makes the detector flag only where the replacer can actually fix the code.
-- **Total** L = L_rep + L_det + L_out.
-- **Anti-collapse:** L_det and L_rep train regardless of the gate, so "never edit" can't satisfy the loss. The edit rate is logged every 50 steps.
+Evaluation uses the same E(t) (`transitions`). The earlier draft's E(drawn) is gone.
 
-**Settings, copied from the existing fine-tuning conventions:** AdamW, lr 3e-4 (fresh small module), warmup 100, cosine to 10%, weight decay 0.05, clip 1, batch 32. Both variants train **on the same drafts in the same step**, so draft compute is shared and the comparison is paired.
+**CPU tests of the loss** (`test_sc_cpu.t6`):
+- Each case has exact loss values: c→c kept 0; c→c replaced within the class 0; c→i α; i→c 0; i→i 1.
+- Gradient directions at g = 0.5 are right: close the gate for a correct code with a bad replacement; open it for a wrong code with a good replacement.
+- `transitions` classifies every case.
+- Flagged-but-unchanged, and changed-but-not-semantically-changed, are told apart.
+- The replacement loss still trains with the gate closed, so the model can't escape it by never editing.
 
-**Steps:** fixed by a rule set before profiling: steps = min(3000, ⌊11 min / measured seconds per step⌋).
-- If that gives fewer than 1000 steps, the F block is reduced to levels 3–5 (405 tokens) for both variants before training.
+**Settings:**
+- AdamW: lr 3e-4, betas (0.9, 0.95), warmup 100, cosine to 10%, weight decay 0.05, clip 1, batch 32.
+- Steps = min(3000, ⌊10 min / measured s per step⌋), from the profile.
+- If fewer than 1,000 steps fit, F = levels 3–5; if even that fails, stop.
 
-## 5. Shortcuts, distribution mismatch, diversity, leakage
+## 6. Shortcuts, distribution mismatch, diversity, leakage
 
-**Shortcut learning**
-- (a) The detector could just learn "low NCM confidence ⇒ error". The confidence controls measure that; the learned detector must beat them.
-- (b) It could learn per-level base rates. AUROC is reported **within level**, against a constant-prior baseline.
-- (c) The replacer could stay equal to NCM's argmax. The 2×2 factorization below (detector × replacer) separates the two.
-- (d) Cross-scale gains could come from extra capacity, not information. The blind variant has the same parameters and FLOPs.
+**Shortcuts:**
+- Confidence-only detection: E1, and AUROC against NCM confidence.
+- Per-level base rates: AUROC is computed within level.
+- Replacer equal to argmax: E5 and E6.
+- Capacity instead of cross-scale information: the blind variant, at identical FLOPs, plus E3m at matched edits.
 
-**Information content**
-- In a draft, levels 3–7 are deterministic functions of the coarse codes and the context. The cross-scale variant gets no new information, only NCM's computed consequences of its coarse decisions. That is the "reasoning over existing information" hypothesis.
-- diag_repr found such natural fine levels add little when read by the A2 revision. The pilot tests whether a learned detector over NCM's states makes better use of them.
+**Information content:**
+- In a draft, levels 3–7 are deterministic functions of the coarse codes and context. The cross-scale variant tests reasoning over existing information, not new information.
 
-**Distribution mismatch**
-- Rerunning levels 3–7 from corrected coarse codes gives NCM mixtures of its own draws and corrections. NCM was trained teacher-forced on (corrupted) true codes, so true-like codes are within its training distribution.
-- Training only on determined futures teaches "assume determinism". That limits transfer to stochastic futures (section 8).
-- Determined videos are mostly bounce-free, easy motion.
+**Distribution mismatch:**
+- Rerunning levels 3–7 on corrected codes gives NCM true-like coarse codes it was trained teacher-forced on.
+- Training only on determined futures teaches "assume determinism".
+- Determined videos are mostly bounce-free.
 
-**Leakage**
-- The truth is used only for labels, targets, τ and evaluation.
-- Features come only from free-running drafts, never from teacher-forced passes.
-- The prefix sees only the 5 context frames.
-- Training uses training digits with a new seed; evaluation uses the held-out test-digit pool.
-- The g > 0.5 threshold is fixed in advance.
-- Selecting determined examples uses simulator state the model never sees.
+**Leakage:**
+- The truth is used only for labels, targets, τ (training pool) and scoring.
+- Features come only from free-running drafts.
+- Fixed threshold.
+- Pools: **train** (training digits), **dev** (test digits, seed 86,420, 64 contexts: P1 only), **final** (test digits, seed 13,579, 256 contexts).
+  - The final pool is loaded only in the eval stage.
+  - The eval stage refuses to run until gates, P2 and training are complete.
+  - The diag_indep pool (seed 97,531) is not reused.
 
-**Diversity:** not testable on determined futures (there is one valid future). Section 8 handles the stochastic case.
+**Diversity:** not testable on determined futures (section 9).
 
-## 6. Evaluation (held-out pool: 256 fully determined contexts × 4 matched-seed drafts)
+## 7. Arms (eval stage: final pool, 256 contexts × 4 matched-seed drafts)
 
-| arm | detector | replacement | notes |
-|---|---|---|---|
-| E0 | none | none | original NCM, no correction |
-| E1 | NCM confidence (lowest p(drawn)), **same edit count per video and level as E4** | NCM argmax | required confidence control, matched edit budget |
-| E2 | all coarse positions | NCM argmax | the "sharpening" baseline that explained A2's gains |
-| E3 | learned, blind | learned, blind | corrector that cannot see finer levels |
-| E4 | learned, cross-scale | learned, cross-scale | main arm |
-| E5 | learned, cross-scale | NCM argmax | 2×2: is the learned replacer needed? |
-| E6 | NCM confidence (matched to E4) | learned, cross-scale | 2×2: is the learned detector needed? |
-| E7 | two NCM drafts, pick by NCM's own coarse log-likelihood | — | compute-matched parallel-sampling control (≥ E4's compute) |
-| O1 | ORACLE: true error labels | true codes | ceiling of selective correction (labelled oracle) |
-| O2 | ORACLE: all coarse positions | true codes | ceiling of full coarse correction |
+| arm | which codes change | replacement |
+|---|---|---|
+| E0 | none | none (original NCM) |
+| E1 | lowest NCM confidence, among positions where argmax ≠ drawn; **same actual change count per video and level as E4** | NCM argmax |
+| E2 | all coarse positions | NCM argmax |
+| E3 | blind detector g > 0.5 | blind replacer |
+| E3m | blind detector top-m among positions where its replacer ≠ drawn, m = E4's actual changes | blind replacer (matched-edit diagnostic) |
+| E4 | cross-scale detector g > 0.5 | cross-scale replacer |
+| E5 | cross-scale detector g > 0.5 | NCM argmax (is the learned replacer needed?) |
+| E6 | lowest confidence among positions where the cross replacer ≠ drawn, m = E4's actual changes | cross-scale replacer (is the learned detector needed?) |
+| E7 / E7c | 2 / 3 NCM drafts; keep the one with the highest NCM coarse log-likelihood | no oracle |
+| O1 | ORACLE: labelled errors | re-residualized targets |
+| O2 | ORACLE: all coarse | true codes |
 
-All corrected arms rerun levels 3–7.
+- Every corrected arm regenerates levels 3–7.
+- Each arm reports flagged, **changed** (code differs from the drawn one) and **semantically changed** (outside the drawn code's class) rates separately.
+- Edit budgets are matched on actual changes, not flags.
 
-**Metrics**
-- **Detection:** within-level AUROC, precision and recall at g > 0.5, for the learned detectors and for confidence scores (1 − p(drawn), entropy).
-- **Transitions:** i→c and c→i rates under the equivalence relation and exactly, edit rate, net per video.
-- **Video:** probe identity against true labels, tracked motion error and share within 2 px, PSNR.
-- **Compute:** NCM level passes, corrector passes and measured GPU ms per video.
-  - E0: 8 passes.
-  - E4: 8 + corrector + 5 rerun.
-  - E7: 16.
-- All compared with paired 95% bootstrap intervals over contexts.
+**Metrics:**
+- Probe identity, tracked motion error, share of digit-frames within 2 px, PSNR.
+- Transition rates per level and pooled; right→wrong as a share of correct codes; wrong→right as a share of incorrect codes; replacement accuracy on flagged errors.
+- Net i→c − c→i per video.
+- Detection, per level: AUROC (cross, blind, 1 − p(drawn), entropy), precision and recall at 0.5, and context-bootstrap intervals for AUROC(cross) − AUROC(conf) and AUROC(cross) − AUROC(blind).
 
-## 7. Preregistered gates and success criteria
+**Compute (`measure_compute`):**
+- Measured GPU ms per video, end to end, for E0–E4, E7 and E7c. It covers tok_joint context encoding, the NCM prefix, every draft level pass, the corrector, the regeneration of levels 3–7 and the decode.
+- The pass counts are recorded alongside.
+- E7/E7c counts as compute-matched only if its **measured** time ≥ E4's. S4 uses the cheapest E7 variant that satisfies this; if neither does, S4 is reported as not testable.
 
-**Before training** (stop on failure):
-- **P0 technical:** the wrapper reproduces NCM drafts exactly; blind isolation holds; the τ computation and the equivalence tables are finite.
-- **P1 labels mean something:** base error rate per level between 5% and 95%. O1 must improve on E0 by at least +3 identity points or −0.5 px motion error; otherwise code-level correction doesn't matter semantically and we stop.
-- **P2 learnability:** a 200-step overfit on 64 fixed contexts reaches within-level detection AUROC ≥ 0.9 on those contexts.
+## 8. Preregistered gates and criteria
 
-**Pilot success, held-out** (E4 = cross-scale corrector):
-- **S1 selectivity:** for E4, i→c exceeds c→i with the interval of the difference excluding 0, and c→i ≤ 5% of correct codes. E4's within-level AUROC ≥ 0.70, and above NCM confidence by ≥ 0.03 at every level, with intervals excluding 0.
-- **S2 semantics:** E4 has lower motion error than both E0 and E1 (intervals exclude 0), and identity is non-inferior to E0 (lower bound ≥ −1 point).
-- **S3 cross-scale value (the hypothesis):** E4 − E3 has lower motion error or higher identity with the interval excluding 0, and is not worse on the other.
-- **S4 compute:** E4's motion error ≤ E7's (non-inferior within 0.1 px) at no more than E7's measured compute.
+**Gates stage** (stop on failure):
+- **P0:** draft and regeneration exactness on GPU, blind isolation (exactly 0), distance tables finite.
+- **P1** (dev pool, 64 contexts × 2 drafts; arms E0, O1_rr, O1_true, R_correct, R_rand, O1_L0–L2, O2):
+  - **P1a:** base error rate per level in [0.05, 0.95].
+  - **P1b:** O1_rr − E0 improves motion by ≥ 0.5 px, or identity by ≥ 3 points, with the interval excluding 0.
+  - **P1c:** replacing the codes labelled **correct** (R_correct) recovers ≤ 25% of O1_rr's motion gain and ≤ 25% of its identity gain. Correct-labelled codes need no change.
+  - **P1d:** O1_rr beats count-matched random positions (R_rand) on motion, with the interval excluding 0. The labels pick the positions that matter.
+  - Also reported: O1_rr − O1_true (residual-dependency test) and per-level oracles.
+- **Profile:** fixes the step count and the F block.
 
-**Verdicts:**
-- **supported:** S1–S4 all pass;
-- **selective correction works, cross-scale not shown:** S1, S2 and S4 pass, S3 fails;
-- **not supported:** S1 or S2 fails.
+**P2** (overfit stage; 300 steps on 64 training contexts, tested on fresh drafts of the same contexts). **Both** variants must meet all of:
+- detection AUROC ≥ 0.9 at every level;
+- replacement accuracy on flagged true errors ≥ 0.8;
+- i→c > c→i;
+- decoded motion gain > 0 and ≥ 50% of O1's gain on the same drafts;
+- identity not worse than E0 by more than 1 point.
 
-Exact-code numbers are reported but no criterion relies on them alone.
+**Final** (E4 = cross-scale; paired 95% bootstrap over contexts):
+- **S1 selectivity:** net (i→c − c→i) per video > 0 with the interval excluding 0; c→i ≤ 5% of correct codes; AUROC ≥ 0.70 and ≥ AUROC(conf) + 0.03 at every level, with the interval excluding 0.
+- **S2 semantics:** E4 has lower motion error than **E0, E1 and E2** (intervals exclude 0), and identity is non-inferior to E0 and E2 (lower bound ≥ −1 point).
+- **S3 cross-scale:** E4 − E3 has lower motion error (interval excludes 0) without losing identity, or higher identity without worse motion. E3m is reported as a matched-edit diagnostic.
+- **S4 compute:** E4's motion error ≤ the matched E7 variant's + 0.1 px (upper bound).
+- **S5 components** (sub-verdict): the learned detector contributes if E4 beats E6 on motion (interval excludes 0); the learned replacer contributes if E4 beats E5.
 
-## 8. Path to stochastic futures (not in this pilot)
+**Verdict:**
+- **supported:** S1–S4 pass;
+- **selective correction works, cross-scale value not shown:** S1, S2 and S4 pass, S3 fails;
+- **not supported:** S1 or S2 fails;
+- otherwise **inconclusive**.
 
-- **Error relative to the set of valid futures:** e_p = 1 only if the draft code is outside every valid future's equivalence set. The candidate futures come from `sim.futures`, as in the A2 targets.
-- **Replacement target:** the nearest valid future's code.
-- A valid alternative draw is then never labelled an error, so the detector learns "physically inconsistent", not "different from the recording". Gating means only flagged codes change.
-- **Criteria to preregister then:**
-  - spread in the free frames ≥ 0.9× the uncorrected NCM's;
+Exact-code numbers are reported, but no criterion depends on them.
+
+## 9. Path to stochastic futures (not in this pilot)
+
+- **Errors relative to the set of valid futures:** e = 1 only if the draft code is outside every valid future's class, using candidates from `sim.futures`.
+- **Target:** the nearest valid future's code.
+- Valid alternatives are then never labelled errors, and gating changes only flagged codes.
+- **To preregister then:**
+  - free-frame spread ≥ 0.9× the uncorrected NCM's;
   - free-frame energy distance not worse than the uncorrected NCM's;
   - illegal-trajectory rate lower than the uncorrected NCM's.
-- **Remaining risk:** on ambiguous positions the nearest-valid target can still pull toward common modes. That is why diversity must be measured directly.
 
-## 9. Cost estimate (from earlier measurements; confirmed by a profile before training)
+## 10. Budget (GPU minutes; enforced in code and by an external kill)
 
-| item | GPU min |
-|---|---|
-| profile (20 steps) + P0 checks | ~1 |
-| τ statistics + P1 oracle evaluation (E0, O1, O2 on the held-out pool) | ~1 |
-| P2 overfit (200 steps) | ~1 |
-| training (both variants, shared drafts; ≈ 0.25–0.35 s/step) | ≤ 11 (hard stop) |
-| evaluation (10 arms, 1,024 videos each) | ~2 |
-| **total** | **≈ 16, hard limit 20** |
+| stage | cap | expected |
+|---|---|---|
+| gates (P0, τ, P1, profile) | 3.0 | ~2 |
+| overfit (P2) | 2.5 | ~1.5–2 |
+| train | 11.5 (steps sized for 10) | ≤ 10.5 |
+| eval | 3.5, and whatever of 20 remains | ~2–3 |
+| **total** | **20 (all `selfcorr_*` ledger entries)** | **~17** |
 
-The hard limit is enforced inside the script and by an external kill. Partial results are kept, and an incomplete run is labelled incomplete.
-
-## 10. Files (to be written after approval)
-
-- `ncm_bidir/selfcorr/`: corrector module, draft-with-features wrapper, data pool, training, evaluation, and CPU unit tests (masks, isolation, the loss on hand-made cases).
-- No existing file changes.
+- A stage that stops writes `results/selfcorr_<stage>_partial_<time>.json`, labelled incomplete, never the final file.
+- Every stage refuses to overwrite existing results.
+- Today 56.0 of 90 GPU minutes are used.

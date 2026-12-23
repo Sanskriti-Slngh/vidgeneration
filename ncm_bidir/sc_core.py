@@ -297,19 +297,12 @@ def select_matched(score, candidates, m):
 
 
 def auroc(score, label):
-    """Mann-Whitney AUROC (ties averaged). numpy arrays. None if one class is empty."""
+    """Mann-Whitney AUROC with tied scores given average ranks (vectorized). numpy arrays. None if one class is empty."""
     score, label = np.asarray(score, float), np.asarray(label, bool)
-    n1, n0 = label.sum(), (~label).sum()
+    n1, n0 = int(label.sum()), int((~label).sum())
     if n1 == 0 or n0 == 0:
         return None
-    order = score.argsort()
-    ranks = np.empty(len(score))
-    s = score[order]
-    i = 0
-    while i < len(s):
-        j = i
-        while j + 1 < len(s) and s[j + 1] == s[i]:
-            j += 1
-        ranks[order[i:j + 1]] = (i + j) / 2 + 1
-        i = j + 1
+    u, inv, cnt = np.unique(score, return_inverse=True, return_counts=True)
+    start = np.cumsum(cnt) - cnt                      # 0-based first rank of each tied group
+    ranks = (start + (cnt + 1) / 2.0)[inv]            # average 1-based rank
     return float((ranks[label].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
