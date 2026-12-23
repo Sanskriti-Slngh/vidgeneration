@@ -124,3 +124,7 @@ r = −Δmotion(px) + 5·Δidentity − 0.5·Δvalidity(px)
    - The training-time limit is raised to 4.0 min and the train stage cap to 4.5 min. The step choices are unchanged.
    - The profile was rerun as `profile2`.
    - This is a resource-sizing change only. It depends on no outcome.
+3. Collection attempt 1 was stopped by me at group 20 of 192. The GPU is shared with other users' programs, and it ran at 2.3 s/group against the profiled 1.79, so it would have hit its deadline without saving anything. Its 41 s are charged through its heartbeat marker.
+   - Collection now stops 45 s before its deadline and saves the complete groups. Training uses all complete groups.
+   - Fewer than 512 contexts counts as a failure.
+   - The held-out split stays the last 1/8 of the groups. No outcome had been seen.

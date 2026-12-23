@@ -1,0 +1,25 @@
+{
+ "stage": "profile2",
+ "status": "complete",
+ "label": "adaptive coarse-revision scheduling (DESIGN_adaptive.md; narrow pilot)",
+ "choice": {
+  "n_collect": 1536,
+  "projected_collect_min": {
+   "2048": 7.76,
+   "1536": 5.84,
+   "1024": 3.93,
+   "768": 2.97,
+   "512": 2.02
+  },
+  "sec_per_group": 1.79,
+  "load_sec": 6.2,
+  "train_sec_per_step": {
+   "cross": 0.10802261034647624,
+   "blind": 0.10899957021077473
+  },
+  "steps": 1000,
+  "projected_train_min": 3.62
+ },
+ "gpu_sec": 12.4,
+ "peak_gib": 3.48
+}

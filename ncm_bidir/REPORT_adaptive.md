@@ -81,3 +81,33 @@ GPU allowance for this work: min(28, 90 − 56.3) = **28 min**, counting the can
 - But the corrections are **not identifiable** from the NCM's own confidence or probability, or from the binary label (AUROC ≤ 0.64).
 - Measured utility is a different signal from the binary label, and more direct. Whether a learned model can predict it from inference-time information is the open question, and Phase 3 tests it directly.
 - Compute: 1.19 GPU min (Phase 1 total; profile included). Remaining: 26.8 min.
+
+## Phase 2: adaptive framework and transition validation (`ad_core.py`, `ad_run.py --stage p2`, `test_ad_cpu.py`, `test_ad_run_cpu.py`)
+
+**What was built** (preregistered in `DESIGN_adaptive.md`).
+- **State:** the observed-context NCM prefix states; the coarse tokens (code, NCM statistics, hidden state); the regenerated fine-level states (levels 3–5); and the remaining edit budget.
+- **Actions:** EDIT a coarse cell to one of its 4 NCM alternatives, then regenerate the dependents (L1/L2 logits recomputed with their codes kept; levels 3–7 regenerated); or STOP.
+
+**What is narrower than the full hypothesis, and why.**
+- With the frozen NCM, levels 3–7 are deterministic soft functions of the coarse codes and the context. Rerunning them unchanged is an exact no-op (tested), so no fine-level revision action exists.
+- "Advance to a finer level" is not a decision: the policy acts after a complete native draft.
+- This is therefore a **coarse-revision scheduling** pilot with fine-to-coarse feedback, meaning the policy reads the regenerated fine states. It does not validate the full adaptive-generation architecture.
+
+**Validation (all passed).**
+- **CPU:**
+  - The teacher-forced state is bit-identical to the native draft.
+  - An edit equals `rerun` on the edited codes; STOP is a no-op; edits are path-independent.
+  - Fine regeneration with unchanged inputs is a no-op.
+  - An L0 edit changes the L1 logits (max 1.74) and the fine states (max 1.14) while keeping the codes.
+  - The blind value net is exactly invariant to the fine states.
+  - Candidates are distinct and differ from the current code.
+  - Every eval arm makes exactly its number of distinct-cell edits.
+- **GPU** (16 Phase-1 contexts):
+  - The same exactness checks pass.
+  - The 579 Phase 1 single edits are reproduced through the adaptive transition (max |Δmotion| 1.7e-5 px, identity identical).
+  - Cost per video: transition 3.54 ms, rerun of levels 3–7 3.38 ms, native draft 4.11 ms, value forward over all 144 actions 1.10 ms, decode 1.18 ms.
+- **Gate P2: passed.** GPU 13.2 s.
+
+**Design amendments made before any learning result** (recorded in `DESIGN_adaptive.md`):
+1. A cell may be edited at most once per video in every sequential arm. The CPU dry run showed A→B→A cycling.
+2. Profile attempt 1 failed its sizing rule: the minimum 1,000 steps did not fit 2.5 min. Its result is kept. The training-time limit was raised to 4 min with the same step choices, and the profile was rerun: 1,536 collection contexts, 1,000 steps.

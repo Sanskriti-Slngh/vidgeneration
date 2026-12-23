@@ -333,9 +333,16 @@ def stage_collect(dev, dl, res):
     nets = U.load_probe()
     pool = SD.det_pool("train")
     outs = []
+    res["target_contexts"] = int(n)
     for gi, s in enumerate(range(0, n, GROUP)):
+        if time.time() > dl.t - 45:          # amendment 3: keep the completed groups, leave time to save them
+            res["truncated_at_deadline"] = True
+            break
         outs.append(collect_group(g, tok, eq, nets, pool, np.arange(s, s + GROUP), gi, dev))
         dl.check(f"collect group {gi}")
+    n = len(outs) * GROUP
+    if n < 512:
+        raise GateFailed(f"only {n} contexts collected (< 512)")
     os.makedirs(RUNS, exist_ok=True)
     torch.save(cat_feats([o["feat"] for o in outs]), FEAT)
     cc = lambda key: np.concatenate([o[key] for o in outs])

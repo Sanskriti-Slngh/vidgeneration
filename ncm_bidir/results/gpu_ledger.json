@@ -113,5 +113,10 @@
   "name": "adaptive_profile",
   "gpu_sec": 12.6,
   "time": "2026-12-23 01:47:37"
+ },
+ {
+  "name": "adaptive_profile2",
+  "gpu_sec": 12.4,
+  "time": "2026-12-23 01:48:29"
  }
 ]
