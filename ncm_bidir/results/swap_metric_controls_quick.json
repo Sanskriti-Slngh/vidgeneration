@@ -1,0 +1,32 @@
+{
+ "glyphs exchange paths from future frame 3 (frames 3-9 only)": {
+  "swap_rate": 0.9787,
+  "share_scored": 0.8393
+ },
+ "true futures": {
+  "swap_rate": 0.0219,
+  "share_scored": 0.8562
+ },
+ "true futures through the multiscale tokenizer": {
+  "swap_rate": 0.029,
+  "share_scored": 0.8625
+ },
+ "glyphs exchange paths from future frame 3": {
+  "swap_rate": 0.6765,
+  "share_scored": 0.85
+ },
+ "one glyph on both paths": {
+  "swap_rate": 0.5,
+  "share_scored": 0.0125
+ },
+ "wrong digits": {
+  "swap_rate": 0.0,
+  "share_scored": 0.0
+ },
+ "rule": {
+  "true_max": 0.1,
+  "true_tokenizer_max": 0.15,
+  "swapped_min": 0.85
+ },
+ "valid": true
+}

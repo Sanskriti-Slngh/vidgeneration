@@ -1,0 +1,105 @@
+{
+ "6_sim": {
+  "make_batch_identical": true,
+  "candidate0_is_recorded": true,
+  "candidates_agree_on_determined": true,
+  "fully_determined_videos_identical": true,
+  "n_fully_determined": 5,
+  "share_digit_frames_determined": 0.432,
+  "ok": true
+ },
+ "1_load_cpu": {
+  "missing": [
+   "rev_emb"
+  ],
+  "unexpected": [],
+  "ok": true
+ },
+ "2_off_equals_original_cpu": true,
+ "3_masks": {
+  "full": true,
+  "blind": true
+ },
+ "4_blind_isolation_cpu": {
+  "blind_unchanged": {
+   "k0_train": true,
+   "k0_gen": true,
+   "k1_train": true,
+   "k1_gen": true,
+   "k2_train": true,
+   "k2_gen": true,
+   "k3_train": true,
+   "k3_gen": true
+  },
+  "full_changes": {
+   "k0_train": true,
+   "k0_gen": true,
+   "k1_train": true,
+   "k1_gen": true,
+   "k2_train": true,
+   "k2_gen": true,
+   "k3_train": true,
+   "k3_gen": true
+  },
+  "prefix_outputs_unchanged": true,
+  "prefix_kv_context_only": true,
+  "ok": true
+ },
+ "5_train_vs_gen_maxdiff_cpu": {
+  "full": 0.0,
+  "blind": 0.0,
+  "ok": true
+ },
+ "7_true_draft_targets_true_cpu": {
+  "ok": true,
+  "chose_recorded": 16,
+  "n": 16,
+  "min_dist": 0.0
+ },
+ "1_load_cuda": {
+  "missing": [
+   "rev_emb"
+  ],
+  "unexpected": [],
+  "ok": true
+ },
+ "2_off_equals_original_cuda": true,
+ "4_blind_isolation_cuda": {
+  "blind_unchanged": {
+   "k0_train": true,
+   "k0_gen": true,
+   "k1_train": true,
+   "k1_gen": true,
+   "k2_train": true,
+   "k2_gen": true,
+   "k3_train": true,
+   "k3_gen": true
+  },
+  "full_changes": {
+   "k0_train": true,
+   "k0_gen": true,
+   "k1_train": true,
+   "k1_gen": true,
+   "k2_train": true,
+   "k2_gen": true,
+   "k3_train": true,
+   "k3_gen": true
+  },
+  "prefix_outputs_unchanged": true,
+  "prefix_kv_context_only": true,
+  "ok": true
+ },
+ "5_train_vs_gen_maxdiff_cuda": {
+  "full": 1.9073486328125e-05,
+  "blind": 2.002716064453125e-05,
+  "ok": true
+ },
+ "7_true_draft_targets_true_cuda": {
+  "ok": true,
+  "chose_recorded": 16,
+  "n": 16,
+  "min_dist": 0.0
+ },
+ "gpu_sec": 2.9,
+ "ALL_OK": true
+}

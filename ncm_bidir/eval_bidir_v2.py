@@ -73,6 +73,16 @@ def swap_metric(videos, truth, nets):
     return dict(swap_rate=round((sw.sum() / scored.sum().clamp_min(1)).item(), 4), share_scored=round(scored.float().mean().item(), 4)), per, scored.sum((1, 2)) > 0
 
 
+class _Shifted:
+    """truth view whose future starts at frame t0 (tracking starts from the recorded positions at t0)."""
+    def __init__(self, truth, t0, n):
+        self.pos, self.glyphs, self.labels = truth.pos[:n, :, t0:], truth.glyphs[:n], truth.labels[:n]
+
+
+def _shift(truth, t0, n):
+    return _Shifted(truth, t0, n)
+
+
 def draw(glyphs, pos):
     """glyphs (n, 2, 32, 32), pos (n, T, 2, 2) -> (n, 1, T, 64, 64)."""
     return torch.stack([render(glyphs, pos[:, t, None].long())[:, 0] for t in range(pos.shape[1])], 1)[:, None]
@@ -87,6 +97,8 @@ def swap_controls(truth, nets, tok, dev, n):
     swapped[:, :, 3:] = draw(g.flip(1), pos[:, 3:])
     rec = torch.cat([tok.decode_codes(tok.encode_codes(true[i:i + 128, 0].to(dev))).float().cpu() for i in range(0, n, 128)])[:, None]
     res = {}
+    # the exchanged control is scored on the frames after the exchange (future frames 3-9), as in audit_identity_swap.py
+    res["glyphs exchange paths from future frame 3 (frames 3-9 only)"] = swap_metric(swapped[:, :, 3:], _shift(truth, 3, n), nets)[0]
     for name, v in (("true futures", true), ("true futures through the multiscale tokenizer", rec), ("glyphs exchange paths from future frame 3", swapped),
                     ("one glyph on both paths", draw(torch.stack([g[:, 0], g[:, 0]], 1), pos)), ("wrong digits", draw(g.roll(1, 0), pos))):
         res[name] = swap_metric(v, truth, nets)[0]
@@ -94,7 +106,7 @@ def swap_controls(truth, nets, tok, dev, n):
     res["rule"] = SWAP_RULE
     res["valid"] = (res["true futures"]["swap_rate"] <= SWAP_RULE["true_max"] and
                     res["true futures through the multiscale tokenizer"]["swap_rate"] <= SWAP_RULE["true_tokenizer_max"] and
-                    res["glyphs exchange paths from future frame 3"]["swap_rate"] >= SWAP_RULE["swapped_min"])
+                    res["glyphs exchange paths from future frame 3 (frames 3-9 only)"]["swap_rate"] >= SWAP_RULE["swapped_min"])
     return res
 
 

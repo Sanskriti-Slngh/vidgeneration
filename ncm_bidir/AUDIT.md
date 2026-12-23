@@ -124,3 +124,5 @@ Reported as exploratory: A2 against A3 (blind, 3× less training exposure), A2 a
 **Budget guard:** `gates.py` and `eval_bidir_v2.py` refuse to start when ledger + estimate exceeds 90 GPU minutes. The evaluation also stops between arms when it comes within 3 minutes of the limit.
 
 **Code change:** `revise.py` gains `draft2`, the `greedy` argument and the `argmax_redecide` / `greedy` modes. Existing paths are unchanged; G0 is rerun to confirm this.
+
+**Correction found in the code test (before any evaluation of trained models).** The swap-control rule "exchanged ≥ 0.85" came from the audit control, which scored only frames *after* the exchange (95.3%). `eval_bidir_v2.py` scored all 10 frames, which caps the exchanged control at about 0.67, because nothing is exchanged in frames 0–2. The script now scores that control on frames 3–9 only, as the audit did. The thresholds are unchanged, and the metric still enters no verdict.
