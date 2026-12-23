@@ -97,11 +97,15 @@ class RevNCM(NCMGenerator):
         return contribs, codes
 
     # ---- draft and generation --------------------------------------------------------------------------------------
-    def _forward_level(self, tok, k, zhat, B, pkv, temperature):
-        """One forward NCM pass, exactly as NCMGenerator.generate with random_levels=RANDOM (same random draws)."""
+    def _forward_level(self, tok, k, zhat, B, pkv, temperature, greedy=False, want_amax=False):
+        """One forward NCM pass, exactly as NCMGenerator.generate with random_levels=RANDOM (same random draws).
+        greedy (audit addendum, A7/A8): a RANDOM level takes the argmax instead of the draw (the draw is still made, so later random
+        numbers stay aligned with the other arms)."""
         h, _ = self.tf(self.level_inputs(tok, k, zhat, B), past=pkv)
         logits = self.heads[k](h).float()
         c = sample_logits(logits, temperature)
+        if greedy and k in RANDOM:
+            c = logits.argmax(-1)
         soft_v = None
         if k not in RANDOM:
             with no_amp():
@@ -109,21 +113,30 @@ class RevNCM(NCMGenerator):
         with no_amp():
             contrib = tok.vq.embed_level(k, c, soft=soft_v)
         dcode = c if k in RANDOM else logits.argmax(-1)
+        if want_amax:
+            return contrib, c, dcode, logits.argmax(-1)
         return contrib, c, dcode
 
     @torch.no_grad()
     def draft(self, tok, z_ctx, temperature=1.0, pkv=None):
         """Levels 0..M -> (contribs, decision codes, pkv)."""
+        contribs, dcodes, _, pkv = self.draft2(tok, z_ctx, temperature, pkv)
+        return contribs, dcodes, pkv
+
+    @torch.no_grad()
+    def draft2(self, tok, z_ctx, temperature=1.0, pkv=None, greedy=False):
+        """draft() plus the argmax of each level's own forward logits (audit addendum, A6)."""
         B = z_ctx.shape[0]
         if pkv is None:
             _, pkv = self.tf(self.prefix(z_ctx, self.pos))
-        zhat, contribs, dcodes = None, [], []
+        zhat, contribs, dcodes, amax = None, [], [], []
         for k in range(M + 1):
-            contrib, _, d = self._forward_level(tok, k, zhat, B, pkv, temperature)
+            contrib, _, d, a = self._forward_level(tok, k, zhat, B, pkv, temperature, greedy=greedy, want_amax=True)
             zhat = contrib if zhat is None else zhat + contrib
             contribs.append(contrib)
             dcodes.append(d)
-        return contribs, dcodes, pkv
+            amax.append(a)
+        return contribs, dcodes, amax, pkv
 
     @staticmethod
     def reencode(tok, contribs):
@@ -141,11 +154,20 @@ class RevNCM(NCMGenerator):
 
     @torch.no_grad()
     def generate_rev(self, tok, z_ctx, mode="off", temperature=1.0):
-        """mode: off (plain NCM, 8 passes) | full | blind (9 passes) | reencode. Returns (zhat, info)."""
+        """mode: off (plain NCM, 8 passes) | full | blind (9 passes) | reencode.
+        Audit addendum: argmax_redecide (A6: the drawn codes of RANDOM levels replaced afterwards by the argmax of the draft's own logits,
+        levels 3-4 unchanged, no new information, 8 passes) | greedy (A7/A8: coherent greedy cascade, RANDOM levels decoded by argmax
+        while drafting so every later level is generated from the greedy decisions, 8 passes). Returns (zhat, info)."""
         B = z_ctx.shape[0]
-        contribs, dcodes, pkv = self.draft(tok, z_ctx, temperature)
+        contribs, dcodes, amax, pkv = self.draft2(tok, z_ctx, temperature, greedy=(mode == "greedy"))
         info = dict(draft_codes=dcodes)
-        if mode in ("full", "blind"):
+        if mode == "argmax_redecide":
+            with no_amp():
+                contribs = [tok.vq.embed_level(k, amax[k]) if k in RANDOM else c for k, c in enumerate(contribs)]
+            info["rev_codes"] = [amax[k] if k in RANDOM else dcodes[k] for k in range(M + 1)]
+        elif mode == "greedy":
+            pass
+        elif mode in ("full", "blind"):
             contribs, rcodes = self.apply_rule(tok, self.rev_logits(tok, contribs, mode, pkv=pkv))
             info["rev_codes"] = rcodes
         elif mode == "reencode":
