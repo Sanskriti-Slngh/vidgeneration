@@ -1,4 +1,4 @@
-# Adaptive hierarchical revision on a frozen NCM: consolidated report (Phase 1 done; Phase 2 passed; Phase 3 gate V FAILED; Phase 4 not run)
+# Adaptive hierarchical revision on a frozen NCM: consolidated report (Phase 1 done; Phase 2 passed; Phase 3 gate V FAILED; Phase 4 not run; post-gate-V exploratory CPU diagnostic; frozen-NCM line CLOSED)
 
 Context: the self-correction pilot's **P1 stays FAIL**. Its binary latent-distance labels did not separate harmless codes from fixable ones (`results/selfcorr_gates.json`). All earlier results and verdicts are unchanged.
 GPU allowance for this work: min(28, 90 − 56.3) = **28 min**, counting the candidate-edit diagnostic. The running account is kept in each phase section.
@@ -198,3 +198,202 @@ Given the earlier closed lines (A2 G3 FAIL, independent-generator diagnostics, P
 - Single-edit utilities were measured at 8 of the 36 cells per context.
 - The reward weights were chosen a priori, not tuned.
 - The value network used one architecture and one training length; failing to generalize does not rule out a better model or far more data.
+
+## Post-gate-V exploratory CPU diagnostic (`diag_lite.py`, plan `DESIGN_lite.md`, results `results/diag_lite.json`)
+
+**Status: exploratory.**
+- Gate V stays **FAIL**, and no earlier verdict is changed.
+- Neither value transformer was retrained, and no rollouts were collected. The data is the existing 1,536 contexts and 49,152
+  measured single edits.
+- No GPU: everything ran on CPU, with the GPU hidden. The analysis plan and the interpretation rule were committed (`50e3de6`)
+  before any number was computed. The execution notes in `DESIGN_lite.md` list the deviations.
+- **Validation:** grouped 8-fold cross-validation (all edits of a video in the same fold). On the gate V split (1,344 training and
+  192 held-out contexts), the CPU forward of the saved transformers reproduces gate V's AUROC exactly (0.5203 / 0.526).
+- **Features:** edit size, candidate probability, log ratio to the current code, candidate rank, entropy, max p, p(current), rank of
+  the current code, level, and cell.
+
+### 1. Is the Huber objective aligned with gate V?
+Partly. It isn't the main problem.
+
+| quantity | value |
+|---|---|
+| AUROC for "beneficial" of the **true** reward r | 0.919 |
+| the same after removing each context's mean | 0.843 |
+| share of r variance: between contexts / between positions in a context / between candidates at a position | 30% / 39% / 31% |
+| share of edits with \|r\| > 1 (Huber's linear regime) | 5% |
+| share of r > 0 edits that are *not* "beneficial" | 62% |
+| std of the reward terms: −dmotion / 5·didentity / 0.5·dvalidity | 0.64 / 0.25 / 0.11 |
+
+- **The Huber loss behaves like MSE.** With δ = 1 and only 5% of residuals above 1, the transformers were effectively regressing r
+  by MSE.
+- **A perfect regressor would still pass gate V.** The true r reaches AUROC 0.92 for "beneficial", so the target isn't misaligned
+  in principle.
+- **Two real mismatches:**
+  - Gate V scores a thresholded label (dmotion ≤ −0.1 and didentity ≥ 0) that is narrower than r > 0.
+  - Both the pooled loss and the pooled AUROC include the 30% of variance that lies *between* contexts. That variance is irrelevant
+    to choosing an edit within a context.
+- **Changing the objective changes almost nothing** (table below). This is decisive:
+  - Logistic regression directly on "beneficial" reaches pooled AUROC 0.65, the same as edit size alone (0.63–0.65).
+  - The ranking objectives do no better.
+  - Every regressor has held-out MSE within 0.3% of a constant (for example, ridge 0.5627 vs 0.5629). That is R² ≈ 0.
+- The bottleneck is information, not the loss: these inference-time features barely predict edit outcome.
+
+### 2. Lightweight predictors (grouped 8-fold CV, out-of-fold)
+
+| model | objective | pooled AUROC (ben) | within-context Spearman (32 edits) | within-position Spearman (4 cands) | within-context AUROC | top-1 is beneficial (base 19.8%) |
+|---|---|---|---|---|---|---|
+| edit size | none | 0.631 | 0.068 [0.054, 0.082] | 0.014 | 0.634 | 32.9% |
+| ridge | MSE on r | 0.596 | 0.063 | 0.018 | 0.601 | 32.2% |
+| linear | Huber on r | 0.617 | 0.074 | 0.018 | 0.620 | 32.7% |
+| logistic | beneficial | **0.651** | 0.074 | 0.016 | **0.655** | 33.0% |
+| linear RankNet | within-context pairs | 0.616 | **0.077** [0.063, 0.091] | 0.016 | 0.620 | **33.9%** |
+| trees | MSE on r | 0.583 | 0.057 | 0.016 | 0.589 | 31.1% |
+| trees | beneficial | 0.650 | 0.071 | 0.014 | 0.654 | 33.7% |
+| trees | context-demeaned r | 0.588 | 0.062 | 0.012 | 0.592 | 30.8% |
+
+- **Nothing reaches gate V's 0.68.** The best lightweight model (logistic) reaches 0.651 pooled AUROC under CV, against 0.631 for edit
+  size alone. On the gate V split it reaches 0.662 against 0.648 for edit size, still short of gate V's 0.68 and of its "+0.03 over
+  the best single feature" requirement. The transformers got 0.52.
+- **Within a context, ranking is weakly above chance.** Spearman is 0.06–0.08, and the top-1 edit is beneficial 31–34% of the
+  time against a 20% base rate.
+- **Within a position, candidates can't be ranked at all.** Spearman is 0.01–0.02 over the 4 candidates.
+- **What little signal exists is about *where* and *how big* to edit, not *which* alternative to take.**
+
+### 3. Realized reward when choosing one action among the measured alternatives (or no edit)
+These are the measured outcomes of the chosen action: mean r per context with a 95% context-bootstrap interval, out of fold. The
+gated threshold was chosen on the training folds only. The hindsight oracle is an upper bound, biased upward because it takes the
+maximum of 32 outcomes.
+
+**S1: one action per context, out of 32 edits or no edit**
+
+| policy | r | dmotion (px) | edit rate | contexts made worse |
+|---|---|---|---|---|
+| no edit | 0 | 0 | 0 | 0 |
+| random edit | 0.027 [0.008, 0.049] | −0.023 | 1.00 | 45% |
+| NCM argmax (most confident switch) | 0.076 [0.032, 0.121] | −0.067 | 1.00 | 46% |
+| edit size alone | 0.078 [0.027, 0.129] | −0.059 | 1.00 | 44% |
+| ridge, gated | 0.075 [0.031, 0.122] | −0.063 | 0.90 | 38% |
+| linear Huber, gated | 0.090 [0.043, 0.140] | −0.066 | 0.99 | 42% |
+| logistic, gated | 0.083 [0.036, 0.127] | −0.063 | 0.95 | 41% |
+| **linear RankNet, gated** | **0.098 [0.051, 0.144]** | **−0.074** | 0.99 | 40% |
+| trees (MSE), gated | 0.079 [0.039, 0.121] | −0.062 | 0.94 | 42% |
+| trees (beneficial), gated | 0.088 [0.046, 0.130] | −0.065 | 0.99 | 41% |
+| trees (demeaned), gated | 0.093 [0.053, 0.133] | −0.076 | 1.00 | 42% |
+| hindsight oracle | 0.903 [0.853, 0.961] | −0.543 | 1.00 | 0 |
+
+**S2: one action per sampled position, out of 4 candidates or no edit (mean over positions)**
+- Random edit: 0.027
+- Argmax: 0.028
+- Edit size: 0.028
+- Lightweight models, gated: 0.021–0.028 (each difference from random has an interval that includes 0)
+- Oracle: 0.339
+
+**The preregistered rule.** It asked for a gated S1 or S2 interval entirely above 0, with a point estimate above edit size alone
+under CV.
+- **S1:** six of the seven models meet it. The margins over edit size are +0.002 to +0.020, and **every interval for the
+  difference from edit size includes 0** (RankNet: +0.020 [−0.019, +0.058]).
+- **S2:** none meets it.
+- **The rule was weak.** It compared point estimates, not intervals. I'm reporting it as written, not tightening it after the fact.
+- **The substantive reading:**
+  - The best lightweight policy captures about **11% of the hindsight-oracle value** in S1: −0.074 px motion against −0.543 px.
+  - It is statistically indistinguishable from the NCM's own argmax switch and from edit size alone.
+  - **The no-edit option is almost never chosen** (edit rate 0.90–1.00), and no predictor reduces the share of contexts that get
+    worse (38–46% for every policy, 45% for random).
+  - The predictors can't tell when *not* to edit.
+
+### 4. Do the existing transformers rank candidates within a context, despite their poor pooled AUROC?
+No. On the gate V held-out split (192 contexts):
+
+| scorer | within-context Spearman | within-position Spearman | top-1 is beneficial (base 20.5%) | S1 realized r (always edit) |
+|---|---|---|---|---|
+| transformer, cross | 0.050 [0.012, 0.089] | 0.038 | 30.2% | 0.111 |
+| transformer, blind | 0.070 [0.032, 0.109] | 0.034 | **24.0%** | 0.105 |
+| edit size alone | 0.113 [0.071, 0.154] | 0.051 | 37.0% | 0.162 |
+| logistic | 0.110 | 0.046 | 38.0% | 0.165 |
+| linear RankNet | 0.103 | 0.035 | 33.9% | 0.159 |
+| ridge | 0.098 | 0.050 | 37.0% | 0.227 |
+| random edit | n/a | n/a | n/a | 0.062 |
+
+- **On their training contexts the transformers rank well:** within-context Spearman 0.51 and 0.54, and their top-1 is beneficial
+  49% and 51% of the time.
+- **On held-out contexts they rank *worse* than edit size alone,** and their S1 selections realize about two thirds of edit size's
+  reward.
+- Their poor pooled AUROC is therefore not hiding a good within-context ranking. They memorized per-context outcomes and learned no
+  transferable ranking.
+
+### Verdict of the diagnostic (exploratory)
+- The inference-time signal about which coarse edit helps is real but tiny. In S1 it is worth about a tenth of the hindsight oracle,
+  and no model beats edit size alone or the NCM argmax by a margin its interval excludes from 0.
+- Neither the objective (Huber, MSE, logistic, pairwise ranking) nor the model class (linear, trees, transformer) changes this.
+- Nothing here reopens gate V or justifies Phase 4.
+
+## Closing the frozen-NCM line
+This experimental line is **closed**. Over P1, Phases 1–3 and the diagnostic above, the evidence is consistent:
+- Useful coarse revisions exist.
+- The frozen NCM gives no usable way to find them: its own confidence doesn't, cheap features barely do, and a learned critic over
+  its states, with or without fine-level information, doesn't either.
+
+No further work on revision policies over this generator is proposed.
+
+## What would need to change in the generator itself (design notes only, not implemented)
+Each point below is tied to an observed failure of the frozen NCM.
+
+1. **True coarse-given-fine conditionals.**
+   - *Observed:* the NCM computes coarse logits only from the context and coarser levels, so fine-level evidence can reach a coarse
+     decision only through an external critic. The cross and blind critics were indistinguishable.
+   - *Needed:* a generator trained to predict any subset of the multi-scale tokens from any other subset, at every level. That
+     includes masking coarse cells while fine cells stay observed (masked or any-order training over the full token hierarchy).
+     Then p(coarse cell | all fine tokens, context) is a model output rather than something to learn afterwards. Resampling any
+     level becomes a principled Gibbs or MaskGIT-style step.
+2. **Stochastic, discrete fine levels.**
+   - *Observed:* levels 3–7 are deterministic soft decisions given the coarse codes. "Revising" them is a no-op, so the pilot had to
+     shrink to coarse scheduling.
+   - *Needed:* fine levels that are sampled with explicit probabilities. Then fine revision is a real action, and a complete
+     hierarchical state has a likelihood.
+3. **Self-assessment after commitment.**
+   - *Observed:* the NCM's probabilities are *prior* to the sample (computed before it is drawn) and say nothing about whether a
+     committed code was a good choice. Pooled AUROC was at most 0.57, and lightweight features give R² ≈ 0.
+   - *Needed:* a score for each committed token given *everything else*, either the pseudo-likelihood p(x_i | x_−i) from the masked
+     model in (1), or a replaced-token-detection head trained on the generator's own samples against ground truth. Revision targets
+     tokens the full state disagrees with, not tokens that were uncertain beforehand.
+4. **Training on its own errors.**
+   - *Observed:* the NCM was trained only with teacher forcing on ground truth. It has never seen its own error distribution.
+   - *Needed:* corruption-and-repair training in which the corruptions are the generator's own samples (on-policy, in the spirit of
+     scheduled sampling and self-conditioning), so that repairs learned in training match errors met at inference.
+5. **Less entangled scales.**
+   - *Observed:* the tokenizer is residual (ẑ = Σ_k level contributions). Changing one coarse cell changes the meaning of every finer
+     residual below it, so each revision regenerates all dependents. Phase 1 also found that edits interact sub-additively.
+   - *Needed:* either a representation whose levels stay valid after a coarser change (band-separated or pyramid-style levels
+     rather than pure residuals), or an explicit learned "re-fit fine codes to the new coarse code" step. Either way, fine evidence
+     should survive a coarse edit instead of being discarded.
+6. **An intrinsic acceptance and stopping signal.**
+   - *Observed:* without a likelihood for the whole state, deciding to keep a revision or to stop needed an external reward model,
+     and that model didn't generalize.
+   - *Needed:* a joint score from the generator itself, such as the masked model's pseudo-likelihood or a Metropolis–Hastings
+     acceptance ratio. Accept or reject and halt on that score; adaptive compute is then the number of resampling sweeps.
+7. **A built-in limitation to test first.**
+   - Self-consistency can only fix errors that appear as *inconsistencies* between scales or neighbours. A coherent but wrong
+     future (for example a consistent wrong velocity) would look correct to any bidirectional generator.
+   - Before building one, a cheap preregistered go/no-go test: on SM-MNIST, train a small masked hierarchical model on the existing
+     tokenizer codes. Then test whether its p(coarse cell | everything else) flags harmful committed NCM coarse codes with held-out
+     AUROC ≥ 0.70, against the NCM's 0.57.
+   - If it doesn't, bidirectional revision has nothing to work with on this data, and the architecture shouldn't be built.
+   - If it does, the next test is one resampling sweep against best-of-N at matched compute, with ground truth used only for
+     evaluation.
+
+## Post-gate-V diagnostic: compute and artefacts
+- **GPU:** 0 s. Every run had the GPU hidden. The GPU ledger is unchanged at 68.1 of 90 min.
+- **CPU time:** prep 41 s; analysis 144 s; three crashed analysis attempts, from which nothing was kept (see the execution notes in
+  `DESIGN_lite.md`).
+- **Code:** `diag_lite.py`. Tests: `test_diag_lite_cpu.py`, 7 synthetic tests including a leakage check and a check that the analyze
+  stage never imports torch.
+- **Results:**
+  - `results/diag_lite.json`: everything above, including references, intervals and per-fold thresholds
+  - `results/diag_lite_inputs.npz`: the cached per-cell statistics and the transformer predictions
+  - `results/diag_lite_log.txt`
+- **Limitations:**
+  - Single-edit outcomes only, at 8 of 36 cells.
+  - Model hyperparameters were fixed and not tuned.
+  - The S1 oracle is optimistically biased.
+  - The gated thresholds come from in-sample training-fold predictions.
+  - The gate V split has 192 contexts, so its intervals are wide.

@@ -64,3 +64,16 @@ A lightweight model "carries a usable signal" only if its S1 or S2 gated realize
 entirely above 0, and its point estimate is above the edit-size-alone policy, under grouped CV (A). Anything else is reported as no
 usable signal. However it comes out, this result is exploratory and does not reopen the frozen-NCM line. It would at most motivate a
 separately preregistered experiment.
+
+## Execution notes (added after running; no analysis choice changed)
+1. **Hiding the GPU.** On this Windows machine an empty `CUDA_VISIBLE_DEVICES=` does not hide the GPU, and the first launch was
+   refused by the script's own guard. All runs used `CUDA_VISIBLE_DEVICES=-1`, and no GPU was used at any point.
+2. **Two processes.** With torch loaded in the same process, numpy and torch operations crashed nondeterministically with Windows
+   access violations, at different places in three runs. A pure-numpy process ran the same tree fits cleanly. The script is split:
+   - `--stage prep` (torch) only extracts the cached per-cell statistics and runs the saved transformers forward on CPU.
+   - `--stage analyze` is numpy only, and asserts that torch is never imported.
+
+   No partial result from a crashed run was kept.
+3. **Linear solvers.** In the analyze stage the Huber, logistic and RankNet linear models are fitted with numpy IRLS and Newton
+   instead of torch L-BFGS. The objectives and penalties are the same. RankNet's penalty is 1e-3, which the plan above did not state.
+4. **Transformer reproduction check.** The CPU forward passes reproduce gate V's held-out AUROC exactly: 0.5203 cross and 0.526 blind.
