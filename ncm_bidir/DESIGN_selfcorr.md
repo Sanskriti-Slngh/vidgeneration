@@ -1,6 +1,6 @@
-# Learned selective self-correction for multiscale NCM: pilot design, revision 2 (implemented and CPU-tested; not run on GPU)
+# Learned selective self-correction for multiscale NCM: pilot design, revision 3 (implemented and CPU-tested; gates stage next)
 
-Status: revision 2 after review, which fixed label validation, residual dependencies, loss consistency, P2, controls, compute and pools. The code is `sc_core.py`, `sc_data.py` and `sc_run.py`; the CPU tests are `test_sc_cpu.py` and `test_sc_run_cpu.py`. The A2 revision line (G3 FAIL) and the independent-generator diagnostics are closed and their results are kept.
+Status: revision 3. Revision 2 fixed label validation, residual dependencies, loss consistency, P2, controls, compute and pools. Revision 3 adds shared feasible edit budgets, per-arm compute, bounded evaluation batches, stopping on a P1 failure, charging for runs killed from outside, and the metric disclosures (§7a). The code is `sc_core.py`, `sc_data.py` and `sc_run.py`; the CPU tests are `test_sc_cpu.py` and `test_sc_run_cpu.py`. The A2 revision line (G3 FAIL) and the independent-generator diagnostics are closed and their results are kept.
 Budget: pilot ≤ 20 GPU minutes (56.0 of 90 used so far). No new downloads, no pretraining, no RL.
 
 ## 1. Literature findings that shape the design
@@ -175,13 +175,14 @@ Evaluation uses the same E(t) (`transitions`). The earlier draft's E(drawn) is g
 | arm | which codes change | replacement |
 |---|---|---|
 | E0 | none | none (original NCM) |
-| E1 | lowest NCM confidence, among positions where argmax ≠ drawn; **same actual change count per video and level as E4** | NCM argmax |
+| E1 | lowest NCM confidence, among positions where argmax ≠ drawn; **m\* actual changes** (shared budget, below) | NCM argmax |
 | E2 | all coarse positions | NCM argmax |
 | E3 | blind detector g > 0.5 | blind replacer |
-| E3m | blind detector top-m among positions where its replacer ≠ drawn, m = E4's actual changes | blind replacer (matched-edit diagnostic) |
+| E3m | blind detector top-m\* among positions where its replacer ≠ drawn | blind replacer |
+| E4m | cross detector top-m\* among positions where its replacer ≠ drawn | cross-scale replacer |
 | E4 | cross-scale detector g > 0.5 | cross-scale replacer |
 | E5 | cross-scale detector g > 0.5 | NCM argmax (is the learned replacer needed?) |
-| E6 | lowest confidence among positions where the cross replacer ≠ drawn, m = E4's actual changes | cross-scale replacer (is the learned detector needed?) |
+| E6 | lowest confidence among positions where the cross replacer ≠ drawn, m\* changes | cross-scale replacer (is the learned detector needed?) |
 | E7 / E7c | 2 / 3 NCM drafts; keep the one with the highest NCM coarse log-likelihood | no oracle |
 | O1 | ORACLE: labelled errors | re-residualized targets |
 | O2 | ORACLE: all coarse | true codes |
@@ -189,6 +190,18 @@ Evaluation uses the same E(t) (`transitions`). The earlier draft's E(drawn) is g
 - Every corrected arm regenerates levels 3–7.
 - Each arm reports flagged, **changed** (code differs from the drawn one) and **semantically changed** (outside the drawn code's class) rates separately.
 - Edit budgets are matched on actual changes, not flags.
+- **Shared feasible budget.** For each video and level, m\* = min(m4, candidates of E1, E6, E3m and E4m), where m4 is E4's actual change count. Without the cap, an arm with fewer candidates than m4 would make fewer edits.
+  - E1, E3m, E4m and E6 then each make exactly m\* changes. The code asserts this and the CPU test checks it.
+  - The shortfall (Σ m4 − Σ m\*, and the share of video-levels with m\* < m4) is reported.
+  - So matched comparisons never reward an arm for editing more.
+- **P1 random control.** R_rand uses the same budget rule. Its candidates are positions where target ≠ drawn and its budget is O1's edit count, which is always feasible; the shortfall is reported and is 0 by construction.
+
+## 7a. Metric disclosures and evaluation batching
+- **Identity misses swaps.** The probe identity metric scores each frame against the label set, so it does not detect identity *swaps*. In the audit it scored 0.974 on true futures and 0.981 on swapped videos. Identity therefore cannot show swap errors.
+- **Motion is anchored to observed context.** Earlier tracking was initialised from the true future positions. It is now anchored to the **observed** last context frame: digits are located in frame 5 and the tracker starts from that frame's state, which the model saw. That frame is then dropped and the error is measured against the true futures. This is the primary `motion`. The ground-truth-initialised version is reported as `motion_gtinit` (secondary).
+- **Bounded batches.** Evaluation runs in chunks of B contexts. Every arm of a context uses the same draft, so per-context arrays are concatenated before the paired bootstrap. Detection bootstraps resample contexts by index.
+  - B is fixed in the gates stage, from one 32-context chunk with untrained correctors.
+  - Rule (preregistered): B is the largest of 256, 128, 64 and 32 whose linear projection of peak memory is ≤ 16 GiB.
 
 **Metrics:**
 - Probe identity, tracked motion error, share of digit-frames within 2 px, PSNR.
@@ -197,7 +210,12 @@ Evaluation uses the same E(t) (`transitions`). The earlier draft's E(drawn) is g
 - Detection, per level: AUROC (cross, blind, 1 − p(drawn), entropy), precision and recall at 0.5, and context-bootstrap intervals for AUROC(cross) − AUROC(conf) and AUROC(cross) − AUROC(blind).
 
 **Compute (`measure_compute`):**
-- Measured GPU ms per video, end to end, for E0–E4, E7 and E7c. It covers tok_joint context encoding, the NCM prefix, every draft level pass, the corrector, the regeneration of levels 3–7 and the decode.
+- Measured GPU ms per video, end to end, for E0–E4, E7 and E7c. Each arm runs **only what it needs**:
+  - E0: native `generate` + decode.
+  - E1/E2: coarse-only draft (prefix + 3 level passes) + argmax/selection + regeneration of 5 levels + decode.
+  - E3/E4: full draft keeping states + corrector + regeneration + decode.
+  - E7/E7c: 2 or 3 native drafts with their coarse log-likelihood + pick + decode.
+  - Every arm includes tok_joint context encoding. Baselines do no corrector feature extraction.
 - The pass counts are recorded alongside.
 - E7/E7c counts as compute-matched only if its **measured** time ≥ E4's. S4 uses the cheapest E7 variant that satisfies this; if neither does, S4 is reported as not testable.
 
@@ -211,7 +229,8 @@ Evaluation uses the same E(t) (`transitions`). The earlier draft's E(drawn) is g
   - **P1c:** replacing the codes labelled **correct** (R_correct) recovers ≤ 25% of O1_rr's motion gain and ≤ 25% of its identity gain. Correct-labelled codes need no change.
   - **P1d:** O1_rr beats count-matched random positions (R_rand) on motion, with the interval excluding 0. The labels pick the positions that matter.
   - Also reported: O1_rr − O1_true (residual-dependency test) and per-level oracles.
-- **Profile:** fixes the step count and the F block.
+- **Profile:** fixes the step count, the F block and the evaluation batch size.
+- **A P1 failure** saves the full results as `selfcorr_gates.json` with status `gate_failed` and stops before the profile.
 
 **P2** (overfit stage; 300 steps on 64 training contexts, tested on fresh drafts of the same contexts). **Both** variants must meet all of:
 - detection AUROC ≥ 0.9 at every level;
@@ -222,10 +241,10 @@ Evaluation uses the same E(t) (`transitions`). The earlier draft's E(drawn) is g
 
 **Final** (E4 = cross-scale; paired 95% bootstrap over contexts):
 - **S1 selectivity:** net (i→c − c→i) per video > 0 with the interval excluding 0; c→i ≤ 5% of correct codes; AUROC ≥ 0.70 and ≥ AUROC(conf) + 0.03 at every level, with the interval excluding 0.
-- **S2 semantics:** E4 has lower motion error than **E0, E1 and E2** (intervals exclude 0), and identity is non-inferior to E0 and E2 (lower bound ≥ −1 point).
-- **S3 cross-scale:** E4 − E3 has lower motion error (interval excludes 0) without losing identity, or higher identity without worse motion. E3m is reported as a matched-edit diagnostic.
+- **S2 semantics:** E4 has lower motion error than **E0 and E2**, and E4m than **E1** at the same edit count (intervals exclude 0), and identity is non-inferior to E0 and E2 (lower bound ≥ −1 point).
+- **S3 cross-scale:** must hold at the **same actual edit count**. E4m − E3m has lower motion error (interval excludes 0) with identity ≥ −0.5 points, or higher identity (interval excludes 0) with motion ≤ +0.05 px. In addition, unmatched E4 − E3 must not be worse (motion ≤ +0.05 px, identity ≥ −0.5 points). Cross-scale value cannot come from making more edits.
 - **S4 compute:** E4's motion error ≤ the matched E7 variant's + 0.1 px (upper bound).
-- **S5 components** (sub-verdict): the learned detector contributes if E4 beats E6 on motion (interval excludes 0); the learned replacer contributes if E4 beats E5.
+- **S5 components** (sub-verdict): the learned detector contributes if E4m beats E6 on motion (same replacer, same m\*; interval excludes 0); the learned replacer contributes if E4 beats E5.
 
 **Verdict:**
 - **supported:** S1–S4 pass;
@@ -256,5 +275,8 @@ Exact-code numbers are reported, but no criterion depends on them.
 | **total** | **20 (all `selfcorr_*` ledger entries)** | **~17** |
 
 - A stage that stops writes `results/selfcorr_<stage>_partial_<time>.json`, labelled incomplete, never the final file.
+- **Runs killed from outside are charged.** A running stage keeps a heartbeat marker, `results/selfcorr_running_<stage>_<t>.json`, updated at every deadline check.
+  - If an external kill prevents the ledger write, the marker remains.
+  - The next stage enters it in the ledger as `selfcorr_<stage>_killed` (last heartbeat − start + 30 s); an unreadable marker is charged the stage cap.
 - Every stage refuses to overwrite existing results.
 - Today 56.0 of 90 GPU minutes are used.

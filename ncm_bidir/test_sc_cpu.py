@@ -47,6 +47,15 @@ def t2_draft(tok, g):
     assert torch.equal(f["zhat"], ref), (f["zhat"] - ref).abs().max()
     for k in C.COARSE:
         assert torch.equal(f["codes"][k], info["draft_codes"][k])
+    torch.manual_seed(123)
+    cc, _, _ = C.draft_coarse(g, tok, z_ctx)
+    torch.manual_seed(123)
+    zl, ll = C.draft_ll(g, tok, z_ctx)
+    torch.manual_seed(123)
+    _, znat = g.generate(tok, z_ctx, random_levels=[0, 1, 2])
+    assert all(torch.equal(cc[k], f["codes"][k]) for k in C.COARSE) and torch.equal(zl, ref) and torch.equal(znat, ref)
+    ll_ref = sum(torch.log(f["stats"][k][..., 2]).sum(1) for k in C.COARSE)
+    assert torch.allclose(ll, ll_ref, atol=1e-4), (ll, ll_ref)
     z2 = C.rerun(g, tok, [f["codes"][k] for k in C.COARSE], f["pkv"])
     assert torch.equal(z2, ref), (z2 - ref).abs().max()
     shapes = {k: tuple(v.shape) for k, v in f["h"].items()}
@@ -172,6 +181,9 @@ def t7_misc():
     cand = torch.tensor([[True, True, False, True], [True, True, True, True]])
     sel = C.select_matched(score, cand, torch.tensor([2, 0]))
     assert sel.tolist() == [[True, False, False, True], [False, False, False, False]]
+    b, short = C.shared_budget(torch.tensor([3, 1]), torch.tensor([[True, True, False, False], [True, True, True, True]]),
+                               torch.tensor([[True, True, True, False], [False, False, False, False]]))
+    assert b.tolist() == [2, 0] and short.tolist() == [1, 1]
     rng = np.random.default_rng(0)
     s, l = rng.normal(size=200), rng.random(200) < 0.3
     s[:20] = 0.0

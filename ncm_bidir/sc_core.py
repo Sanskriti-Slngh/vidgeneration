@@ -65,6 +65,46 @@ def draft_feats(g, tok, z_ctx, temperature=1.0, fine_levels=FINE_ALL):
 
 
 @torch.no_grad()
+def draft_coarse(g, tok, z_ctx, temperature=1.0):
+    """Only what E1/E2 need: levels 0-2 drawn (same random draws as draft_feats / generate_rev), their logits, the prefix cache.
+    3 level passes + prefix; levels 3-7 are then produced once by rerun from the (edited) coarse codes."""
+    B = z_ctx.shape[0]
+    _, pkv = g.tf(g.prefix(z_ctx, g.pos))
+    zhat, codes, logits = None, [], []
+    for k in COARSE:
+        h, _ = g.tf(g.level_inputs(tok, k, zhat, B), past=pkv)
+        lg = g.heads[k](h).float()
+        c = sample_logits(lg, temperature)
+        with no_amp():
+            contrib = tok.vq.embed_level(k, c)
+        zhat = contrib if zhat is None else zhat + contrib
+        codes.append(c); logits.append(lg)
+    return codes, logits, pkv
+
+
+@torch.no_grad()
+def draft_ll(g, tok, z_ctx, temperature=1.0):
+    """Only what E7/E7c need: a full native draft (8 level passes) and its NCM coarse log-likelihood sum log p(drawn), levels 0-2."""
+    B = z_ctx.shape[0]
+    _, pkv = g.tf(g.prefix(z_ctx, g.pos))
+    zhat, ll = None, torch.zeros(B, device=z_ctx.device)
+    for k in range(g.K):
+        h, _ = g.tf(g.level_inputs(tok, k, zhat, B), past=pkv)
+        lg = g.heads[k](h).float()
+        c = sample_logits(lg, temperature)
+        soft_v = None
+        if k not in RANDOM:
+            with no_amp():
+                soft_v = lg.softmax(-1) @ tok.vq.cb(k)
+        else:
+            ll = ll + lg.log_softmax(-1).gather(-1, c[..., None])[..., 0].sum(1)
+        with no_amp():
+            contrib = tok.vq.embed_level(k, c, soft=soft_v)
+        zhat = contrib if zhat is None else zhat + contrib
+    return zhat, ll
+
+
+@torch.no_grad()
 def rerun(g, tok, coarse_codes, pkv, temperature=1.0):
     """Levels 3..7 with the frozen NCM from the given level 0-2 codes (prefix cached in pkv). With the draft's own codes this
     reproduces the draft exactly (levels 3-7 are soft decisions, deterministic given their inputs)."""
@@ -290,10 +330,20 @@ def transitions(k, drawn, final, t, eq, flag=None):
 
 @torch.no_grad()
 def select_matched(score, candidates, m):
-    """Per row, pick the m (per-row count) highest-score positions among candidates (bool); others False. score (B,L), m (B,)."""
+    """Per row, pick the m (per-row count) highest-score positions among candidates (bool); others False. score (B,L), m (B,).
+    If a row has fewer than m candidates, fewer are picked: callers must use a FEASIBLE budget (shared_budget) to match edits."""
     s = torch.where(candidates, score, torch.full_like(score, -float("inf")))
     rank = s.argsort(-1, descending=True).argsort(-1)
     return (rank < m[:, None]) & candidates
+
+
+@torch.no_grad()
+def shared_budget(m, *candidate_sets):
+    """Per row: the largest edit count every arm can actually make = min(m, #candidates of each arm). Returns (budget, shortfall)."""
+    b = m.clone()
+    for c in candidate_sets:
+        b = torch.minimum(b, c.sum(-1))
+    return b, m - b
 
 
 def auroc(score, label):
