@@ -1,0 +1,14 @@
+[
+ {
+  "step": "T0 checks",
+  "gpu_seconds": 20.6
+ },
+ {
+  "step": "V4 overfitting sanity",
+  "gpu_seconds": 63.5
+ },
+ {
+  "step": "post-failure V4 diagnostic",
+  "gpu_seconds": 62.0
+ }
+]

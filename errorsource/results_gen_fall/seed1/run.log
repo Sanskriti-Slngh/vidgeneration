@@ -1,0 +1,28 @@
+{
+ "latent": 1.0432393550872803,
+ "references": {
+  "mirrored": 0.6277503371238708,
+  "started 2 frames (0.13 s) later": 0.20478209853172302
+ },
+ "flags": {
+  "original": [
+   "jump of 1.9 diameters in one frame"
+  ],
+  "oracle": [
+   "jump of 1.9 diameters in one frame",
+   "size changes 0.70-1.13 of median"
+  ],
+  "generated": [
+   "no ball-coloured region in the first frame"
+  ]
+ },
+ "timing": {
+  "generation": 340.4138571000658,
+  "decode": 22.42837979993783,
+  "total": 392.5962974000722
+ },
+ "peak": {
+  "transformer": 6.064507961273193,
+  "decode": 7.274118423461914
+ }
+}

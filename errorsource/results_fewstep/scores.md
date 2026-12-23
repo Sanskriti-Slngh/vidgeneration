@@ -1,0 +1,22 @@
+# Blind scores (written before blind_key.json was opened)
+
+Criteria: `fewstep_criteria.md` + `fewstep_criteria_amendment1.md`. Scorer: Claude, by eye, from the sheets in `blind/`.
+
+**Partial blinding.** V05, V06 and V08 look like the 50-step videos I had already reviewed (seeds 0, 2 and 1). I recognised them before scoring, so their scores are not blind.
+
+Motion values were read from the 416x240 thumbnails (±2 px).
+
+| code | readability | B count / persistence | C identity | D motion | E verdict | I1 fall | I2 impact | I3 bounce | I4 settle | motion planning successful | quality | late speckle | prompt mismatches |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| V01 | partly readable (soft blobs) | **fail**: objects vanish in frame 1; a yellow ball and a brown block appear from nothing at frame 12 | **fail**: a round orange blob becomes an elongated block (frames 10→14) | **fail**: two blobs hang unsupported at nearly constant height, frames 4–8 | **physically incorrect** | occurs | occurs (frame 12–14) | no | occurs | no | soft but readable | no | colours; wrong layout |
+| V02 | **unreadable** (grey/white haze, no objects) | undetermined | undetermined | undetermined | **ambiguous (undetermined, quality)** | undetermined | undetermined | undetermined | undetermined | no (nothing observable) | unreadable | – | – |
+| V03 | readable | pass | minor (shape becomes acorn-like) | supported throughout; **unexplained size growth ~2x** while barely moving (not covered by B–D, recorded as ambiguous) | **ambiguous** | **does not occur** (nothing falls) | does not occur | no | ball still changing size | **no** (motionless scene) | clear | no | no fall; no block (orange item on the far edge may be a clamp) |
+| V04 | **unreadable** | undetermined | undetermined | undetermined | **ambiguous (undetermined, quality)** | undetermined | undetermined | undetermined | undetermined | no | unreadable | – | – |
+| V05 | readable | **fail**: large ball appears from nothing at frame 5 | pass | pass otherwise (small ball at rest) | **physically incorrect** | occurs (the new ball drops ~1 diameter) | occurs (frames 6–8) | no | occurs | no | clear | **yes** | orange; no block |
+| V06 | readable | **fail**: the left ball disappears as the block appears | **fail**: ball → block, frames 1–3 | D(iv) **undetermined**: releases before frame 0 | **physically incorrect** | occurs | occurs | unclear → undetermined | occurs | no | clear | **yes** | two balls; yellow-green |
+| V07 | readable | **fail**: large ball appears from nothing at frame 4 (not from an edge) | pass | the large ball moves up and back onto the mattress, frames 4→5, with no visible contact cause: borderline, recorded as ambiguous | **physically incorrect** (B) | **does not occur** (nothing falls; the small ball is static) | does not occur | no | occurs | no | clear | no | orange; no block |
+| V08 | readable | pass | minor (seam only at frame 0) | D(i) **borderline**: 0.20–0.23 diameter/frame over frames 0–3 vs threshold 0.25, within reading error; slow but accelerating → ambiguous (possible slow motion) | **ambiguous** | occurs | occurs (~frame 10) | no | occurs | **yes (with ambiguity)** | clear | **yes** (blocky wall, frames 14–16) | orange; no block |
+| V09 | readable | pass | minor (seam appears after landing) | pass: falls ~1.9 diameters/frame, lands at frame 2–3, rolls slightly and stops | **physically valid** (valid alternative scene) | occurs | occurs (frame 2–3) | no | occurs | **yes** | clear (motion blur at frame 1) | no | orange; no block; green fixtures instead of clamps |
+| V10 | **unreadable** | undetermined | undetermined | undetermined | **ambiguous (undetermined, quality)** | undetermined | undetermined | undetermined | undetermined | no | unreadable | – | – |
+| V11 | readable | **fail**: two yellow balls appear mid-air at frame 10; one vanishes by frame 12 | **fail**: the remaining ball melts into the dark object (frames 14–16) | – | **physically incorrect** | occurs (after appearing) | occurs (frame 12) | no | occurs | no | clear (simple render) | no | yellow; static for 10 of 17 frames |
+| V12 | readable | **fail**: two orange balls appear at frame 10 already near the surface; one vanishes by frame 12 | pass | – | **physically incorrect** | **does not occur** (no visible fall) | undetermined | no | occurs | no | clear (simple render) | no | orange; no block; nothing for 10 frames |

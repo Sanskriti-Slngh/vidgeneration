@@ -1,0 +1,76 @@
+{
+ "T0_1_roundtrip": {
+  "pres": true,
+  "cat": true,
+  "col": true,
+  "x_err": 0.0,
+  "h_err": 2.384185791015625e-07,
+  "state_readable": 1.0
+ },
+ "T0_1_pass": true,
+ "T0_2": {
+  "gt_arrays_vs_pilot_path_bit_identical": true,
+  "decoded_vs_gt_max_abs": 0.0
+ },
+ "T0_2_pass": true,
+ "T0_3": {
+  "render_success": 1000,
+  "direct_success": 1000,
+  "n": 1000,
+  "PE_agreement": 1.0
+ },
+ "T0_3_pass": true,
+ "T0_4_exact_velocity_max_err": {
+  "N16_prefix_D": 1.1920928955078125e-07,
+  "N16_frozen": 5.960464477539063e-08,
+  "N16_joint": 7.450580596923828e-09,
+  "N16_revise": 1.1920928955078125e-07,
+  "N16_blind": 1.1920928955078125e-07,
+  "N16_layout_only": 5.960464477539063e-08,
+  "N16_joint_from_D": 1.4901161193847656e-08,
+  "N16_traj_from_concept": 5.960464477539063e-08,
+  "N16_concept_from_traj": 5.960464477539063e-08,
+  "N32_prefix_D": 5.960464477539063e-08,
+  "N32_frozen": 2.9802322387695312e-08,
+  "N32_joint": 3.725290298461914e-09,
+  "N32_revise": 1.4901161193847656e-08,
+  "N32_blind": 1.4901161193847656e-08,
+  "N32_layout_only": 1.4901161193847656e-08,
+  "N32_joint_from_D": 7.450580596923828e-09,
+  "N32_traj_from_concept": 2.9802322387695312e-08,
+  "N32_concept_from_traj": 1.4901161193847656e-08
+ },
+ "T0_4_pass": true,
+ "T0_5_no_correction": {
+  "max_h_err_px": 0.057389259338378906,
+  "presence_errors": 0,
+  "category_errors": 0
+ },
+ "T0_5_pass": true,
+ "T0_6_cpu": {
+  "blind_bit_identical": true,
+  "full_changes": 0.037244901061058044
+ },
+ "T0_6_cuda": {
+  "blind_bit_identical": true,
+  "full_changes": 0.03718683123588562
+ },
+ "T0_6_pass": true,
+ "n_params": 537236,
+ "T0_7_identifiability": {
+  "slots": 4000,
+  "concept_match_rate": 1.0,
+  "matched_only_by_observational_equivalence": 0,
+  "strict_field_rate": {
+   "x": 1.0,
+   "h0": 1.0,
+   "tr": 1.0,
+   "e": 1.0,
+   "timp": 1.0,
+   "trest": 1.0
+  }
+ },
+ "T0_7_pass": true,
+ "all_pass": true,
+ "gpu_seconds": 20.607123136520386
+}

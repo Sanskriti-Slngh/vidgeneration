@@ -1,0 +1,10 @@
+2 steps, seed 0: 13.2 s, noise check 0.00e+00
+2 steps, seed 1: 12.8 s, noise check 0.00e+00
+2 steps, seed 2: 12.9 s, noise check 0.00e+00
+5 steps, seed 0: 32.8 s, noise check 0.00e+00
+5 steps, seed 1: 33.6 s, noise check 0.00e+00
+5 steps, seed 2: 33.5 s, noise check 0.00e+00
+10 steps, seed 0: 67.7 s, noise check 0.00e+00
+10 steps, seed 1: 68.1 s, noise check 0.00e+00
+10 steps, seed 2: 68.2 s, noise check 0.00e+00
+done in 431 s

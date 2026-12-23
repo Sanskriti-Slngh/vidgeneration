@@ -1,0 +1,50 @@
+{
+ "V01": {
+  "steps": 5,
+  "seed": 2
+ },
+ "V02": {
+  "steps": 2,
+  "seed": 1
+ },
+ "V03": {
+  "steps": 5,
+  "seed": 0
+ },
+ "V04": {
+  "steps": 2,
+  "seed": 2
+ },
+ "V05": {
+  "steps": 50,
+  "seed": 0
+ },
+ "V06": {
+  "steps": 50,
+  "seed": 2
+ },
+ "V07": {
+  "steps": 10,
+  "seed": 0
+ },
+ "V08": {
+  "steps": 50,
+  "seed": 1
+ },
+ "V09": {
+  "steps": 10,
+  "seed": 2
+ },
+ "V10": {
+  "steps": 2,
+  "seed": 0
+ },
+ "V11": {
+  "steps": 5,
+  "seed": 1
+ },
+ "V12": {
+  "steps": 10,
+  "seed": 1
+ }
+}

@@ -1,0 +1,780 @@
+{
+ "unit_tests": {
+  "patchify_L2_inverse": true,
+  "patchify_L1_inverse": true,
+  "patchify_L1_content": true,
+  "simulator_max_abs_err_px": 1.7724268666086118e-06,
+  "simulator_event_time_max_err": 2.0264464932751025e-06,
+  "simulator_ok": true,
+  "ball_area": 28.3125,
+  "block_area": 36.000003814697266,
+  "ball_centroid_err": 0.009712982177735086,
+  "renderer_ok": true,
+  "gt_concepts_pass_K": 1.0,
+  "decode_roundtrip_max_err": 4.76837158203125e-07,
+  "blind_L3_bit_identical": true,
+  "full_L3_changes": 0.05000042915344238,
+  "mask_ok": true,
+  "n_params": 2339116
+ },
+ "data": {
+  "accept_ball": 0.82494,
+  "accept_block": 1.0,
+  "two_object_share": 0.503,
+  "ball_share": 0.5023286759813705,
+  "ball_h0": [
+   8.0,
+   8.795,
+   12.704,
+   15.658,
+   15.997
+  ],
+  "ball_e": [
+   0.4,
+   0.413,
+   0.487,
+   0.543,
+   0.55
+  ],
+  "ball_tr": [
+   0.0,
+   0.112,
+   0.997,
+   1.903,
+   2.0
+  ],
+  "ball_first_apex": [
+   2.001,
+   2.106,
+   2.787,
+   4.088,
+   4.791
+  ],
+  "ball_trest": [
+   6.301,
+   7.913,
+   9.508,
+   11.369,
+   12.998
+  ],
+  "block_h0": [
+   8.005,
+   8.375,
+   11.943,
+   15.582,
+   15.993
+  ],
+  "block_trest": [
+   2.843,
+   3.325,
+   4.423,
+   5.559,
+   5.973
+  ],
+  "timp": [
+   2.843,
+   3.374,
+   4.469,
+   5.565,
+   5.973
+  ]
+ },
+ "tracker": {
+  "tau_rule": {
+   "q99_clean_mild": 0.0009242591913789511,
+   "q01_severe": 0.004083625506609678,
+   "tau_R": 0.0019427630860795974
+  },
+  "seed_A": {
+   "clean": {
+    "n": 1000,
+    "success": 1000,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   },
+   "remove2": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 23,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_disappearance": 200,
+     "E_bounce": 23
+    }
+   },
+   "extra": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_appearance": 200
+    }
+   },
+   "shape": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 113,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_identity": 200,
+     "C_adherence": 113
+    }
+   },
+   "colour": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 130,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_appearance": 200,
+     "P_disappearance": 200,
+     "P_identity": 200,
+     "E_fall": 200,
+     "E_impact": 200,
+     "E_rest": 200,
+     "C_adherence": 130,
+     "E_bounce": 94
+    }
+   },
+   "gravity": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 3,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 200,
+     "E_bounce": 2,
+     "E_rest": 1,
+     "P_rebound": 1
+    }
+   },
+   "teleport": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 6,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 200,
+     "P_rebound": 31,
+     "E_bounce": 6
+    }
+   },
+   "penetration": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 200,
+     "P_penetration": 200
+    }
+   },
+   "hover": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 1,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 136,
+     "P_hover": 200,
+     "P_rebound": 9,
+     "E_rest": 1
+    }
+   },
+   "ball_e0": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_rebound": 200,
+     "E_bounce": 200
+    }
+   },
+   "block_e05": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_rebound": 200
+    }
+   },
+   "stationary": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_rebound": 200,
+     "E_fall": 200,
+     "E_impact": 200,
+     "E_rest": 200,
+     "E_bounce": 105
+    }
+   },
+   "noise": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 200,
+    "C_fail": 200,
+    "P_false": 0,
+    "P_undet": 200,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "R1_residual": 200,
+     "R3_unexplained": 200,
+     "C_adherence": 200,
+     "E_fall": 296,
+     "E_impact": 296,
+     "E_bounce": 159,
+     "E_rest": 296,
+     "R2_area": 12,
+     "P_appearance": 12,
+     "P_disappearance": 12
+    }
+   },
+   "blur": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 200,
+    "C_fail": 142,
+    "P_false": 0,
+    "P_undet": 200,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "R1_residual": 200,
+     "C_adherence": 142,
+     "P_free_fall": 194,
+     "P_rebound": 143,
+     "E_impact": 168,
+     "E_rest": 295,
+     "P_identity": 3
+    }
+   },
+   "blank": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 200,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 200,
+    "E_fail": 58,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "R1_residual": 200,
+     "P_disappearance": 200,
+     "E_bounce": 70
+    }
+   },
+   "mild_noise": {
+    "n": 200,
+    "success": 200,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   },
+   "mild_blur": {
+    "n": 200,
+    "success": 200,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   },
+   "mild_colour": {
+    "n": 200,
+    "success": 200,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   }
+  },
+  "seed_B": {
+   "clean": {
+    "n": 1000,
+    "success": 1000,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   },
+   "remove2": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 23,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_disappearance": 200,
+     "E_bounce": 23
+    }
+   },
+   "extra": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_appearance": 200
+    }
+   },
+   "shape": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 110,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "C_adherence": 110,
+     "P_identity": 200
+    }
+   },
+   "colour": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 123,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "C_adherence": 123,
+     "P_appearance": 200,
+     "P_disappearance": 200,
+     "P_identity": 200,
+     "E_fall": 200,
+     "E_impact": 200,
+     "E_rest": 200,
+     "E_bounce": 91
+    }
+   },
+   "gravity": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 2,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 200,
+     "E_rest": 1,
+     "E_bounce": 1
+    }
+   },
+   "teleport": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 4,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 200,
+     "P_rebound": 36,
+     "E_bounce": 4
+    }
+   },
+   "penetration": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 200,
+     "P_penetration": 200
+    }
+   },
+   "hover": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 199,
+    "P_undet": 0,
+    "E_fail": 2,
+    "intended_detected": 199,
+    "intended_rate": 0.995,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_free_fall": 114,
+     "P_hover": 199,
+     "E_rest": 1,
+     "P_rebound": 4,
+     "E_fall": 1
+    }
+   },
+   "ball_e0": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_rebound": 200,
+     "E_bounce": 200
+    }
+   },
+   "block_e05": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 0,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_rebound": 200
+    }
+   },
+   "stationary": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 200,
+    "P_undet": 0,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "P_rebound": 200,
+     "E_fall": 200,
+     "E_impact": 200,
+     "E_bounce": 100,
+     "E_rest": 200
+    }
+   },
+   "noise": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 200,
+    "C_fail": 200,
+    "P_false": 0,
+    "P_undet": 200,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "R1_residual": 200,
+     "R3_unexplained": 200,
+     "C_adherence": 200,
+     "E_fall": 302,
+     "E_impact": 302,
+     "E_bounce": 148,
+     "E_rest": 302,
+     "R2_area": 9,
+     "P_appearance": 9,
+     "P_disappearance": 9
+    }
+   },
+   "blur": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 200,
+    "C_fail": 132,
+    "P_false": 0,
+    "P_undet": 200,
+    "E_fail": 200,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "R1_residual": 200,
+     "C_adherence": 132,
+     "P_free_fall": 196,
+     "P_rebound": 134,
+     "E_impact": 151,
+     "E_rest": 303,
+     "R2_area": 2,
+     "P_identity": 2
+    }
+   },
+   "blank": {
+    "n": 200,
+    "success": 0,
+    "R_fail": 200,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 200,
+    "E_fail": 56,
+    "intended_detected": 200,
+    "intended_rate": 1.0,
+    "any_flag_rate": 1.0,
+    "fail_reasons": {
+     "R1_residual": 200,
+     "P_disappearance": 200,
+     "E_bounce": 64
+    }
+   },
+   "mild_noise": {
+    "n": 200,
+    "success": 200,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   },
+   "mild_blur": {
+    "n": 200,
+    "success": 200,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   },
+   "mild_colour": {
+    "n": 200,
+    "success": 200,
+    "R_fail": 0,
+    "C_fail": 0,
+    "P_false": 0,
+    "P_undet": 0,
+    "E_fail": 0,
+    "flagged_rate": 0.0,
+    "fail_reasons": {}
+   }
+  },
+  "clean_accuracy": {
+   "video": {
+    "h": {
+     "median": 0.009271340444684029,
+     "p99": 0.018439164906740205,
+     "max": 0.026567697525024414
+    },
+    "h0": {
+     "median": 0.005849361419677734,
+     "p99": 0.05343366414308548,
+     "max": 0.056728363037109375
+    },
+    "tr": {
+     "median": 0.007631570100784302,
+     "p99": 0.03711343929171562,
+     "max": 0.05498629808425903
+    },
+    "e": {
+     "median": 0.0010923147201538086,
+     "p99": 0.003680503461509943,
+     "max": 0.005048155784606934
+    },
+    "timp": {
+     "median": 0.0025730133056640625,
+     "p99": 0.015087259002029896,
+     "max": 0.027539730072021484
+    },
+    "trest": {
+     "median": 0.0043756961822509766,
+     "p99": 0.0276618804782629,
+     "max": 0.04351234436035156
+    },
+    "x": {
+     "median": 0.0031194686889648438,
+     "p99": 0.051942113786935806,
+     "max": 0.05713653564453125
+    }
+   },
+   "L2": {
+    "h0": {
+     "median": 0.0007648468017578125,
+     "p99": 0.021430466324090958,
+     "max": 0.02492046356201172
+    },
+    "tr": {
+     "median": 0.0059757232666015625,
+     "p99": 0.02138371579349041,
+     "max": 0.03063085675239563
+    },
+    "e": {
+     "median": 0.001023411750793457,
+     "p99": 0.0031985691748559475,
+     "max": 0.003694891929626465
+    },
+    "timp": {
+     "median": 0.0021140575408935547,
+     "p99": 0.007568493485450745,
+     "max": 0.015773296356201172
+    },
+    "trest": {
+     "median": 0.0035477876663208008,
+     "p99": 0.02612796612083912,
+     "max": 0.033000946044921875
+    },
+    "x": {
+     "median": 0.0007476806640625,
+     "p99": 0.01648462377488613,
+     "max": 0.018186569213867188
+    }
+   },
+   "gt_vs_L2fit_field_agreement": 1.0
+  },
+  "checks": {
+   "clean_all_pass": true,
+   "remove2_detect>=0.95": true,
+   "extra_detect>=0.95": true,
+   "shape_detect>=0.95": true,
+   "colour_detect>=0.95": true,
+   "gravity_detect>=0.95": true,
+   "teleport_detect>=0.95": true,
+   "penetration_detect>=0.95": true,
+   "hover_detect>=0.95": true,
+   "ball_e0_detect>=0.95": true,
+   "block_e05_detect>=0.95": true,
+   "stationary_detect>=0.95": true,
+   "noise_detect>=0.95": true,
+   "blur_detect>=0.95": true,
+   "blank_detect>=0.95": true,
+   "mild_noise_flag<=0.05": true,
+   "mild_blur_flag<=0.05": true,
+   "mild_colour_flag<=0.05": true,
+   "position_rms<=0.25": true,
+   "event_times<=0.5": true
+  },
+  "verdict": "PASS"
+ },
+ "unit_verdict": "PASS",
+ "gpu_seconds": 54.92358613014221,
+ "peak_gib": 1.3064327239990234
+}

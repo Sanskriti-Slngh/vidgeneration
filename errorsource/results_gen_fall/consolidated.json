@@ -1,0 +1,102 @@
+{
+ "batch": {
+  "text_sha256": {
+   "fall_prompt.pt": "a38a4d2490d91f3fe1ea23fa97928ac13f654b84c0d71f05e53ad1da85cb93cd",
+   "negative_fp32.pt": "03417dcfdf0cd993a2dfea10133d62df6b4ab9f062297cbf7262d467aadae8b0"
+  },
+  "run_limit_s": 720,
+  "batch_limit_s": 2700,
+  "runs": [
+   {
+    "seed": 0,
+    "exit": 0,
+    "seconds": 397.3,
+    "checks": {
+     "exit_ok_within_limit": true,
+     "settings_unchanged": true,
+     "vae_hash": true,
+     "text_unchanged": true,
+     "final_latent_finite": true,
+     "all_estimates_saved": true,
+     "video_shape": true,
+     "memory_under_cap": true
+    },
+    "error": null,
+    "passed": true
+   },
+   {
+    "seed": 1,
+    "exit": 0,
+    "seconds": 403.3,
+    "checks": {
+     "exit_ok_within_limit": true,
+     "settings_unchanged": true,
+     "vae_hash": true,
+     "text_unchanged": true,
+     "final_latent_finite": true,
+     "all_estimates_saved": true,
+     "video_shape": true,
+     "memory_under_cap": true
+    },
+    "error": null,
+    "passed": true
+   },
+   {
+    "seed": 2,
+    "exit": 0,
+    "seconds": 402.6,
+    "checks": {
+     "exit_ok_within_limit": true,
+     "settings_unchanged": true,
+     "vae_hash": true,
+     "text_unchanged": true,
+     "final_latent_finite": true,
+     "all_estimates_saved": true,
+     "video_shape": true,
+     "memory_under_cap": true
+    },
+    "error": null,
+    "passed": true
+   }
+  ],
+  "total_s": 1203.9
+ },
+ "categories": {
+  "original": {
+   "tracker": [],
+   "physical": [
+    "jump of 1.9 diameters in one frame"
+   ],
+   "category": "physical flags: check visually"
+  },
+  "oracle": {
+   "tracker": [],
+   "physical": [
+    "jump of 1.9 diameters in one frame",
+    "size changes 0.70-1.13 of median"
+   ],
+   "category": "physical flags: check visually"
+  },
+  "seed 0": {
+   "tracker": [
+    "no ball-coloured region in the first frame"
+   ],
+   "physical": [],
+   "category": "undetermined (tracker failure): check visually"
+  },
+  "seed 1": {
+   "tracker": [
+    "no ball-coloured region in the first frame"
+   ],
+   "physical": [],
+   "category": "undetermined (tracker failure): check visually"
+  },
+  "seed 2": {
+   "tracker": [
+    "no ball-coloured region in the first frame"
+   ],
+   "physical": [],
+   "category": "undetermined (tracker failure): check visually"
+  }
+ }
+}

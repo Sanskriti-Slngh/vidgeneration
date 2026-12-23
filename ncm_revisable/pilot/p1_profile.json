@@ -1,0 +1,37 @@
+{
+ "cpu_scene_sampling_s_per_batch64": 0.00380021333694458,
+ "gpu_render_s_per_batch64": 0.018778061866760253,
+ "train_B32_pblind0.0": {
+  "s_per_step": 0.09303484439849853,
+  "peak_gib": 1.4811115264892578
+ },
+ "train_B32_pblind0.25": {
+  "s_per_step": 0.09350096702575683,
+  "peak_gib": 1.4811115264892578
+ },
+ "train_B64_pblind0.0": {
+  "s_per_step": 0.14627581596374511,
+  "peak_gib": 2.8913378715515137
+ },
+ "train_B64_pblind0.25": {
+  "s_per_step": 0.14637574195861816,
+  "peak_gib": 2.8913378715515137
+ },
+ "train_B128_pblind0.0": {
+  "s_per_step": 0.26646373271942136,
+  "peak_gib": 5.687067031860352
+ },
+ "train_B128_pblind0.25": {
+  "s_per_step": 0.26631409645080567,
+  "peak_gib": 5.687067031860352
+ },
+ "sample_call_s_batch256": 0.14573159217834472,
+ "n_params": 2339116,
+ "blind_slowdown": 0.000683134079373815,
+ "planned_steps": 10247,
+ "stop_checks": {
+  "peak_ok": true,
+  "no_nan": true,
+  "blind_slowdown_ok": true
+ }
+}

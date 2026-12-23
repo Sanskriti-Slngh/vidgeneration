@@ -1,0 +1,26 @@
+{
+ "P01": {
+  "method": "matched52",
+  "seed": 0
+ },
+ "P02": {
+  "method": "matched52",
+  "seed": 1
+ },
+ "P03": {
+  "method": "phaselock",
+  "seed": 0
+ },
+ "P04": {
+  "method": "phaselock",
+  "seed": 2
+ },
+ "P05": {
+  "method": "matched52",
+  "seed": 2
+ },
+ "P06": {
+  "method": "phaselock",
+  "seed": 1
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "prompt": "A brown tennis ball and an orange block fall from two clamps onto a white cushioned surface in front of a plain grey wall. The ball bounces once and comes to rest. Static camera, real footage.",
+ "encoder_sha256": "7cace0da2b446bbbbc57d031ab6cf163a3d59b366da94e5afe36745b746fd81d",
+ "load_s": 123.14412080007605,
+ "encode_s": 63.3092173000332,
+ "prompt_check": {
+  "tokens": 47,
+  "rows": 47,
+  "finite": true,
+  "round_trip": "A brown tennis ball and an orange block fall from two clamps onto a white cushioned surface in front of a plain grey wall. The ball bounces once and comes to rest. Static camera, real footage.",
+  "round_trip_equal": true,
+  "norm_per_token_mean": 4.777853488922119,
+  "rel_diff_to_negative": 0.8025034070014954
+ },
+ "negative_check": {
+  "tokens_here": 126,
+  "tokens_stored": 126,
+  "stored_padding_zero": true,
+  "rel_diff": 0.024481575936079025,
+  "min_token_cosine": 0.9924227595329285,
+  "mean_token_cosine": 0.9996889233589172
+ },
+ "valid": true,
+ "total_s": 186.89469520002604
+}
