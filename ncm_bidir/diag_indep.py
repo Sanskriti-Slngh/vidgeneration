@@ -27,6 +27,8 @@ Conditions (all on the same contexts, drafts and seeds; after revision the stand
   own_soft     A2: full revision with the draft's own soft levels 3-4                        [reference]
   own_hard     full revision with the draft's own levels 3-4 as hard argmax codes            [baseline]
   self_rr      full revision, fine = re-residualized OWN completed draft (A2off latent)      [pipeline control: same construction, no new information]
+  self_rt_rr   as self_rr, but the own completed draft goes through pixels first (tok_joint decode -> tok_joint encode)
+               [matched round-trip control for the MaskGIT conditions, which reach tok_joint through pixels]
   ncm_naive, ncm_rr, mg_naive, mg_rr                                                         [evidence conditions]
   ind_ncm, ind_mg  the independent generators' own outputs                                   [baselines]
   oracle_rr    fine = re-residualized TRUE future latent                                     [ORACLE control, labelled; ceiling of *_rr]
@@ -39,7 +41,8 @@ Metrics (fully determined, so the recorded future defines correctness):
     and the ORACLE per-position best-of-two upper bound; agreement of *_rr level 3-4 codes with oracle_rr's
   computation: transformer passes per video and measured GPU ms per video for every component
 Paired 95% bootstrap over contexts (2000 resamples): every evidence condition vs draft, blind, own_hard, own_soft and its own independent
-generator; attribution contrasts ncm_rr - self_rr, mg_rr - self_rr (new information vs construction), *_rr - *_naive (dependency).
+generator; attribution contrasts ncm_rr - self_rr, mg_rr - self_rr, mg_rr - self_rt_rr (new information vs construction and round trip),
+*_rr - *_naive (dependency).
 Technical checks (stop on failure): pool fully determined; re-residualizing the true latent from the TRUE coarse codes reproduces the
 true level 3-4 codes (>= 0.999); draft / argmax / blind / own_soft frames equal eval_bidir_v2.gen arms A2off / A6 / A3 / A2 on the first
 sample (max abs diff < 1e-4).
@@ -57,7 +60,7 @@ import torch
 import paths
 from paths import NCM
 from util import dump, ledger, setup_gpu
-from train_gen import load_tok, load_gen
+from train_gen import load_tok, build
 from revise import M, load_rev
 from sim import simulate, determined
 from probe import load_probe, locate, track, identity
@@ -73,11 +76,24 @@ SIZES = ((256, 4), (256, 2), (128, 4), (128, 2))
 EST_MAX_MIN = 3.5
 OUT = os.path.join(paths.RESULTS, "diag_indep.json")
 PARTIAL = os.path.join(paths.RESULTS, time.strftime("diag_indep_partial_%Y%m%d_%H%M%S.json", time.localtime(T_START)))
-EVIDENCE = ("self_rr", "ncm_naive", "ncm_rr", "mg_naive", "mg_rr", "oracle_rr")
+EVIDENCE = ("self_rr", "self_rt_rr", "ncm_naive", "ncm_rr", "mg_naive", "mg_rr", "oracle_rr")
 CONDS = ("draft", "argmax", "blind", "own_soft", "own_hard") + EVIDENCE + ("ind_ncm", "ind_mg")
-PASSES = dict(draft=8, argmax=8, blind=9, own_soft=9, own_hard=9, self_rr=9, oracle_rr=9, ncm_naive=17, ncm_rr=17, ind_ncm=8,
-              mg_naive="9 NCM + 16 MaskGIT steps + 2 tokenizer passes", mg_rr="9 NCM + 16 MaskGIT steps + 2 tokenizer passes",
-              ind_mg="16 MaskGIT steps + 2 tokenizer passes")
+# Executed computation per video, per condition run on its own (shared work counted in every condition that needs it).
+# level = NCM level passes (one per level, prefix cached); rev = revision passes; prefix = NCM context-prefix passes (320 tokens);
+# maskgit = MaskGIT steps (its own prefix included in every step); tokenizer = tokenizer network passes besides the shared tok_joint
+# context encoding (which every NCM condition needs once); decoding the final frames is the same for every condition and not counted.
+PASSES = dict(
+    draft=dict(level=8, rev=0, prefix=1), argmax=dict(level=8, rev=0, prefix=1),
+    blind=dict(level=8, rev=1, prefix=1), own_soft=dict(level=8, rev=1, prefix=1), own_hard=dict(level=8, rev=1, prefix=1),
+    self_rr=dict(level=11, rev=1, prefix=1, note="5 draft + 3 to complete the draft for its latent + 3 after revision"),
+    self_rt_rr=dict(level=11, rev=1, prefix=1, tokenizer=["tok_joint decode", "tok_joint encode"]),
+    oracle_rr=dict(level=8, rev=1, prefix=1, tokenizer=["tok_joint encode of the TRUE future (oracle)"]),
+    ncm_naive=dict(level=16, rev=1, prefix=2, note="A2: 5 + 3 after revision; A0 independent: 8"),
+    ncm_rr=dict(level=16, rev=1, prefix=2),
+    ind_ncm=dict(level=8, rev=0, prefix=1),
+    mg_naive=dict(level=8, rev=1, prefix=1, maskgit=16, tokenizer=["tok_single encode (context)", "tok_single decode", "tok_joint encode"]),
+    mg_rr=dict(level=8, rev=1, prefix=1, maskgit=16, tokenizer=["tok_single encode (context)", "tok_single decode", "tok_joint encode"]),
+    ind_mg=dict(level=0, rev=0, prefix=0, maskgit=16, tokenizer=["tok_single encode (context)", "tok_single decode", "tok_joint encode (scoring codes)"]))
 
 
 def spent_min():
@@ -152,8 +168,8 @@ def run_batch(m, x, i, j, dev, times):
     tok, a2, a0, mg, mg_tok = m["tok"], m["A2"], m["A0"], m["MG"], m["MG_tok"]
     xb = x.to(dev)
     z_ctx = tok.encode_latent(xb[:, :5])
-    true_codes = tok.encode_codes(xb[:, 5:])
     z_true = tok.encode_latent(xb[:, 5:])
+    true_codes = tok.vq.encode(z_true)          # = tok.encode_codes(future frames), without encoding twice
     torch.manual_seed(seed_for(j, i))
     contribs, dcodes, amax, pkv = timed(lambda: a2.draft2(tok, z_ctx, 1.0), times, "draft_levels0_4")
     st = torch.cuda.get_rng_state()
@@ -167,6 +183,12 @@ def run_batch(m, x, i, j, dev, times):
     out["own_hard"] = read(a2, tok, coarse, [tok.vq.embed_level(k, dcodes[k]) for k in FINE], pkv, st)
     fine_self, codes_self = reresidual(tok, z_draft, csum)
     out["self_rr"] = read(a2, tok, coarse, fine_self, pkv, st)
+    # matched round-trip control for MaskGIT: own completed draft -> pixels (tok_joint decoder) -> tok_joint encoder -> re-residualize
+    def self_rt():
+        fr = tok.decode_latent(z_draft.float()).clamp(0, 1)
+        return reresidual(tok, tok.encode_latent(fr), csum)
+    fine_rt, codes_rt = timed(self_rt, times, "self_roundtrip_decode_encode_reresidualize")
+    out["self_rt_rr"] = read(a2, tok, coarse, fine_rt, pkv, st)
     fine_or, codes_or = reresidual(tok, z_true, csum)
     out["oracle_rr"] = read(a2, tok, coarse, fine_or, pkv, st)
     # independent NCM (original pretrained), its own seed stream
@@ -182,7 +204,8 @@ def run_batch(m, x, i, j, dev, times):
     def mg_gen():
         _, zm = mg.generate(mg_tok, mg_tok.encode_latent(xb[:, :5]), steps=MG_STEPS, temperature=MG_T)
         fr = mg_tok.decode_latent(zm.float()).clamp(0, 1)
-        return fr, tok.encode_latent(fr), tok.encode_codes(fr)
+        z = tok.encode_latent(fr)
+        return fr, z, tok.vq.encode(z)          # multiscale codes from the same continuous latent (one encoder pass)
     fr_mg, z_m, mc = timed(mg_gen, times, "independent_maskgit_with_tokenizers")
     out["mg_naive"] = read(a2, tok, coarse, [tok.vq.embed_level(k, mc[k]) for k in FINE], pkv, st)
     fine_m, codes_m = reresidual(tok, z_m, csum)
@@ -193,7 +216,7 @@ def run_batch(m, x, i, j, dev, times):
     codes = {c: [cc.cpu() for cc in v[1]] for c, v in out.items()}
     ev = dict(true=[c.cpu() for c in true_codes[:3]], draft=[c.cpu() for c in dcodes[:3]],
               fine_agree_with_oracle={n_: [(a == b).float().mean(1).cpu() for a, b in zip(cs, codes_or)]
-                                      for n_, cs in (("self_rr", codes_self), ("ncm_rr", codes_n), ("mg_rr", codes_m))})
+                                      for n_, cs in (("self_rr", codes_self), ("self_rt_rr", codes_rt), ("ncm_rr", codes_n), ("mg_rr", codes_m))})
     return frames, codes, ev
 
 
@@ -236,12 +259,25 @@ def nanmean_k(stack):
 
 
 # ---- main ---------------------------------------------------------------------------------------------------------------------------
+def load_maskgit(dev):
+    """train_gen.load_gen, except that the checkpoint's tokenizer path (stored relative to ncm_mac, 'runs/tok_single') is resolved
+    against ncm_mac explicitly instead of the working directory."""
+    ck = torch.load(os.path.join(MG_RUN, "gen.pt"), map_location="cpu", weights_only=True)
+    args = ck["cfg"]
+    assert args["model"] == "maskgit", args["model"]
+    tok_path = args["tok"] if os.path.isabs(args["tok"]) else os.path.join(NCM, args["tok"])
+    assert os.path.exists(os.path.join(tok_path, "tok.pt")), tok_path
+    mg_tok = load_tok(tok_path, dev)
+    g = build(args, mg_tok)
+    g.load_state_dict(ck["state"])
+    return g.to(dev).eval(), mg_tok
+
+
 def load_models(dev):
     tok = load_tok(TOK, dev)
     a2, _ = load_rev(A2P, tok, dev)
     a0, _ = load_rev(A0P, tok, dev, init_only=True)
-    mg, mg_tok, mg_args = load_gen(MG_RUN, dev)
-    assert mg_args["model"] == "maskgit"
+    mg, mg_tok = load_maskgit(dev)
     return dict(tok=tok, A2=a2.eval(), A0=a0.eval(), MG=mg.eval(), MG_tok=mg_tok)
 
 
@@ -321,7 +357,7 @@ def main():
             x = pool["video"][:n]
             per = {c: [] for c in CONDS}
             cper = {c: [] for c in CONDS}
-            avail, fine_agree = [], {k_: [] for k_ in ("self_rr", "ncm_rr", "mg_rr")}
+            avail, fine_agree = [], {k_: [] for k_ in ("self_rr", "self_rt_rr", "ncm_rr", "mg_rr")}
             times = {}
             for j in range(K):
                 if time.time() > deadline:
@@ -362,7 +398,8 @@ def main():
                 ref_ind = "ind_ncm" if e_.startswith("ncm") else "ind_mg" if e_.startswith("mg") else None
                 for b_ in ("draft", "blind", "own_hard", "own_soft") + ((ref_ind,) if ref_ind else ()):
                     pairs[f"{e_}-{b_}"] = {k_: boot_ci(S[e_][k_] - S[b_][k_]) for k_ in keys}
-            for x_, y_ in (("ncm_rr", "self_rr"), ("mg_rr", "self_rr"), ("ncm_rr", "ncm_naive"), ("mg_rr", "mg_naive"),
+            for x_, y_ in (("ncm_rr", "self_rr"), ("mg_rr", "self_rr"), ("mg_rr", "self_rt_rr"), ("mg_naive", "self_rt_rr"),
+                           ("self_rt_rr", "self_rr"), ("ncm_rr", "ncm_naive"), ("mg_rr", "mg_naive"),
                            ("own_hard", "own_soft"), ("blind", "draft"), ("own_soft", "draft"), ("argmax", "draft"),
                            ("ind_ncm", "draft"), ("ind_mg", "draft"), ("ncm_rr", "argmax"), ("mg_rr", "argmax")):
                 pairs[f"{x_}-{y_}"] = {k_: boot_ci(S[x_][k_] - S[y_][k_]) for k_ in keys}
