@@ -1,0 +1,43 @@
+{
+ "digits": "random_glyphs",
+ "bf16_native": false,
+ "runs": {
+  "norev_fp32": {
+   "sec_per_step": 0.2896,
+   "draft_sec_per_step": 0.0,
+   "cand_sec_per_step": 0.0,
+   "peak_gib": 4.29,
+   "loss_finite": true
+  },
+  "rev_fp32": {
+   "sec_per_step": 0.3962,
+   "draft_sec_per_step": 0.0643,
+   "cand_sec_per_step": 0.0888,
+   "peak_gib": 3.26,
+   "loss_finite": true
+  },
+  "norev_fp16": {
+   "sec_per_step": 0.1514,
+   "draft_sec_per_step": 0.0,
+   "cand_sec_per_step": 0.0,
+   "peak_gib": 3.2,
+   "loss_finite": true
+  },
+  "rev_fp16": {
+   "sec_per_step": 0.3609,
+   "draft_sec_per_step": 0.0922,
+   "cand_sec_per_step": 0.0891,
+   "peak_gib": 2.71,
+   "loss_finite": true
+  }
+ },
+ "choice": {
+  "precision": "fp32",
+  "steps_each": 2300,
+  "est_overfit_min": 1.98,
+  "est_rev_min": 15.19,
+  "est_norev_min": 11.1,
+  "est_total_train_min": 28.27
+ },
+ "gpu_sec": 18.0
+}

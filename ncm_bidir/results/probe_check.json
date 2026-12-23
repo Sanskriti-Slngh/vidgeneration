@@ -1,0 +1,7 @@
+{
+ "rule": "identity(true futures) within 0.02 of 0.972; det_err(true futures) within 0.3 of 1.53; identity(wrong digits) <= 0.25 (fixed before training the probe)",
+ "identity_true": 0.9718,
+ "det_err_true": 1.6309,
+ "identity_wrong": 0.1882,
+ "ok": true
+}
