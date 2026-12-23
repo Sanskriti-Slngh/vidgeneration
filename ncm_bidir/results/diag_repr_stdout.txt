@@ -1,0 +1,1989 @@
+{
+ "label": "EXPLORATORY diagnostic (representation vs learning); no training, no parameter updates; G3 verdict (FAIL) stands",
+ "status": "complete",
+ "started": "2026-12-23 00:00:17",
+ "checkpoints": {
+  "A2": "runs\\ft_rev\\gen.pt",
+  "init": "..\\ncm_mac\\runs\\gen_ncm_10k\\gen.pt"
+ },
+ "stages_done": [
+  "loss_weighting",
+  "pooling",
+  "exp1",
+  "exp2",
+  "exp3_init",
+  "exp3_A2"
+ ],
+ "loss_weighting": {
+  "formula": "total = (8*L_fwd + 6*L_full + 2*L_blind)/16 per batch of 16; L_rev = sum_k w_k CE_k / sum_k w_k, w_k = l_k^(1-alpha), alpha=0.5",
+  "objective_share": {
+   "forward": 0.5,
+   "full": 0.375,
+   "blind": 0.125
+  },
+  "rev_level_weight_share": {
+   "L0": 0.0355,
+   "L1": 0.1003,
+   "L2": 0.1842,
+   "L3": 0.2836,
+   "L4": 0.3964
+  },
+  "rev_share_levels_0_2": 0.32,
+  "fwd_level_weight_share": {
+   "L0": 0.0114,
+   "L1": 0.0321,
+   "L2": 0.059,
+   "L3": 0.0909,
+   "L4": 0.1271,
+   "L5": 0.167,
+   "L6": 0.225,
+   "L7": 0.2875
+  },
+  "share_of_whole_objective_on_revising_levels_0_2": 0.16,
+  "share_of_whole_objective_on_full_revision_level_0": 0.0133,
+  "full_training_inputs": "per batch 3 on-policy drafts (teacher = frozen gen_ncm_10k: levels 0-2 hard drawn codes, levels 3-4 SOFT expected vectors) + 3 corrupted true videos (ALL levels 0-4 HARD codes, each replaced by a uniform random code with one rho~U(0,1) per video, so fine levels are corrupted as much as coarse); at inference A2 drafts with its own weights, so on-policy inputs are also off-policy w.r.t. the teacher",
+  "forward_training_inputs": "forward loss: HARD (corrupted) true codes of levels 1..6 as inputs; at generation levels 3..7 are fed SOFT (expected code vectors): the original NCM's train/test mismatch, inherited unchanged"
+ },
+ "elapsed_sec": 26.2,
+ "pooling": {
+  "note": "levels 0..4 of the RECORDED futures (true codes). energy = mean over cells of ||v||^2; full-res energy per position for reference",
+  "full_res_energy": {
+   "L0": 0.077,
+   "L1": 0.7145,
+   "L2": 1.5267,
+   "L3": 3.4961,
+   "L4": 3.0946
+  },
+  "pooled_energy": {
+   "g0": {
+    "L0": 0.0684,
+    "L1": 0.0635,
+    "L2": 0.0927,
+    "L3": 0.053,
+    "L4": 0.0478
+   },
+   "g1": {
+    "L0": 0.0691,
+    "L1": 0.3881,
+    "L2": 0.4387,
+    "L3": 0.3483,
+    "L4": 0.2804
+   },
+   "g2": {
+    "L0": 0.0725,
+    "L1": 0.4335,
+    "L2": 0.6407,
+    "L3": 0.6297,
+    "L4": 0.459
+   }
+  },
+  "finer_over_coarse_norm_at_coarse_tokens": {
+   "g0": 1.3282,
+   "g1": 1.2435,
+   "g2": 0.8288
+  },
+  "finer_over_coarse_note": "grid g: levels g+1..4 over levels 0..g (so levels 1-2 count as finer at grids 0-1); see levels012_vs_levels34",
+  "levels012_vs_levels34_ground_truth": {
+   "g0": {
+    "norm012": 0.4651,
+    "norm34": 0.2823,
+    "ratio": 0.6238,
+    "energy012": 0.2283,
+    "energy34": 0.0843
+   },
+   "g1": {
+    "norm012": 1.003,
+    "norm34": 0.6527,
+    "ratio": 0.6861,
+    "energy012": 1.115,
+    "energy34": 0.4539
+   },
+   "g2": {
+    "norm012": 1.1262,
+    "norm34": 0.8817,
+    "ratio": 0.8288,
+    "energy012": 1.4123,
+    "energy34": 0.8324
+   }
+  },
+  "corruption_signal_over_coarse_norm": {
+   "g0": 1.272,
+   "g1": 1.8198,
+   "g2": 1.198
+  },
+  "meaning": "in full mode, the token of level k reads pool_k(sum of levels 0..4): ONE 64-d vector per cell, with no channel telling which part comes from which level; finer/coarse ratio = how much of that vector is fine-level information, corruption signal = how far a random code at level k moves the coarse part"
+ },
+ "checks": {
+  "blind_isolation_maxdiff_rho0.0": 0.0,
+  "blind_isolation_maxdiff_rho0.5": 0.0,
+  "blind_isolation_maxdiff_rho1.0": 0.0,
+  "exp2_path_maxdiff": 0.0
+ },
+ "exp1": {
+  "rho0.0": {
+   "L0": {
+    "correct": {
+     "recovery": null,
+     "retention": 0.6641,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.4074
+    },
+    "shuffled": {
+     "recovery": null,
+     "retention": 0.5625,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.3894
+    },
+    "zeroed": {
+     "recovery": null,
+     "retention": 0.5859,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.3909
+    },
+    "blind": {
+     "recovery": null,
+     "retention": 0.4922,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.3257
+    },
+    "retention_correct_minus": {
+     "shuffled": [
+      0.1016,
+      0.0547,
+      0.1523,
+      256
+     ],
+     "zeroed": [
+      0.0781,
+      0.0391,
+      0.1172,
+      256
+     ],
+     "blind": [
+      0.1719,
+      0.1211,
+      0.2266,
+      256
+     ]
+    },
+    "share_corrupted": 0.0
+   },
+   "L1": {
+    "correct": {
+     "recovery": null,
+     "retention": 0.3823,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.1682
+    },
+    "shuffled": {
+     "recovery": null,
+     "retention": 0.2241,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.1055
+    },
+    "zeroed": {
+     "recovery": null,
+     "retention": 0.2861,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.1312
+    },
+    "blind": {
+     "recovery": null,
+     "retention": 0.2837,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.1278
+    },
+    "retention_correct_minus": {
+     "shuffled": [
+      0.1582,
+      0.1357,
+      0.1782,
+      256
+     ],
+     "zeroed": [
+      0.0962,
+      0.0786,
+      0.1143,
+      256
+     ],
+     "blind": [
+      0.0986,
+      0.0796,
+      0.1172,
+      256
+     ]
+    },
+    "share_corrupted": 0.0
+   },
+   "L2": {
+    "correct": {
+     "recovery": null,
+     "retention": 0.304,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.12
+    },
+    "shuffled": {
+     "recovery": null,
+     "retention": 0.1554,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.0688
+    },
+    "zeroed": {
+     "recovery": null,
+     "retention": 0.2151,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.08
+    },
+    "blind": {
+     "recovery": null,
+     "retention": 0.2672,
+     "p_true_corrupted": null,
+     "p_true_clean": 0.1051
+    },
+    "retention_correct_minus": {
+     "shuffled": [
+      0.1486,
+      0.137,
+      0.1603,
+      256
+     ],
+     "zeroed": [
+      0.0888,
+      0.0788,
+      0.0998,
+      256
+     ],
+     "blind": [
+      0.0367,
+      0.0268,
+      0.0469,
+      256
+     ]
+    },
+    "share_corrupted": 0.0
+   }
+  },
+  "rho0.5": {
+   "L0": {
+    "correct": {
+     "recovery": 0.5854,
+     "retention": 0.6241,
+     "p_true_corrupted": 0.3512,
+     "p_true_clean": 0.3994
+    },
+    "shuffled": {
+     "recovery": 0.5122,
+     "retention": 0.4887,
+     "p_true_corrupted": 0.3065,
+     "p_true_clean": 0.3526
+    },
+    "zeroed": {
+     "recovery": 0.5122,
+     "retention": 0.5865,
+     "p_true_corrupted": 0.3263,
+     "p_true_clean": 0.386
+    },
+    "blind": {
+     "recovery": 0.4959,
+     "retention": 0.4737,
+     "p_true_corrupted": 0.3141,
+     "p_true_clean": 0.3161
+    },
+    "correct_vs_shuffled": {
+     "repaired_by_fine": 0.1301,
+     "harmed_by_fine": 0.0569,
+     "recovery_diff_ci": [
+      0.0732,
+      0.0,
+      0.1463,
+      123
+     ],
+     "p_true_diff_ci": [
+      0.0447,
+      0.0155,
+      0.0752,
+      123
+     ]
+    },
+    "correct_vs_zeroed": {
+     "repaired_by_fine": 0.1057,
+     "harmed_by_fine": 0.0325,
+     "recovery_diff_ci": [
+      0.0732,
+      0.0081,
+      0.1382,
+      123
+     ],
+     "p_true_diff_ci": [
+      0.0249,
+      0.0036,
+      0.046,
+      123
+     ]
+    },
+    "correct_vs_blind": {
+     "repaired_by_fine": 0.1301,
+     "harmed_by_fine": 0.0407,
+     "recovery_diff_ci": [
+      0.0894,
+      0.0163,
+      0.1626,
+      123
+     ],
+     "p_true_diff_ci": [
+      0.0371,
+      0.0075,
+      0.0662,
+      123
+     ]
+    },
+    "retention_correct_minus": {
+     "shuffled": [
+      0.1353,
+      0.0602,
+      0.218,
+      133
+     ],
+     "zeroed": [
+      0.0376,
+      -0.0226,
+      0.0977,
+      133
+     ],
+     "blind": [
+      0.1504,
+      0.0827,
+      0.2256,
+      133
+     ]
+    },
+    "share_corrupted": 0.4805
+   },
+   "L1": {
+    "correct": {
+     "recovery": 0.3346,
+     "retention": 0.3471,
+     "p_true_corrupted": 0.1551,
+     "p_true_clean": 0.159
+    },
+    "shuffled": {
+     "recovery": 0.1441,
+     "retention": 0.1489,
+     "p_true_corrupted": 0.071,
+     "p_true_clean": 0.0742
+    },
+    "zeroed": {
+     "recovery": 0.2311,
+     "retention": 0.2505,
+     "p_true_corrupted": 0.1073,
+     "p_true_clean": 0.117
+    },
+    "blind": {
+     "recovery": 0.2099,
+     "retention": 0.2544,
+     "p_true_corrupted": 0.0931,
+     "p_true_clean": 0.1111
+    },
+    "correct_vs_shuffled": {
+     "repaired_by_fine": 0.2224,
+     "harmed_by_fine": 0.0319,
+     "recovery_diff_ci": [
+      0.1887,
+      0.1552,
+      0.2222,
+      255
+     ],
+     "p_true_diff_ci": [
+      0.0832,
+      0.0715,
+      0.0951,
+      255
+     ]
+    },
+    "correct_vs_zeroed": {
+     "repaired_by_fine": 0.1354,
+     "harmed_by_fine": 0.0319,
+     "recovery_diff_ci": [
+      0.1044,
+      0.0785,
+      0.1317,
+      255
+     ],
+     "p_true_diff_ci": [
+      0.0462,
+      0.0394,
+      0.0529,
+      255
+     ]
+    },
+    "correct_vs_blind": {
+     "repaired_by_fine": 0.1596,
+     "harmed_by_fine": 0.0348,
+     "recovery_diff_ci": [
+      0.1251,
+      0.0967,
+      0.1534,
+      255
+     ],
+     "p_true_diff_ci": [
+      0.0605,
+      0.0522,
+      0.0688,
+      255
+     ]
+    },
+    "retention_correct_minus": {
+     "shuffled": [
+      0.1931,
+      0.1589,
+      0.227,
+      256
+     ],
+     "zeroed": [
+      0.0964,
+      0.069,
+      0.1235,
+      256
+     ],
+     "blind": [
+      0.0956,
+      0.0647,
+      0.1261,
+      256
+     ]
+    },
+    "share_corrupted": 0.5049
+   },
+   "L2": {
+    "correct": {
+     "recovery": 0.2427,
+     "retention": 0.2964,
+     "p_true_corrupted": 0.0997,
+     "p_true_clean": 0.1211
+    },
+    "shuffled": {
+     "recovery": 0.0869,
+     "retention": 0.115,
+     "p_true_corrupted": 0.0418,
+     "p_true_clean": 0.0509
+    },
+    "zeroed": {
+     "recovery": 0.1448,
+     "retention": 0.1918,
+     "p_true_corrupted": 0.0607,
+     "p_true_clean": 0.0748
+    },
+    "blind": {
+     "recovery": 0.1537,
+     "retention": 0.2278,
+     "p_true_corrupted": 0.0683,
+     "p_true_clean": 0.0914
+    },
+    "correct_vs_shuffled": {
+     "repaired_by_fine": 0.1803,
+     "harmed_by_fine": 0.0245,
+     "recovery_diff_ci": [
+      0.1563,
+      0.1419,
+      0.1714,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0582,
+      0.0535,
+      0.0629,
+      256
+     ]
+    },
+    "correct_vs_zeroed": {
+     "repaired_by_fine": 0.1304,
+     "harmed_by_fine": 0.0325,
+     "recovery_diff_ci": [
+      0.0969,
+      0.0843,
+      0.11,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0387,
+      0.0355,
+      0.0421,
+      256
+     ]
+    },
+    "correct_vs_blind": {
+     "repaired_by_fine": 0.1247,
+     "harmed_by_fine": 0.0358,
+     "recovery_diff_ci": [
+      0.0895,
+      0.0765,
+      0.1025,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0311,
+      0.0282,
+      0.0344,
+      256
+     ]
+    },
+    "retention_correct_minus": {
+     "shuffled": [
+      0.1815,
+      0.1647,
+      0.1988,
+      256
+     ],
+     "zeroed": [
+      0.1069,
+      0.0928,
+      0.1219,
+      256
+     ],
+     "blind": [
+      0.0694,
+      0.0563,
+      0.0835,
+      256
+     ]
+    },
+    "share_corrupted": 0.4894
+   }
+  },
+  "rho1.0": {
+   "L0": {
+    "correct": {
+     "recovery": 0.5469,
+     "retention": null,
+     "p_true_corrupted": 0.317,
+     "p_true_clean": null
+    },
+    "shuffled": {
+     "recovery": 0.4102,
+     "retention": null,
+     "p_true_corrupted": 0.2543,
+     "p_true_clean": null
+    },
+    "zeroed": {
+     "recovery": 0.4258,
+     "retention": null,
+     "p_true_corrupted": 0.2712,
+     "p_true_clean": null
+    },
+    "blind": {
+     "recovery": 0.4609,
+     "retention": null,
+     "p_true_corrupted": 0.3015,
+     "p_true_clean": null
+    },
+    "correct_vs_shuffled": {
+     "repaired_by_fine": 0.1992,
+     "harmed_by_fine": 0.0625,
+     "recovery_diff_ci": [
+      0.1367,
+      0.0742,
+      0.1992,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0628,
+      0.0374,
+      0.0871,
+      256
+     ]
+    },
+    "correct_vs_zeroed": {
+     "repaired_by_fine": 0.1719,
+     "harmed_by_fine": 0.0508,
+     "recovery_diff_ci": [
+      0.1211,
+      0.0664,
+      0.1797,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0458,
+      0.026,
+      0.0658,
+      256
+     ]
+    },
+    "correct_vs_blind": {
+     "repaired_by_fine": 0.1289,
+     "harmed_by_fine": 0.043,
+     "recovery_diff_ci": [
+      0.0859,
+      0.0352,
+      0.1367,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0156,
+      -0.003,
+      0.0359,
+      256
+     ]
+    },
+    "share_corrupted": 1.0
+   },
+   "L1": {
+    "correct": {
+     "recovery": 0.2998,
+     "retention": null,
+     "p_true_corrupted": 0.1393,
+     "p_true_clean": null
+    },
+    "shuffled": {
+     "recovery": 0.0967,
+     "retention": null,
+     "p_true_corrupted": 0.0506,
+     "p_true_clean": null
+    },
+    "zeroed": {
+     "recovery": 0.1611,
+     "retention": null,
+     "p_true_corrupted": 0.0758,
+     "p_true_clean": null
+    },
+    "blind": {
+     "recovery": 0.1851,
+     "retention": null,
+     "p_true_corrupted": 0.0789,
+     "p_true_clean": null
+    },
+    "correct_vs_shuffled": {
+     "repaired_by_fine": 0.2256,
+     "harmed_by_fine": 0.0225,
+     "recovery_diff_ci": [
+      0.2031,
+      0.1821,
+      0.2236,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0887,
+      0.0809,
+      0.0963,
+      256
+     ]
+    },
+    "correct_vs_zeroed": {
+     "repaired_by_fine": 0.165,
+     "harmed_by_fine": 0.0264,
+     "recovery_diff_ci": [
+      0.1387,
+      0.1187,
+      0.1587,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0635,
+      0.0579,
+      0.0693,
+      256
+     ]
+    },
+    "correct_vs_blind": {
+     "repaired_by_fine": 0.1499,
+     "harmed_by_fine": 0.0352,
+     "recovery_diff_ci": [
+      0.1147,
+      0.0952,
+      0.1338,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0604,
+      0.055,
+      0.0663,
+      256
+     ]
+    },
+    "share_corrupted": 1.0
+   },
+   "L2": {
+    "correct": {
+     "recovery": 0.2224,
+     "retention": null,
+     "p_true_corrupted": 0.0953,
+     "p_true_clean": null
+    },
+    "shuffled": {
+     "recovery": 0.0674,
+     "retention": null,
+     "p_true_corrupted": 0.0317,
+     "p_true_clean": null
+    },
+    "zeroed": {
+     "recovery": 0.1097,
+     "retention": null,
+     "p_true_corrupted": 0.0445,
+     "p_true_clean": null
+    },
+    "blind": {
+     "recovery": 0.1165,
+     "retention": null,
+     "p_true_corrupted": 0.0491,
+     "p_true_clean": null
+    },
+    "correct_vs_shuffled": {
+     "repaired_by_fine": 0.1761,
+     "harmed_by_fine": 0.0211,
+     "recovery_diff_ci": [
+      0.1549,
+      0.1441,
+      0.1665,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0636,
+      0.0591,
+      0.0685,
+      256
+     ]
+    },
+    "correct_vs_zeroed": {
+     "repaired_by_fine": 0.1396,
+     "harmed_by_fine": 0.0269,
+     "recovery_diff_ci": [
+      0.1127,
+      0.1021,
+      0.1236,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0507,
+      0.0474,
+      0.0545,
+      256
+     ]
+    },
+    "correct_vs_blind": {
+     "repaired_by_fine": 0.1347,
+     "harmed_by_fine": 0.0288,
+     "recovery_diff_ci": [
+      0.1059,
+      0.0962,
+      0.116,
+      256
+     ],
+     "p_true_diff_ci": [
+      0.0462,
+      0.043,
+      0.0498,
+      256
+     ]
+    },
+    "share_corrupted": 1.0
+   }
+  }
+ },
+ "exp2": {
+  "target_is_recorded": 0.1172,
+  "path_maxdiff_cached_vs_training": 0.0,
+  "levels": {
+   "L0": {
+    "draft_code_acc_vs_target": 0.4297,
+    "own": {
+     "kl_from_own": 0.0,
+     "tv_from_own": 0.0,
+     "argmax_changed": 0.0,
+     "acc_vs_target": 0.5508,
+     "p_target": 0.3627
+    },
+    "shuffled": {
+     "kl_from_own": 0.07589,
+     "tv_from_own": 0.13116,
+     "argmax_changed": 0.168,
+     "acc_vs_target": 0.5234,
+     "p_target": 0.3694,
+     "acc_minus_own_ci": [
+      -0.0273,
+      -0.0664,
+      0.0156,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      0.0067,
+      -0.0036,
+      0.0178,
+      256
+     ]
+    },
+    "zeroed": {
+     "kl_from_own": 0.02982,
+     "tv_from_own": 0.08243,
+     "argmax_changed": 0.0938,
+     "acc_vs_target": 0.5312,
+     "p_target": 0.3735,
+     "acc_minus_own_ci": [
+      -0.0195,
+      -0.0508,
+      0.0156,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      0.0108,
+      0.0045,
+      0.0172,
+      256
+     ]
+    },
+    "hardened": {
+     "kl_from_own": 0.07747,
+     "tv_from_own": 0.13515,
+     "argmax_changed": 0.1562,
+     "acc_vs_target": 0.5234,
+     "p_target": 0.3615,
+     "acc_minus_own_ci": [
+      -0.0273,
+      -0.0625,
+      0.0078,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0012,
+      -0.0109,
+      0.0092,
+      256
+     ]
+    },
+    "recorded": {
+     "kl_from_own": 0.1797,
+     "tv_from_own": 0.19903,
+     "argmax_changed": 0.2578,
+     "acc_vs_target": 0.5195,
+     "p_target": 0.3607,
+     "acc_minus_own_ci": [
+      -0.0312,
+      -0.082,
+      0.0195,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0021,
+      -0.0179,
+      0.0143,
+      256
+     ]
+    },
+    "target": {
+     "kl_from_own": 0.11814,
+     "tv_from_own": 0.15685,
+     "argmax_changed": 0.1719,
+     "acc_vs_target": 0.5977,
+     "p_target": 0.4039,
+     "acc_minus_own_ci": [
+      0.0469,
+      0.0117,
+      0.0859,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      0.0412,
+      0.0289,
+      0.0535,
+      256
+     ]
+    },
+    "blind": {
+     "kl_from_own": 0.16653,
+     "tv_from_own": 0.20711,
+     "argmax_changed": 0.2148,
+     "acc_vs_target": 0.5273,
+     "p_target": 0.3518,
+     "acc_minus_own_ci": [
+      -0.0234,
+      -0.0625,
+      0.0195,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.011,
+      -0.0265,
+      0.004,
+      256
+     ]
+    },
+    "coarse_shuffled": {
+     "kl_from_own": 0.22434,
+     "tv_from_own": 0.22731,
+     "argmax_changed": 0.2695,
+     "acc_vs_target": 0.5,
+     "p_target": 0.3345,
+     "acc_minus_own_ci": [
+      -0.0508,
+      -0.0977,
+      0.0,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0283,
+      -0.0448,
+      -0.0113,
+      256
+     ]
+    }
+   },
+   "L1": {
+    "draft_code_acc_vs_target": 0.1079,
+    "own": {
+     "kl_from_own": 0.0,
+     "tv_from_own": 0.0,
+     "argmax_changed": 0.0,
+     "acc_vs_target": 0.2285,
+     "p_target": 0.1132
+    },
+    "shuffled": {
+     "kl_from_own": 0.2506,
+     "tv_from_own": 0.24916,
+     "argmax_changed": 0.4478,
+     "acc_vs_target": 0.2007,
+     "p_target": 0.0978,
+     "acc_minus_own_ci": [
+      -0.0278,
+      -0.042,
+      -0.0132,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0154,
+      -0.0186,
+      -0.0121,
+      256
+     ]
+    },
+    "zeroed": {
+     "kl_from_own": 0.05877,
+     "tv_from_own": 0.12635,
+     "argmax_changed": 0.2441,
+     "acc_vs_target": 0.2188,
+     "p_target": 0.1074,
+     "acc_minus_own_ci": [
+      -0.0098,
+      -0.0205,
+      0.0015,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0058,
+      -0.0075,
+      -0.0041,
+      256
+     ]
+    },
+    "hardened": {
+     "kl_from_own": 0.17995,
+     "tv_from_own": 0.1983,
+     "argmax_changed": 0.3384,
+     "acc_vs_target": 0.207,
+     "p_target": 0.1118,
+     "acc_minus_own_ci": [
+      -0.0215,
+      -0.0337,
+      -0.0093,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0014,
+      -0.0037,
+      0.0009,
+      256
+     ]
+    },
+    "recorded": {
+     "kl_from_own": 0.52241,
+     "tv_from_own": 0.31336,
+     "argmax_changed": 0.4927,
+     "acc_vs_target": 0.2358,
+     "p_target": 0.1132,
+     "acc_minus_own_ci": [
+      0.0073,
+      -0.0093,
+      0.0244,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      -0.0,
+      -0.0049,
+      0.0048,
+      256
+     ]
+    },
+    "target": {
+     "kl_from_own": 0.34454,
+     "tv_from_own": 0.26125,
+     "argmax_changed": 0.4292,
+     "acc_vs_target": 0.3101,
+     "p_target": 0.1486,
+     "acc_minus_own_ci": [
+      0.0815,
+      0.0649,
+      0.0986,
+      256
+     ],
+     "p_target_minus_own_ci": [
+      0.0353,
+      0.0319,
+      0.0388
+{
+ "n_batches": 8,
+ "n_shared_params": 6100736,
+ "n_only_F": 789760,
+ "n_only_R": 256,
+ "norm": {
+  "F": [
+   1.9527,
+   0.2314,
+   8
+  ],
+  "R_full": [
+   9.223,
+   0.9524,
+   8
+  ],
+  "R_blind": [
+   8.7424,
+   0.9703,
+   8
+  ],
+  "R_full_on": [
+   11.9833,
+   1.7564,
+   8
+  ],
+  "R_full_cor": [
+   10.1232,
+   0.534,
+   8
+  ],
+  "R_full_L012": [
+   7.4102,
+   0.8695,
+   8
+  ],
+  "R_full_L34": [
+   4.7859,
+   0.5391,
+   8
+  ],
+  "R_rev_total": [
+   7.5341,
+   0.8806,
+   8
+  ]
+ },
+ "weighted_norm": {
+  "F*8/16": 0.9764,
+  "R_full*6/16": 3.4586,
+  "R_blind*2/16": 1.0928
+ },
+ "cos": {
+  "F|R_full": [
+   0.0133,
+   0.0368,
+   8
+  ],
+  "F|R_blind": [
+   0.0026,
+   0.0405,
+   8
+  ],
+  "F|R_full_on": [
+   -0.002,
+   0.0273,
+   8
+  ],
+  "F|R_full_cor": [
+   0.0256,
+   0.0392,
+   8
+  ],
+  "F|R_full_L012": [
+   0.0094,
+   0.0252,
+   8
+  ],
+  "F|R_full_L34": [
+   0.0117,
+   0.0506,
+   8
+  ],
+  "F|R_rev_total": [
+   0.0124,
+   0.0404,
+   8
+  ],
+  "R_full_L012|R_full_L34": [
+   0.098,
+   0.0413,
+   8
+  ],
+  "R_full_on|R_full_cor": [
+   0.3836,
+   0.0722,
+   8
+  ]
+ },
+ "cos_F_Rrev_by_group": {
+  "heads_L012": [
+   -0.0043,
+   0.0203,
+   8
+  ],
+  "heads_L34": [
+   -0.0009,
+   0.0059,
+   8
+  ],
+  "in_proj": [
+   0.0438,
+   0.094,
+   8
+  ],
+  "level_emb": [
+   0.025,
+   0.0659,
+   8
+  ],
+  "pos": [
+   0.0293,
+   0.1018,
+   8
+  ],
+  "prefix": [
+   0.0187,
+   0.0807,
+   8
+  ],
+  "tf.blocks.0": [
+   0.0138,
+   0.0942,
+   8
+  ],
+  "tf.blocks.1": [
+   0.0032,
+   0.0376,
+   8
+  ],
+  "tf.blocks.2": [
+   0.0095,
+   0.0377,
+   8
+  ],
+  "tf.blocks.3": [
+   0.0059,
+   0.0325,
+   8
+  ],
+  "tf.blocks.4": [
+   0.0089,
+   0.0194,
+   8
+  ],
+  "tf.blocks.5": [
+   0.0143,
+   0.0199,
+   8
+  ],
+  "tf.ln_f.bias": [
+   0.0351,
+   0.1821,
+   8
+  ],
+  "tf.ln_f.weight": [
+   -0.1252,
+   0.0622,
+   8
+  ]
+ },
+ "by_part": {
+  "backbone": {
+   "n_params": 4739840,
+   "norm": {
+    "F": [
+     1.7419,
+     0.1852,
+     8
+    ],
+    "R_full": [
+     8.4792,
+     0.8811,
+     8
+    ],
+    "R_blind": [
+     7.9189,
+     0.9038,
+     8
+    ],
+    "R_full_on": [
+     11.1505,
+     1.6547,
+     8
+    ],
+    "R_full_cor": [
+     9.243,
+     0.5041,
+     8
+    ],
+    "R_full_L012": [
+     6.8537,
+     0.8318,
+     8
+    ],
+    "R_full_L34": [
+     4.3758,
+     0.5004,
+     8
+    ],
+    "R_rev_total": [
+     6.9057,
+     0.802,
+     8
+    ]
+   },
+   "cos": {
+    "F|R_full": [
+     0.0106,
+     0.0293,
+     8
+    ],
+    "F|R_blind": [
+     0.0015,
+     0.0331,
+     8
+    ],
+    "F|R_full_on": [
+     -0.002,
+     0.0242,
+     8
+    ],
+    "F|R_full_cor": [
+     0.0209,
+     0.031,
+     8
+    ],
+    "F|R_full_L012": [
+     0.0098,
+     0.0224,
+     8
+    ],
+    "F|R_full_L34": [
+     0.0061,
+     0.0446,
+     8
+    ],
+    "F|R_rev_total": [
+     0.0096,
+     0.0314,
+     8
+    ]
+   }
+  },
+  "heads": {
+   "n_params": 1315840,
+   "norm": {
+    "F": [
+     0.2248,
+     0.0069,
+     8
+    ],
+    "R_full": [
+     0.8499,
+     0.0247,
+     8
+    ],
+    "R_blind": [
+     1.4657,
+     0.0641,
+     8
+    ],
+    "R_full_on": [
+     1.2456,
+     0.0334,
+     8
+    ],
+    "R_full_cor": [
+     1.154,
+     0.0492,
+     8
+    ],
+    "R_full_L012": [
+     0.6413,
+     0.0233,
+     8
+    ],
+    "R_full_L34": [
+     0.5575,
+     0.0183,
+     8
+    ],
+    "R_rev_total": [
+     0.7359,
+     0.0203,
+     8
+    ]
+   },
+   "cos": {
+    "F|R_full": [
+     0.0011,
+     0.0064,
+     8
+    ],
+    "F|R_blind": [
+     -0.0068,
+     0.0235,
+     8
+    ],
+    "F|R_full_on": [
+     -0.0034,
+     0.0086,
+     8
+    ],
+    "F|R_full_cor": [
+     0.0055,
+     0.0077,
+     8
+    ],
+    "F|R_full_L012": [
+     0.0014,
+     0.0054,
+     8
+    ],
+    "F|R_full_L34": [
+     0.0001,
+     0.0044,
+     8
+    ],
+    "F|R_rev_total": [
+     -0.0028,
+     0.013,
+     8
+    ]
+   }
+  },
+  "inputs_embeddings": {
+   "n_params": 45056,
+   "norm": {
+    "F": [
+     0.8492,
+     0.1609,
+     8
+    ],
+    "R_full": [
+     3.5263,
+     0.3742,
+     8
+    ],
+    "R_blind": [
+     3.3905,
+     0.4425,
+     8
+    ],
+    "R_full_on": [
+     4.2035,
+     0.6244,
+     8
+    ],
+    "R_full_cor": [
+     3.9605,
+     0.2411,
+     8
+    ],
+    "R_full_L012": [
+     2.7406,
+     0.2809,
+     8
+    ],
+    "R_full_L34": [
+     1.8542,
+     0.2209,
+     8
+    ],
+    "R_rev_total": [
+     2.9198,
+     0.3737,
+     8
+    ]
+   },
+   "cos": {
+    "F|R_full": [
+     0.0284,
+     0.0806,
+     8
+    ],
+    "F|R_blind": [
+     0.0116,
+     0.0879,
+     8
+    ],
+    "F|R_full_on": [
+     -0.0027,
+     0.0524,
+     8
+    ],
+    "F|R_full_cor": [
+     0.0502,
+     0.0913,
+     8
+    ],
+    "F|R_full_L012": [
+     0.0093,
+     0.0499,
+     8
+    ],
+    "F|R_full_L34": [
+     0.0388,
+     0.0914,
+     8
+    ],
+    "F|R_rev_total": [
+     0.0283,
+     0.09,
+     8
+    ]
+   }
+  }
+ },
+ "noise_baseline": {
+  "F(b)|F(b-1)": [
+   0.0004,
+   0.0888,
+   7
+  ],
+  "R_full(b)|R_full(b-1)": [
+   0.6552,
+   0.0425,
+   7
+  ],
+  "R_rev_total(b)|R_rev_total(b-1)": [
+   0.6327,
+   0.0506,
+   7
+  ]
+ },
+ "losses": {
+  "F": [
+   4.7682,
+   0.1214,
+   8
+  ],
+  "R_full": [
+   5.21,
+   0.118,
+   8
+  ],
+  "R_blind": [
+   4.989,
+   0.2291,
+   8
+  ],
+  "R_full_on": [
+   5.5529,
+   0.1546,
+   8
+  ],
+  "R_full_cor": [
+   4.8672,
+   0.1763,
+   8
+  ],
+  "R_full_L012": [
+   1.594,
+   0.0568,
+   8
+  ],
+  "R_full_L34": [
+   3.616,
+   0.0861,
+   8
+  ],
+  "R_rev_total": [
+   5.1548,
+   0.1061,
+   8
+  ]
+ },
+ "note": "values are [mean, sd, n] over batches"
+}
+{
+ "n_batches": 8,
+ "n_shared_params": 6100736,
+ "n_only_F": 789760,
+ "n_only_R": 256,
+ "norm": {
+  "F": [
+   1.972,
+   0.2197,
+   8
+  ],
+  "R_full": [
+   3.6061,
+   0.3507,
+   8
+  ],
+  "R_blind": [
+   7.0707,
+   0.9058,
+   8
+  ],
+  "R_full_on": [
+   4.8045,
+   0.6241,
+   8
+  ],
+  "R_full_cor": [
+   5.4776,
+   0.8658,
+   8
+  ],
+  "R_full_L012": [
+   2.1306,
+   0.2096,
+   8
+  ],
+  "R_full_L34": [
+   2.389,
+   0.1215,
+   8
+  ],
+  "R_rev_total": [
+   3.2341,
+   0.3303,
+   8
+  ]
+ },
+ "weighted_norm": {
+  "F*8/16": 0.986,
+  "R_full*6/16": 1.3523,
+  "R_blind*2/16": 0.8838
+ },
+ "cos": {
+  "F|R_full": [
+   0.0082,
+   0.0243,
+   8
+  ],
+  "F|R_blind": [
+   0.0052,
+   0.049,
+   8
+  ],
+  "F|R_full_on": [
+   -0.0214,
+   0.0273,
+   8
+  ],
+  "F|R_full_cor": [
+   0.0286,
+   0.024,
+   8
+  ],
+  "F|R_full_L012": [
+   0.0154,
+   0.0341,
+   8
+  ],
+  "F|R_full_L34": [
+   -0.0017,
+   0.0202,
+   8
+  ],
+  "F|R_rev_total": [
+   0.0094,
+   0.0398,
+   8
+  ],
+  "R_full_L012|R_full_L34": [
+   0.2657,
+   0.0895,
+   8
+  ],
+  "R_full_on|R_full_cor": [
+   -0.0296,
+   0.0474,
+   8
+  ]
+ },
+ "cos_F_Rrev_by_group": {
+  "heads_L012": [
+   -0.0037,
+   0.0258,
+   8
+  ],
+  "heads_L34": [
+   -0.006,
+   0.0065,
+   8
+  ],
+  "in_proj": [
+   0.019,
+   0.0846,
+   8
+  ],
+  "level_emb": [
+   0.0564,
+   0.1233,
+   8
+  ],
+  "pos": [
+   0.0393,
+   0.0966,
+   8
+  ],
+  "prefix": [
+   0.0114,
+   0.0549,
+   8
+  ],
+  "tf.blocks.0": [
+   0.0205,
+   0.0463,
+   8
+  ],
+  "tf.blocks.1": [
+   0.0187,
+   0.0487,
+   8
+  ],
+  "tf.blocks.2": [
+   0.0099,
+   0.0539,
+   8
+  ],
+  "tf.blocks.3": [
+   -0.0146,
+   0.0347,
+   8
+  ],
+  "tf.blocks.4": [
+   -0.0051,
+   0.034,
+   8
+  ],
+  "tf.blocks.5": [
+   -0.0093,
+   0.0399,
+   8
+  ],
+  "tf.ln_f.bias": [
+   0.01,
+   0.2245,
+   8
+  ],
+  "tf.ln_f.weight": [
+   0.0708,
+   0.2085,
+   8
+  ]
+ },
+ "by_part": {
+  "backbone": {
+   "n_params": 4739840,
+   "norm": {
+    "F": [
+     1.7833,
+     0.1826,
+     8
+    ],
+    "R_full": [
+     3.275,
+     0.3057,
+     8
+    ],
+    "R_blind": [
+     6.3285,
+     0.8495,
+     8
+    ],
+    "R_full_on": [
+     4.3602,
+     0.5388,
+     8
+    ],
+    "R_full_cor": [
+     4.9669,
+     0.7721,
+     8
+    ],
+    "R_full_L012": [
+     1.9099,
+     0.1865,
+     8
+    ],
+    "R_full_L34": [
+     2.1944,
+     0.1086,
+     8
+    ],
+    "R_rev_total": [
+     2.9171,
+     0.2929,
+     8
+    ]
+   },
+   "cos": {
+    "F|R_full": [
+     0.0062,
+     0.0234,
+     8
+    ],
+    "F|R_blind": [
+     0.0023,
+     0.0435,
+     8
+    ],
+    "F|R_full_on": [
+     -0.0209,
+     0.025,
+     8
+    ],
+    "F|R_full_cor": [
+     0.0263,
+     0.0222,
+     8
+    ],
+    "F|R_full_L012": [
+     0.0119,
+     0.0345,
+     8
+    ],
+    "F|R_full_L34": [
+     -0.0013,
+     0.0176,
+     8
+    ],
+    "F|R_rev_total": [
+     0.0062,
+     0.0371,
+     8
+    ]
+   }
+  },
+  "heads": {
+   "n_params": 1315840,
+   "norm": {
+    "F": [
+     0.23,
+     0.0065,
+     8
+    ],
+    "R_full": [
+     0.7927,
+     0.0145,
+     8
+    ],
+    "R_blind": [
+     1.3922,
+     0.0502,
+     8
+    ],
+    "R_full_on": [
+     1.097,
+     0.0437,
+     8
+    ],
+    "R_full_cor": [
+     1.1476,
+     0.0159,
+     8
+    ],
+    "R_full_L012": [
+     0.6047,
+     0.0152,
+     8
+    ],
+    "R_full_L34": [
+     0.5125,
+     0.0128,
+     8
+    ],
+    "R_rev_total": [
+     0.6888,
+     0.015,
+     8
+    ]
+   },
+   "cos": {
+    "F|R_full": [
+     -0.0006,
+     0.0146,
+     8
+    ],
+    "F|R_blind": [
+     -0.0078,
+     0.0245,
+     8
+    ],
+    "F|R_full_on": [
+     -0.0065,
+     0.015,
+     8
+    ],
+    "F|R_full_cor": [
+     0.0057,
+     0.0133,
+     8
+    ],
+    "F|R_full_L012": [
+     0.0011,
+     0.0183,
+     8
+    ],
+    "F|R_full_L34": [
+     -0.0023,
+     0.0042,
+     8
+    ],
+    "F|R_rev_total": [
+     -0.0047,
+     0.0154,
+     8
+    ]
+   }
+  },
+  "inputs_embeddings": {
+   "n_params": 45056,
+   "norm": {
+    "F": [
+     0.8068,
+     0.1394,
+     8
+    ],
+    "R_full": [
+     1.278,
+     0.2137,
+     8
+    ],
+    "R_blind": [
+     2.8207,
+     0.3832,
+     8
+    ],
+    "R_full_on": [
+     1.6819,
+     0.3706,
+     8
+    ],
+    "R_full_cor": [
+     1.9857,
+     0.4761,
+     8
+    ],
+    "R_full_L012": [
+     0.7203,
+     0.1273,
+     8
+    ],
+    "R_full_L34": [
+     0.7912,
+     0.0784,
+     8
+    ],
+    "R_rev_total": [
+     1.2086,
+     0.1939,
+     8
+    ]
+   },
+   "cos": {
+    "F|R_full": [
+     0.0216,
+     0.0411,
+     8
+    ],
+    "F|R_blind": [
+     0.0243,
+     0.097,
+     8
+    ],
+    "F|R_full_on": [
+     -0.0284,
+     0.0524,
+     8
+    ],
+    "F|R_full_cor": [
+     0.045,
+     0.0529,
+     8
+    ],
+    "F|R_full_L012": [
+     0.0413,
+     0.0468,
+     8
+    ],
+    "F|R_full_L34": [
+     -0.004,
+     0.044,
+     8
+    ],
+    "F|R_rev_total": [
+     0.0294,
+     0.0757,
+     8
+    ]
+   }
+  }
+ },
+ "noise_baseline": {
+  "F(b)|F(b-1)": [
+   -0.0313,
+   0.074,
+   7
+  ],
+  "R_full(b)|R_full(b-1)": [
+   0.042,
+   0.0553,
+   7
+  ],
+  "R_rev_total(b)|R_rev_total(b-1)": [
+   0.0094,
+   0.0645,
+   7
+  ]
+ },
+ "losses": {
+  "F": [
+   4.7824,
+   0.1245,
+   8
+  ],
+  "R_full": [
+   4.1182,
+   0.1655,
+   8
+  ],
+  "R_blind": [
+   4.2958,
+   0.3086,
+   8
+  ],
+  "R_full_on": [
+   4.4768,
+   0.1945,
+   8
+  ],
+  "R_full_cor": [
+   3.7595,
+   0.2337,
+   8
+  ],
+  "R_full_L012": [
+   1.0501,
+   0.055,
+   8
+  ],
+  "R_full_L34": [
+   3.068,
+   0.1207,
+   8
+  ],
+  "R_rev_total": [
+   4.1626,
+   0.152,
+   8
+  ]
+ },
+ "note": "values are [mean, sd, n] over batches"
+}
+status: complete | diag_repr GPU minutes: 0.44

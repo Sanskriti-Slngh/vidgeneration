@@ -44,10 +44,15 @@ Exp 3  Training interference (init and A2; 8 held-out batches of 16 with trainin
 Documentation (computed, no GPU-dependent judgement): revision loss weights per level and their share of the whole objective;
        summed-latent pooling: per-token energy of each level's contribution after area pooling to grids 0..2, the fine/coarse ratio
        at the coarse tokens, and the size of the corruption signal at those tokens.
-Budget: hard stop at 5 GPU minutes (ledger entries 'diag_repr*'); expected well under 2.
-usage: python diag_repr.py            (writes results/diag_repr.json; refuses to overwrite)
+Budget: 5 minutes of wall clock for the whole process (ledger entries 'diag_repr*'); internal deadline 0.4 min early, hard kill outside:
+usage: timeout -s KILL 300 python diag_repr.py
+       complete run -> results/diag_repr.json (refuses to overwrite); stopped / failed / killed run -> results/diag_repr_partial_<start>.json
+       (status incomplete_time | incomplete_error with traceback | 'running' if killed), never diag_repr.json.
+CPU unit test of the gradient bookkeeping: python test_diag_repr_cpu.py
 """
-import json, os, sys, time
+import json, os, sys, time, traceback
+
+T_START = time.time()
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -65,6 +70,7 @@ HARD_MIN = 5.0
 N_VAL, N12, BS = 384, 256, 64
 COARSE, FINE = (0, 1, 2), (3, 4)
 OUT = os.path.join(paths.RESULTS, "diag_repr.json")
+PARTIAL = os.path.join(paths.RESULTS, time.strftime("diag_repr_partial_%Y%m%d_%H%M%S.json", time.localtime(T_START)))
 
 
 def spent_min():
@@ -192,6 +198,7 @@ def exp2(model, tok, x, b4, gl, z_ctx, codes, dev, dl):
     pt = {c: [[] for _ in COARSE] for c in conds}
     draft_acc = [[] for _ in COARSE]
     target_is_recorded = []
+    draft_l012_l34 = []
     softhard = {k: dict(entropy=[], maxp=[], rel_full=[], rel_grid=[[] for _ in COARSE]) for k in FINE}
     path_diff = None
     for ci, i in enumerate(range(0, N, BS)):
@@ -234,6 +241,7 @@ def exp2(model, tok, x, b4, gl, z_ctx, codes, dev, dl):
                 chg[c][k].append((lg[c][k].argmax(-1) != a0).float().mean(1).cpu())
                 acc[c][k].append((lg[c][k].argmax(-1) == tgt[k]).float().mean(1).cpu())
                 pt[c][k].append(lp.exp().gather(-1, tgt[k][..., None])[..., 0].mean(1).cpu())
+        draft_l012_l34.append(l012_vs_l34(tok, contribs))
         zprev = sum(contribs[:3])
         for k in FINE:  # soft vs hard fine contributions of the natural drafts
             fl = fine_logits(model, tok, k, zprev, pkv)
@@ -262,6 +270,7 @@ def exp2(model, tok, x, b4, gl, z_ctx, codes, dev, dl):
                 row[c]["acc_minus_own_ci"] = boot_ci(cat(acc[c][k]) - a_own)
                 row[c]["p_target_minus_own_ci"] = boot_ci(cat(pt[c][k]) - p_own)
         out["levels"][f"L{k}"] = row
+    out["levels012_vs_levels34_natural_drafts"] = summarize_l012_vs_l34(draft_l012_l34)
     out["soft_vs_hard_fine"] = {f"L{k}": dict(entropy_nats=round(float(cat(v["entropy"]).mean()), 3), max_prob=round(float(cat(v["maxp"]).mean()), 4),
                                               max_entropy_nats=round(float(np.log(tok.vq.vocab[k])), 3),
                                               rel_diff_full_res=round(float(cat(v["rel_full"]).mean()), 4),
@@ -271,18 +280,64 @@ def exp2(model, tok, x, b4, gl, z_ctx, codes, dev, dl):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+@torch.no_grad()
+def l012_vs_l34(tok, contribs):
+    """Per video and coarse grid g in 0..2: mean over cells of ||pool_g(levels 0..2 sum)|| and ||pool_g(levels 3..4 sum)|| and of their
+    ratio (3..4 / 0..2), plus per-cell energies. Compares exactly the coarse block (0..2) with the fine block (3..4) at every grid."""
+    c012, c34 = sum(contribs[:3]), sum(contribs[3:5])
+    out = {}
+    for g in COARSE:
+        a = tok.vq.to_level_grid(c012, g).norm(dim=-1)
+        b = tok.vq.to_level_grid(c34, g).norm(dim=-1)
+        out[f"g{g}"] = dict(norm012=a.mean(1).cpu(), norm34=b.mean(1).cpu(), ratio=(b / a.clamp_min(1e-12)).mean(1).cpu(),
+                            energy012=a.pow(2).mean(1).cpu(), energy34=b.pow(2).mean(1).cpu())
+    return out
+
+
+def summarize_l012_vs_l34(chunks):
+    """chunks: list of l012_vs_l34 outputs -> means over videos."""
+    return {g: {m: round(float(torch.cat([c[g][m] for c in chunks]).mean()), 4) for m in chunks[0][g]} for g in chunks[0]}
+
+
+def flat_grads(grads, params, idx):
+    """Concatenate gradients of params[idx] in that order; a missing gradient (None: the loss does not reach that parameter,
+    e.g. an output head it does not use) is a zero block of the parameter's shape, so every vector has the same layout."""
+    return torch.cat([(grads[i] if grads[i] is not None else torch.zeros_like(params[i])).detach().flatten().double() for i in idx])
+
+
+def safe_cos(a, b):
+    """Cosine similarity; None when either vector has zero norm (undefined)."""
+    na, nb = a.norm(), b.norm()
+    if na.item() == 0.0 or nb.item() == 0.0:
+        return None
+    return (a @ b / (na * nb)).item()
+
+
+def r4(v):
+    return None if v is None else round(v, 4)
+
+
+def param_part(name):
+    """backbone = shared transformer blocks; heads = output heads; inputs = input projection, embeddings, positions, prefix."""
+    if name.startswith("tf."):
+        return "backbone"
+    if name.startswith("heads."):
+        return "heads"
+    return "inputs_embeddings"
+
+
 def level_ce(logits, targets):
     return [F.cross_entropy(lg.reshape(-1, lg.shape[-1]), t.reshape(-1)) for lg, t in zip(logits, targets)]
 
 
-def exp3_one(name, model, teacher, tok, x, b4, gl, dev, dl, n_batches=8):
+def exp3_one(name, model, teacher, tok, x, b4, gl, dev, dl, n_batches=8, sink=None):
     model.train()
     named = [(n_, p) for n_, p in model.named_parameters() if p.requires_grad]
     before = sum(p.detach().double().sum().item() for _, p in named)
     w = [model.rlens[k] ** (1 - model.alpha) for k in range(M + 1)]
     W = sum(w)
     keys = ("F", "R_full", "R_blind", "R_full_on", "R_full_cor", "R_full_L012", "R_full_L34", "R_rev_total")
-    rows, prev = [], None
+    rows, prev = (sink if sink is not None else []), None
     for b in range(n_batches):
         s0 = 16 * b
         xb = x[s0:s0 + 16].to(dev)
@@ -308,32 +363,37 @@ def exp3_one(name, model, teacher, tok, x, b4, gl, dev, dl, n_batches=8):
         ce_b = level_ce(lb, [torch.cat([a, c]) for a, c in zip(bt_on, sub(15, 16))])
         losses["R_blind"] = sum(wk * c for wk, c in zip(w, ce_b)) / W
         losses["R_rev_total"] = (6 * losses["R_full"] + 2 * losses["R_blind"]) / 8
-        grads = {}
-        for kk in keys:
-            gs = torch.autograd.grad(losses[kk], [p for _, p in named], retain_graph=True, allow_unused=True)
-            grads[kk] = gs
-        shared = [i for i, (_, p) in enumerate(named) if grads["F"][i] is not None and grads["R_rev_total"][i] is not None]
-        vec = lambda kk, idx=shared: torch.cat([grads[kk][i].flatten() for i in idx])
+        params = [p for _, p in named]
+        grads = {kk: torch.autograd.grad(losses[kk], params, retain_graph=True, allow_unused=True) for kk in keys}
+        # shared = parameters reached by both the forward loss and the (total) revision loss; component losses that use only some
+        # output heads (R_full_L012, R_full_L34) get zero-filled gradients there, same ordering for every vector
+        shared = [i for i in range(len(named)) if grads["F"][i] is not None and grads["R_rev_total"][i] is not None]
+        vec = lambda kk, idx=shared: flat_grads(grads[kk], params, idx)
         V = {kk: vec(kk) for kk in keys}
-        cos = lambda a, c: F.cosine_similarity(a, c, dim=0).item()
         row = dict(losses={kk: round(v.item(), 4) for kk, v in losses.items()},
                    norm={kk: round(V[kk].norm().item(), 4) for kk in keys},
-                   cos={f"F|{kk}": round(cos(V["F"], V[kk]), 4) for kk in keys if kk != "F"})
-        row["cos"]["R_full_L012|R_full_L34"] = round(cos(V["R_full_L012"], V["R_full_L34"]), 4)
-        row["cos"]["R_full_on|R_full_cor"] = round(cos(V["R_full_on"], V["R_full_cor"]), 4)
-        groups = {}
+                   cos={f"F|{kk}": r4(safe_cos(V["F"], V[kk])) for kk in keys if kk != "F"})
+        row["cos"]["R_full_L012|R_full_L34"] = r4(safe_cos(V["R_full_L012"], V["R_full_L34"]))
+        row["cos"]["R_full_on|R_full_cor"] = r4(safe_cos(V["R_full_on"], V["R_full_cor"]))
+        groups, parts = {}, {}
         for i in shared:
             n_ = named[i][0]
             gname = ("heads_L012" if any(n_.startswith(f"heads.{k}.") for k in COARSE) else
                      "heads_L34" if any(n_.startswith(f"heads.{k}.") for k in FINE) else
                      ".".join(n_.split(".")[:3]) if n_.startswith("tf.") else n_.split(".")[0])
             groups.setdefault(gname, []).append(i)
-        row["cos_F_Rrev_by_group"] = {g: round(cos(vec("F", ix), vec("R_rev_total", ix)), 4) for g, ix in sorted(groups.items())}
+            parts.setdefault(param_part(n_), []).append(i)
+        row["cos_F_Rrev_by_group"] = {g: r4(safe_cos(vec("F", ix), vec("R_rev_total", ix))) for g, ix in sorted(groups.items())}
+        # backbone (transformer) vs output heads vs input/embedding parameters, separately
+        row["by_part"] = {pt_: dict(n_params=int(sum(params[i].numel() for i in ix)),
+                                    norm={kk: round(vec(kk, ix).norm().item(), 4) for kk in keys},
+                                    cos={f"F|{kk}": r4(safe_cos(vec("F", ix), vec(kk, ix))) for kk in keys if kk != "F"})
+                          for pt_, ix in sorted(parts.items())}
         row["n_shared_params"] = int(sum(named[i][1].numel() for i in shared))
         row["n_only_F"] = int(sum(p.numel() for i, (_, p) in enumerate(named) if grads["F"][i] is not None and i not in shared))
         row["n_only_R"] = int(sum(p.numel() for i, (_, p) in enumerate(named) if grads["R_rev_total"][i] is not None and i not in shared))
         if prev is not None:
-            row["noise_baseline"] = {f"{kk}(b)|{kk}(b-1)": round(cos(V[kk], prev[kk]), 4) for kk in ("F", "R_full", "R_rev_total")}
+            row["noise_baseline"] = {f"{kk}(b)|{kk}(b-1)": r4(safe_cos(V[kk], prev[kk])) for kk in ("F", "R_full", "R_rev_total")}
         prev = {kk: V[kk].detach() for kk in ("F", "R_full", "R_rev_total")}
         rows.append(row)
         del grads, V, losses
@@ -344,6 +404,8 @@ def exp3_one(name, model, teacher, tok, x, b4, gl, dev, dl, n_batches=8):
 
     def agg(path):
         vals = [r for r in (_get(row, path) for row in rows) if r is not None]
+        if not vals:
+            return [None, None, 0]
         return [round(float(np.mean(vals)), 4), round(float(np.std(vals)), 4), len(vals)]
     summ = dict(n_batches=n_batches, n_shared_params=rows[0]["n_shared_params"], n_only_F=rows[0]["n_only_F"], n_only_R=rows[0]["n_only_R"],
                 norm={kk: agg(("norm", kk)) for kk in keys},
@@ -351,6 +413,9 @@ def exp3_one(name, model, teacher, tok, x, b4, gl, dev, dl, n_batches=8):
                                "R_blind*2/16": round(agg(("norm", "R_blind"))[0] * 2 / 16, 4)},
                 cos={c: agg(("cos", c)) for c in rows[0]["cos"]},
                 cos_F_Rrev_by_group={g: agg(("cos_F_Rrev_by_group", g)) for g in rows[0]["cos_F_Rrev_by_group"]},
+                by_part={pt_: dict(n_params=d["n_params"], norm={kk: agg(("by_part", pt_, "norm", kk)) for kk in keys},
+                                   cos={c: agg(("by_part", pt_, "cos", c)) for c in d["cos"]})
+                         for pt_, d in rows[0]["by_part"].items()},
                 noise_baseline={c: agg(("noise_baseline", c)) for c in rows[1]["noise_baseline"]},
                 losses={kk: agg(("losses", kk)) for kk in keys},
                 note="values are [mean, sd, n] over batches")
@@ -399,9 +464,11 @@ def pooling_stats(tok, codes, dev):
     signal = {f"g{gk}": [] for gk in COARSE}
     full_energy = {}
     acc = {f"g{gk}": {f"L{j}": [] for j in range(M + 1)} for gk in COARSE}
+    gt_l012_l34 = []
     for i in range(0, N, BS):
         sl = slice(i, i + BS)
         e = [embed(tok, j, codes[j][sl]) for j in range(M + 1)]
+        gt_l012_l34.append(l012_vs_l34(tok, e))
         for j in range(M + 1):
             full_energy.setdefault(f"L{j}", []).append(e[j].pow(2).sum(1).mean((1, 2, 3)).cpu())
         for gk in COARSE:
@@ -419,6 +486,8 @@ def pooling_stats(tok, codes, dev):
         full_res_energy={j: m(v) for j, v in full_energy.items()},
         pooled_energy={gk: {j: m(v) for j, v in d.items()} for gk, d in acc.items()},
         finer_over_coarse_norm_at_coarse_tokens={gk: m(v) for gk, v in ratio.items()},
+        finer_over_coarse_note="grid g: levels g+1..4 over levels 0..g (so levels 1-2 count as finer at grids 0-1); see levels012_vs_levels34",
+        levels012_vs_levels34_ground_truth=summarize_l012_vs_l34(gt_l012_l34),
         corruption_signal_over_coarse_norm={gk: m(v) for gk, v in signal.items()},
         meaning="in full mode, the token of level k reads pool_k(sum of levels 0..4): ONE 64-d vector per cell, with no channel telling "
                 "which part comes from which level; finer/coarse ratio = how much of that vector is fine-level information, "
@@ -426,18 +495,36 @@ def pooling_stats(tok, codes, dev):
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+def save_partial(res):
+    """Progress record, kept separately from the final results (never overwrites diag_repr.json)."""
+    tmp = PARTIAL + ".tmp"
+    json.dump(res, open(tmp, "w"), indent=1, default=str)
+    os.replace(tmp, PARTIAL)
+
+
 def main():
     if os.path.exists(OUT):
         print("results exist; not overwriting:", OUT); sys.exit(2)
-    dev = setup_gpu()
     left = HARD_MIN - spent_min()
     if left <= 0.5:
         print("GPU limit reached; not starting"); sys.exit(2)
-    dl = Deadline(left - 0.2)
-    t0 = time.time()
+    # internal deadline from PROCESS START (imports and model loading included), 0.4 min margin; the hard 5-minute wall-clock kill is
+    # enforced externally (run as: timeout -s KILL 300 python diag_repr.py); a killed run leaves the last diag_repr_partial_*.json
+    dl = Deadline(left - 0.4 - (time.time() - T_START) / 60)
+    dev = setup_gpu()
     res = dict(label="EXPLORATORY diagnostic (representation vs learning); no training, no parameter updates; G3 verdict (FAIL) stands",
-               checkpoints=dict(A2=os.path.relpath(A2P, paths.HERE), init=os.path.relpath(START, paths.HERE)))
+               status="running", started=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(T_START)),
+               checkpoints=dict(A2=os.path.relpath(A2P, paths.HERE), init=os.path.relpath(START, paths.HERE)), stages_done=[])
+
+    def stage(name, value=None):
+        if value is not None:
+            res[name] = value
+        res["stages_done"].append(name)
+        res["elapsed_sec"] = round(time.time() - T_START, 1)
+        save_partial(res)
+    code = 0
     try:
+        save_partial(res)
         digits = load_digits(train=False)
         v, b4, gl = make_batch_state(np.random.default_rng(1234), digits, N_VAL)
         x = torch.from_numpy(v)
@@ -447,12 +534,13 @@ def main():
         a2.eval().requires_grad_(True)
         with torch.no_grad():
             z_ctx, codes = encode_batch(tok, x[:N12].to(dev))
-        res["loss_weighting"] = loss_weighting(a2)
-        res["pooling"] = pooling_stats(tok, codes, dev)
-        res["exp1"], checks = exp1(a2, tok, z_ctx, codes, dev, dl)
-        res["exp2"] = exp2(a2, tok, x[:N12], b4[:N12], gl[:N12], z_ctx, codes, dev, dl)
-        checks["exp2_path_maxdiff"] = res["exp2"]["path_maxdiff_cached_vs_training"]
+        stage("loss_weighting", loss_weighting(a2))
+        stage("pooling", pooling_stats(tok, codes, dev))
+        e1, checks = exp1(a2, tok, z_ctx, codes, dev, dl)
         res["checks"] = checks
+        stage("exp1", e1)
+        stage("exp2", exp2(a2, tok, x[:N12], b4[:N12], gl[:N12], z_ctx, codes, dev, dl))
+        checks["exp2_path_maxdiff"] = res["exp2"]["path_maxdiff_cached_vs_training"]
         ok = all(checks[k] < 1e-4 for k in checks if k.startswith("blind")) and checks["exp2_path_maxdiff"] < 1e-3
         res["checks_ok"] = ok
         if not ok:
@@ -463,21 +551,39 @@ def main():
         xs, b4s, gls = x[N12:], b4[N12:], gl[N12:]
         res["exp3"] = {}
         for name, mdl in (("init", init), ("A2", a2)):
-            summ, rows = exp3_one(name, mdl, teacher, tok, xs, b4s, gls, dev, dl)
+            rows = res["exp3"][f"{name}_per_batch"] = []   # filled batch by batch, so a stop keeps what was done
+            summ, _ = exp3_one(name, mdl, teacher, tok, xs, b4s, gls, dev, dl, sink=rows)
             res["exp3"][name] = summ
-            res["exp3"][f"{name}_per_batch"] = rows
+            stage(f"exp3_{name}")
+        res["status"] = "complete"
     except TimeoutError as e:
-        res["stopped"] = str(e)
+        res["status"], res["stopped"] = "incomplete_time", str(e)
+        code = 3
+    except Exception as e:  # any unexpected failure: recorded as an incomplete run, never as results
+        res["status"], res["error"], res["traceback"] = "incomplete_error", repr(e), traceback.format_exc()
+        code = 1
     finally:
-        torch.cuda.synchronize()
-        sec = time.time() - t0
+        try:
+            torch.cuda.synchronize()
+            res["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)
+        except Exception as e:
+            res["cuda_final_error"] = repr(e)
+        sec = time.time() - T_START   # whole process wall time charged to the GPU budget (conservative)
         res["gpu_sec"] = round(sec, 1)
-        res["peak_gib"] = round(torch.cuda.max_memory_allocated() / 2 ** 30, 2)
-        dump(res, "diag_repr.json")
+        res["elapsed_sec"] = round(sec, 1)
+        if res["status"] == "complete":
+            dump(res, "diag_repr.json")
+            os.remove(PARTIAL)
+        else:
+            save_partial(res)
         ledger("diag_repr", sec)
-    print(json.dumps({k: res[k] for k in res if k not in ("exp3",)}, indent=1, default=str)[:20000])
-    print(json.dumps(res.get("exp3", {}).get("init", {}), indent=1)); print(json.dumps(res.get("exp3", {}).get("A2", {}), indent=1))
-    print("diag_repr GPU minutes:", round(spent_min(), 2))
+    print(json.dumps({k: res[k] for k in res if k not in ("exp3", "traceback")}, indent=1, default=str)[:20000])
+    if "traceback" in res:
+        print(res["traceback"])
+    for name in ("init", "A2"):
+        print(json.dumps(res.get("exp3", {}).get(name, {}), indent=1))
+    print("status:", res["status"], "| diag_repr GPU minutes:", round(spent_min(), 2))
+    sys.exit(code)
 
 
 if __name__ == "__main__":
