@@ -1,0 +1,42 @@
+{
+ "stage": "run",
+ "status": "complete",
+ "label": "training-free edit-utility diagnostic (exploratory; P1 stays FAIL)",
+ "pool": {
+  "seed": 271828,
+  "share": 0.02559,
+  "drawn": 200000
+ },
+ "n_contexts": 192,
+ "peak_gib": 6.78,
+ "sec_per_group": [
+  2.51,
+  2.17,
+  2.13,
+  2.1,
+  2.14,
+  2.14,
+  2.14,
+  2.2,
+  2.19,
+  2.11,
+  2.18,
+  2.11,
+  2.13,
+  2.21,
+  2.16,
+  2.14,
+  2.22,
+  2.15,
+  2.16,
+  2.16,
+  2.26,
+  2.16,
+  2.22,
+  2.18
+ ],
+ "n_single_edits": 6957,
+ "n_combos": 812,
+ "raw": "results\\diag_util_raw.npz",
+ "gpu_sec": 57.2
+}

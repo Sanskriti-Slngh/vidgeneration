@@ -93,5 +93,15 @@
   "name": "selfcorr_gates",
   "gpu_sec": 17.2,
   "time": "2026-12-23 01:27:07"
+ },
+ {
+  "name": "diag_util_profile",
+  "gpu_sec": 7.2,
+  "time": "2026-12-23 01:34:35"
+ },
+ {
+  "name": "diag_util_run",
+  "gpu_sec": 57.2,
+  "time": "2026-12-23 01:35:41"
  }
 ]

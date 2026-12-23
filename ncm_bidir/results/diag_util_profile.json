@@ -1,0 +1,29 @@
+{
+ "stage": "profile",
+ "status": "complete",
+ "label": "training-free edit-utility diagnostic (exploratory; P1 stays FAIL)",
+ "pool": {
+  "seed": 271828,
+  "share": 0.02559,
+  "drawn": 200000
+ },
+ "n_contexts": 8,
+ "peak_gib": 6.77,
+ "sec_per_group": [
+  2.53
+ ],
+ "n_single_edits": 286,
+ "n_combos": 31,
+ "choice": {
+  "n_contexts": 192,
+  "projected_min": {
+   "192": 1.09,
+   "128": 0.75,
+   "96": 0.58,
+   "64": 0.41
+  },
+  "load_sec": 4.7,
+  "rule": "largest of (192, 128, 96, 64) with projection <= 3.0 min"
+ },
+ "gpu_sec": 7.2
+}
