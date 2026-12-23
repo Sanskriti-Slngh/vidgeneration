@@ -1,0 +1,8 @@
+{
+ "stage": "profile",
+ "status": "gate_failed",
+ "label": "adaptive coarse-revision scheduling (DESIGN_adaptive.md; narrow pilot)",
+ "gate_failed": "training does not fit: 0.22214245796203613 s/step pair",
+ "gpu_sec": 12.6,
+ "peak_gib": 3.48
+}

@@ -113,7 +113,14 @@ r = −Δmotion(px) + 5·Δidentity − 0.5·Δvalidity(px)
 | Phase 2 GPU diagnostic | 1.0 |
 | Phase 3 profile | 0.75 |
 | Phase 3 collection | 6.5 |
-| Phase 3 training | 3.0 |
+| Phase 3 training | 4.5 (amendment 2) |
 | Phase 4 evaluation | 3.5 |
 | Stochastic check | ≤ 2 if reached |
 | Hard total | 28 (enforced in code over the `diag_util*` and `adaptive*` ledger entries) |
+
+## Amendments (made before any value-learning result)
+1. Edit-once rule for the sequential arms (see Phase 4). Reason: the CPU dry run showed the greedy policy re-editing the same cell.
+2. Phase 3 profile attempt 1 (`results/adaptive_profile.json`, kept, status gate_failed) measured 0.222 s per training step for the two models together. Even the minimum 1,000 steps exceeded the preregistered 2.5 min.
+   - The training-time limit is raised to 4.0 min and the train stage cap to 4.5 min. The step choices are unchanged.
+   - The profile was rerun as `profile2`.
+   - This is a resource-sizing change only. It depends on no outcome.

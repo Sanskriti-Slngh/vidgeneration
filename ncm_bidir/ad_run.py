@@ -21,11 +21,11 @@ from sc_run import load_frozen, make_eq, make_opt, boot
 
 R, RUNS = paths.RESULTS, os.path.join(paths.HERE, "runs")
 TOTAL_MIN = 28.0
-CAP = dict(p2=1.0, profile=0.75, collect=6.5, train=3.0, eval=3.5)
+CAP = dict(p2=1.0, profile=0.75, profile2=0.75, collect=6.5, train=4.5, eval=3.5)
 SD.POOLS["adeval"] = dict(train=False, seed=314_159, n=256, chunk=200_000)
 GROUP, BUDGET = 8, 4
 N_CHOICES, COLLECT_MIN = (2048, 1536, 1024, 768, 512), 6.0
-STEP_CHOICES, TRAIN_SEC = (3000, 2000, 1500, 1000), 150.0
+STEP_CHOICES, TRAIN_SEC = (3000, 2000, 1500, 1000), 240.0     # amendment 2: was 150 s (profile attempt 1: 0.222 s/step pair)
 W_ID, W_VAL = 5.0, 0.5
 FEAT = os.path.join(RUNS, "adaptive_collect_feats.pt")
 RAW = os.path.join(R, "adaptive_collect_raw.npz")
@@ -318,8 +318,15 @@ def train_step(m, mode, opt, sch, tok, D, idx):
     return loss.item()
 
 
+def load_profile():
+    p2 = os.path.join(R, "adaptive_profile2.json")
+    prof = json.load(open(p2 if os.path.exists(p2) else os.path.join(R, "adaptive_profile.json")))
+    assert prof["status"] == "complete", "profile not complete"
+    return prof
+
+
 def stage_collect(dev, dl, res):
-    prof = json.load(open(os.path.join(R, "adaptive_profile.json")))
+    prof = load_profile()
     n = prof["choice"]["n_collect"]
     tok, g = load_frozen(dev)
     eq = make_eq(tok, {int(k): v for k, v in json.load(open(os.path.join(R, "selfcorr_gates.json")))["tau"].items()})
@@ -368,7 +375,7 @@ def stage_collect_cpu():
 
 
 def stage_train(dev, dl, res):
-    prof = json.load(open(os.path.join(R, "adaptive_profile.json")))
+    prof = load_profile()
     steps = prof["choice"]["steps"]
     tok, _ = load_frozen(dev)
     feats = torch.load(FEAT)
@@ -568,7 +575,7 @@ def main_gpu(st):
     code = 0
     try:
         dl.check("start")
-        dict(p2=stage_p2, profile=stage_profile, collect=stage_collect, train=stage_train, eval=stage_eval)[st](dev, dl, res)
+        dict(p2=stage_p2, profile=stage_profile, profile2=stage_profile, collect=stage_collect, train=stage_train, eval=stage_eval)[st](dev, dl, res)
         res["status"] = "complete"
     except GateFailed as e:
         res["status"], res["gate_failed"] = "gate_failed", str(e); code = 4
@@ -598,7 +605,7 @@ def main_gpu(st):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=("p2", "profile", "collect", "collect_cpu", "train", "eval", "eval_cpu"))
+    ap.add_argument("--stage", required=True, choices=("p2", "profile", "profile2", "collect", "collect_cpu", "train", "eval", "eval_cpu"))
     st = ap.parse_args().stage
     if st == "collect_cpu":
         stage_collect_cpu()

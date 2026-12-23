@@ -1,0 +1,24 @@
+{
+ "stage": "p2",
+ "status": "complete",
+ "label": "adaptive coarse-revision scheduling (DESIGN_adaptive.md; narrow pilot)",
+ "checks": {
+  "state_equals_draft": true,
+  "step_equals_rerun": true,
+  "path_independent": true,
+  "stop_noop": true,
+  "phase1_reproduced_rows": 579,
+  "phase1_max_abs_diff_motion": 1.6689300537109375e-05,
+  "phase1_max_abs_diff_identity": 0.0
+ },
+ "ms_per_video": {
+  "native_draft": 4.107,
+  "transition_state_feats": 3.543,
+  "rerun_levels3to7": 3.377,
+  "value_forward_all_actions": 1.1,
+  "decode": 1.183
+ },
+ "gate_P2": true,
+ "gpu_sec": 13.2,
+ "peak_gib": 5.45
+}
