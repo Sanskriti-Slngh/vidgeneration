@@ -42,3 +42,6 @@ __pycache__/
 # ncm_revisable: checkpoints and decoded video arrays (kept on disk)
 /ncm_revisable/**/checkpoints/
 /ncm_revisable/**/*.npy
+
+# ncm_bidir: fine-tune checkpoints (kept on disk)
+/ncm_bidir/runs/

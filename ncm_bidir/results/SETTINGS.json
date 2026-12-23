@@ -1,0 +1,57 @@
+{
+ "precision": "fp32",
+ "steps_each": 2300,
+ "cfg": {
+  "batch": 16,
+  "lr": 0.0001,
+  "lr_floor": 0.1,
+  "warmup": 100,
+  "wd": 0.05,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "clip": 1.0,
+  "seed": 0,
+  "data_seed": 20261222,
+  "n_fwd": 8,
+  "n_full_on": 3,
+  "n_full_cor": 3,
+  "n_blind_on": 1,
+  "n_blind_cor": 1,
+  "m_cand": 16,
+  "temperature": 1.0,
+  "ckpt_every": 500,
+  "overfit_steps": 300,
+  "overfit_pass": 0.95,
+  "overfit_rho": 0.5
+ },
+ "profile_choice": {
+  "precision": "fp32",
+  "steps_each": 2300,
+  "est_overfit_min": 1.98,
+  "est_rev_min": 15.19,
+  "est_norev_min": 11.1,
+  "est_total_train_min": 28.27
+ },
+ "fixed_before_training": true,
+ "sha256": {
+  "DESIGN_v2.md": "b3ca0e1e626dae8dae0997b55ab39cea8310f92bac9b245f637a9cade1518950",
+  "revise.py": "08863dbd90c631dbd2eee63a2cf129d3ce5e1a18bc5cfa61a26ba7cb57ec647c",
+  "simdata.py": "4aa66d5e54f8569d0fb7ab84df3b61bd8b4825a396191ba037f335116db755d6",
+  "train_bidir.py": "031c8a7f9583f899c537ad98096b13787a5935b408bcdced091a6345154903a2",
+  "checks.py": "b43fba74c0c9f44629570830243c808b06f62028c61d9081371fa51276f7c0dc",
+  "gates.py": "758e119378410107f3587b0f8a32efc4f8e3cb0aba7aebf0163d6cd6cb8ff43b",
+  "eval_bidir.py": "35707b08038f032fa7a03bf95a56fa47143c66b808cb389fb6a2f4d06cd17233",
+  "paths.py": "847c92d37284b549a60ef11a3ae9b1c9982f870d5a52b2d294f687b7293d0d5e",
+  "util.py": "6b7c37e1ba92831d884c40055eff9a0fd613d8792776c583095f74ecfb67b67d",
+  "shim/torchvision/datasets.py": "ab4e14b55e23c5ca0323cd9e103b7d68488ef7f0c0ff90a39cdff43ab5666424",
+  "shim/scipy/linalg.py": "a3917178ee8fff48f9e087c6857ed24812cdc7839ee9cb5984c9f1c84f47ad76"
+ },
+ "notes": [
+  "probe_nets.pt retrained (missing on the Mac); accepted by results/probe_check.json, rule fixed before training",
+  "scipy.linalg.sqrtm stand-in in shim/, checked in g0_checks_assets.json (trace rel diff 2.5e-13)",
+  "G4 pass rule: full-mode revised codes match the target more often than the draft at EACH of levels 0, 1, 2",
+  "training budget 30 GPU min = overfit + both fine-tunes, matched steps (time differs by mode)"
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "recovered_per_level": [
+  1.0,
+  1.0,
+  1.0,
+  1.0,
+  1.0
+ ],
+ "threshold": 0.95,
+ "ok": true,
+ "train_sec": 121.0
+}

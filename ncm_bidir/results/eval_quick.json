@@ -1,0 +1,468 @@
+{
+ "rows": {
+  "A0": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.524,
+   "identity_per_frame": [
+    0.698,
+    0.635,
+    0.583,
+    0.604,
+    0.5,
+    0.51,
+    0.427,
+    0.396,
+    0.479,
+    0.406
+   ],
+   "det_err": 4.6215,
+   "det_spread": 3.2368,
+   "free_spread": 8.0892,
+   "true_free_spread": 10.8993,
+   "illegal": 3.7617,
+   "energy": 4.3505,
+   "energy_det": 6.0062,
+   "energy_free": 2.8712,
+   "free_dist_to_recorded": 9.609,
+   "spread_corr": -0.0833,
+   "arm": "A0",
+   "passes": 8,
+   "fvd": 192.09,
+   "n_fvd": 64,
+   "ssim_best": 0.6643,
+   "ssim_mean": 0.6421,
+   "psnr_best": 13.861,
+   "psnr_mean": 13.444,
+   "ms_per_video": 4.22,
+   "arm_sec": 3.8
+  },
+  "A1": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.524,
+   "identity_per_frame": [
+    0.698,
+    0.635,
+    0.583,
+    0.604,
+    0.5,
+    0.51,
+    0.427,
+    0.396,
+    0.479,
+    0.406
+   ],
+   "det_err": 4.6215,
+   "det_spread": 3.2368,
+   "free_spread": 8.0892,
+   "true_free_spread": 10.8993,
+   "illegal": 3.7617,
+   "energy": 4.3505,
+   "energy_det": 6.0062,
+   "energy_free": 2.8712,
+   "free_dist_to_recorded": 9.609,
+   "spread_corr": -0.0833,
+   "arm": "A1",
+   "passes": 8,
+   "fvd": 192.09,
+   "n_fvd": 64,
+   "ssim_best": 0.6643,
+   "ssim_mean": 0.6421,
+   "psnr_best": 13.861,
+   "psnr_mean": 13.444,
+   "ms_per_video": 4.223,
+   "arm_sec": 2.9
+  },
+  "A2": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.5146,
+   "identity_per_frame": [
+    0.698,
+    0.698,
+    0.594,
+    0.583,
+    0.51,
+    0.49,
+    0.427,
+    0.385,
+    0.396,
+    0.365
+   ],
+   "det_err": 4.8448,
+   "det_spread": 3.795,
+   "free_spread": 7.9108,
+   "true_free_spread": 10.8993,
+   "illegal": 3.9244,
+   "energy": 4.2025,
+   "energy_det": 5.8947,
+   "energy_free": 2.6905,
+   "free_dist_to_recorded": 9.6002,
+   "spread_corr": -0.4937,
+   "arm": "A2",
+   "passes": 9,
+   "fvd": 200.9,
+   "n_fvd": 64,
+   "ssim_best": 0.6347,
+   "ssim_mean": 0.6028,
+   "psnr_best": 13.563,
+   "psnr_mean": 13.258,
+   "ms_per_video": 4.906,
+   "codes_changed_all_videos": [
+    0.7917,
+    0.9297,
+    0.9159,
+    0.6605,
+    0.599
+   ],
+   "arm_sec": 3.3
+  },
+  "A2off": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.524,
+   "identity_per_frame": [
+    0.698,
+    0.635,
+    0.583,
+    0.604,
+    0.5,
+    0.51,
+    0.427,
+    0.396,
+    0.479,
+    0.406
+   ],
+   "det_err": 4.6215,
+   "det_spread": 3.2368,
+   "free_spread": 8.0892,
+   "true_free_spread": 10.8993,
+   "illegal": 3.7617,
+   "energy": 4.3505,
+   "energy_det": 6.0062,
+   "energy_free": 2.8712,
+   "free_dist_to_recorded": 9.609,
+   "spread_corr": -0.0833,
+   "arm": "A2off",
+   "passes": 8,
+   "fvd": 192.09,
+   "n_fvd": 64,
+   "ssim_best": 0.6643,
+   "ssim_mean": 0.6421,
+   "psnr_best": 13.861,
+   "psnr_mean": 13.444,
+   "ms_per_video": 4.22,
+   "arm_sec": 3.0
+  },
+  "A3": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.5365,
+   "identity_per_frame": [
+    0.708,
+    0.688,
+    0.646,
+    0.594,
+    0.552,
+    0.531,
+    0.448,
+    0.438,
+    0.406,
+    0.354
+   ],
+   "det_err": 4.5307,
+   "det_spread": 3.0389,
+   "free_spread": 7.663,
+   "true_free_spread": 10.8993,
+   "illegal": 3.5458,
+   "energy": 4.6026,
+   "energy_det": 6.0225,
+   "energy_free": 3.3338,
+   "free_dist_to_recorded": 9.8298,
+   "spread_corr": -0.266,
+   "arm": "A3",
+   "passes": 9,
+   "fvd": 200.48,
+   "n_fvd": 64,
+   "ssim_best": 0.6712,
+   "ssim_mean": 0.6569,
+   "psnr_best": 13.839,
+   "psnr_mean": 13.512,
+   "ms_per_video": 4.97,
+   "codes_changed_all_videos": [
+    0.75,
+    0.8177,
+    0.8935,
+    0.5365,
+    0.5933
+   ],
+   "arm_sec": 3.5
+  },
+  "A4": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.4958,
+   "identity_per_frame": [
+    0.646,
+    0.635,
+    0.521,
+    0.531,
+    0.5,
+    0.458,
+    0.438,
+    0.438,
+    0.375,
+    0.417
+   ],
+   "det_err": 4.5623,
+   "det_spread": 3.2077,
+   "free_spread": 8.1957,
+   "true_free_spread": 10.8993,
+   "illegal": 4.3579,
+   "energy": 4.5063,
+   "energy_det": 5.9169,
+   "energy_free": 3.2459,
+   "free_dist_to_recorded": 10.1401,
+   "spread_corr": -0.5332,
+   "arm": "A4",
+   "passes": 8,
+   "fvd": 196.45,
+   "n_fvd": 64,
+   "ssim_best": 0.6621,
+   "ssim_mean": 0.6372,
+   "psnr_best": 13.917,
+   "psnr_mean": 13.517,
+   "ms_per_video": 4.447,
+   "codes_changed_all_videos": [
+    0.625,
+    0.6667,
+    0.6042,
+    0.8447,
+    0.9717
+   ],
+   "arm_sec": 3.0
+  },
+  "A5": {
+   "n": 16,
+   "k": 3,
+   "identity": 0.7844,
+   "identity_per_frame": [
+    0.75,
+    0.781,
+    0.781,
+    0.844,
+    0.719,
+    0.781,
+    0.812,
+    0.844,
+    0.719,
+    0.812
+   ],
+   "det_err": 1.602,
+   "det_spread": 0.0,
+   "free_spread": 0.0,
+   "true_free_spread": 10.8993,
+   "illegal": 1.7117,
+   "energy": 6.4426,
+   "energy_det": 3.2041,
+   "energy_free": 9.3361,
+   "free_dist_to_recorded": 2.8939,
+   "spread_corr": NaN,
+   "arm": "A5",
+   "passes": 3,
+   "fvd": 119.25,
+   "n_fvd": 64,
+   "ssim_best": 0.86,
+   "ssim_mean": 0.86,
+   "psnr_best": 19.648,
+   "psnr_mean": 19.648,
+   "ms_per_video": 4.206,
+   "arm_sec": 3.1
+  }
+ },
+ "pairs": {
+  "A2-A1": {
+   "identity": [
+    -0.0094,
+    -0.0573,
+    0.0354
+   ],
+   "det_err": [
+    0.2222,
+    -0.0987,
+    0.5649
+   ],
+   "fvd": 8.81
+  },
+  "A2-A3": {
+   "identity": [
+    -0.0219,
+    -0.0854,
+    0.0271
+   ],
+   "det_err": [
+    0.2732,
+    -0.183,
+    0.7328
+   ],
+   "fvd": 0.42
+  },
+  "A2-A2off": {
+   "identity": [
+    -0.0094,
+    -0.0573,
+    0.0354
+   ],
+   "det_err": [
+    0.2222,
+    -0.0987,
+    0.5649
+   ],
+   "fvd": 8.81
+  },
+  "A1-A0": {
+   "identity": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "det_err": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "fvd": 0.0
+  }
+ },
+ "collapse": {
+  "free_spread_ratio": 0.9779,
+  "energy_free_diff": -0.1807,
+  "free_dist_to_recorded_diff": -0.0088,
+  "flag": false
+ },
+ "code_changes_fully_determined": {
+  "n_videos": 105,
+  "k": 2,
+  "A2": {
+   "changed": [
+    0.7714,
+    0.9411,
+    0.9153,
+    0.667,
+    0.5931
+   ],
+   "corrected": [
+    0.0619,
+    0.0512,
+    0.0785,
+    0.0371,
+    0.0128
+   ],
+   "corrupted": [
+    0.2333,
+    0.0762,
+    0.0511,
+    0.0858,
+    0.0233
+   ],
+   "draft_right": [
+    0.3619,
+    0.0929,
+    0.0675,
+    0.1424,
+    0.0498
+   ],
+   "rev_right": [
+    0.1905,
+    0.0679,
+    0.0949,
+    0.0938,
+    0.0394
+   ]
+  },
+  "A3": {
+   "changed": [
+    0.581,
+    0.8274,
+    0.8688,
+    0.5286,
+    0.5765
+   ],
+   "corrected": [
+    0.2,
+    0.1673,
+    0.1145,
+    0.0362,
+    0.0126
+   ],
+   "corrupted": [
+    0.0571,
+    0.0363,
+    0.0381,
+    0.0587,
+    0.023
+   ],
+   "draft_right": [
+    0.3619,
+    0.0929,
+    0.0675,
+    0.1424,
+    0.0498
+   ],
+   "rev_right": [
+    0.5048,
+    0.2238,
+    0.1439,
+    0.1199,
+    0.0394
+   ]
+  },
+  "A4": {
+   "changed": [
+    0.6429,
+    0.6607,
+    0.5991,
+    0.8299,
+    0.9797
+   ],
+   "corrected": [
+    0.0476,
+    0.0554,
+    0.0471,
+    0.0211,
+    0.0051
+   ],
+   "corrupted": [
+    0.1667,
+    0.028,
+    0.0196,
+    0.098,
+    0.0472
+   ],
+   "draft_right": [
+    0.3619,
+    0.0929,
+    0.0675,
+    0.1424,
+    0.0498
+   ],
+   "rev_right": [
+    0.2429,
+    0.1202,
+    0.0951,
+    0.0656,
+    0.0077
+   ]
+  }
+ },
+ "verdict": {
+  "beats_A1": false,
+  "beats_A3": false,
+  "fvd_not_worse_than_A1_by_10": true,
+  "collapse_flag": false,
+  "revision_helps": false
+ },
+ "gpu_sec": 32.9,
+ "quick": true
+}
