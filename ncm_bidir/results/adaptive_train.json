@@ -1,0 +1,136 @@
+{
+ "stage": "train",
+ "status": "gate_failed",
+ "label": "adaptive coarse-revision scheduling (DESIGN_adaptive.md; narrow pilot)",
+ "train": {
+  "steps": 1000,
+  "n_train_contexts": 1344,
+  "n_heldout_contexts": 192,
+  "log": {
+   "cross": [
+    [
+     1,
+     0.2113
+    ],
+    [
+     100,
+     0.1263
+    ],
+    [
+     200,
+     0.1429
+    ],
+    [
+     300,
+     0.1316
+    ],
+    [
+     400,
+     0.1081
+    ],
+    [
+     500,
+     0.0715
+    ],
+    [
+     600,
+     0.0859
+    ],
+    [
+     700,
+     0.1437
+    ],
+    [
+     800,
+     0.128
+    ],
+    [
+     900,
+     0.052
+    ],
+    [
+     1000,
+     0.0559
+    ]
+   ],
+   "blind": [
+    [
+     1,
+     0.271
+    ],
+    [
+     100,
+     0.186
+    ],
+    [
+     200,
+     0.1311
+    ],
+    [
+     300,
+     0.1146
+    ],
+    [
+     400,
+     0.1109
+    ],
+    [
+     500,
+     0.0719
+    ],
+    [
+     600,
+     0.1563
+    ],
+    [
+     700,
+     0.1385
+    ],
+    [
+     800,
+     0.0809
+    ],
+    [
+     900,
+     0.0532
+    ],
+    [
+     1000,
+     0.0593
+    ]
+   ]
+  }
+ },
+ "gate_V": {
+  "models": {
+   "cross": {
+    "auroc_beneficial": 0.5203,
+    "spearman_reward": 0.0524,
+    "heldout_huber": 0.1381
+   },
+   "blind": {
+    "auroc_beneficial": 0.526,
+    "spearman_reward": 0.0535,
+    "heldout_huber": 0.1381
+   }
+  },
+  "univariate_auroc": {
+   "entropy": 0.5708,
+   "one_minus_p_current": 0.5667,
+   "log_p_cand_over_p_current": 0.5546,
+   "p_cand": 0.4574,
+   "neg_rank": 0.498,
+   "edit_size": 0.6484
+  },
+  "best_univariate": 0.6484,
+  "passed": {
+   "cross": false,
+   "blind": false
+  },
+  "ok": false,
+  "heldout_beneficial_rate": 0.2054
+ },
+ "gate_failed": "gate V failed: no value model identifies beneficial edits well enough",
+ "gpu_sec": 202.7,
+ "peak_gib": 2.08
+}

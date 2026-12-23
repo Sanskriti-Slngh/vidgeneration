@@ -1,0 +1,10 @@
+{
+ "stage": "collect",
+ "status": "complete",
+ "label": "adaptive coarse-revision scheduling (DESIGN_adaptive.md; narrow pilot)",
+ "target_contexts": 1536,
+ "n_contexts": 1536,
+ "n_edits": 49152,
+ "peak_gib": 3.48,
+ "gpu_sec": 330.3
+}

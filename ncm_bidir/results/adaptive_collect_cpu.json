@@ -1,0 +1,23 @@
+{
+ "n_contexts": 1536,
+ "validity_sec": 248.7,
+ "reward": {
+  "mean": 0.0274,
+  "q": [
+   -0.622,
+   -0.155,
+   0.01,
+   0.201,
+   0.73
+  ]
+ },
+ "beneficial": 0.1983,
+ "harmful": 0.3311,
+ "beneficial_draft_states": 0.1991,
+ "beneficial_pre_edited_states": 0.1975,
+ "mean_dm": -0.0232,
+ "mean_did": 0.0004,
+ "mean_dval": -0.0044,
+ "base_motion": 5.037,
+ "base_validity": 2.6198
+}

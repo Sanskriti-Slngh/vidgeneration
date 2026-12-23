@@ -1,4 +1,4 @@
-# Adaptive hierarchical revision on a frozen NCM: phased report (written overnight; consolidated at the end)
+# Adaptive hierarchical revision on a frozen NCM: consolidated report (Phase 1 done; Phase 2 passed; Phase 3 gate V FAILED; Phase 4 not run)
 
 Context: the self-correction pilot's **P1 stays FAIL**. Its binary latent-distance labels did not separate harmless codes from fixable ones (`results/selfcorr_gates.json`). All earlier results and verdicts are unchanged.
 GPU allowance for this work: min(28, 90 − 56.3) = **28 min**, counting the candidate-edit diagnostic. The running account is kept in each phase section.
@@ -111,3 +111,90 @@ GPU allowance for this work: min(28, 90 − 56.3) = **28 min**, counting the can
 **Design amendments made before any learning result** (recorded in `DESIGN_adaptive.md`):
 1. A cell may be edited at most once per video in every sequential arm. The CPU dry run showed A→B→A cycling.
 2. Profile attempt 1 failed its sizing rule: the minimum 1,000 steps did not fit 2.5 min. Its result is kept. The training-time limit was raised to 4 min with the same step choices, and the profile was rerun: 1,536 collection contexts, 1,000 steps.
+
+## Phase 3: learned action-value from measured rollout outcomes: **gate V FAILED, stopped**
+
+**Data** (`ad_run.py --stage collect`, then `collect_cpu`; `results/adaptive_collect*.json`, `adaptive_collect_raw.npz`, `adaptive_rewards.npz`).
+- 1,536 training-pool contexts (MNIST training digits) × 8 sampled cells × 4 NCM candidates = **49,152 measured single edits**. Each edit was regenerated, decoded and scored.
+- Half of the groups started from states already edited twice at random.
+- The reward was fixed in advance: r = −Δmotion + 5·Δidentity − 0.5·Δvalidity. Ground truth enters only the reward.
+- The edits replicate Phase 1 on a different pool: 19.8% beneficial and 33.1% harmful. The reward has mean +0.027 and 5–95% range [−0.62, +0.73]. Mean Δmotion is −0.023 px.
+- Draft states and pre-edited states behave the same: 19.9% and 19.8% beneficial.
+
+**Models** (`results/adaptive_train.json`).
+- Two value networks, cross (reads the regenerated fine states) and blind. Identical initialization; 1,000 steps each (profiled); Huber loss.
+- Trained on 1,344 contexts, validated on the 192 held-out contexts (the last 1/8 of the groups).
+
+| held-out (192 contexts, 6,144 edits; 20.5% beneficial) | AUROC beneficial | Spearman with reward | Huber |
+|---|---|---|---|
+| value net, cross (fine-to-coarse feedback) | 0.520 | 0.052 | 0.138 |
+| value net, blind | 0.526 | 0.054 | 0.138 |
+| constant (training median) | — | — | 0.117 |
+| best univariate feature: edit size D(cand, current) | 0.648 | — | — |
+| entropy / 1 − p(current) / log ratio / p(cand) / −rank | 0.571 / 0.567 / 0.555 / 0.457 / 0.498 | — | — |
+
+- Gate V required AUROC ≥ 0.68 and ≥ the best univariate feature + 0.03. **Neither model passes; the gate fails.** As preregistered, Phase 4 was not run.
+
+**Bug or genuine failure?** A post-hoc diagnosis, which is not a criterion, is in `results/adaptive_gateV_diagnosis.txt`.
+- On 192 of their *training* contexts, the models reach AUROC 0.78–0.79 and Spearman 0.64–0.67. The labels and features are aligned and the networks learn.
+- On held-out contexts they drop to chance. Their held-out loss is *worse than a constant*.
+- So this is memorization of per-context noise, not a pipeline fault: what makes one candidate useful in one context did not transfer to new contexts at this data scale.
+- Cross and blind are indistinguishable, so there is no evidence that fine-to-coarse feedback carries usable information.
+- Regularization, more data and architecture changes were **not** tried: that would be an unplanned search after a failed gate.
+
+## Consolidated conclusion
+
+**Demonstrated.**
+1. Binary latent-distance error labels are a poor proxy for edit value. P1 FAIL is kept. 36% of beneficial edits sit at "correct" positions, and 67% of oracle fixes at "error" positions are not beneficial.
+2. Coarse-code correction has real potential.
+   - Oracle selective correction (P1): −1.33 px motion, +4.5 identity points.
+   - Among the NCM's own top-4 alternatives, a beneficial edit exists at 38% of positions. Picking the best per position in hindsight and combining them gives −0.91 px per context, comparable to the beneficial oracle edits, and also improves identity (+3.7 points) and physical validity (−0.24 px).
+   - Edits interact sub-additively, but combining them still beats the best single edit.
+3. A clean, tested adaptive-revision framework on the frozen NCM: exact transitions, path independence, no-op checks, exact blind isolation, and Phase 1 reproduced to 1.7e-5 px.
+
+**Failed.**
+1. *Identifying* the useful edits at inference.
+   - No NCM-internal signal predicts edit value: confidence, entropy, rank and probability all give AUROC ≤ 0.57.
+   - The best is the tokenizer edit size, at AUROC 0.65.
+   - A learned value network trained on 43k measured outcomes does not generalize to new contexts (held-out AUROC 0.52), with or without fine-to-coarse feedback.
+2. Hence no learned policy was trained (Phase 3 RL) and none was evaluated (Phase 4).
+
+**Not shown, and not to be claimed.**
+- That adaptive or bidirectional computation beats fixed coarse-to-fine generation at matched cost.
+- That fine-to-coarse feedback helps.
+- Anything about stochastic futures.
+- The pilot was also narrower than the full hypothesis: with a frozen NCM, fine levels cannot be revised meaningfully.
+
+**Is adaptive hierarchical generation worth pursuing?** Not in this form. With the frozen NCM, the useful actions exist, but which one is useful looks largely context-specific and invisible to the model's own states. Simple value learning on this data does not recover it. A future attempt would need at least one of:
+- (a) a generator whose coarse predictions can actually be conditioned on fine-level evidence, i.e. trained bidirectionally, not frozen;
+- (b) a lookahead signal at inference (e.g. scoring candidate edits by regenerated fine-level likelihood), which needs its own compute-matched test against best-of-N;
+- (c) much more outcome data with proper regularization, preregistered as a new experiment.
+
+Given the earlier closed lines (A2 G3 FAIL, independent-generator diagnostics, P1 FAIL), the evidence so far does not favour learned cross-scale revision on this setup.
+
+## Compute and artefacts
+
+| run | GPU s |
+|---|---|
+| diag_util profile + run | 7.2 + 57.2 |
+| adaptive p2 | 13.2 |
+| profile (attempt 1, sizing fail) + profile2 | 12.6 + 12.4 |
+| collect, stopped by me (charged from its heartbeat) | 71.0 |
+| collect | 330.3 |
+| train | 202.7 |
+| **total this work** | **706.6 s = 11.8 min of the 28 allowed** |
+
+- Ledger total is now 68.1 of the original 90 min. Peak memory ≤ 6.8 GiB. Every run had an external `timeout -s KILL`.
+- Code: `diag_utility.py`, `ad_core.py`, `ad_run.py`. Tests: `test_diag_util_cpu.py`, `test_ad_cpu.py`, `test_ad_run_cpu.py`.
+- Preregistration: `DESIGN_adaptive.md`, with 3 amendments. All were made before the outcomes they could affect, and all concern a loop rule or resource sizing.
+- Results: `results/diag_util*.json`/`.npz`, `results/adaptive_*.json`/`.npz`, and the gate V diagnosis.
+- Value checkpoints (`runs/adaptive_value_{cross,blind}.pt`, 11 MB each) and cached features (`runs/adaptive_collect_feats.pt`, 0.69 GB) are kept locally. `runs/` is git-ignored, as for all earlier checkpoints.
+
+**Limitations.**
+- One frozen generator and tokenizer; SM-MNIST with determined futures only.
+- The identity metric is blind to identity swaps.
+- The validity metric has a tracker noise floor of 1.1 px on true futures.
+- Motion uses context-anchored tracking.
+- Single-edit utilities were measured at 8 of the 36 cells per context.
+- The reward weights were chosen a priori, not tuned.
+- The value network used one architecture and one training length; failing to generalize does not rule out a better model or far more data.

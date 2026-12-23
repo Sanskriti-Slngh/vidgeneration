@@ -118,5 +118,20 @@
   "name": "adaptive_profile2",
   "gpu_sec": 12.4,
   "time": "2026-12-23 01:48:29"
+ },
+ {
+  "name": "adaptive_collect_killed",
+  "gpu_sec": 71.0,
+  "time": "2026-12-23 01:49:55"
+ },
+ {
+  "name": "adaptive_collect",
+  "gpu_sec": 330.3,
+  "time": "2026-12-23 01:55:22"
+ },
+ {
+  "name": "adaptive_train",
+  "gpu_sec": 202.7,
+  "time": "2026-12-23 02:03:09"
  }
 ]
