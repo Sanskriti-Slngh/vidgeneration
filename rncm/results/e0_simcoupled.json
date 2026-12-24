@@ -1,0 +1,55 @@
+{
+ "instrumented_copy_bit_identical": true,
+ "n_videos_each": 200000,
+ "chi2": {
+  "bounce_count": {
+   "stat": 16.77,
+   "dof": 9,
+   "p": 0.0524,
+   "p_holm": 0.1572
+  },
+  "first_bounce_time": {
+   "stat": 18.52,
+   "dof": 14,
+   "p": 0.184,
+   "p_holm": 0.368
+  },
+  "post_bounce_dxdy": {
+   "stat": 70.88,
+   "dof": 79,
+   "p": 0.7311,
+   "p_holm": 0.7311
+  }
+ },
+ "marginals_pass": true,
+ "pairs_single": {
+  "n": 10000,
+  "contexts_identical": true,
+  "futures_differ": 0.9731000065803528,
+  "identical_up_to_draw_frame": 1.0,
+  "draw_time_hist": {
+   "4": 1040,
+   "5": 1030,
+   "6": 1087,
+   "7": 1141,
+   "8": 1042,
+   "9": 1026,
+   "10": 977,
+   "11": 922,
+   "12": 902,
+   "13": 833
+  }
+ },
+ "pairs_rand": {
+  "n": 10000,
+  "contexts_identical": true,
+  "futures_differ": 0.9955000281333923
+ },
+ "coupling_pass": true,
+ "heldout_pairs_in_1e6_training_draws": 0,
+ "heldout_mode_all_heldout": true,
+ "evalset_truth_and_refs_max_bottleneck_px": 0.0,
+ "evalset_frame4_matches_video": true,
+ "pass": true,
+ "sec": 42.1
+}

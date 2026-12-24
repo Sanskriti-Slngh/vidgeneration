@@ -20,3 +20,15 @@
 {"cmd": ["rncm/tools/validate_metrics.py", "512"], "attempt": 8, "code": 3221225477, "s": 68.2, "time": "2026-12-23 18:07:16"}
 {"cmd": ["rncm/tools/validate_metrics.py", "512"], "attempt": 9, "code": 3221225477, "s": 21.8, "time": "2026-12-23 18:07:37"}
 {"cmd": ["rncm/tools/validate_metrics.py", "512"], "attempt": 10, "code": 0, "s": 48.7, "time": "2026-12-23 18:08:26"}
+{"cmd": ["rncm/build_evalsets.py", "metric_cal"], "attempt": 1, "code": 3221225477, "s": 33.6, "time": "2026-12-23 21:03:08"}
+{"cmd": ["rncm/build_evalsets.py", "metric_cal"], "attempt": 2, "code": 0, "s": 40.9, "time": "2026-12-23 21:03:49"}
+{"cmd": ["rncm/build_evalsets.py", "dev_heldout"], "attempt": 1, "code": 0, "s": 21.1, "time": "2026-12-23 21:04:11"}
+{"cmd": ["rncm/build_evalsets.py", "dev"], "attempt": 1, "code": 3221225477, "s": 27.7, "time": "2026-12-23 21:04:38"}
+{"cmd": ["rncm/build_evalsets.py", "dev"], "attempt": 2, "code": 3221225477, "s": 41.3, "time": "2026-12-23 21:05:20"}
+{"cmd": ["rncm/build_evalsets.py", "dev"], "attempt": 3, "code": 3221225477, "s": 48.8, "time": "2026-12-23 21:06:09"}
+{"cmd": ["rncm/build_evalsets.py", "dev"], "attempt": 1, "code": 3221225477, "s": 5.3, "time": "2026-12-23 21:08:20"}
+{"cmd": ["rncm/build_evalsets.py", "dev"], "attempt": 2, "code": 3221225477, "s": 48.8, "time": "2026-12-23 21:09:09"}
+{"cmd": ["rncm/build_evalsets.py", "dev"], "attempt": 3, "code": 0, "s": 32.7, "time": "2026-12-23 21:09:41"}
+{"cmd": ["rncm/e0_checks.py", "metrics"], "attempt": 1, "code": 0, "s": 23.4, "time": "2026-12-23 21:10:54"}
+{"cmd": ["rncm/e0_checks.py", "fvd"], "attempt": 1, "code": 0, "s": 56.3, "time": "2026-12-23 21:11:50"}
+{"cmd": ["rncm/train_tok.py", "--arm", "A", "--overfit", "64", "--budget", "24000", "--out", "rncm/runs/e0/tok_A_overfit"], "attempt": 1, "code": 0, "s": 442.0, "time": "2026-12-23 21:17:44"}

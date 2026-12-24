@@ -1,0 +1,35 @@
+{
+ "leakage": {
+  "ao_logits_bit_identical_under_masked_swap": true,
+  "grad_on_masked_only_code_rows": 0.0,
+  "decoder_A_function_of_codes_maxdiff": 4.470348358154297e-07,
+  "decoder_B_function_of_codes_maxdiff": 2.3543834686279297e-06,
+  "gumbel_reproducible": true,
+  "gumbel_seed_changes_draws": true,
+  "passes_fwd1": 4,
+  "passes_fwd2": 8,
+  "passes_fwd4": 16,
+  "passes_f2c16": 16,
+  "passes_blind16": 16,
+  "passes_rand16": 16,
+  "passes_fwd2_f2c8": 16,
+  "passes_f2cb1_16": 16,
+  "pass": true
+ },
+ "metrics_recheck": {
+  "pool": "metric_cal",
+  "n": 1024,
+  "ILL_false_alarm": 0.0156,
+  "IDN_false_alarm": 0.009,
+  "IDN_determinable": 0.974,
+  "DET_px_on_simulator": 0.837,
+  "pass": true
+ },
+ "fvd_sanity": {
+  "pool": "dev",
+  "real_vs_real_halves": 22.94,
+  "copy_last_vs_real": 383.59,
+  "pass": true,
+  "note": "gen_ncm_10k continuity check on dev deferred (continuity only; no study-1 decision depends on it)"
+ }
+}

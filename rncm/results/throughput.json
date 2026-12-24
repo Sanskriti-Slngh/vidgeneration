@@ -1,0 +1,11 @@
+{
+ "_note": "E0 measured seconds per unit on the TITAN RTX, fp16 autocast + GradScaler (bf16 is 4-8x slower on Turing: results/throughput_raw.json). Real data generation is included in the training steps' wall clock only through the CPU timings below; compute.py adds 15% contention. tok_single uses the slower Q tokenizer (A is 0.00767 s). probe_train is scaled from gen_train by FLOPs (not measured).",
+ "tok_single": 0.0093,
+ "tok_pair": 0.02044,
+ "gen_train": 0.00853,
+ "gen_fwd": 0.000953,
+ "decode": 0.00292,
+ "probe_train": 0.00215,
+ "data_single_per_video_cpu": 0.00066,
+ "data_pair_per_pair_cpu": 0.0018
+}

@@ -1,0 +1,24 @@
+{
+ "data_single16_s": 0.01056,
+ "data_pair16_single_s": 0.0287,
+ "data_pair16_rand_s": 0.02662,
+ "data_single32_s": 0.01757,
+ "tok_A_single_step16_bfloat16": 0.95121,
+ "tok_Q_single_step16_bfloat16": 1.00458,
+ "tok_Q_pair_step16_bfloat16": 2.57294,
+ "tok_A_single_step16_float16": 0.12265,
+ "tok_Q_single_step16_float16": 0.14879,
+ "tok_Q_pair_step16_float16": 0.32697,
+ "tok_param_M": {
+  "A": 5.18,
+  "B": 7.41
+ },
+ "gen_param_M": 12.63,
+ "gen_train_step32_bfloat16": 1.17713,
+ "gen_fwd_pass256_bfloat16": 1.20085,
+ "decode256_bfloat16": 4.09648,
+ "gen_train_step32_float16": 0.27288,
+ "gen_fwd_pass256_float16": 0.24393,
+ "decode256_float16": 0.74733,
+ "gpu_mem_peak_GB": 13.65
+}

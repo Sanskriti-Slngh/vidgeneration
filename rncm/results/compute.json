@@ -1,5 +1,5 @@
 {
- "basis": "FLOP estimate (replace with E0 profiling)",
+ "basis": "measured",
  "eff_tflops": 9.19,
  "overhead": 1.35,
  "unit_GF": {
@@ -29,231 +29,231 @@
    "stage": "S1",
    "item": "A tokenizer: residual A* + SQD",
    "runs": 1,
-   "gpu_h_each": 1.204,
-   "gpu_h": 1.2,
+   "gpu_h_each": 1.188,
+   "gpu_h": 1.19,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "B tokenizer: learned-query Q + nested dropout",
    "runs": 1,
-   "gpu_h_each": 1.204,
-   "gpu_h": 1.2,
+   "gpu_h_each": 1.188,
+   "gpu_h": 1.19,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "C tokenizer: Q-swap (50% pairs, single-intervention coupled) - single half",
    "runs": 1,
-   "gpu_h_each": 0.602,
-   "gpu_h": 0.6,
+   "gpu_h_each": 0.594,
+   "gpu_h": 0.59,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "C tokenizer: Q-swap (50% pairs, single-intervention coupled) - pair half",
    "runs": 1,
-   "gpu_h_each": 0.602,
-   "gpu_h": 0.6,
+   "gpu_h_each": 0.506,
+   "gpu_h": 0.51,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "D tokenizer: Q-randpair (50% pairs, fully redrawn partner) - single half",
    "runs": 1,
-   "gpu_h_each": 0.602,
-   "gpu_h": 0.6,
+   "gpu_h_each": 0.594,
+   "gpu_h": 0.59,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "D tokenizer: Q-randpair (50% pairs, fully redrawn partner) - pair half",
    "runs": 1,
-   "gpu_h_each": 0.602,
-   "gpu_h": 0.6,
+   "gpu_h_each": 0.506,
+   "gpu_h": 0.51,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "AO generators on A, B, C, D",
    "runs": 4,
-   "gpu_h_each": 1.226,
-   "gpu_h": 4.9,
+   "gpu_h_each": 1.308,
+   "gpu_h": 5.23,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=1 (4 passes), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.017,
-   "gpu_h": 0.07,
+   "gpu_h_each": 0.007,
+   "gpu_h": 0.03,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=2 (8), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.035,
-   "gpu_h": 0.14,
+   "gpu_h_each": 0.015,
+   "gpu_h": 0.06,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=4 (16), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.07,
-   "gpu_h": 0.28,
+   "gpu_h_each": 0.03,
+   "gpu_h": 0.12,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=1 + fine-to-coarse revision (16), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.07,
-   "gpu_h": 0.28,
+   "gpu_h_each": 0.03,
+   "gpu_h": 0.12,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=1 + blind revision (16), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.07,
-   "gpu_h": 0.28,
+   "gpu_h_each": 0.03,
+   "gpu_h": 0.12,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=1 + random-block revision (16), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.07,
-   "gpu_h": 0.28,
+   "gpu_h_each": 0.03,
+   "gpu_h": 0.12,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "eval forward s=2 + fine-to-coarse revision (8+8), 4 generators x 6144 samples",
    "runs": 4,
-   "gpu_h_each": 0.07,
-   "gpu_h": 0.28,
+   "gpu_h_each": 0.03,
+   "gpu_h": 0.12,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "decode all eval samples",
    "runs": 4,
-   "gpu_h_each": 0.025,
-   "gpu_h": 0.1,
+   "gpu_h_each": 0.04,
+   "gpu_h": 0.16,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "information probes (I_within, I_up, TC) per tokenizer, 200k videos",
    "runs": 4,
-   "gpu_h_each": 0.129,
-   "gpu_h": 0.52,
+   "gpu_h_each": 0.137,
+   "gpu_h": 0.55,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "tokenizer diagnostics: influence maps (32 videos x 340 tokens x 8 draws) + swap/composition decodes",
    "runs": 4,
-   "gpu_h_each": 0.058,
-   "gpu_h": 0.23,
+   "gpu_h_each": 0.093,
+   "gpu_h": 0.37,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S1",
    "item": "edit protocol (coupled factual + counterfactual, 512 contexts, 16 passes)",
    "runs": 4,
-   "gpu_h_each": 0.012,
-   "gpu_h": 0.05,
+   "gpu_h_each": 0.005,
+   "gpu_h": 0.02,
    "conditional": false,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S2",
    "item": "confirmation: 2 promoted architectures x 3 seeds (tokenizer + generator), plus evaluation",
    "runs": 6,
-   "gpu_h_each": 1.226,
-   "gpu_h": 7.36,
+   "gpu_h_each": 1.308,
+   "gpu_h": 7.85,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S2",
    "item": "  ... their tokenizers",
    "runs": 6,
-   "gpu_h_each": 1.204,
-   "gpu_h": 7.22,
+   "gpu_h_each": 1.188,
+   "gpu_h": 7.13,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S2",
    "item": "baselines on the winner's tokens: NCM-forward, MaskGIT x 3 seeds",
    "runs": 6,
-   "gpu_h_each": 1.226,
-   "gpu_h": 7.36,
+   "gpu_h_each": 1.308,
+   "gpu_h": 7.85,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "S2",
    "item": "evaluation of S2 runs",
    "runs": 12,
-   "gpu_h_each": 0.489,
-   "gpu_h": 5.87,
+   "gpu_h_each": 0.209,
+   "gpu_h": 2.51,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "FB",
    "item": "fallback: AO forward-pattern share 70% (if AO harms forward CE), 1 generator",
    "runs": 1,
-   "gpu_h_each": 1.226,
-   "gpu_h": 1.23,
+   "gpu_h_each": 1.308,
+   "gpu_h": 1.31,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "FB",
    "item": "fallback: Q-swap with top-k selection (if midpoint selection degenerates), 1 tokenizer + generator",
    "runs": 1,
-   "gpu_h_each": 1.204,
-   "gpu_h": 1.2,
+   "gpu_h_each": 1.188,
+   "gpu_h": 1.19,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   },
   {
    "stage": "FB",
    "item": "  ... its generator",
    "runs": 1,
-   "gpu_h_each": 1.226,
-   "gpu_h": 1.23,
+   "gpu_h_each": 1.308,
+   "gpu_h": 1.31,
    "conditional": true,
-   "basis": "FLOP estimate"
+   "basis": "measured"
   }
  ],
- "study1_with_E0": 13.2,
+ "study1_with_E0": 12.6,
  "conditional": {
-  "S2": 27.8,
-  "FB": 3.7
+  "S2": 25.3,
+  "FB": 3.8
  }
 }
