@@ -1,82 +1,68 @@
-# R-NCM v2: compute plan
+# R-NCM v3: compute plan
 
-All numbers come from `compute.py` (CPU, analytic). Run it with `errorsource/venv/Scripts/python.exe rncm/compute.py`; it writes `results/compute.json`. E0 replaces every estimate with FLOPs measured by `FlopCounterMode`. If any stage changes by more than 20%, this file is reissued for approval.
+All numbers come from `compute.py` v2. Run it on CPU with `errorsource/venv/Scripts/python.exe rncm/compute.py`; it writes `results/compute.json`.
 
-## Assumptions
+- **Until E0:** they are FLOP estimates.
+- **After E0:** end-to-end profiling writes `results/throughput.json`, and `compute.py` then reports measured hours, with only a 1.15 contention factor added.
+- **v1** is kept as `compute_v1.py` and `results/compute_v1.json`.
 
-| item | value | source |
-|---|---|---|
-| effective throughput, TITAN RTX, fp16 autocast | **9.19 TFLOP/s** | measured: NCM-size training, batch 16, 0.151 s/step (`ncm_bidir/results/profile.json`) |
-| overhead factor | ×1.35 | data generation, in-training evaluation, checkpoints, contention on a shared GPU |
-| tokenizer (stages S and I) | 70 GFLOP per training video (estimate); encode 10.3, decode 14.3 | the measured conv backbone of `tok_joint` (50.6 GFLOP train) plus a 2-layer, width-192 query transformer |
-| swap pair | 183 GFLOP per pair | 2 × train + 3 × decode |
-| generator (stages S and I) | 8 layers × width 320; 9.8M block parameters; forward 17.4 GFLOP over 660 tokens; train 62.6 GFLOP per video (includes frozen encoding) | `compute.py` |
-| generator (stage R) | 10 × 384; 17.7M block parameters; 1,024 tokens; forward 52.3; train 198 GFLOP per video | `compute.py` |
-| budgets | tokenizers 400k videos (fixed by the E1 pilot, cap 600k); generators 480k videos; real stage: tokenizers 600k, generators 1.0M | EXPERIMENT_ROADMAP.md |
+## Audit of v1
 
-## GPU-hours per experiment
+| # | defect in v1 | effect | fixed in v2 |
+|---|---|---|---|
+| 1 | `TOK_TRAIN` = 70 GF, below 3 × (encode 10.3 + decode 14.3) = 73.8 GF | about 5% under-count for every tokenizer | unit costs derived consistently |
+| 2 | `TOK_PAIR` defined but never used. It also costed the 3 extra decodes at forward cost (183 GF instead of 190.5 GF trained) | paired arms appeared to see as many videos as single arms | pair steps costed explicitly. A paired arm at matched FLOPs sees 200k single videos plus 77k pairs, against 400k single videos |
+| 3 | "Q-unpaired sees the same videos" contradicted FLOP matching, since single steps are cheaper | the control was matched on neither axis | the control is now Q-randpair (D): identical per-step cost, so it is matched in FLOPs, steps and videos at once |
+| 4 | E2 evaluation counted 3 of its 6 sampler settings. E5 costed 24 passes for samplers specified at 8 and 16 | evaluation mis-estimated in both directions | every sampler is a row at its own pass count |
+| 5 | Missing: D_g probes ("inside contingency"), the edit protocol, influence maps, FVD features, CPU tracking and legality time, and every fallback run (E1 4-layer, E2 gate-F, E3 redesign) | the 20% contingency could not hold them; gate F alone is about 5 GPU-h | each is an explicit row; fallbacks are separate conditional rows, outside any approval until triggered |
+| 6 | The E1 budget rule could raise tokenizer budgets to 600k with no change in the estimate. FLOPs alone ignored data generation, the Python evaluation pipeline and contention | estimates not tied to what actually runs | E0 measures seconds per unit end to end; a pre-declared scaling rule keeps study 1 under its cap |
 
-| exp | content | GPU-h |
-|---|---|---|
-| E0 | smoke and overfit tests | 1.0 |
-| E1 | 2 convergence pilots (≤ 600k videos) + A* and Q × 2 seeds | 8.0 |
-| E2 | NCM-forward, MaskGIT, AO, flow × 3 seeds on A*, plus step-curve evaluation | 17.4 |
-| E3 | Q-swap, Q-unpaired, Q-randpair, Q-m × 2 seeds | 9.1 |
-| E4 | AO on 4 tokenizers × 3 seeds, plus evaluation and the edit protocol | 18.2 |
-| E5 | greedy-revision model × 3, SAR fine-tune × 3, 7 samplers × 2 compute levels × 3 seeds | 10.1 |
-| E6 | blocked-feedback training × 3; predictive regularizer (2 tokenizers + 3 generators) | 10.4 |
-| **stage S** | | **74.2** (+20% contingency → **89 requested**) |
-| E7 | interacting world: 2 tokenizers × 2 seeds, 4 generators × 3 seeds | 28.8 (+20% → 35) |
-| E8a | BAIR-64: 2 tokenizers, 3 generators × 3 seeds | 89.9 |
-| E8c | CLEVRER-64: same | 89.9 |
-| **total** | | **282.8** (about 340 with contingency) |
+## Assumptions (until E0 profiling)
 
-Per-run figures:
-- a stage-S tokenizer takes 1.1 GPU-h;
-- a stage-S generator takes 1.2 GPU-h;
-- a stage-R generator takes 8.1 GPU-h.
-
-None needs more than one TITAN RTX.
-
-## Memory (under the 20 GiB cap)
-
-Measured anchors:
-- the NCM-size generator peaked at 3.2 GiB (fp16, batch 16) and 4.3 GiB (fp32);
-- probe retraining was smaller.
-
-Estimates:
-
-| run | estimated peak |
+| item | value |
 |---|---|
-| stage-S generator (batch 32, 660 tokens, fp16) | ≈ 6–8 GiB |
-| tokenizers (batch 16) | ≈ 3–5 GiB |
-| stage-R generator (batch 16, 1,024 tokens, width 384, fp16) | ≈ 10–14 GiB |
+| throughput anchor | 9.19 TFLOP/s effective (measured NCM-size training, `ncm_bidir/results/profile.json`), with a ×1.35 overhead |
+| tokenizer, per single training video | 73.8 GF |
+| tokenizer, per pair | 190.5 GF |
+| AO generator (8 × 320, 660 tokens) | forward 17.4 GF; training 62.6 GF per video |
+| information probe (2 × 192) | 15.8 GF per training video |
+| budgets | each tokenizer arm: 400k single-video FLOP equivalents; each generator: 480k videos |
+| evaluation | 6,144 samples per sampler setting |
 
-E0 measures each one. A run that would exceed 18 GiB uses gradient accumulation; it is never allowed to raise the cap.
+## Study 1 (requested): E0 plus arms A, B, C, D, one seed
 
-Other people's programs share this GPU. Jobs wait for free memory and never compete for it.
-
-## Wall-clock
-
-- Stage S is about 74 GPU-h. Run sequentially with no contention, that is about **3.5 days**.
-- Seeds are independent, but they will not run in parallel on one GPU. Concurrency would distort the timing measurements, and the user's other programs need room.
-
-## Approval requested
-
-| checkpoint | request |
+| item | GPU-h |
 |---|---|
-| **AP0 (now)** | stage S, **89 GPU-h** including contingency |
-| AP2 | stage I, **35 GPU-h**, decided on the stage-S report |
-| AP3 | stage R, **90 GPU-h per dataset**, plus the BAIR (and CLEVRER) downloads |
+| E0 profiling and smoke/overfit tests (cap) | 1.0 |
+| tokenizers A and B (1.20 each) | 2.4 |
+| tokenizers C and D (single half 0.60 + pair half 0.60, each) | 2.4 |
+| information probes (4 × 0.13) | 0.5 |
+| tokenizer diagnostics (influence maps; swap and composition decodes) | 0.2 |
+| **S1a subtotal, with E0** | **6.5** |
+| AO generators (4 × 1.23) | 4.9 |
+| evaluation: 7 sampler settings × 4 generators, plus decoding | 1.7 |
+| edit protocol | 0.05 |
+| **S1b subtotal** | **6.7** |
+| **study 1 total** | **13.2** |
+| optional A0 (NCM-forward on A's tokens): added only if the measured projection with it stays ≤ 16 | +1.2 |
+| **requested cap** | **16.0** |
 
-The earlier 90-minute cap applied to the earlier studies. This roadmap needs an explicit new budget.
+**Not counted as GPU time.** The legality search and the identity fit run on CPU, and their wall-clock time is not yet measured at evaluation scale. E0 measures it.
 
-## What is not affordable here
+## Conditional studies (not requested; each needs approval)
 
-The following would need hardware or a cluster outside the current constraints:
-- Kinetics-600;
-- 128×128 or larger;
-- models above about 50M parameters;
-- matching MAGVIT- or MaskViT-size baselines (128–464M).
+| study | GPU-h |
+|---|---|
+| S2 confirmation: ≤ 2 promoted architectures × 3 seeds, plus NCM-forward and MaskGIT baselines × 3, plus evaluation | 27.8 |
+| FB1 (AO with 70% forward patterns) | 1.2 |
+| FB2 (C with top-k selection: tokenizer + generator) | 2.4 |
+| S3 interacting objects | about 29 (v1 estimate, to be recomputed) |
+| S4 real video | about 90 per dataset (v1 estimate, to be recomputed) |
 
-Stage R is therefore designed around **matched-compute comparisons**. External numbers are context, not claims.
+## Memory
+
+| job | expected peak |
+|---|---|
+| any study-1 job | ≤ 8 GiB (stage-S models, batch 16–32, fp16) |
+
+Every job also sets a 20 GiB per-process cap.

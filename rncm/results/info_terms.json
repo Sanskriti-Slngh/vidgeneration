@@ -1,0 +1,174 @@
+{
+ "exact": [
+  {
+   "token": 0,
+   "group": 0,
+   "I_within": 0.0,
+   "I_up": 0.605,
+   "D_old": 0.605
+  },
+  {
+   "token": 1,
+   "group": 1,
+   "I_within": 0.3148,
+   "I_up": 0.0847,
+   "D_old": 0.3996
+  },
+  {
+   "token": 2,
+   "group": 1,
+   "I_within": 0.3148,
+   "I_up": 0.0847,
+   "D_old": 0.3996
+  },
+  {
+   "token": 3,
+   "group": 2,
+   "I_within": 0.0,
+   "I_up": 0.0,
+   "D_old": 0.0
+  },
+  {
+   "token": 4,
+   "group": 2,
+   "I_within": 0.0,
+   "I_up": 0.0,
+   "D_old": 0.0
+  }
+ ],
+ "tc_per_group": [
+  0.0,
+  0.3148,
+  -0.0
+ ],
+ "probe_by_n_train": {
+  "200": [
+   {
+    "token": 0,
+    "group": 0,
+    "I_within_hat": 0.0,
+    "I_up_hat": 0.5333
+   },
+   {
+    "token": 1,
+    "group": 1,
+    "I_within_hat": 0.2871,
+    "I_up_hat": -0.0632
+   },
+   {
+    "token": 2,
+    "group": 1,
+    "I_within_hat": 0.2923,
+    "I_up_hat": -0.0488
+   },
+   {
+    "token": 3,
+    "group": 2,
+    "I_within_hat": -0.0296,
+    "I_up_hat": 0.0
+   },
+   {
+    "token": 4,
+    "group": 2,
+    "I_within_hat": -0.0313,
+    "I_up_hat": 0.0
+   }
+  ],
+  "2000": [
+   {
+    "token": 0,
+    "group": 0,
+    "I_within_hat": 0.0,
+    "I_up_hat": 0.5833
+   },
+   {
+    "token": 1,
+    "group": 1,
+    "I_within_hat": 0.3092,
+    "I_up_hat": 0.0545
+   },
+   {
+    "token": 2,
+    "group": 1,
+    "I_within_hat": 0.3094,
+    "I_up_hat": 0.0544
+   },
+   {
+    "token": 3,
+    "group": 2,
+    "I_within_hat": -0.0124,
+    "I_up_hat": 0.0
+   },
+   {
+    "token": 4,
+    "group": 2,
+    "I_within_hat": -0.0113,
+    "I_up_hat": 0.0
+   }
+  ],
+  "200000": [
+   {
+    "token": 0,
+    "group": 0,
+    "I_within_hat": 0.0,
+    "I_up_hat": 0.6061
+   },
+   {
+    "token": 1,
+    "group": 1,
+    "I_within_hat": 0.3157,
+    "I_up_hat": 0.0826
+   },
+   {
+    "token": 2,
+    "group": 1,
+    "I_within_hat": 0.3157,
+    "I_up_hat": 0.0835
+   },
+   {
+    "token": 3,
+    "group": 2,
+    "I_within_hat": -0.0002,
+    "I_up_hat": 0.0
+   },
+   {
+    "token": 4,
+    "group": 2,
+    "I_within_hat": -0.0002,
+    "I_up_hat": 0.0
+   }
+  ]
+ },
+ "probe_on_independent_tokens_n200": [
+  {
+   "token": 0,
+   "group": 0,
+   "I_within_hat": 0.0,
+   "I_up_hat": -0.0672
+  },
+  {
+   "token": 1,
+   "group": 1,
+   "I_within_hat": -0.0168,
+   "I_up_hat": -0.0356
+  },
+  {
+   "token": 2,
+   "group": 1,
+   "I_within_hat": -0.0168,
+   "I_up_hat": -0.0479
+  },
+  {
+   "token": 3,
+   "group": 2,
+   "I_within_hat": -0.0305,
+   "I_up_hat": 0.0
+  },
+  {
+   "token": 4,
+   "group": 2,
+   "I_within_hat": 0.0065,
+   "I_up_hat": 0.0
+  }
+ ]
+}

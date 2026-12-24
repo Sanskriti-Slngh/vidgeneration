@@ -1,503 +1,258 @@
-# R-NCM v2: experiment roadmap
+# R-NCM v3: experiment roadmap
 
-2026-12-23. **Status: awaiting approval. No GPU work has been launched.**
+2026-12-23. **Status: awaiting approval of E0 + study 1 (cap 16 GPU-h). No GPU work has been launched.**
 
-Related documents:
-- architecture: `ARCHITECTURE.md`;
-- branch logic: `DECISION_TREE.md`;
-- costs: `COMPUTE.md` (numbers from `compute.py`);
-- risks: `RISKS.md`.
+- **Supersedes v2** (commit b3113a0); the changes are in REVIEW_RESPONSE.md.
+- **Related documents:** ARCHITECTURE.md (design and hypotheses), DECISION_TREE.md (branches), COMPUTE.md (costs, from `compute.py`), RISKS.md.
 
-Every experiment is labelled with one of three types:
-- **CONFIRMATORY**: preregistered criteria, decided once, never re-run to pass.
-- **MEASUREMENT**: an estimate with no pass/fail criterion. It feeds a later decision.
-- **EXPLORATORY**: a redesign or an open question. Its results are labelled and cannot support a headline claim until a later confirmatory experiment repeats them.
+**Experiment types:**
+- **CONFIRMATORY:** preregistered criteria, decided once, never re-run to pass.
+- **EXPLORATORY:** one seed or an open question. It can promote an arm to confirmation but cannot support a headline claim.
+- **MEASUREMENT:** an estimate with no pass/fail rule.
+
+**Order of work.** Study 1, the first substantial experiment, tests the architectural contribution directly: arms A/B/C/D, one seed. Baselines, extra seeds and ablations come later, only for arms that show promise.
 
 ---
 
-## 0. Protocol common to all experiments
+## 0. Protocol
 
-### 0.1 Data and splits (stages S and I)
+### 0.1 Pools and data
 
-| split | source | use |
-|---|---|---|
-| train | MNIST train digits; coupled simulator, seed 0 onwards, generated on the fly | training only |
-| val | MNIST test digits, seed 1234, 2,048 contexts | early stopping is **not** used; training-curve monitoring only |
-| dev-test | MNIST test digits, seed 2468, 2,048 contexts | every preregistered decision |
-| **final test** | MNIST test digits, seed 4321, 2,048 contexts | **opened once per stage**, after all of that stage's decisions are recorded. Its numbers are reported and never used to choose anything |
-
-Stage R uses each dataset's official train/test split. A dev split is cut from train (5%, by fixed video IDs) for decisions.
+- **Pools** (`tools/splits.py`; fresh seeds that appear nowhere else in the repository):
+  - `metric_cal` 7,103,557: metric thresholds, simulator videos only;
+  - `dev` 3,142,271: all comparisons;
+  - `final`: sealed.
+- **The final pool** is never generated, rendered, encoded or featurized (I3D included) before the stage's decisions are recorded and pushed. `open_final(stage)` requires `RNCM_OPEN_FINAL=<stage>:<commit>` and appends to `results/final_openings.jsonl`. A test checks that no other code calls it.
+- **E0's FVD check uses the dev pool only.**
+- **Training data:** the coupled simulator (ARCHITECTURE.md §B2), on the fly, with the 5 held-out digit-class pairs excluded for every arm.
+- **Dev evaluation set:**
+  - 2,048 contexts for ILL, IDN, DET and FVD;
+  - 256 of them for coverage (K = 16 samples, M = 64 simulator futures);
+  - a held-out-pair subset of 512 contexts drawn with the same seed, conditioned on a held-out class pair.
 
 ### 0.2 Metrics
 
-All metrics are computed with the existing probe (`ncm_mac/src/probe.py`): tracking, legality and identity.
+The implementations are in `tools/metrics.py`. They are *not* `probe.score`'s `illegal` and `identity`, which measure other things (REVIEW_RESPONSE.md #6). Detection limits were measured on CPU and are quoted with each metric.
 
-**Primary validity metrics.** These never penalize a valid alternative future.
+| name | definition | measured limits |
+|---|---|---|
+| **ILL** | share of videos for which, for some digit, no legal trajectory stays within tol of the detections, with per-frame distances averaged over 2 consecutive frames along the path (minimax over the simulator's state graph) | tol = 4.36 px, false alarms 1.2%; faults 4.4–8.7 px from every legal path detected 88–96%, beyond that 100%; smaller faults invisible |
+| **IDN** | share of determinable videos with an identity swap or loss on ≥ 2 consecutive frames, from the whole-frame fit of both glyph assignments at physics-ordered tracks | swaps 92.7% detected, 0.8% false alarms, 97% determinable; **morphs only 29%** (open limitation) |
+| **DET** | position error (px) on determined frames, tracked by `track_legal` | ordering errors 0.64% of frames |
+| **COV / ceiling** | coverage of M = 64 simulator futures by K = 16 samples at ε = 4.36 px (= the ILL tolerance), divided by the simulator-vs-simulator ceiling at the same K, M and ε (0.72 overall). Fully determined contexts are excluded (COV = 1 trivially) | ceiling at K = 16: 0.72 at 4 px, 0.91 at 6 px. 95% raw COV is unreachable at ε ≤ 6 px |
+| **PREC** | share of samples within ε of some simulator future (M = 64) | ceiling 0.88 at 4 px |
+| FVD (secondary) | local I3D, dev pool | |
+| edit metrics (M7) | coupled Gumbel tables; EFF, LOC-o, LOC-t as in v2 | |
 
-| name | definition |
-|---|---|
-| **ILL** | fraction of generated videos with at least one illegal transition (`probe.score` → illegal; legality from the per-context state graph) |
-| **IDN** | identity error: 1 − the probe's identity agreement across frames (digit classifier on tracked crops) |
-| **DET** | position error in px on *determined* frames, where the future is unique (before any possible bounce). These are the only frames where a comparison with the recorded future is legitimate |
-| **COV** | recall over valid futures. For each of 256 dev contexts: K = 16 model samples and M = 64 simulator futures (`diversity.true_futures`). A simulator future is covered if some model sample's tracked trajectory is within ε of it (RMS px over generated frames). COV is the mean covered fraction |
-| **PREC** | fraction of model samples that are legal and lie within ε of some simulator future in a larger set (M = 1,024) |
+**Thresholds.** These were all fixed on `metric_cal` before any model exists, and are frozen in `prereg/E0.md`:
+- ILL tol;
+- the identity thresholds (m_swap −0.062; f_lost 0.538 relative residual);
+- ε.
 
-ε is fixed in E0 as the 99th percentile of the probe's tracking error on simulator videos, before any model is evaluated.
-
-**Secondary metrics.**
-- FVD-2048 with the local I3D (`ncm_mac/src/fvd.py`; features `real_i3d_test2048.npy` for test, recomputed for dev);
-- per-frame PSNR and LPIPS-free SSIM, best of 16 (for comparability with SVG-style papers only);
-- the spread ratio `free_spread / true_free_spread`;
-- energy (`probe.score`).
-
-**Tokenizer metrics.**
-- val PSNR and rFVD;
-- code usage per group;
-- D_g, the influence map, swap accuracy and composition (ARCHITECTURE.md §B4).
-
-**Edit metrics** (noise-coupled; Twin Rollouts Definition 2, made exact in a discrete sampler).
-- Every sampling draw comes from a Gumbel table keyed on (context, token position, step). The factual and edited runs share the table, so they differ only by the intervention.
-- **EFF:** the edited object's post-event trajectory is legal and differs from the factual one by more than ε. Rate.
-- **LOC-o:** mean tracked state change of the non-edited objects, in px. 0 is ideal in SM-MNIST, and stage I uses the simulator's descendant set.
-- **LOC-t:** change in frames before the event time t_k, in px. Should be 0.
-
-**Efficiency.** Generator forward passes per video, analytic FLOPs, and measured wall-clock per 1,024 videos.
+**Undeterminable videos.** Videos where the tracker or the fit cannot decide are counted per arm. An arm with more than 10% undeterminable videos is flagged, and its metrics are reported with and without them.
 
 ### 0.3 Matched compute
 
-An arm comparison is **matched** if all four hold:
-1. training FLOPs (from `compute.py`, updated with E0's measured counts) are within ±5%;
-2. generator block parameters are within ±10%;
-3. inference uses the same number of generator forward passes per video;
-4. tokenizers have the same number of bits (340 tokens × 10 bits in stages S and I).
+An arm comparison is matched when all of the following hold:
+- tokenizer training FLOPs are equal (±5%);
+- generator training videos are equal;
+- generator parameters are equal (±10%);
+- every sampler comparison uses equal generator passes per video;
+- all arms use 340 tokens × 10 bits.
 
-Paired tokenizer arms therefore see fewer distinct videos. This is intended, and Q-unpaired controls for it.
+Paired arms (C, D) therefore see fewer distinct videos than B. They are matched to *each other* in FLOPs, steps and videos.
 
-### 0.4 Statistics
+### 0.4 Statistics and outcome classes
 
-- The unit is the context, nested in the training seed. Arms are compared **paired** on the same contexts, with the same Gumbel tables where the sampler allows it.
-- 95% CI: two-level bootstrap (seeds with replacement, then contexts within each seed), 10,000 resamples.
-- **Supported** requires all of:
-  - (a) the CI excludes 0 in the predicted direction;
-  - (b) the sign agrees in every training seed;
-  - (c) the relative effect is at least the preregistered minimum effect size (MES).
-- Holm correction across the primary metrics *within* each experiment.
-- **Non-inferior:** the upper CI bound of the degradation is at most the margin.
-- **Power rule.** After E2, the seed standard deviation of each primary metric is known. If the CI half-width expected with 3 seeds exceeds 0.8 × MES for a confirmatory comparison, I will **propose** 5 seeds. That is a budget increase, so it needs the user's approval. Otherwise the experiment runs with 3 seeds and may end "inconclusive".
+**Unit and intervals.**
+- The unit is the context, paired across arms (same contexts, same Gumbel tables where the sampler allows).
+- 95% intervals: bootstrap over contexts (10,000 resamples). With several seeds, a two-level bootstrap: seeds, then contexts.
 
-### 0.5 Preregistration and integrity
+**Minimum effect sizes (MES), fixed now:**
 
-- Before each confirmatory experiment, `rncm/prereg/E<n>.md` copies that experiment's criteria from this file. It adds any numbers that earlier experiments fix (ε, MES after the power rule, training budgets).
-- The file is hashed (SHA-256), the hash recorded in `PROGRESS.md`, and both committed and pushed **before** training starts.
-- Changing a criterion after that point is a protocol change and needs the user's approval. The original verdict is still reported.
-- No hyperparameter sweeps. Every loss weight, learning rate and schedule is fixed here or copied from the cited method. Learning rate: 4e-4, AdamW, cosine decay, 2% warm-up, batch 32 for generators and 16 for tokenizers (the settings of `ncm_mac`).
-- A failed experiment is never re-run with changes until it passes. A redesign is a new, separately labelled experiment.
-
-### 0.6 Execution rules
-
-- **GPU sharing.** The GPU is shared with other people's programs. I never stop or touch a process I did not start.
-- **Memory.** Every job sets `torch.cuda.set_per_process_memory_fraction` to the 20 GiB cap and checks free memory before launch. If another program holds the memory, the job waits rather than competing.
-- **Technical failures stop the chain.** Non-finite loss, a failed leakage test, an OOM, or a determinism check off by more than tolerance all stop the run. They are reported, not patched silently.
-- **Ledger.** GPU time is logged per job in `rncm/results/gpu_ledger.json`. The chain stops if a stage reaches 110% of its approved budget.
-- Results, checkpoints and logs are kept. Checkpoints stay local (`rncm/runs/`, gitignored); summaries and JSON go to git. Every step is pushed.
-
----
-
-## E0. Infrastructure and technical validation (gate). Type: CONFIRMATORY (technical)
-
-**Question.** Do the new data, models, metrics and samplers do what they claim, with no leakage?
-
-**Why it matters.** Every later result depends on the coupled simulator, the validity metrics and the masking. The ncm_revisable pilot and the states proof of concept both failed for reasons a gate like this would have caught earlier.
-
-**Implementation.** Mostly CPU, plus at most 1 GPU-h of smoke and overfit runs.
-
-1. **`simcoupled.py`.**
-   - (a) Marginal equivalence with `make_batch`: χ² tests on post-bounce (dx, dy), bounce counts per video and first-bounce times, on 200k videos each; all p > 0.01, with Holm correction.
-   - (b) Coupling: in 10,000 pairs, frames before t_k are identical, the other digit is identical in every frame, and exactly one noise entry differs.
-   - (c) Factorial quadruples: D equals the composition of B's and C's changes, exactly, in state space.
-2. **Metrics.**
-   - (a) ε is fixed from probe tracking error on 4,096 simulator videos.
-   - (b) Simulator futures as "model": ILL = 0, PREC ≥ 0.99, COV ≥ 0.95. If not, the metric is broken.
-   - (c) Known-bad videos (teleports, swapped identity, frozen digit), injected and labelled: ILL and IDN must flag ≥ 95%.
-   - (d) FVD: real vs real (dev vs test) is below the value for a trivially bad model (copying the last frame), and it reproduces gen_ncm_10k's test FVD 66 within ±5.
-3. **Leakage tests** (unit tests, `rncm/tests/`).
-   - In AO, the logits at masked positions are invariant to the masked input codes: the gradient is exactly 0, and swapping a masked code leaves the output bit-identical.
-   - In tokenizers, decoder output depends only on quantized tokens. A perturbation of pre-quantization activations that leaves the codes unchanged changes the output by 0.
-   - Q-m masks are computed from codes only.
-   - Coupled Gumbel tables: the factual sampler run twice gives bit-identical videos.
-4. **Overfit checks** (GPU, 64 videos).
-   - Each tokenizer: val PSNR on those videos > 30 dB within 3k steps.
-   - AO: ≥ 99% of masked codes recovered at r = 0.5.
-   - Swap loss: on 64 pairs, swap error below the recon-limited floor + 1 px.
-5. **FLOP counts.** Each model's FLOPs are measured with `FlopCounterMode`. `compute.py` is updated with the measured counts, and if any stage estimate moves by more than 20%, COMPUTE.md is re-issued for approval.
-
-**Criteria.** All of the above pass → E1. Any failure → fix the code and repeat E0. Code fixes are allowed in E0 because they are bugs, not tuning. Each failure is logged in PROGRESS.md.
-
-**Compute.** About 1 GPU-h. **What it teaches:** whether the instruments can be trusted. **Next:** E1.
-
----
-
-## E1. Tokenizers: residual A* vs learned-query Q. Type: CONFIRMATORY (with a MEASUREMENT pilot)
-
-**Question.** At equal bits and FLOPs, does a learned-query tokenizer give tokens with **more localized influence** than a fair residual tokenizer, without losing reconstruction?
-
-**Hypothesis.** Q is non-inferior on reconstruction (margin 0.5 dB val PSNR; rFVD margin +10%). Its influence concentration (the fraction of a token's pixel change inside the most affected object's track) is higher by ≥ 0.10 absolute.
-
-**Why it matters.** The proposal's diagnosis (residual codes are not independently meaningful) is testable here, directly and cheaply. If Q is not more local, a central premise fails.
-
-**Components.** The A* and Q tokenizers (ARCHITECTURE.md §B3). A* includes stochastic quantizer depth, so the comparison is fair.
-
-**Training.**
-- **Convergence pilot** (MEASUREMENT): A* and Q, 1 seed each, up to 600k videos. Val PSNR is logged every 25k.
-- **Budget rule** (fixed now): the budget is the first multiple of 50k videos at which val PSNR gained less than 0.1 dB over the previous 100k. Take the larger of the two tokenizers' values, cap 600k. The same budget applies to every stage-S tokenizer in E1, E3 and E6.
-- **Main runs:** 2 seeds × {A*, Q} at that budget.
-
-**Baselines and controls.**
-- A*.
-- The existing `tok_joint` (1,473 codes) as an anchor for reconstruction only. Its bits differ, so no comparison is claimed.
-
-**Primary metrics.** Val/dev PSNR, rFVD, influence concentration.
-
-**Secondary metrics.**
-- code usage per group;
-- reconstruction from groups ≤ g alone (does the coarse part mean something?);
-- temporal extent of influence;
-- D_g, via the probe AO, 0.3 GPU-h per tokenizer (included in the E3 cost).
-
-**Criteria.**
-- **Supported:** Q is non-inferior on PSNR and rFVD, and its concentration gain is ≥ 0.10 with a CI above 0, in both seeds.
-- **Inconclusive:** non-inferior, but the gain is between 0 and 0.10, or the seeds disagree.
-- **Failed (locality):** the concentration gain is ≤ 0 (CI).
-- **Failed (reconstruction):** Q is worse by more than 0.5 dB.
-
-**Compute.** 8.0 GPU-h.
-
-**What it teaches.** Whether "learned query groups" are worth their complexity in this setting.
-
-**Next.**
-
-| outcome | next step |
+| metric | MES |
 |---|---|
-| supported or inconclusive | E2 on A*, then E3 on Q |
-| reconstruction failure ≤ 1.5 dB | continue, flagged; E3's non-inferiority comparison is then made against Q, not A* |
-| reconstruction failure > 1.5 dB | one pre-declared fallback, run as EXPLORATORY: a 4-layer query transformer (about +15% FLOPs, matched by giving A* the same FLOPs via a wider Φ). If that fails too → node D1 (user review: drop Q and continue with A* only) |
-| locality failure | still run E2, which does not depend on Q. Flag H3 as weakened. E3 still runs, because swap training might create locality that plain Q lacks |
+| ILL | 10% relative |
+| IDN | 10% relative |
+| COV / ceiling | +0.03 absolute |
+| DET | 10% relative |
+| FVD | 5% relative |
+| reconstruction non-inferiority margin | 0.5 dB PSNR |
 
----
+The equivalence margin is Δ_eq = MES / 2.
 
-## E2. Generator baselines, the factorization gap, and gate F. Type: MEASUREMENT + CONFIRMATORY (gate F)
-
-**Questions.**
-- (a) How much quality does parallel decoding within a level cost? This is the headroom for H1 and for any revision.
-- (b) Does training one any-order (AO) model harm forward next-level prediction? This is gate F, which guards against a repeat of G3.
-- (c) Seed variance, for the power rule.
-- (d) Where do current models fail (ILL vs IDN vs DET vs COV)?
-
-**Hypothesis** (for gate F only). The AO model's forward-pattern validation cross-entropy is within 2% of NCM-forward's at every group. AO sampled forward with s = 1 is non-inferior to NCM-forward on ILL and IDN (margin 5% relative).
-
-**Why it matters.**
-- If the step curve is flat, neither better token factorization (H1) nor Gibbs revision (H2) can raise quality on this data. Learning that early saves most of stage S.
-- Our earlier NCM (one pass per level) vs MaskGIT (8 global steps) gap was within seed noise, so the headroom may well be small.
-
-**Components.** On A* tokens:
-- NCM-forward;
-- MaskGIT;
-- AO;
-- continuous flow;
-- and, as a continuity anchor needing inference only, the existing `ncm_mac/runs/gen_ncm_10k` and `gen_maskgit` on `tok_joint`.
-
-**Training.** 4 arms × 3 seeds × 480k videos (3× the earlier 160k, whose FVD was still falling), with the settings of §0.5.
-
-**Evaluation.**
-- Step curves for AO and MaskGIT: s ∈ {1, 2, 4, 8} steps per group, plus global 16 and 32 steps.
-- Flow at 8 and 16 Euler steps.
-- D_g of the A* codes.
-
-**Primary metrics.**
-- Headroom Δ_ILL and Δ_IDN = metric(AO, s = 1) − metric(AO, s = 4), relative.
-- Gate F cross-entropy ratios.
-
-**Classification** (fixed now):
+**Four outcome classes for confirmatory comparisons:**
 
 | class | rule |
 |---|---|
-| **H_big** | Δ_ILL or Δ_IDN ≥ 15% relative, with CI excluding 0 |
-| **H_none** | both < 5%, with CIs including 0 |
-| **H_small** | anything else |
+| **supported** | 95% CI excludes 0 in the predicted direction, the point estimate ≥ MES, and (with several seeds) the sign agrees in every seed |
+| **practically equivalent** | the 90% CI (TOST at α = 0.05) lies inside (−Δ_eq, +Δ_eq) |
+| **harmful** | 95% CI excludes 0 in the wrong direction |
+| **inconclusive** | everything else. This includes "CI excludes 0 but the effect is below MES", which is reported as a *small effect* |
 
-**Compute.** 17.4 GPU-h.
+**What each class allows.**
+- **Inconclusive never triggers abandonment.** It leads to a user review with the options of more contexts, more seeds, or deferral.
+- **Abandonment of a mechanism** requires "practically equivalent" or "harmful" in a confirmatory comparison.
+- **Holm correction** applies across the primary metrics within each comparison.
 
-**What it teaches.** Whether the bottleneck of discrete video generation on this data is within-level factorization, the tokenizer, or something else (long-horizon dynamics, identity). It also gives the baseline table.
+**One-seed exploratory study (study 1).**
+- Seed variance is unmeasured: earlier NCM FVD seeds spread 66 / 60 / 62, MaskGIT 57 / 73. A one-seed difference can therefore only **promote** an arm to confirmation. It can never establish a claim, equivalence or abandonment.
+- **Promote** if the context-bootstrap 95% CI excludes 0 in the favourable direction with a point estimate ≥ MES, on at least one primary metric. There must also be no harmful result beyond Δ_eq on another primary metric.
+- Arms not promoted are **not dropped**; they are "not prioritized" and stay available.
 
-**Next.**
+### 0.5 Preregistration and integrity
 
-| outcome | next step |
+- **Before each study:** `prereg/<study>.md` copies its criteria, plus every number earlier steps fixed (thresholds, measured throughput, budgets).
+- **The hash** is recorded in PROGRESS.md, and committed and pushed before training.
+- **Criterion changes** after that point need the user's approval; the original verdict is still reported.
+- **No sweeps.** Optimizer settings: AdamW 4e-4, cosine decay, 2% warm-up; batch 32 for generators and 16 for tokenizers.
+- **A failed confirmatory test is never re-run with changes.** A redesign is a new, labelled experiment.
+
+### 0.6 Execution rules
+
+- **Other people's work.** I never stop or touch processes I did not start.
+- **Memory.** Every job is capped at 20 GiB, and it waits if another program holds the memory.
+- **Technical failures stop the chain:** a non-finite loss, a failed leakage test, OOM, or broken determinism.
+- **Ledger** in `results/gpu_ledger.json`. The chain stops at the approved cap.
+- **CPU parts of evaluation** (legality search, identity fit) run in separate processes with batch caching, because torch CPU convolutions crash intermittently on this VM. The locator and classifier run on the GPU, and their time is counted.
+- **Persistence.** Checkpoints are local and gitignored; JSON and reports go to git. Every step is pushed.
+
+---
+
+## E0. Technical gate and profiling. Type: CONFIRMATORY (technical). CPU plus ≤ 1 GPU-h
+
+**Already done on CPU** (REVIEW_RESPONSE.md):
+- the exact sampler tests;
+- the information-term tests;
+- the swap-selection tests;
+- the metric implementations, validated on the metric-calibration pool;
+- the coverage ceiling;
+- the sealed splits.
+
+**Remaining.**
+
+1. **`simcoupled.py`.**
+   - χ² equivalence with `make_batch`: post-bounce (dx, dy), bounce counts and first-bounce times; 200k videos; Holm-corrected p > 0.01.
+   - Coupling exactness on 10,000 pairs.
+   - Held-out class pairs absent from 10⁶ training draws.
+2. **Leakage tests.**
+   - AO logits are invariant to the masked inputs: zero gradient, and bit-identical outputs under a swap of masked codes.
+   - The decoder depends on codes only.
+   - Coupled Gumbel tables are reproducible.
+3. **Overfit checks** on 64 videos or pairs, for every tokenizer arm and the AO generator:
+
+   | model | criterion |
+   |---|---|
+   | tokenizers | PSNR > 30 dB |
+   | AO generator | ≥ 99% of codes recovered at r = 0.5 |
+   | swap loss | below the reconstruction floor + 1 px |
+
+4. **Metric re-check on GPU** with the frozen thresholds, on 1,024 `metric_cal` contexts. The false-alarm rate must be ≤ 2.5% for ILL and IDN. If not, the thresholds are re-calibrated on `metric_cal` (allowed: it is instrument repair, not model tuning) and the change is logged.
+5. **FVD sanity on dev only.** Real vs real (two dev halves) must lie below the copy-last-frame baseline. The old checkpoint `gen_ncm_10k` is evaluated on dev for continuity; its old number on the used test pool is not reproduced.
+6. **End-to-end profiling.** Measure seconds per unit (single tokenizer step, pair step, generator step, sampler pass, decode, probe step, and the evaluation pipeline including CPU tracking) under the real data generation. Write `results/throughput.json`; `compute.py` then reports measured hours.
+7. **Budget rule** (fixed now):
+
+   | measured projection of study 1 | action |
+   |---|---|
+   | ≤ 16 GPU-h | run as planned. Optional arm A0 is added only if the projection *with* A0 stays ≤ 16 |
+   | > 16 GPU-h | scale the tokenizer FLOP budget and the generator video budget by the same factor f = 15 / projection |
+   | f < 0.6 needed | stop and ask the user |
+
+**Criteria.** Everything passes → study 1. Any failure → fix the bug and repeat, and log it. A design-level problem goes to the user.
+
+---
+
+## Study 1 (E1). Architecture arms A / B / C / D. Type: EXPLORATORY (one seed), with a technical gate
+
+**Question.** Does interventional event alignment (C) give a better generation representation than a learned coarse plan without it (B), than pair supervision without single-event coupling (D), and than a fair residual hierarchy (A)? Through which mechanisms (M1–M7)?
+
+**Arms** (one seed; identical generator recipe):
+
+| arm | tokenizer | what it isolates |
+|---|---|---|
+| A | residual A* with stochastic quantizer depth | the residual hierarchy (reference) |
+| B | learned queries Q with nested dropout | a learned coarse plan (an RMDM-like reference) |
+| C | Q-swap: 50% of FLOPs on single-intervention coupled pairs | **H-EF** |
+| D | Q-randpair: same as C, partner's whole noise table redrawn | pairing without single-event coupling |
+| A0 (optional) | NCM-forward generator on A's tokens | does any-order training hurt forward prediction (the G3 failure)? Added only under the E0 budget rule |
+
+### S1a: tokenizers and diagnostics (estimate 5.6 GPU-h, plus E0)
+
+Four tokenizers at 400k single-video FLOP equivalents each. Then, per tokenizer:
+- reconstruction (dev PSNR, rFVD, code usage, reconstruction from groups ≤ g);
+- swap diagnostics on held-out coupled pairs (\|Ŝ\| distribution, n_eff, leak, overlap, dump token, swap accuracy, composition);
+- influence maps;
+- information probes (I_within, I_up, TC_g, R_g, with the null calibration).
+
+**Technical gate.** If more than 50% of C's held-out pairs are degenerate → node D-TECH (user).
+
+**Rule for S1b (auto):** generators are trained on A, B and C.
+- D's generator is trained too, unless D is *indistinguishable* from C at the tokenizer level. That means all of these hold:
+  - median \|Ŝ\| within ±2;
+  - n_eff within ±10%;
+  - R_1 and TC_1 differences with CIs inside ±5% of C's value;
+  - swap-accuracy difference CI inside ±0.5 px.
+- In that case D's generator would only duplicate C's, and C's result stands for both. The skip is reported.
+
+### S1b: generators and evaluation (estimate 6.7 GPU-h)
+
+- AO generator per trained tokenizer, 480k videos; checkpoints at 120k and 240k (M3).
+- Evaluation on dev at matched passes:
+  - forward s = 1, 2, 4;
+  - f2c, blind and rand revision at 16 passes;
+  - f2c at 8 + 8 after forward s = 2;
+  - the distribution-preservation checks of ARCHITECTURE.md §B5;
+  - corrective information (M6);
+  - the coupled-edit protocol (M7);
+  - the held-out-pair subset (M4);
+  - checkpoints at 120k and 240k with forward s = 2 only (M3).
+
+### Primary comparisons and promotion
+
+| comparison | promoted if (one seed, §0.4) |
 |---|---|
-| H_big and gate F passes | E3 → E4 with H1 as the primary generation claim; E5 well motivated |
-| H_small | continue; E4's MES for generation becomes 5% instead of 10%, subject to the power rule |
-| H_none | node D2 (user review). H1 cannot be the generation mechanism here. E3 continues for H3 (control). Generation in E4 becomes secondary. Before E3, propose a pivot candidate, chosen by the failure profile in (d): for example, if IDN dominates, identity-anchored concept tokens as in C-JEPA's φ(z_{t0}) anchor |
-| gate F fails | AO harms forward prediction, as G3 did. One pre-declared EXPLORATORY fallback: forward-pattern share 70% instead of 50%, 1 seed, then 3 seeds if it passes. If that fails too, revision uses a separate head with forward weights frozen, which needs user review (D2F) |
+| **C vs D** (the H-EF test) and **C vs B** | C better on ≥ 1 primary metric (ILL, IDN, COV / ceiling, DET) at forward s = 2, with no harm beyond Δ_eq elsewhere, **and** C's R_1 or TC_1 is lower than D's with a CI excluding 0 (the mechanism signature) |
+| B vs A (H-Q) | B better on ≥ 1 primary metric |
+| f2c vs blind (H-R) | f2c better at 16 passes **and** corrective information > 0 (CI) |
+| AO vs A0 (if run) | AO's forward-pattern CE within 2% of A0's at every group (forward safety) |
+
+**Secondary readouts**, reported for every arm and not gating:
+- M1 step curve (gain at s = 1 minus gain at s = 4);
+- M3 the gap at 120k vs 480k;
+- M4 held-out minus in-distribution gap;
+- M5 IDN through crossings;
+- M7 LOC-o and LOC-t;
+- FVD;
+- spread ratio.
+
+**What it teaches.** Whether interventional supervision changes the representation in the predicted way (S1a), and whether that change shows in generation quality and through which mechanism (S1b). The test is set against the two strongest alternative explanations: a coarse plan alone (B) and pairing alone (D).
+
+**Compute.** About 13.2 GPU-h with E0, from FLOPs. **Requested cap: 16 GPU-h**, re-sized by measured throughput after E0.
+
+**Next.** See DECISION_TREE.md. Every route out of study 1 goes through a user checkpoint (AP1), because the next spend (confirmation) is a new budget.
 
 ---
 
-## E3. Intervention (swap) tokenizers. Type: CONFIRMATORY
+## Later studies (conditional; not requested now; each needs its own approval)
 
-**Question.** Does adaptive swap training on noise-coupled pairs make tokens that change one at a time under single interventions, beyond what the same videos without pairing give?
-
-**Hypotheses.** Q-swap vs Q-unpaired:
-- (H3a) swap error −30%;
-- (H3b) unintended change LOC-o −30%;
-- (H1a) D_g −10%.
-- In all three: reconstruction non-inferior (0.5 dB) and code usage ≥ 80% of Q's per group.
-
-**Why it matters.** This is the proposal's core new training signal, isolated from data quantity (Q-unpaired) and from pairing without coupling (Q-randpair).
-
-**Components.** Q-swap, Q-unpaired, Q-randpair and Q-m. Q is reused from E1.
-
-**Training.** 2 seeds each at the E1 budget, in matched FLOPs. Pairs make up 50% of the examples in Q-swap and Q-randpair.
-
-**Primary metrics.**
-- swap error of the changed digit after t_k (px);
-- LOC-o;
-- LOC-t;
-- D_g;
-- recon (non-inferiority).
-
-**Secondary metrics.**
-- composition error on held-out quadruples;
-- fraction of degenerate selections (|Ŝ| ∈ {0, 340});
-- influence concentration.
-
-**Criteria.**
-- **Supported:** H3a and H3b (Holm) both hold, with sign agreement in both seeds, and recon non-inferior.
-- **H1-precondition met:** H1a holds as well.
-- **Environment too easy:** Q-unpaired's swap error is already ≤ 1.5 × the recon-limited floor (the swap error of an oracle that decodes x^b's own codes).
-- **Failed:** neither H3a nor H3b, and not "too easy".
-- **Technical failure:** more than 50% degenerate selections.
-- **Q-m kept** only if its influence concentration is ≥ 0.05 above Q and it is non-inferior on recon. Otherwise it is dropped, because the simpler model wins.
-
-**Compute.** 9.1 GPU-h, plus the D_g probes (≈1.5 GPU-h, inside the 20% contingency).
-
-**What it teaches.** Whether interventional pairing shapes discrete video tokens, and whether that shaping shows up as lower within-level dependence, which is what links it to generation.
-
-**Next.**
-
-| outcome | next step |
-|---|---|
-| supported and H1a | E4 with H1 as the primary claim |
-| supported without H1a | E4, with the generation hypothesis demoted. Prediction: a controllability-only outcome |
-| environment too easy | skip E4's swap arms. Move E7 (interacting world) earlier for the intervention question; E4 runs only Q vs A*. Node D3e |
-| failed | node D3f. Drop swap training from the architecture (simpler wins). Continue with Q or A* into E4 and E5, where H2 does not depend on swap training. Report the negative result |
-| technical failure | stop and report. A redesign (for example top-k selection with k = 1) is a new EXPLORATORY experiment and needs approval |
+| study | content | estimate | entry condition |
+|---|---|---|---|
+| **S2 confirmation** | promoted arms (≤ 2) × 3 seeds, with their tokenizers. Baselines on the winner's tokens: NCM-forward and MaskGIT, × 3 seeds. Full evaluation, CONFIRMATORY with the §0.4 outcome classes | 27.8 GPU-h (`compute.py`) | AP1 |
+| S2-rev | if H-R is promoted: revision study at 8 and 16 passes, with SAR-style and greedy negative controls | about 5 GPU-h | AP1 |
+| FB1 | AO with 70% forward patterns, if AO harms forward CE (vs A0) | 1.2 GPU-h | AP1 |
+| FB2 | C with top-k selection (information budget), if C's selection is diffuse (median \|Ŝ\| or n_eff > 85) | 2.4 GPU-h | AP1 |
+| S3 interacting objects | 3 opaque digits, elastic collisions, coupled restitution draws; descendant-set locality. Promoted mechanisms + A + B; 3 seeds | about 29 GPU-h (v1 estimate, to be redone) | S2 supported |
+| S4 real video | BAIR-64 first, then CLEVRER-64. Residual vs the winning token type, NCM and MaskGIT baselines. Swap training only as the exploratory temporal-pair variant | about 90 GPU-h per dataset (v1 estimate). Dataset downloads need approval | S3 replicates |
 
 ---
 
-## E4. Generation with factorized tokens (H1). Type: CONFIRMATORY
+## Summary
 
-**Question.** At matched compute, do swap-trained tokens improve generation validity, and does the improvement have H1's signature?
+| step | type | GPU-h | checkpoint after |
+|---|---|---|---|
+| E0 | technical gate + profiling | ≤ 1 | only on failure, or if the budget rule needs f < 0.6 |
+| S1a | exploratory (tokenizers, diagnostics) | about 5.6 | D-TECH on technical failure |
+| S1b | exploratory (generators, evaluation) | about 6.7 | **AP1** (always) |
+| S2 and beyond | confirmatory | 27.8 + | separate approval |
 
-**Hypothesis.** AO on Q-swap vs AO on Q-unpaired:
-- ILL or IDN improves by at least the MES (10%, or 5% after H_small) at 8 passes (s = 2);
-- COV and FVD are non-inferior (5% relative);
-- **signature:** the improvement at s = 1 minus the improvement at s = 8 is > 0 (CI).
-
-**Why it matters.** This is the generation claim. Without the signature, a gain could come from anything that changes the tokenizer.
-
-**Components.** AO on Q, Q-m (if kept), Q-swap and Q-unpaired. AO on A* is reused from E2.
-
-**Training.** 3 seeds × 4 tokenizers × 480k videos.
-
-**Primary comparisons.**
-- Q-swap vs Q-unpaired (isolates the pairing);
-- Q vs A* (isolates the query structure; secondary).
-
-**Edit protocol** (H3 at the generation level).
-- Q-swap: swap the Ŝ tokens of a coupled counterfactual encoding into the draft, then Gibbs-resample the descendants with the coupled tables.
-- Baselines (A*, MaskGIT-style): **region re-mask**. Re-mask the k tokens with the highest influence on the target object's track, where k equals Q-swap's |Ŝ|, and resample with coupled tables.
-- Metrics: EFF, LOC-o and LOC-t.
-
-**Criteria.**
-- **Supported:** the primary hypothesis passes with the signature.
-- **Supported without signature:** the gain exists but is flat in s. That is a generation improvement whose cause is unexplained, so H1 is not supported. Report it honestly.
-- **Controllability-only:** no generation gain, but EFF, LOC-o and LOC-t are better than region re-mask by ≥ 30% (CI).
-- **Failed:** neither.
-
-**Compute.** 18.2 GPU-h.
-
-**Next.**
-
-| outcome | next step |
-|---|---|
-| supported | E5 on the Q-swap tokenizer |
-| supported without signature | E5 on Q-swap, plus an EXPLORATORY analysis of where the gain arises (per metric, per frame, near bounces vs elsewhere) |
-| controllability-only | node D4c. E5 on the best generation tokenizer. The paper direction becomes control plus evaluation (RESEARCH_CONTRIBUTIONS.md, option B). Ask the user before stage I |
-| failed | node D4f. Use A* or Q (the simpler one, if equal) for E5, and drop the intervention component |
-
----
-
-## E5. Distribution-preserving revision (H2). Type: CONFIRMATORY
-
-**Question.** At matched inference compute, does Gibbs re-sampling of drafted concepts improve validity without reducing coverage? Does fine-to-coarse feedback matter?
-
-**Hypotheses.** At 16 passes:
-- (H2a) R1 or R2 vs R0: ILL or IDN better by ≥ 10% relative, COV non-inferior (5%);
-- (H2b) R1 vs R3: ≥ 5% better on the same metric (upward feedback);
-- (H2c) R4 and R5 reduce COV by ≥ 10% relative vs R0. This is the negative control and documents diversity collapse.
-
-**Why it matters.** It separates "revision helps" from "more compute helps" and from "re-masking helps", which is known prior work (ReMDM).
-
-**Arms.** On the E4 winner's AO generator, without retraining unless noted. Two compute levels, 8 and 16 passes.
-
-| arm | sampler |
-|---|---|
-| R0 | forward with s chosen to use all passes |
-| R1 | forward (half the passes) + Gibbs `rand-g` (half) |
-| R2 | forward + Gibbs `lowp` |
-| R3 | forward + blind |
-| R4 | forward + greedy argmax |
-| R5 | forward + learned-target greedy revision (separately trained; ncm_bidir style) |
-| R6 | SAR-style student-forced fine-tune (+10% training), sampled forward |
-| R7 | MaskGIT at the same passes (from E2 or E4) |
-
-**Primary metrics.** ILL, IDN, COV. **Secondary.** PREC, FVD, DET, spread ratio, wall-clock.
-
-**Criteria.**
-- **Supported:** H2a (Holm over ILL and IDN).
-- **Feedback supported:** H2a and H2b.
-- **Revision equals more steps:** R1/R2 vs R0 has a CI that includes 0 and the upper bound of the gain is < 5%.
-- **Selection matters:** R2 beats R1 by ≥ 10% (CI).
-
-**Compute.** 10.1 GPU-h.
-
-**Next.**
-
-| outcome | next step |
-|---|---|
-| H2a and H2b | E6, with the full model as candidate |
-| H2a without H2b | keep revision as re-masking. Drop the cross-scale feedback claim from the paper; the model is simpler (blind regeneration is enough) |
-| revision equals more steps | remove revision. Node D5r |
-| selection matters | node D5, user review: reopen a cheap learned selection (not RL) as an EXPLORATORY experiment |
-| R6 ≥ R1 | SAR-style training is the better fix. Adopt it, and report that revision is unnecessary |
-
----
-
-## E6. Combination and simplification. Type: CONFIRMATORY (a, c) and EXPLORATORY (b)
-
-**(a) Is training with upward patterns needed?**
-- AO trained with forward and same-group patterns only (no coarse-masked/fine-visible patterns), 3 seeds, vs the full AO from E4.
-- Both are sampled with the E5 winner sampler.
-- **Supported** if the full model beats the blocked one on the E5 primary metric by ≥ 5% (CI).
-- Otherwise the blocked (simpler) training is adopted.
-
-**(b) Predictive regularizer on the tokenizer.** EXPLORATORY.
-- A LARP-style prior loss from a small frozen-weight AR probe, with stop-gradient into the probe and a fixed weight of 0.06 (LARP's α).
-- 2 tokenizer seeds and 3 generator seeds.
-- Collapse monitor: code usage below 70% of Q-swap's in any group ⇒ report "collapse", as in EOSTok.
-
-**(c) Full vs simplest-equal.**
-- The full model (winner tokenizer + winner training + winner sampler) vs each single-component model.
-- If the full model is not better than the best single-component model by the MES (CI), the paper's architecture is the simpler model.
-
-**Compute.** 10.4 GPU-h.
-
-**Next.** Stage S report (`results/STAGE_S_REPORT.md`), with the final-test numbers opened. Then **approval checkpoint AP2**.
-
----
-
-## E7. Interacting-object world (stage I). Type: CONFIRMATORY replication, with an EXPLORATORY world-building step
-
-**Question.** Do the stage-S winners hold when objects interact? Interactions make events dependent and make swap training non-trivial.
-
-**World** (`simcoupled_int.py`, built and validated in an E0-style gate of its own, ≤ 1 GPU-h).
-- 3 MNIST digits, rendered **opaque** in a depth order, so occlusion tests identity.
-- Each digit has a circular collision radius of 12 px. Digit–digit collisions are elastic.
-- Wall bounces are stochastic as in SM-MNIST.
-- Each collision draws a coupled, indexed restitution r ∈ {0.6, 1.0}.
-- 20 frames: 5 context and 15 generated.
-
-**Validity checker.** Rule-based and independent of the noise:
-- wall rule;
-- conservation of momentum at collisions within the restitution set;
-- no interpenetration;
-- identity is preserved through occlusion.
-
-**Coverage.** COV uses Monte-Carlo future sets (M = 256 per context).
-
-**Locality.** LOC-o uses the simulator's **descendant set**: the objects whose trajectory changes in the coupled counterfactual, as in Twin Rollouts' D_t. Only non-descendants must stay unchanged.
-
-**Arms.** 3 seeds each:
-- MaskGIT;
-- NCM-forward on A*;
-- the stage-S winner;
-- the winner minus its mechanism (Q-unpaired if swap won; R0 if revision won).
-
-**Criteria.** As in E4 and E5 for the mechanisms that survived, with the same MES. Composition tests are **not** used: interactions break additivity.
-
-**Compute.** 28.8 GPU-h.
-
-**Next.**
-
-| outcome | next step |
-|---|---|
-| replicates | AP3: approval for stage R |
-| fails to replicate | report the stage-S claim as specific to non-interacting worlds. Node D7f, user review: pivot or stop |
-| swap now helps where SM-MNIST was "too easy" | H1/H3 supported in the regime that matters; AP3 |
-
----
-
-## E8. Real video (stage R). Type: CONFIRMATORY (E8a, E8c) and EXPLORATORY (E8b)
-
-Before E8 starts, the user must approve the downloads of BAIR (and CLEVRER). These are datasets, not models, but the standing rules do not cover them.
-
-### E8a. BAIR-64, 1 → 15 frames
-
-**Protocol.**
-- The standard FVD protocol as specified by MaskViT and MAGVIT. E0-R checks and records the exact sample count and conditioning before any model runs.
-- E0-R also reproduces the real-vs-real FVD.
-
-**Tokenizers.** Residual vs the winner tokenizer *type*: Q or Q-m. There are no simulator pairs, so swap training is unavailable.
-
-**Arms.** MaskGIT, NCM-forward and the winner (with the E5 sampler if supported). 3 seeds each.
-
-**Primary metric.** FVD at matched compute. **Secondary.** Step-curve signature, best-of-16 PSNR/SSIM, wall-clock.
-
-**External anchors** (reported, not claimed): MaskViT 93.7 (189M); MAGVIT-B 76 (128M); MAGVIT-L 62 (464M).
-
-**Criteria.**
-- **Supported:** the winner beats both matched baselines by ≥ 5% relative FVD (CI over seeds × bootstrap of samples).
-- **Non-inferior:** within 5%.
-- **Failed:** worse by more than 5%.
-
-### E8b. EXPLORATORY: swap training without a simulator
-
-Q-tswap is trained on temporal sparse-change pairs: two 10-frame windows offset by 2 frames, with Locatello's selection unchanged. Generator, metrics and seeds are as in E8a.
-
-### E8c. CLEVRER-64
-
-Runs only if E8a is not "failed". The setup is as in E8a.
-
-**Validity.** CLEVRER objects are flat-coloured, so they can be tracked by colour segmentation (validated in E0-R against the annotations; tracking error recorded). On generated videos:
-- object permanence, from object counts per frame;
-- collision plausibility, from velocity changes only at contact.
-
-**Compute.** 89.9 GPU-h for BAIR; 89.9 GPU-h for CLEVRER.
-
-**Next.** Paper decision (RESEARCH_CONTRIBUTIONS.md). Anything larger (Kinetics-600, higher resolution, more than 100M parameters) is outside the current resources and constraints and would need a new proposal.
-
----
-
-## Summary table
-
-| exp | type | depends on | GPU-h | user checkpoint after |
-|---|---|---|---|---|
-| E0 | technical gate | approval AP0 | 1.0 | only on failure |
-| E1 | confirmatory + pilot | E0 | 8.0 | D1 on recon failure |
-| E2 | measurement + gate F | E1 (A*) | 17.4 | **D2 if H_none or gate F fails** |
-| E3 | confirmatory | E1 (Q) | 9.1 | D3 on technical failure |
-| E4 | confirmatory | E2, E3 | 18.2 | **D4c if controllability-only** |
-| E5 | confirmatory | E4 | 10.1 | D5 if selection matters |
-| E6 | confirmatory / exploratory | E5 | 10.4 | **AP2: stage S report** |
-| E7 | replication | AP2 | 28.8 | **AP3** |
-| E8 | real video | AP3 + dataset approval | 89.9 per dataset | paper decision |
-
-Stage S totals 74.2 GPU-h. Including a 20% contingency for D_g probes, re-runs of technical failures and contention, the approval request is **89 GPU-h for stage S**. See COMPUTE.md.
+**Request now: E0 + study 1, capped at 16 GPU-h.**

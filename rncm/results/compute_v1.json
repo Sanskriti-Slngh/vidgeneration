@@ -1,0 +1,239 @@
+{
+ "eff_tflops": 9.19,
+ "overhead": 1.35,
+ "gen": {
+  "layers": 8,
+  "width": 320,
+  "block_params_M": 9.83,
+  "fwd_GF": 17.4,
+  "train_GF_per_video": 62.6
+ },
+ "real_gen": {
+  "layers": 10,
+  "width": 384,
+  "block_params_M": 17.7,
+  "fwd_GF": 52.3,
+  "train_GF_per_video": 198.2
+ },
+ "tok": {
+  "train_GF": 70.0,
+  "pair_GF": 182.9
+ },
+ "budgets": {
+  "tok_videos": 400000,
+  "gen_videos": 480000,
+  "real_tok_videos": 600000,
+  "real_gen_videos": 1000000
+ },
+ "rows": [
+  {
+   "exp": "E0",
+   "item": "smoke tests, overfit checks (all new code paths)",
+   "runs": 1,
+   "gpu_h_each": 1.0,
+   "gpu_h": 1.0,
+   "note": "<=1 GPU-h by rule"
+  },
+  {
+   "exp": "E1",
+   "item": "convergence pilots A* and Q (1 seed each, up to 600k videos)",
+   "runs": 2,
+   "gpu_h_each": 1.71,
+   "gpu_h": 3.4,
+   "note": ""
+  },
+  {
+   "exp": "E1",
+   "item": "tokenizers A*, Q x 2 seeds at the fixed budget",
+   "runs": 4,
+   "gpu_h_each": 1.14,
+   "gpu_h": 4.6,
+   "note": ""
+  },
+  {
+   "exp": "E2",
+   "item": "NCM-forward, MaskGIT, AO (any-order), continuous flow on A* x 3 seeds",
+   "runs": 12,
+   "gpu_h_each": 1.23,
+   "gpu_h": 14.7,
+   "note": ""
+  },
+  {
+   "exp": "E2",
+   "item": "evaluation: 4 arms x 3 seeds, step curves (6 settings)",
+   "runs": 12,
+   "gpu_h_each": 0.22,
+   "gpu_h": 2.6,
+   "note": ""
+  },
+  {
+   "exp": "E2",
+   "item": "continuity anchor: existing gen_ncm_10k / gen_maskgit on tok_joint (inference only)",
+   "runs": 2,
+   "gpu_h_each": 0.07,
+   "gpu_h": 0.1,
+   "note": ""
+  },
+  {
+   "exp": "E3",
+   "item": "Q-swap, Q-unpaired, Q-randpair, Q-m x 2 seeds",
+   "runs": 8,
+   "gpu_h_each": 1.14,
+   "gpu_h": 9.1,
+   "note": ""
+  },
+  {
+   "exp": "E4",
+   "item": "AO generator on 4 new tokenizers x 3 seeds",
+   "runs": 12,
+   "gpu_h_each": 1.23,
+   "gpu_h": 14.7,
+   "note": ""
+  },
+  {
+   "exp": "E4",
+   "item": "evaluation incl. step curves and edit protocol",
+   "runs": 12,
+   "gpu_h_each": 0.29,
+   "gpu_h": 3.5,
+   "note": ""
+  },
+  {
+   "exp": "E5",
+   "item": "greedy learned-target revision model x 3 seeds",
+   "runs": 3,
+   "gpu_h_each": 1.59,
+   "gpu_h": 4.8,
+   "note": ""
+  },
+  {
+   "exp": "E5",
+   "item": "SAR-style student-forced fine-tune of AO x 3 seeds (+10% of training)",
+   "runs": 3,
+   "gpu_h_each": 0.25,
+   "gpu_h": 0.7,
+   "note": ""
+  },
+  {
+   "exp": "E5",
+   "item": "evaluation: 7 samplers x 3 seeds x 2 compute levels",
+   "runs": 42,
+   "gpu_h_each": 0.11,
+   "gpu_h": 4.6,
+   "note": ""
+  },
+  {
+   "exp": "E6",
+   "item": "blocked-upward-feedback training ablation x 3 seeds",
+   "runs": 3,
+   "gpu_h_each": 1.23,
+   "gpu_h": 3.7,
+   "note": ""
+  },
+  {
+   "exp": "E6",
+   "item": "predictive regulariser on tokenizer (stop-grad controlled) x 2 seeds",
+   "runs": 2,
+   "gpu_h_each": 1.48,
+   "gpu_h": 3.0,
+   "note": ""
+  },
+  {
+   "exp": "E6",
+   "item": "  ... generators on it x 3 seeds",
+   "runs": 3,
+   "gpu_h_each": 1.23,
+   "gpu_h": 3.7,
+   "note": ""
+  },
+  {
+   "exp": "E7",
+   "item": "tokenizers (A*, winner) x 2 seeds",
+   "runs": 4,
+   "gpu_h_each": 1.6,
+   "gpu_h": 6.4,
+   "note": ""
+  },
+  {
+   "exp": "E7",
+   "item": "generators (MaskGIT, NCM-A*, winner, winner-minus-mechanism) x 3 seeds",
+   "runs": 12,
+   "gpu_h_each": 1.72,
+   "gpu_h": 20.6,
+   "note": ""
+  },
+  {
+   "exp": "E7",
+   "item": "evaluation",
+   "runs": 12,
+   "gpu_h_each": 0.15,
+   "gpu_h": 1.8,
+   "note": ""
+  },
+  {
+   "exp": "E8",
+   "item": "BAIR-64: tokenizers (residual, winner) x 1 seed",
+   "runs": 2,
+   "gpu_h_each": 6.85,
+   "gpu_h": 13.7,
+   "note": ""
+  },
+  {
+   "exp": "E8",
+   "item": "BAIR-64: generators (MaskGIT, NCM, winner) x 3 seeds",
+   "runs": 9,
+   "gpu_h_each": 8.09,
+   "gpu_h": 72.8,
+   "note": ""
+  },
+  {
+   "exp": "E8",
+   "item": "BAIR-64: evaluation (5 x 2,048 samples, 16 passes, per run)",
+   "runs": 9,
+   "gpu_h_each": 0.37,
+   "gpu_h": 3.4,
+   "note": ""
+  },
+  {
+   "exp": "E8",
+   "item": "CLEVRER-64: tokenizers (residual, winner) x 1 seed",
+   "runs": 2,
+   "gpu_h_each": 6.85,
+   "gpu_h": 13.7,
+   "note": ""
+  },
+  {
+   "exp": "E8",
+   "item": "CLEVRER-64: generators (MaskGIT, NCM, winner) x 3 seeds",
+   "runs": 9,
+   "gpu_h_each": 8.09,
+   "gpu_h": 72.8,
+   "note": ""
+  },
+  {
+   "exp": "E8",
+   "item": "CLEVRER-64: evaluation (5 x 2,048 samples, 16 passes, per run)",
+   "runs": 9,
+   "gpu_h_each": 0.37,
+   "gpu_h": 3.4,
+   "note": ""
+  }
+ ],
+ "per_experiment": {
+  "E0": 1.0,
+  "E1": 8.0,
+  "E2": 17.4,
+  "E3": 9.1,
+  "E4": 18.2,
+  "E5": 10.1,
+  "E6": 10.4,
+  "E7": 28.8,
+  "E8": 179.8
+ },
+ "per_stage": {
+  "S (synthetic, E0-E6)": 74.2,
+  "I (interacting objects, E7)": 28.8,
+  "R (real video, E8)": 179.8
+ },
+ "total": 282.8
+}

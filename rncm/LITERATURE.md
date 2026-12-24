@@ -1,4 +1,4 @@
-# Literature review for R-NCM (Revisable Next-Concept Modeling)
+# Literature review for R-NCM (Revisable Next-Concept Modeling), updated for v3 (section 10)
 
 2026-12-23. Written to test the proposal (`../../research_proposal.md`) against prior work, and in particular to try to **invalidate its novelty**. It extends `../ancm/LITERATURE.md` (the A-NCM review) and does not repeat it.
 
@@ -20,7 +20,7 @@ Every entry has a reading-depth tag. Claims rest only on what the tag allows.
 | Learned query groups L0–L3 (4/16/64/256), coarse to fine, no manual semantics | FlexTok, TiTok, VideoFlexTok (registers + nested dropout) [V, previous session]; LARP [S]; Slot-MLLM (slot queries + residual VQ) [V] | **Not new.** Learned-query 1D tokenizers with ordered or nested groups are standard. Only the use inside next-concept *video* generation is untested, which is an engineering gap, not a contribution |
 | Concept = (code, learned spatiotemporal influence mask); gated decoding | Slot Attention / SAVi / PlaySlot decoder (per-slot RGB + mask, softmax compositing, PlaySlot Eq. 4) [V]; SlotFormer [V]; SlotDiffusion [A] | **Not new.** Code-derived masks are alpha compositing of slots. Masks computed from the target video are a continuous side channel and invalid for generation (see section 4) |
 | Intervention training: factorial futures, swap a changed concept, decode the counterfactual | IIT (Geiger et al.) [V]; Locatello 2020 pairs sharing a random factor subset [V]; CoPhy / Filtered-CoPhy (predict D from AB, C) [A]; C-JEPA object masking as "latent intervention" [V]; Twin Rollouts noise coupling [V] | **Mostly not new.** Swap or interchange training on paired data is IIT or Locatello applied to video tokens. IIT needs a hand-written causal model and a hand-chosen alignment, which the proposal's "learned matching" tries to remove. Locatello's adaptive selection already does that without a matching module. **What is untested:** whether such training improves *generation* (not only control) in a discrete multiscale video generator |
-| Revision of earlier (coarser) concepts after finer ones, inside next-concept generation | Infinity bitwise self-correction (training flips only) [V]; SAR (training only, inference unchanged) [V]; TensorAR (overlapping windows; re-predicts *local* positions, single resolution) [V]; ReMDM (remasking sampler) [V]; Token-Critic [V]; HDLM (word → cluster → mask; self-correction only with stochastic cluster corruption, ξ<1) [V/S]; MaskGIT iterative decoding [M] | **The narrow form is not found:** a model that revises a *coarser* scale after seeing finer ones, at inference, in multiscale video. Every scale-wise model read moves only forward. But remasking and resampling any token given all others is known (ReMDM, MaskGIT, Gibbs sampling). The only possible contribution is **upward (fine → coarse) feedback**, and our own data (ncm_bidir G4: full revision ≈ blind revision) already argue against its value |
+| Revision of earlier (coarser) concepts after finer ones, inside next-concept generation | Infinity bitwise self-correction (training flips only) [V]; SAR (training only, inference unchanged) [V]; TensorAR (overlapping windows; re-predicts *local* positions, single resolution) [V]; ReMDM (remasking sampler) [V]; Token-Critic [V]; HDLM (word → cluster → mask; self-correction only with stochastic cluster corruption, ξ<1) [V/S]; MaskGIT iterative decoding [M] | **(v3 correction: this narrow form IS published. GAZER rewinds and resamples a coarse scale after previewing finer ones, in next-scale video models, with an external MLLM critic; section 10.3.)** v2 said: "The narrow form is not found: a model that revises a *coarser* scale after seeing finer ones, at inference, in multiscale video." Every scale-wise model read moves only forward. But remasking and resampling any token given all others is known (ReMDM, MaskGIT, Gibbs sampling). The only possible contribution is **upward (fine → coarse) feedback**, and our own data (ncm_bidir G4: full revision ≈ blind revision) already argue against its value |
 | One shared transformer for next-level prediction and masked recovery | MaskGIT / any-order masked models [M]; HDLM [V] | **Not new** as an architecture. Our own G3 failure shows the risk: the shared objective degraded forward prediction |
 | Joint loss (recon + prediction + intervention + revision + quantization) | EOSTok: next-token loss through the tokenizer collapses code usage (99.8 → 51.8%) unless APR is used [V, previous session]; REPA-E: diffusion loss needs a stop-gradient or latents collapse [V, previous session] | **Known risk.** End-to-end predictive loss into a tokenizer is documented to collapse it |
 | RL controller (EXPAND / REVISE / SPLIT / RESAMPLE / STOP) | Adaptive tokenizers (ElasticTok, ALIT, KARL, CAT) [V/S, previous session]; SCoRe (multi-turn RL self-correction for LLMs) [M] | Premature. Our gate V (learned value AUROC 0.52 held out) shows there is no learnable signal to act on yet |
@@ -33,6 +33,11 @@ Every entry has a reading-depth tag. Claims rest only on what the tag allows.
 - **(c) validity-aware counterfactual evaluation** for stochastic video: noise coupling plus a set of legal futures from the simulator, so a valid alternative future is never scored as an error.
 
 Each of the three is a hypothesis. None is a result yet.
+
+**v3 revision of this bottom line (section 10):**
+- **(a)** The parallel-decoding error is the conditional total correlation (Li & Cai; EB-Sampler; Li & Shen), and RMDM already conditions on a learned latent to reduce it. What remains is narrower: H-EF (ARCHITECTURE.md §A10). An interventional objective makes discrete coarse tokens carry the exogenous *events*, tested against a learned plan (B) and against pairing without single-event coupling (D).
+- **(b)** The "distribution-preserving" claim is withdrawn: block-parallel and state-dependent remasking is not invariant (Goyal et al.; our exact toy). Coarse revision after a fine preview is published (GAZER, external critic). At most, a finding about model-internal corrective information remains.
+- **(c)** Unchanged, now with measured detection limits and a coverage ceiling (REVIEW_RESPONSE.md).
 
 ## 2. Language modeling, and what transfers
 
@@ -232,13 +237,89 @@ Every dataset download needs the user's approval: the standing rules forbid new 
 
 ## 9. What would most likely invalidate R-NCM
 
-1. **Parallel decoding may not be what limits quality.** Then H1 has no room to help.
+1. **Parallel decoding may not be what limits quality.** Then mechanism M1 has no room to help.
    - Our NCM and MaskGIT are within seed noise of each other (60–66 vs 57–73), although they decode with very different factorizations. That is a mild warning.
-   - E2 measures the gap directly, before anything is built.
+   - v3 note: this closes only M1. The other mechanisms (event concentration, sample efficiency, generalization, identity, revision, control) are measured in the same study (ARCHITECTURE.md §B1).
 2. **SM-MNIST's digits are independent and additively rendered.** A plain learned-query tokenizer may already be modular, so swap training adds nothing. That would be a false negative of the *environment*, not of the idea. E8 (interactions) exists for this reason.
 3. **Fine-to-coarse feedback may add nothing over blind remasking.** Our ncm_bidir G4 already found full ≈ blind, teacher-forced. If E6 confirms it, claim (b) dies and only "remasking", which is known, remains.
-4. **The gains may come from the extra paired data, not the pairing.** Controlled by Q-unpaired, which gets the same pixels without the pairing.
+4. **The gains may come from the extra paired data, not the pairing.** v3 controls this with Q-randpair (arm D): pairs with the same context, the same loss and the same cost, but a fully redrawn partner. A learned coarse plan alone (RMDM's mechanism) is controlled by arm B.
+6. **(v3) The closest mechanisms are published.** GAZER rewinds coarse scales after previewing finer ones, and RMDM conditions parallel decoding on a learned latent (section 10).
 5. **A trivial baseline may match the mechanism,** as FORCE's distance-only selection did. Every edit metric gets a heuristic baseline (region remask).
+
+## 10. Update for v3 (2026-12-23, after the user's review): parallel decoding, pseudo-Gibbs revision and the two closest competitors
+
+**How these were read.**
+- Li & Cai, EB-Sampler and Goyal et al. were read in full text by a fetch agent, with equations quoted. Their appendices were not read.
+- RMDM, ReMDM, GAZER and Li & Shen: the first ~40k characters of each were read verbatim; the rest came from a model-written summary. Claims that rest on the summary are marked [S].
+- SCAN (AAAI): the site blocks automated access, so it was **not read**.
+
+### 10.1 What parallel decoding costs (known theory; our M1 rests on it)
+
+**Li & Cai 2025** (arXiv 2505.21400) [V]
+- Theorem 1: E_M KL(p_X0 ‖ p_{Y0|M}) ≤ (2^⌈log2 s_max⌉ − 1)/L · Σ_i I(X^(i); X^(−i)) + ε_train.
+- Assumes random unmasking, with each revealed token sampled independently from the learned conditional.
+- The bound is a sum of leave-one-out mutual informations. The lower bound matches up to constants [S].
+- Adaptive (entropy-based) orders are not analysed.
+
+**Ben-Hamu et al. 2025, EB-Sampler** (2505.24857) [V]
+- The error splits into model error plus a **joint-dependence error**, KL(q(x^{z_i} | x^{z<i}) ‖ Π_l q(x^l | x^{z<i})), i.e. the conditional total correlation of the block (eq. 7).
+- That error is bounded by Σ_l H − max_l H (eq. 8).
+- The selection rule is state-dependent. With exact conditionals the clean-conditional process has marginal q for any selection rule (their eq. 6 discussion). The bias with *learned* conditionals is not analysed.
+- Speed-up figures are inconsistent within the paper (abstract 2–3×; text 22–44×).
+
+**Li & Shen 2026, "Coordination or Conditioning?"** (2612.06600) [V intro; S theorems]
+- KL(sequential ‖ parallel) = G_coord (the block's total correlation) + G_cond (stale round-start predictions), their Theorem 3.2.
+- At low temperature the coordination gap vanishes; under greedy decoding all of the loss was conditioning.
+- Lesson for us: at temperature 1 (our setting) the coordination term matters. A representation that lowers TC addresses only G_coord.
+
+**Zhao & Cai 2026** (2602.20126) and Asadov & Kayumov (2611.31990) [search only]: rates in total correlation and dual total correlation.
+
+**Consequence for R-NCM.** The link "lower within-step dependence → smaller parallel-decoding error" is established theory. Only *how a representation is trained to lower it*, and whether that helps generation of video dynamics, could be ours.
+
+### 10.2 Revision samplers: what is valid
+
+**Goyal, Dyer & Berg-Kirkpatrick, ICLR 2022** (2106.02736) [V]
+- Masked-LM conditionals need not correspond to any joint distribution. Their 2-token example has a cycle-ratio product of 99² ≠ 1.
+- Degenerate Gibbs sampling, single-site and block, is called incorrect and gives poor samples (NMT BLEU 9.0 vs 24.7 with MH).
+- MH with the masked conditionals as proposals and an energy E_norm(X) = −Σ_t log p_mlm(X_t | X_\t) as target restores validity for that energy.
+- Our exact toy (`tools/gibbs_exact.py`) reproduces their point: the stationary distribution depends on the scan order.
+
+**ReMDM, Wang et al. 2025** (2503.00307v4) [V main text]
+- Theorem 3.1: for the remasking posterior with the *true* x, the forward marginals equal MDLM's, for any σ_t ∈ [0, min{1, (1 − α_s)/α_t}].
+- No sampler-level guarantee with a learned denoiser was found in the part read.
+- Confidence-based, max-cap, rescale, switch and loop schedules are design choices (chosen by search [S]), not derived. So "lowp is distribution-preserving like ReMDM" was never supported.
+
+**HMAR, Kumbong et al., CVPR 2025** (2506.04421) [search abstract]
+- Next-scale prediction with Markovian conditioning, plus intra-scale masked refinement in several steps.
+- This is our forward(s > 1) sampler in a published image model.
+
+### 10.3 The two closest competitors
+
+**GAZER** (2606.22550; training-free semantic correction for next-scale AR visual models) [V method; S tables]
+- Frozen InfinityStar, STAR and Helios backbones, plus a frozen Qwen3-VL critic.
+- At a fixed schedule of scales: sample a rollout preview of the finer scales, decode it, and ask the MLLM for enhancement and suppression cues.
+- Rewind one scale and resample it from CFG-style cue logits, softmax(l⁻ + ω(l⁺ − l⁻)) with ω ≥ 1, which changes the distribution on purpose. The finer scales are regenerated.
+- Results: T2I/T2V-CompBench gains (e.g. Helios object interaction 0.555 → 0.674), at 1.63× time and +18 GB memory.
+- Fine → coarse information flows only through the external critic.
+
+**RMDM** (2609.12382; Representation-based Masked Diffusion Model) [V method; S results]
+- A frozen pretrained text encoder gives z1. A MeanFlow map is trained to transport z1 to N(0, I). The MDM is trained conditioned on z (AdaLN); at inference z ~ N(0, I) is fixed for the whole decode.
+- It defines the "conditional dependency gap", T(x_M | x_U) = KL(p(x_M | x_U) ‖ Π p(x_i | x_U)). Proposition 3.1: it vanishes iff the tokens are conditionally independent given (x_U, z).
+- No dependence-minimizing objective; the gap is not measured.
+- Text only. Reported gains at few steps and about 3.6× throughput at matched GenPPL [S].
+
+The full seven-dimension comparison with R-NCM is in ARCHITECTURE.md §A9, and what remains of our hypothesis is in §A10.
+
+### 10.4 Searched only, still to read before any claim
+
+| work | why it matters |
+|---|---|
+| Discrete Copula Diffusion (2410.01949, ICLR 2025) | inference-time copula supplies the missing dependence; 8–32× fewer steps |
+| Partition Generative Modeling (2505.18883) | |
+| Representation-based / latent-augmented parallel decoding in text | |
+| SCAN (AAAI; self-calibrated AR with refinement of earlier outputs) | |
+| latent action models (Genie and successors) | the closest video prior for "event tokens" |
+| SVG-LP | per-frame stochastic latent |
 
 ## Sources (fetched or searched this session)
 - [Causal-JEPA](https://arxiv.org/html/2602.11389)
@@ -263,5 +344,20 @@ Every dataset download needs the user's approval: the standing rules forbid new 
 - [Filtered-CoPhy](https://arxiv.org/pdf/2202.00368)
 - [CoPhy](https://arxiv.org/pdf/1909.12000)
 - [SlotDiffusion](https://arxiv.org/html/2305.11281v2)
+
+v3 sources (read as described in section 10):
+- [Li & Cai 2025](https://arxiv.org/html/2505.21400v2)
+- [EB-Sampler](https://arxiv.org/html/2505.24857v1)
+- [Goyal et al. 2022](https://ar5iv.labs.arxiv.org/html/2106.02736)
+- [ReMDM](https://arxiv.org/html/2503.00307v4)
+- [RMDM](https://arxiv.org/html/2609.12382v1)
+- [GAZER](https://arxiv.org/html/2606.22550v1)
+- [Coordination or Conditioning?](https://arxiv.org/html/2612.06600v1)
+- [HMAR](https://arxiv.org/html/2506.04421v1)
+- [Discrete Copula Diffusion](https://arxiv.org/html/2410.01949v2) (search only)
+- [Partition Generative Modeling](https://arxiv.org/pdf/2505.18883) (search only)
+- [Zhao & Cai 2026](https://arxiv.org/pdf/2602.20126) (search only)
+- [Total correlation in diffusion-LM parallel decoding](https://arxiv.org/pdf/2611.31990) (search only)
+- [SCAN](https://ojs.aaai.org/index.php/AAAI/article/download/37400/41362) (blocked, not read)
 
 Not read, and therefore not relied on: SCoRe, SVG-LP, SAVi and Klindt 2021 are [M]. VideoSAUR, POVT and CAGE were found by search only. Kinetics-600 numbers come from MAGVIT's table.

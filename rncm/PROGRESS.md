@@ -1,61 +1,79 @@
-# R-NCM v2: progress log
+# R-NCM: progress log
 
-This file is the index of the research directory. It records every completed step, every decision taken, and the hashes of preregistration files.
+This file is the index of the research directory. It records every completed step, every decision and the preregistration hashes.
 
-## Documents
+## Documents (v3)
 
 | file | content |
 |---|---|
-| `LITERATURE.md` | Review of the closest work, tagged by how deeply each paper was read, and an attempt to invalidate each proposal component |
-| `ARCHITECTURE.md` | Part A: critical review of `research_proposal.md`. Part B: revised architecture R-NCM v2, with tensor shapes |
-| `EXPERIMENT_ROADMAP.md` | Common protocol and experiments E0–E8, with preregistered criteria |
-| `DECISION_TREE.md` | Conditional branches. [auto] marks what the chain decides itself; [USER] marks what needs the user's review |
-| `COMPUTE.md` / `compute.py` | GPU-hour estimates per experiment and stage, and the approval request |
-| `RISKS.md` | Scientific, technical and process risks, with how each is detected and handled |
-| `RESEARCH_CONTRIBUTIONS.md` | Candidate contributions, paper options by outcome, remaining limitations |
+| `REVIEW_RESPONSE.md` | **the user's 10 criticisms, with verdicts, evidence and changes**, plus the measured limits of the new metrics |
+| `ARCHITECTURE.md` | Part A: critical review, including the GAZER/RMDM comparison (§A9) and the remaining hypothesis H-EF (§A10). Part B: the v3 design |
+| `EXPERIMENT_ROADMAP.md` | protocol, E0, study 1 (arms A/B/C/D), conditional later studies |
+| `DECISION_TREE.md` | branches; [auto] vs [USER] |
+| `COMPUTE.md`, `compute.py` | v2 calculator, audit of v1 (`compute_v1.py`, kept) |
+| `RISKS.md` | v2 risks plus v3 additions |
+| `RESEARCH_CONTRIBUTIONS.md` | novelty kept separate by kind: architecture, objective, protocol |
+| `LITERATURE.md` | v2 review plus §10 (v3 reading) |
+| `tools/` | `gibbs_exact.py`, `info_terms.py`, `swap_select.py`, `metrics.py`, `splits.py`, `validate_metrics.py`, `coverage_ceiling.py`, `run_retry.py` |
+| `tests/` | `test_gibbs_exact.py` (9 tests), `test_info_terms.py` (5), `test_swap_select.py` (6), `test_metrics_splits.py` (5) |
+| `results/` | `gibbs_exact.json`, `info_terms.json`, `metric_validation.json`, `coverage_ceiling.json`, `compute.json`, `compute_v1.json`, `cpu_crash_log.jsonl` |
 
 ## Log
 
-### 2026-12-23: planning only
+### 2026-12-23 (a): v2 planning. Commit b3113a0
 
-**Read:**
-- the proposal in full;
-- the repository's earlier reports:
-  - Wan error-source, few-step, PhaseLock and bottleneck studies;
-  - the systematic and validation studies;
-  - `ncm_mac` results;
-  - the `ncm_revisable` pilot and states proof of concept (both NO-GO);
-  - `ncm_bidir` (G3 FAIL, gate V FAIL, CPU diagnostic);
-  - the A-NCM plan.
+The literature review, the critical review and the roadmap v2. Stage-S request: 89 GPU-h. **Not approved by the user.**
 
-**Literature:** about 25 papers read or searched this session; tags in LITERATURE.md.
+### 2026-12-23 (b): v3 after the user's review (CPU only)
 
-**Main conclusions of the review:**
-1. No proposal component is new by itself. Three untested combinations remain: H1, H2 with upward feedback, and validity-aware coupled evaluation.
-2. Revision can help only by repairing an approximation: parallel factorization or exposure bias. Our own G4 (full ≈ blind) and gate V data argue against upward feedback and against learnable error detection.
-3. Influence masks are either a side channel or standard slot compositing. They are demoted to a variant (Q-m).
-4. Factorial composition assumes events combine additively, which fails once objects interact. It is replaced by Locatello-style adaptive swap consistency on simulator-rendered coupled pairs, with unpaired and random-pair controls.
-5. The joint loss and the RL controller are removed (collapse risk; no learnable signal).
+**Verdicts.** All 10 criticisms were checked and confirmed (REVIEW_RESPONSE.md). Two further problems were found:
+- `probe.track` mis-orders digits after crossings (8.3% of frames);
+- v2's "final" seed was the used `ncm_mac` test pool.
 
-**Compute:** `compute.py` run on CPU. Stage S is 74.2 GPU-h (89 requested with contingency); stage I 28.8; stage R 89.9 per dataset.
+**Exact and unit checks** (all pass, on CPU). Interpreter exit segfaults afterwards; this is the torch environment defect, T13.
 
-**No GPU work was launched.** No earlier file outside `rncm/` was changed.
+| tool | result |
+|---|---|
+| `gibbs_exact.py` | 9 tests |
+| `info_terms.py` | 5 tests |
+| `swap_select.py` | 6 tests |
+| `metrics.py` and `splits.py` | 5 tests |
+
+**Metric validation** on the `metric_cal` pool, 512 contexts, thresholds from one half, rates on the other:
+
+| metric | result |
+|---|---|
+| ILL | false alarms 1.2%; 88–96% detection between 4.4 and 8.7 px from legality; 100% beyond |
+| IDN | swaps 92.7% detected (old metric 0); morphs 29% (**unresolved, deferred**) |
+| coverage ceiling | K = 16, M = 64: 0.72 at ε = 4 px |
+
+The metric debugging was timeboxed at the user's request. Deferred: morph detection, a tracker for blurred generated frames, FVD checks.
+
+**Literature.** Read: Li & Cai, EB-Sampler, Goyal et al., ReMDM, RMDM, GAZER, Li & Shen; HMAR from search. SCAN is blocked.
+- Withdrawn: "first fine-to-coarse revision" and "distribution-preserving revision".
+- Remaining hypothesis: H-EF (ARCHITECTURE.md §A10).
+
+**Compute.** `compute.py` v2: E0 + study 1 = 13.2 GPU-h (FLOP estimate). Requested cap 16 GPU-h.
+
+**Process.** No GPU work was launched. No file outside `rncm/` was changed. The torch CPU convolution defect is logged in `results/cpu_crash_log.jsonl`: 21 of 22 attempts crashed.
 
 ## Status
 
-| exp | status |
+| item | status |
 |---|---|
-| AP0 (roadmap and stage-S budget) | **awaiting user approval** |
-| E0–E8 | not started |
+| AP0: E0 + study 1, cap 16 GPU-h | **awaiting user approval** |
+| E0 (CPU parts) | metrics, samplers, information terms, selection and splits done; simulator, leakage, overfit and profiling remain |
+| study 1, S2 and later | not started |
 
 ## Preregistration hashes
 
-None yet. Each `prereg/E<n>.md` is hashed here before its experiment starts.
+None yet. `prereg/E0.md` and `prereg/S1.md` are hashed here before their GPU parts start.
 
 ## Earlier lines (closed, preserved)
 
 | line | outcome |
 |---|---|
 | frozen-NCM correction | closed (`../ncm_bidir/REPORT_adaptive.md`) |
-| ncm_bidir | stopped at G3 (`../ncm_bidir/results/REPORT.md`) |
-| A-NCM | plan never approved (`../ancm/DESIGN.md`); superseded by this roadmap, which reuses its budget method and its tokenizer–generator coupling analysis |
+| ncm_bidir | stopped at G3 |
+| A-NCM | plan never approved |
+| R-NCM v2 | superseded by v3 (git b3113a0) |

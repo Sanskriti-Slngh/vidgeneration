@@ -1,0 +1,195 @@
+{
+ "pool": "metric_cal",
+ "seed": 7103557,
+ "n_contexts": 512,
+ "true_positions_max_bottleneck_px": 0.0,
+ "tracker_error_px": {
+  "unordered_detection": {
+   "0.5": 0.706,
+   "0.9": 1.487,
+   "0.99": 3.435,
+   "0.999": 6.545
+  },
+  "probe_track_ordered": {
+   "0.5": 0.744,
+   "0.9": 4.031,
+   "0.99": 23.204,
+   "0.999": 30.686
+  },
+  "track_cv_ordered": {
+   "0.5": 0.719,
+   "0.9": 2.165,
+   "0.99": 18.425,
+   "0.999": 29.023
+  },
+  "track_legal_ordered": {
+   "0.5": 0.693,
+   "0.9": 1.665,
+   "0.99": 4.466,
+   "0.999": 21.245
+  }
+ },
+ "order_errors_share_of_frames": {
+  "probe_track": 0.0834,
+  "track_cv": 0.0455,
+  "track_legal": 0.0064
+ },
+ "w1_tol_ill_px": 5.611,
+ "w1_ILL_false_alarm_heldout": 0.0234,
+ "w2_tol_ill_px": 4.361,
+ "w2_ILL_false_alarm_heldout": 0.0117,
+ "identity_thresholds": {
+  "m_swap": -0.063,
+  "f_lost": 0.5807
+ },
+ "IDN_false_alarm_heldout": 0.0115,
+ "identity_determinable_share": 0.34,
+ "identity_fit_thresholds": {
+  "m_swap": -0.0618,
+  "f_lost": 0.5378
+ },
+ "IDN_fit_false_alarm_heldout": 0.0081,
+ "identity_fit_determinable_share": 0.969,
+ "faults": {
+  "teleport_1px": {
+   "true_dist_px_quantiles": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "n_below_tol": 254,
+   "w1_detected_below_tol": 0.02,
+   "w2_detected_below_tol": 0.016,
+   "n_tol_to_2tol": 0,
+   "w1_detected_tol_to_2tol": null,
+   "w2_detected_tol_to_2tol": null,
+   "n_above_2tol": 0,
+   "w1_detected_above_2tol": null,
+   "w2_detected_above_2tol": null
+  },
+  "teleport_2px": {
+   "true_dist_px_quantiles": [
+    1.46,
+    2.0,
+    2.0
+   ],
+   "n_below_tol": 254,
+   "w1_detected_below_tol": 0.02,
+   "w2_detected_below_tol": 0.016,
+   "n_tol_to_2tol": 0,
+   "w1_detected_tol_to_2tol": null,
+   "w2_detected_tol_to_2tol": null,
+   "n_above_2tol": 0,
+   "w1_detected_above_2tol": null,
+   "w2_detected_above_2tol": null
+  },
+  "teleport_4px": {
+   "true_dist_px_quantiles": [
+    1.5,
+    3.5,
+    4.0
+   ],
+   "n_below_tol": 256,
+   "w1_detected_below_tol": 0.059,
+   "w2_detected_below_tol": 0.215,
+   "n_tol_to_2tol": 0,
+   "w1_detected_tol_to_2tol": null,
+   "w2_detected_tol_to_2tol": null,
+   "n_above_2tol": 0,
+   "w1_detected_above_2tol": null,
+   "w2_detected_above_2tol": null
+  },
+  "teleport_8px": {
+   "true_dist_px_quantiles": [
+    2.5,
+    5.0,
+    8.0
+   ],
+   "n_below_tol": 105,
+   "w1_detected_below_tol": 0.038,
+   "w2_detected_below_tol": 0.105,
+   "n_tol_to_2tol": 151,
+   "w1_detected_tol_to_2tol": 0.921,
+   "w2_detected_tol_to_2tol": 0.96,
+   "n_above_2tol": 0,
+   "w1_detected_above_2tol": null,
+   "w2_detected_above_2tol": null
+  },
+  "midair_dv1": {
+   "true_dist_px_quantiles": [
+    0.5,
+    2.5,
+    5.5
+   ],
+   "n_below_tol": 185,
+   "w1_detected_below_tol": 0.016,
+   "w2_detected_below_tol": 0.032,
+   "n_tol_to_2tol": 48,
+   "w1_detected_tol_to_2tol": 0.667,
+   "w2_detected_tol_to_2tol": 0.875,
+   "n_above_2tol": 0,
+   "w1_detected_above_2tol": null,
+   "w2_detected_above_2tol": null
+  },
+  "midair_dv2": {
+   "true_dist_px_quantiles": [
+    1.0,
+    3.5,
+    9.2
+   ],
+   "n_below_tol": 143,
+   "w1_detected_below_tol": 0.035,
+   "w2_detected_below_tol": 0.049,
+   "n_tol_to_2tol": 62,
+   "w1_detected_tol_to_2tol": 0.806,
+   "w2_detected_tol_to_2tol": 0.935,
+   "n_above_2tol": 37,
+   "w1_detected_above_2tol": 1.0,
+   "w2_detected_above_2tol": 1.0
+  },
+  "midair_dv4": {
+   "true_dist_px_quantiles": [
+    2.12,
+    5.02,
+    14.0
+   ],
+   "n_below_tol": 107,
+   "w1_detected_below_tol": 0.019,
+   "w2_detected_below_tol": 0.065,
+   "n_tol_to_2tol": 72,
+   "w1_detected_tol_to_2tol": 0.819,
+   "w2_detected_tol_to_2tol": 0.903,
+   "n_above_2tol": 74,
+   "w1_detected_above_2tol": 1.0,
+   "w2_detected_above_2tol": 1.0
+  },
+  "freeze": {
+   "true_dist_px_quantiles": [
+    1.86,
+    4.5,
+    10.24
+   ],
+   "n_below_tol": 124,
+   "w1_detected_below_tol": 0.04,
+   "w2_detected_below_tol": 0.081,
+   "n_tol_to_2tol": 90,
+   "w1_detected_tol_to_2tol": 0.733,
+   "w2_detected_tol_to_2tol": 0.922,
+   "n_above_2tol": 39,
+   "w1_detected_above_2tol": 1.0,
+   "w2_detected_above_2tol": 1.0
+  },
+  "identity_swap": {
+   "detected": 0.596,
+   "as_swap": 0.596,
+   "fit_detected": 0.927,
+   "fit_as_swap": 0.927,
+   "old_probe_identity_mean": 0.963,
+   "old_probe_identity_mean_on_unswapped": 0.963
+  },
+  "identity_morph": {
+   "detected": 0.5,
+   "fit_detected": 0.289
+  }
+ }
+}

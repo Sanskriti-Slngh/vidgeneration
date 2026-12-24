@@ -1,98 +1,88 @@
-# R-NCM v2: decision tree
+# R-NCM v3: decision tree
 
-Each node has two labels:
-- **[auto]**: the chain continues without asking, because the branch was fixed in advance.
-- **[USER]**: I stop and report. These are pivots, criterion changes, budget increases, dataset downloads, and anything not foreseen here.
+**Labels:**
+- **[auto]:** the branch was fixed in advance, so the chain continues without asking.
+- **[USER]:** I stop and report. This covers pivots, criterion changes, budget increases, downloads, and anything not foreseen here.
 
-The criteria themselves are in EXPERIMENT_ROADMAP.md.
+**Changes from v2.**
+- No single mechanism gates the research line. The objective is generation quality through a learned hierarchical representation. The mechanisms M1–M7 (ARCHITECTURE.md §B1) are scored side by side, and a negative result on one (for example, a flat decoding-step curve, M1) closes only that mechanism.
+- An inconclusive result never triggers abandonment (EXPERIMENT_ROADMAP.md §0.4).
 
 ```
-AP0  user approves roadmap + stage-S budget (89 GPU-h)                                  [USER]
+AP0  user approves E0 + study 1 (cap 16 GPU-h)                                            [USER]
  |
-E0 technical gate ── any check fails ──> fix bug, repeat E0, log it                    [auto]
- |                    repeated failure of the same check, or a design-level problem ─> [USER]
- |                    measured FLOPs move a stage estimate by >20% ─> reissue COMPUTE.md [USER]
+E0 technical gate + profiling
+ ├─ check fails ───────────────> fix the bug, repeat, log it                              [auto]
+ │      └─ same check fails twice, or a design-level problem ─> report                    [USER]
+ ├─ measured study-1 projection ≤ 16 h ─> run as planned (+A0 if it still fits)          [auto]
+ ├─ projection > 16 h ─> scale budgets by f = 15/projection (f ≥ 0.6)                     [auto]
+ └─ f < 0.6 needed ─> report with options (fewer arms, smaller budgets, more GPU-h)       [USER]
  |
-E1 tokenizers A*, Q
- ├─ supported / inconclusive ─────────────────────────────> E2 (A*), E3 (Q)            [auto]
- ├─ Q recon worse by 0.5-1.5 dB ──────────────────────────> continue, flagged           [auto]
- ├─ Q recon worse by >1.5 dB ─> fallback: 4-layer query transformer (EXPLORATORY)      [auto]
- │      └─ fallback also fails ─> D1: drop Q and continue with A* only?                 [USER]
- └─ Q locality not better ────────────────────────────────> E2, E3 still run; H3 weak   [auto]
+S1a tokenizers A, B, C, D + diagnostics + probes
+ ├─ C technically degenerate (>50% of held-out pairs) ─> D-TECH: report; FB2 (top-k)
+ │      is a new exploratory run and needs approval                                      [USER]
+ ├─ C collapse flag (one token set absorbs both digits' events) ─> continue, reported
+ │      as a finding (concentrated but not event-specific)                               [auto]
+ ├─ D indistinguishable from C at tokenizer level ─> skip D's generator, reported        [auto]
+ └─ otherwise ─> S1b with generators on A, B, C, D                                       [auto]
  |
-E2 baselines + factorization gap + gate F
- ├─ gate F fails (AO harms forward) ─> fallback: 70% forward patterns (EXPLORATORY)     [auto]
- │      └─ fallback fails ─> D2F: separate revision head with frozen forward weights?   [USER]
- ├─ H_big ────────────────────────────────────────────────> E3 -> E4 (H1 primary)       [auto]
- ├─ H_small ──────────────────────────────────────────────> E3 -> E4, MES 5%; power rule [auto]
- │      └─ power rule asks for 5 seeds ─> budget increase                                [USER]
- ├─ H_none ─> D2: within-level factorization is not the bottleneck here.                [USER]
- │            Options: (i) continue E3 for control only; (ii) pivot to the failure E2(d)
- │            finds (e.g. identity anchoring); (iii) go to E7 (interactions may create the gap)
- └─ continuous flow beats every discrete arm by ≥20% on ILL and IDN (CI)
-        ─> D2c: the discrete substrate itself is in question.                           [USER]
-           Option: keep tokenizer/revision ideas, move the generator to continuous flow.
+S1b generators + evaluation (forward s=1,2,4; f2c / blind / rand; CI; edits; M3; M4)
  |
-E3 swap tokenizers
- ├─ supported + H1a (D_g lower) ──────────────────────────> E4 with H1 primary         [auto]
- ├─ supported, D_g not lower ─────────────────────────────> E4, generation demoted     [auto]
- ├─ environment too easy (Q-unpaired already modular) ─> D3e: E4 without swap arms;
- │                                                          bring E7 earlier for swap   [USER: E7 budget]
- ├─ failed ─> D3f: drop swap training (simpler wins); E4 runs Q vs A* only             [auto]
- └─ technical failure (>50% degenerate selections) ─> D3x: stop; redesign is new
-                                                       EXPLORATORY work               [USER]
+AP1  study-1 report. Every outcome stops here, because the next step is a new budget     [USER]
+     The report gives, per mechanism M1–M7, promoted / not prioritized / harmful-flag,
+     and recommends one of the branches below:
  |
-E4 generation with factorized tokens
- ├─ supported with signature ─────────────────────────────> E5 on Q-swap               [auto]
- ├─ supported without signature ─> E5 on Q-swap + EXPLORATORY gain localization        [auto]
- ├─ controllability-only ─> D4c: the paper direction becomes control + evaluation.     [USER]
- │                          E5 still runs (cheap) unless the user says otherwise
- └─ failed ─> D4f: drop intervention; E5 on the simpler of A* and Q                    [auto]
+ ├─ C promoted vs both B and D, with the mechanism signature (lower R_1 or TC_1)
+ │      ─> recommend S2: confirm C (and the runner-up) × 3 seeds + NCM-forward/MaskGIT baselines
+ ├─ C ≈ D, both > B ─> pairing helps, single-event coupling does not.
+ │      Recommend S2 on D vs B (a data/regularization finding), and say H-EF is not supported
+ ├─ B ≈ C ≈ D > A ─> a learned coarse plan beats residual tokens (RMDM-like effect in video).
+ │      Recommend S2 on B vs A; intervention training is not prioritized
+ ├─ no arm promoted on the primary endpoint, but some mechanism moves
+ │      (e.g. C lower residual entropy, more local edits, or better held-out pairs)
+ │      ─> recommend a targeted confirmation of that mechanism only (M2, M4 or M7), not abandonment
+ ├─ f2c > blind with corrective information > 0 ─> recommend S2-rev (revision as a contribution)
+ ├─ f2c ≈ blind ─> model-internal upward correction not supported here.
+ │      Revision stays as regeneration; GAZER-style external critics are noted as prior work
+ ├─ AO harms forward CE vs A0 ─> recommend FB1 (70% forward patterns) before any S2
+ └─ everything inconclusive (wide intervals) ─> recommend more contexts or seeds on the
+        two most informative comparisons, not abandonment
  |
-E5 revision
- ├─ H2a and H2b ──────────────────────────────────────────> E6 full model              [auto]
- ├─ H2a only ─────────> keep blind/re-mask revision; drop the cross-scale claim         [auto]
- ├─ revision ≈ more steps ─> D5r: remove revision                                       [auto]
- ├─ R6 (SAR) ≥ R1 ────> adopt SAR-style training; revision is unnecessary               [auto]
- └─ selection matters (lowp ≫ rand) ─> D5: reopen learned selection (EXPLORATORY)?      [USER]
+S2 confirmation (CONFIRMATORY; §0.4 outcome classes) ─> AP2                               [USER]
  |
-E6 combination / simplification ─> stage-S report, final test opened                    [auto]
+S3 interacting objects ─> AP3 (and approval of BAIR/CLEVRER downloads)                   [USER]
  |
-AP2  stage-S report; approve stage I (29 GPU-h + 20%)                                  [USER]
- |
-E7 interacting world
- ├─ replicates ──────────────────────────────────────────> AP3                          [USER]
- └─ fails ─> D7f: the claim holds only for non-interacting worlds; pivot or stop?        [USER]
- |
-AP3  approve stage R budget + BAIR (and CLEVRER) downloads                              [USER]
- |
-E8a BAIR ─ supported / non-inferior ─> E8c CLEVRER                                     [auto within AP3]
-        └─ failed ──────────────────> D8f: stop stage R; write up stages S + I           [USER]
+S4 real video ─> paper decision                                                           [USER]
 ```
 
-## When to abandon or pivot
+## When a mechanism, or the line, is closed
 
-**Abandon R-NCM as an *architecture* claim** if all three hold:
-- E2 gives H_none, or E4 fails;
-- swap training fails in E3 and also in E7 (where interactions should give it room);
-- E5 finds revision ≈ more steps.
+**A mechanism is closed only by a confirmatory "practically equivalent" or "harmful" result** (S2 or later) on its own measurements. Study 1 alone never closes one.
 
-What would then remain publishable:
-- the noise-coupled, validity-aware evaluation protocol;
+**The architecture claim (H-EF) is abandoned** only if all three hold:
+- (a) S2 finds C practically equivalent to D, or harmful, on the primary endpoint;
+- (b) C's mechanism signature (R_1 / TC_1) is equivalent to D's;
+- (c) S3 (interactions, where single-event structure should matter most) does not reverse (a).
+
+**What would remain if it is abandoned:**
+- the learned-plan result (B vs A), if supported;
+- the validated validity-aware evaluation protocol;
 - the negative results.
 
-**Pivot candidates.** I would bring these to the user, not start them:
+## Pivot candidates (brought to the user, never started automatically)
 
 | candidate | when |
 |---|---|
-| **P1** Discrete → continuous: flow matching over Q tokens, keeping the swap and revision ideas | D2c |
-| **P2** Identity-anchored concepts (C-JEPA's first-frame anchor, as a generator input) | E2(d) shows IDN dominates the failures |
-| **P3** Evaluation paper: coverage over valid futures plus coupled locality, applied to open video models on simulator-derived scenes | the architecture claims fail but the metrics prove useful |
+| **P1** Continuous tokens: flow matching over Q tokens, keeping the event objective | the discrete arms are dominated on every mechanism |
+| **P2** Identity-anchored concepts (C-JEPA's first-frame anchor as a generator input) | IDN dominates the failures in every arm |
+| **P3** An external-critic revision study (GAZER-like) with simulator legality as the critic | f2c ≈ blind, but legality-guided regeneration looks useful. Labelled as an application of known ideas |
+| **P4** Evaluation paper: validity-aware coverage, legality minimax and coupled locality | the architecture claims fail but the metrics prove useful |
 
 ## What never happens automatically
 
-- Changing a preregistered criterion, MES, margin or metric definition.
-- Re-running a failed confirmatory experiment with changes. A redesign is a new EXPLORATORY experiment, reported as one.
-- More seeds than planned, a larger model, or a longer budget than COMPUTE.md lists.
-- Any new download (models or datasets), paid API or cluster job.
+- Changing a preregistered criterion, MES, margin, threshold or metric definition. The exception is re-calibrating metric thresholds on the `metric_cal` pool during E0, which is logged.
+- Re-running a failed confirmatory test with changes.
+- More seeds, larger models or longer budgets than approved.
+- Opening the final pool outside `open_final` with a decision-record commit.
+- Any download, paid API or cluster job.
 - Stopping or touching any process I did not start.
