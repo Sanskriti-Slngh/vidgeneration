@@ -89,7 +89,7 @@ The metric debugging was timeboxed at the user's request. Deferred: morph detect
 | metric re-check (GPU, 1,024 metric_cal) | ILL false alarms 1.56%, IDN 0.90% (limit 2.5%): pass |
 | FVD sanity (dev) | real vs real 22.9 < copy-last 383.6: pass |
 | profiling | fp16 (bf16 4–8× slower on Turing). Projection 12.6 GPU-h + probes, ≤ 16: no scaling; A0 admissible |
-| overfit | **criterion PSNR > 30 dB on 64 videos not met at ~1.5k steps** (A 19.5, B 20.0, C 18.2 dB; no plateau). Re-run to a fixed cap of 8k steps, declared before seeing the result. If any arm stays < 30 dB: stop and ask the user |
+| overfit | **FAIL as implemented (`results/e0_checks.json`, verdict unchanged).** First attempt, ~1.5k steps: A 19.5, B 20.0, C 18.2 dB. Re-run to the 8k-step cap declared before seeing the result: A 31.8, B 37.9 dB (pass). **C 29.68 dB** on the members of its 64 training pairs, which is what `e0_checks.py` measures for C, so below 30. Other parts pass: C reaches 34.1 dB on its 64 single videos; swap error 0.21 px (floor 0.39 + 1); AO recovers 100% of codes at r = 0.5. **Chain stopped; user decision needed** |
 
 **Implementation fixes found in E0** (bugs or instrument repairs; no criterion changed).
 
@@ -117,8 +117,10 @@ The metric debugging was timeboxed at the user's request. Deferred: morph detect
 | item | status |
 |---|---|
 | AP0: E0 + study 1, cap 16 GPU-h | **approved 2026-12-23** |
-| E0 | all items pass except the overfit criterion (re-run to 8k steps in progress) |
-| study 1, S2 and later | not started |
+| E0 | all items pass except the overfit gate: C 29.68 dB on its pair members, criterion > 30 dB. **Stopped for the user's decision** |
+| study 1 (S1a training) | **not started**: waits for that decision |
+| S2 and later | not started |
+| GPU ledger | 1.52 h of 16 (E0 planned ≤ 1 h; the overfit re-runs ran under contention from another user's GPU job) |
 
 ## Preregistration hashes
 
