@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "tools"))
 import models as Mo  # noqa: E402
 import simcoupled as S  # noqa: E402
-import splits, ledger  # noqa: E402
+import splits, ledger, rngstate  # noqa: E402
 
 dev = torch.device("cuda")
 VAL_EVERY = 1000
@@ -89,6 +89,9 @@ def main():
     ap.add_argument("--out", default=None)
     ap.add_argument("--overfit", type=int, default=0)
     ap.add_argument("--forward_only", action="store_true", help="arm A0: forward-pattern masks only")
+    ap.add_argument("--ckpt_every", type=int, default=1000)
+    ap.add_argument("--stop_after", type=int, default=0, help="reproducibility check: hard-exit (code 3) after this step")
+    ap.add_argument("--fingerprint", action="store_true")
     a = ap.parse_args()
     out = a.out or os.path.join(HERE, "runs", "s1", f"gen_{a.arm}")
     os.makedirs(out, exist_ok=True)
@@ -104,15 +107,14 @@ def main():
     cfg = dict(vars(a), out=out, total_steps=total, params_M=round(sum(p.numel() for p in gen.parameters()) / 1e6, 3),
                block_params_M=round(sum(p.numel() for p in gen.tf.parameters()) / 1e6, 3), precision="fp16 autocast + GradScaler")
     json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
-    step, sec0 = 0, 0.0
+    step, sec0, c = 0, 0.0, None
     ck = os.path.join(out, "ckpt.pt")
     if os.path.exists(ck):
         c = torch.load(ck, map_location="cpu", weights_only=False)
         gen.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"]); scaler.load_state_dict(c["scaler"])
         step, sec0 = c["step"], c["sec"]
-        torch.manual_seed(a.seed + step)
         print("resumed at", step, flush=True)
-    src = S.Source(20_000 + a.seed * 1000 + step)
+    src = S.Source(20_000 + a.seed * 1000)  # state restored on resume
     ev = S.EvalSet.cached("dev", splits.seed("dev"), 2048, 64, "train", 16)
     vx = ev.frames[:512].to(dev)
     vcodes, vctx = encode_batch(tok, vx)
@@ -124,6 +126,12 @@ def main():
     log = open(os.path.join(out, "log.jsonl"), "a")
     t0 = time.time() - sec0
     ck_videos = {120_000: "gen_120k.pt", 240_000: "gen_240k.pt"}
+    if c is not None:
+        if "rng" in c:
+            rngstate.restore(c["rng"], src=src)
+        else:
+            torch.manual_seed(a.seed + step); src = S.Source(20_000 + a.seed * 1000 + step)
+    fp = open(os.path.join(out, "fingerprint.jsonl"), "a") if a.fingerprint else None
     while step < total:
         step += 1
         if a.overfit:
@@ -131,7 +139,11 @@ def main():
             codes, ctx = fcodes[ii], fctx[ii]
         else:
             codes, ctx = encode_batch(tok, src.single(a.batch).to(dev, non_blocking=True))
+        if fp:
+            hd, hr = rngstate.fingerprint(codes, src=src)
         mask, _ = Mo.train_masks(a.batch, dev, forward_only=a.forward_only)
+        if fp:
+            hm = rngstate.fingerprint(mask.to(torch.uint8))[0]
         with torch.autocast("cuda", dtype=torch.float16):
             lg = gen(ctx, Mo.corrupt(codes, mask), mask)
         loss = F.cross_entropy(lg[mask].float(), codes[mask])
@@ -142,25 +154,32 @@ def main():
         torch.nn.utils.clip_grad_norm_(gen.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sched.step()
         videos = step * a.batch
+        if fp:
+            fp.write(json.dumps(dict(step=step, data=hd, rng=hr, mask=hm, loss=loss.item())) + "\n"); fp.flush()
         if step % 100 == 0 or step == 1:
             row = dict(step=step, videos=videos, loss=round(loss.item(), 4), lr=sched.get_last_lr()[0], sec=round(time.time() - t0, 1))
             log.write(json.dumps(row) + "\n"); log.flush()
             if step % 500 == 0 or step == 1:
                 print(json.dumps(row), flush=True)
         job.tick()
-        if step % 1000 == 0 and step < total:
+        if step % a.ckpt_every == 0 and step < total:
             torch.save(dict(model=gen.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
-                            step=step, sec=time.time() - t0), ck + ".tmp")
+                            step=step, sec=time.time() - t0, rng=rngstate.capture(src=src)), ck + ".tmp")
             os.replace(ck + ".tmp", ck)
         if step % VAL_EVERY == 0 or step == total:
-            e = dict(step=step, videos=videos, **val_ce(gen, vcodes, vctx), sec=round(time.time() - t0, 1))
+            with rngstate.isolated():
+                vout = val_ce(gen, vcodes, vctx)
+            e = dict(step=step, videos=videos, **vout, sec=round(time.time() - t0, 1))
             log.write(json.dumps(dict(eval=e)) + "\n"); log.flush()
             print(json.dumps(dict(eval=e)), flush=True)
         if not a.overfit and (videos % 60_000 < a.batch or step == total):
-            sample_record(gen, tok, rec_x, os.path.join(out, f"samples_{videos // 1000}k.pt"))
+            with rngstate.isolated():  # sample_record reseeds torch; keep the training streams untouched
+                sample_record(gen, tok, rec_x, os.path.join(out, f"samples_{videos // 1000}k.pt"))
         for v, name in ck_videos.items():
             if videos - a.batch < v <= videos:
                 torch.save(gen.state_dict(), os.path.join(out, name))
+        if a.stop_after and step == a.stop_after:
+            print("simulated interruption after step", step, flush=True); log.close(); job.tick(force=True); os._exit(3)
     torch.save(gen.state_dict(), os.path.join(out, "gen.pt"))
     json.dump(e, open(os.path.join(out, "final_eval.json"), "w"), indent=1)
     if os.path.exists(ck):

@@ -156,7 +156,7 @@ class Source:
     def pairs(self, n, kind):
         """-> frames_a, frames_b (n, 15, 64, 64) and info (changed digit, draw time; -1 for kind 'rand')."""
         assert kind in ("single", "rand")
-        out_a, out_b, info, pos_a, pos_b = [], [], [], [], []
+        out_a, out_b, info, pos_a, pos_b, gl = [], [], [], [], [], []
         need = n
         while need > 0:
             m = int(need * 1.4) + 4
@@ -187,8 +187,9 @@ class Source:
             fb = simulate(st[ok], U2, T_ALL, g[ok])
             assert np.array_equal(fa["frames"][ok, :N_CTX], fb["frames"][:, :N_CTX]), "pair contexts differ"
             out_a.append(fa["frames"][ok]); out_b.append(fb["frames"]); need -= len(ok)
-            pos_a.append(fa["pos"][ok]); pos_b.append(fb["pos"])
+            pos_a.append(fa["pos"][ok]); pos_b.append(fb["pos"]); gl.append(g[ok])
         self.last_pos = (np.concatenate(pos_a), np.concatenate(pos_b))   # (n, 15, 2, 2) true positions
+        self.last_glyphs = np.concatenate(gl)                             # (n, 2, 32, 32) digit glyphs (no RNG use)
         return torch.from_numpy(np.concatenate(out_a)), torch.from_numpy(np.concatenate(out_b)), np.concatenate(info)
 
     def quads(self, n):

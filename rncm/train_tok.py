@@ -23,7 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "tools"))
 import models as Mo  # noqa: E402
 import simcoupled as S  # noqa: E402
-import splits, ledger, swap_select  # noqa: E402
+import splits, ledger, swap_select, rngstate  # noqa: E402
 
 PAIR_COST = 2.58
 EVAL_EVERY = 2500
@@ -48,6 +48,7 @@ def evaluate(tok, val, pa, pb, pinfo):
         out["usage"].append(int((h > 0).sum()))
         out["perplexity"].append(round(float(torch.exp(-(p[p > 0] * p[p > 0].log()).sum())), 1))
     ca, cb = tok.encode(pa), tok.encode(pb)
+    out["psnr_heldout_pair_members"] = round(float(torch.cat([psnr(tok.decode(ca).float(), pa), psnr(tok.decode(cb).float(), pb)]).mean()), 3)
     out["pair_changed_codes_per_group"] = [round(float((a != b).float().sum(1).mean()), 2) for a, b in zip(ca, cb)]
     if tok.kind == "Q":
         za, zb = tok.embed(pa), tok.embed(pb)
@@ -72,6 +73,9 @@ def main():
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--out", default=None)
     ap.add_argument("--overfit", type=int, default=0, help="E0: train on a fixed set of this many videos / pairs")
+    ap.add_argument("--ckpt_every", type=int, default=1000)
+    ap.add_argument("--stop_after", type=int, default=0, help="reproducibility check: hard-exit (code 3) after this step")
+    ap.add_argument("--fingerprint", action="store_true", help="log per-step data / RNG hashes to fingerprint.jsonl")
     a = ap.parse_args()
     out = a.out or os.path.join(HERE, "runs", "s1", f"tok_{a.arm}")
     os.makedirs(out, exist_ok=True)
@@ -93,15 +97,14 @@ def main():
     cfg = dict(vars(a), out=out, n_single_steps=n_single_steps, n_pair_steps=n_pair_steps, total_steps=total, pair_cost=PAIR_COST,
                params_M=round(sum(p.numel() for p in tok.parameters()) / 1e6, 3), precision="fp16 autocast + GradScaler")
     json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
-    step, s_done, p_done, sec0 = 0, 0, 0, 0.0
+    step, s_done, p_done, sec0, c = 0, 0, 0, 0.0, None
     ck = os.path.join(out, "ckpt.pt")
     if os.path.exists(ck):
         c = torch.load(ck, map_location="cpu", weights_only=False)
         tok.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"]); scaler.load_state_dict(c["scaler"])
         step, s_done, p_done, sec0 = c["step"], c["s_done"], c["p_done"], c["sec"]
-        torch.manual_seed(a.seed + step)
         print("resumed at", step, flush=True)
-    src = S.Source(10_000 + a.seed * 1000 + step)  # training stream (MNIST train digits); reseeded on resume
+    src = S.Source(10_000 + a.seed * 1000)  # training stream (MNIST train digits); its state is restored on resume
     # validation: dev videos (test digits) and held-out coupled pairs (test digits, single interventions)
     ev = S.EvalSet.cached("dev", splits.seed("dev"), 2048, 64, "train", 16)
     val = ev.frames[:256, 5:].to(dev)
@@ -119,6 +122,12 @@ def main():
     vq_warm = min(1000, total // 5)
     cfg["vq_warmup_steps"] = vq_warm
     json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
+    if c is not None:
+        if "rng" in c:
+            rngstate.restore(c["rng"], src=src)
+        else:  # checkpoint from before the RNG-state fix: legacy reseed (not resume-equivalent)
+            torch.manual_seed(a.seed + step); src = S.Source(10_000 + a.seed * 1000 + step)
+    fp = open(os.path.join(out, "fingerprint.jsonl"), "a") if a.fingerprint else None
     while step < total:
         step += 1
         if tok.kind == "Q" and step > vq_warm and not bool(tok.vq_on):
@@ -135,6 +144,8 @@ def main():
             batch = (xa[:, 5:].to(dev, non_blocking=True), xb[:, 5:].to(dev, non_blocking=True))
         else:
             batch = src.single(B)[:, 5:].to(dev, non_blocking=True)
+        if fp:
+            hd, hr = rngstate.fingerprint(batch, src=src)
         with torch.autocast("cuda", dtype=torch.float16):
             loss, st = tok.pair_loss(*batch) if do_pair else tok.loss(batch)
         if not torch.isfinite(loss):
@@ -145,6 +156,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(tok.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sched.step()
         p_done += do_pair; s_done += not do_pair
+        if fp:
+            fp.write(json.dumps(dict(step=step, data=hd, rng=hr, loss=loss.item())) + "\n"); fp.flush()
         if step % 100 == 0 or step == 1:
             row = dict(step=step, kind="pair" if do_pair else "single", loss=round(loss.item(), 5),
                        **{k: round(v, 5) for k, v in st.items()}, lr=sched.get_last_lr()[0], s_done=s_done, p_done=p_done,
@@ -153,17 +166,20 @@ def main():
             if step % 500 == 0 or step == 1:
                 print(json.dumps(row), flush=True)
         job.tick()
-        if step % 1000 == 0 and step < total:
+        if step % a.ckpt_every == 0 and step < total:
             torch.save(dict(model=tok.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
-                            step=step, s_done=s_done, p_done=p_done, sec=time.time() - t0), ck + ".tmp")
+                            step=step, s_done=s_done, p_done=p_done, sec=time.time() - t0, rng=rngstate.capture(src=src)), ck + ".tmp")
             os.replace(ck + ".tmp", ck)
         if step % EVAL_EVERY == 0 or step == total:
-            e = dict(step=step, videos_equiv=round(s_done * B + p_done * B * PAIR_COST), **evaluate(tok, val, pa, pb, pinfo),
-                     sec=round(time.time() - t0, 1))
+            with rngstate.isolated():
+                ev_out = evaluate(tok, val, pa, pb, pinfo)
+            e = dict(step=step, videos_equiv=round(s_done * B + p_done * B * PAIR_COST), **ev_out, sec=round(time.time() - t0, 1))
             log.write(json.dumps(dict(eval=e)) + "\n"); log.flush()
             print(json.dumps(dict(eval=e)), flush=True)
         if step in snaps:
             torch.save(tok.state_dict(), os.path.join(out, f"tok_{int(snaps[step] * 100)}.pt"))
+        if a.stop_after and step == a.stop_after:
+            print("simulated interruption after step", step, flush=True); log.close(); job.tick(force=True); os._exit(3)
     torch.save(tok.state_dict(), os.path.join(out, "tok.pt"))
     json.dump(e, open(os.path.join(out, "final_eval.json"), "w"), indent=1)
     if os.path.exists(ck):

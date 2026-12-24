@@ -1,0 +1,50 @@
+{
+ "tokenizer_C": {
+  "exit_codes": [
+   0,
+   3,
+   0
+  ],
+  "steps": 61,
+  "resumed_from": 20,
+  "interrupted_after": 30,
+  "mismatched_steps": {
+   "data": [],
+   "rng": []
+  },
+  "mismatched_redo_steps": {
+   "data": [],
+   "rng": []
+  },
+  "max_abs_loss_diff": 0.00033855438232421875,
+  "max_abs_weight_diff": 41.1258544921875,
+  "passed": true
+ },
+ "generator_B": {
+  "exit_codes": [
+   0,
+   3,
+   0
+  ],
+  "steps": 60,
+  "resumed_from": 20,
+  "interrupted_after": 30,
+  "mismatched_steps": {
+   "data": [],
+   "rng": [],
+   "mask": []
+  },
+  "mismatched_redo_steps": {
+   "data": [],
+   "rng": [],
+   "mask": []
+  },
+  "max_abs_loss_diff": 8.106231689453125e-06,
+  "max_abs_weight_diff": 0.0005831670132465661,
+  "passed": true
+ },
+ "passed": true,
+ "nondeterminism_control": {
+  "note": "A second uninterrupted tokenizer run (U2) with identical data/RNG fingerprints at every step differs from U by more than the resumed run does: max |diff| vq.cs U-U2 114.15 vs U-R 41.13; vq.w 46.33 vs 16.63; vq.cb 0.0125 vs 0.0166; dec_conv.blocks.8.bias 0.00108 vs 0.00189; max loss diff U-U2 5.0e-4 vs U-R 3.4e-4. The weight differences are GPU floating-point nondeterminism amplified by EMA codebook assignment flips, not a sampling difference; resume reproduces the sampling sequence exactly."
+ }
+}

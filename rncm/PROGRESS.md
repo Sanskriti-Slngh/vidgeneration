@@ -117,14 +117,16 @@ The metric debugging was timeboxed at the user's request. Deferred: morph detect
 | item | status |
 |---|---|
 | AP0: E0 + study 1, cap 16 GPU-h | **approved 2026-12-23** |
-| E0 | all items pass except the overfit gate: C 29.68 dB on its pair members, criterion > 30 dB. **Stopped for the user's decision** |
-| study 1 (S1a training) | **not started**: waits for that decision |
+| E0 | all items pass except the overfit gate: C 29.68 dB on its pair members, criterion > 30 dB. **Verdict FAIL preserved** |
+| reviewer decision (2026-12-24) | reviewer-approved exploratory continuation of study 1 (prereg/S1.md §7); tokenizer modifications accepted, spatial initialization treated as an architectural modification |
+| pre-training changes | resume equivalence (RNG + simulator state in checkpoints; check PASS), identity-aware swap outcomes, held-out reconstruction and locality readouts, ledger records every attempt |
+| study 1 (S1a training) | starting |
 | S2 and later | not started |
-| GPU ledger | 1.52 h of 16 (E0 planned ≤ 1 h; the overfit re-runs ran under contention from another user's GPU job) |
+| GPU ledger | 1.56 h of 16 at training start (E0 1.52 h + resume check) |
 
 ## Preregistration hashes
 
-None yet. `prereg/E0.md` and `prereg/S1.md` are hashed here before their GPU parts start.
+- `prereg/S1.md` (with §7, the 2026-12-24 decision): sha256 `7dce3fbb02f677bdf40c5577a4f569f60015771a7b5938f25d59b6311ff260ae`, hashed before S1a training. Later additions to that file go in new sections only.
 
 ## Earlier lines (closed, preserved)
 

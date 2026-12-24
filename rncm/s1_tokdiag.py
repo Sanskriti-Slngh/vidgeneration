@@ -5,8 +5,21 @@
   pairs           4,096 held-out coupled pairs (test digits) of each kind: code changes per group (all arms); for Q arms
                   the swap-selection diagnostics (|S|, n_eff, leak, overlap between digit-0 and digit-1 events, dump token,
                   share degenerate) and where the selected tokens sit (share per group)
-  swap accuracy   Q arms: decode a with the S tokens taken from b; error of the changed digit after the draw vs b's truth,
-                  change of the other digit, change before the draw; recon floor = the same errors for the reconstruction of b
+  swap accuracy   Q arms: decode a with the S tokens taken from b. Detections are assigned to the two digits by IDENTITY
+                  (correlation of each detected 32x32 patch with the two known glyphs; the truth is not used), and two
+                  outcomes are reported separately (user requirement 2026-12-24; the earlier unordered two-digit average,
+                  kept as swap_acc_unordered_legacy, could credit a swap that moved the wrong digit):
+                    changed-object accuracy: the changed digit is within TOL px of b's truth in every discriminative
+                      post-draw frame (a and b differ there by > TOL); also the share still at a's trajectory
+                    unaffected-object preservation: the other digit within TOL of its (shared) truth in all 10 frames;
+                      and the changed digit within TOL before its draw
+                    joint success = all three. The same rates for decode(a) (no edit), recon(b) (floor), recon(a).
+                  TOL = 4.361 px, the frozen legality tolerance (prereg/S1.md), fixed before any study-1 result
+  locality        (spatial initialization review, 2026-12-24) per token: share of its influence (code replacement) inside
+                  its initialization cell on arm A's grid, inside the cell's frames, vs the cell's volume share (chance);
+                  per pair: share of the representation change (Q: |dz|^2; all arms: changed codes) in tokens whose cell
+                  overlaps the pixels where a and b differ, vs the share of such tokens (chance)
+  held-out recon  PSNR on dev_heldout (held-out digit-class pairs) and on held-out pair members (C's E0 deficit)
   influence       32 dev videos x 340 tokens x 4 random code replacements: changed-area share, frames touched, share of the
                   change inside the most affected digit's 32x32 window (true positions)
   composition     Q arms: 512 quadruples; compose x00 with S(00,10) from x10 and S(00,01) from x01, compare with x11
@@ -27,6 +40,7 @@ from train_gen import load_tok  # noqa: E402
 
 dev = torch.device("cuda")
 RES = os.path.join(HERE, "results", "s1")
+CELLS = None
 
 
 def psnr(a, b):
@@ -71,6 +85,65 @@ def digit_err(det, truth):
     return torch.where(use0[..., None], e0, e1)
 
 
+TOL = 4.361
+
+
+def cell_masks():
+    """(340, 10, 64, 64) bool: each token's initialization cell on arm A's grid (t-major order as grid_coords)."""
+    m = []
+    for (T, H, W) in Mo.A_LEVELS:
+        for ti in range(T):
+            for yi in range(H):
+                for xi in range(W):
+                    c = torch.zeros(10, 64, 64, dtype=torch.bool)
+                    c[ti * 10 // T:(ti + 1) * 10 // T, yi * 64 // H:(yi + 1) * 64 // H, xi * 64 // W:(xi + 1) * 64 // W] = True
+                    m.append(c)
+    return torch.stack(m)
+
+
+def patches(frames, p):
+    """frames (N, T, 64, 64), p (N, T, 2) top-left (x, y) -> (N, T, 32, 32) windows (clamped)."""
+    N, T = frames.shape[:2]
+    x = p[..., 0].round().long().clamp(0, 32); y = p[..., 1].round().long().clamp(0, 32)
+    ar = torch.arange(32)
+    rows = (y[..., None] + ar)[..., :, None].expand(N, T, 32, 32)
+    cols = (x[..., None] + ar)[..., None, :].expand(N, T, 32, 32)
+    n_ = torch.arange(N)[:, None, None, None].expand_as(rows); t_ = torch.arange(T)[None, :, None, None].expand_as(rows)
+    return frames[n_, t_, rows, cols]
+
+
+def assign_by_identity(frames, det, glyphs):
+    """frames (N, T, 64, 64) cpu, det (N, T, 2, 2) unordered, glyphs (N, 2, 32, 32) -> detections ordered as the glyphs,
+    chosen per frame by patch-glyph cosine similarity (truth not used)."""
+    g = torch.as_tensor(glyphs).float().flatten(2); g = g / g.norm(dim=-1, keepdim=True).clamp_min(1e-6)   # N, 2, 1024
+    sim = []
+    for j in range(2):
+        pt = patches(frames.float(), det[:, :, j]).flatten(2); pt = pt / pt.norm(dim=-1, keepdim=True).clamp_min(1e-6)
+        sim.append(torch.einsum("ntk,ndk->ntd", pt, g))                  # detection j vs glyph d
+    keep = sim[0][..., 0] + sim[1][..., 1] >= sim[0][..., 1] + sim[1][..., 0]
+    return torch.where(keep[..., None, None], det, det.flip(2))
+
+
+def intervention_rates(frames, glyphs, ta, tb, dg, after):
+    """Identity-aware outcome rates of a decoded single-intervention pair set (see docstring)."""
+    det = assign_by_identity(frames.cpu(), E.detect(frames[:, None])[:, 0], glyphs)   # N, 10, 2, 2 ordered as digits
+    ar = torch.arange(len(dg))
+    e_b = (det - tb).norm(dim=-1); e_a = (det - ta).norm(dim=-1)                       # N, 10, 2
+    cb, ca, ob = e_b[ar, :, dg], e_a[ar, :, dg], e_b[ar, :, 1 - dg]
+    disc = after & ((ta[ar, :, dg] - tb[ar, :, dg]).norm(dim=-1) > TOL)                # discriminative post-draw frames
+    has = disc.any(1)
+    allin = lambda e, m: ((e <= TOL) | ~m).all(1)
+    changed = allin(cb, disc); still_a = allin(ca, disc)
+    pre = allin(cb, ~after); other = (ob <= TOL).all(1)
+    joint = changed & pre & other
+    f = lambda v, m=has: round(float(v[m].float().mean()), 4)
+    return dict(n_pairs=len(dg), n_discriminative=int(has.sum()),
+                changed_object_accuracy=f(changed), changed_still_at_a=f(still_a),
+                changed_after_err_px=round(float(cb[after].mean()), 3),
+                unaffected_object_preserved=f(other, torch.ones_like(has)), unaffected_err_px=round(float(ob.mean()), 3),
+                pre_draw_preserved=f(pre, (~after).any(1)), joint_success=f(joint))
+
+
 @torch.no_grad()
 def main():
     ap = argparse.ArgumentParser()
@@ -81,6 +154,8 @@ def main():
     job = ledger.Job(f"S1a tokdiag {a.arm}{a.tag}")
     os.makedirs(RES, exist_ok=True)
     t0 = time.time()
+    global CELLS
+    CELLS = cell_masks()
     tok = load_tok(a.arm, a.tok)
     Q = tok.kind == "Q"
     ev = S.EvalSet.cached("dev", splits.seed("dev"), 2048, 64, "train", 16)
@@ -95,6 +170,11 @@ def main():
             r = batched(lambda *c: tok.decode(list(c), upto=g).float(), *codes)
         rec[g] = r
         out["psnr_upto"].append(round(float(psnr(r, x).mean()), 3))
+    evh = S.EvalSet.cached("dev_heldout", splits.seed("dev") + 1, 512, 64, "heldout", 16)
+    xh = evh.frames[:, 5:].to(dev)
+    with torch.autocast("cuda", dtype=torch.float16):
+        ch = batched(lambda v: tok.encode(v), xh)
+        out["psnr_upto_dev_heldout"] = [round(float(psnr(batched(lambda *c: tok.decode(list(c), upto=g).float(), *ch), xh).mean()), 3) for g in range(4)]
     out["psnr_gain_per_group"] = [out["psnr_upto"][0]] + [round(out["psnr_upto"][g] - out["psnr_upto"][g - 1], 3) for g in range(1, 4)]
     out["usage"], out["perplexity"] = [], []
     for g in range(4):
@@ -136,22 +216,42 @@ def main():
                 sw = batched(lambda u, v, s: torch.sigmoid(tok.dec_from_q(tok.vq(torch.where(s[..., None], v, u), update=False)[0]).float()), za, zb, St)
                 with torch.autocast("cuda", dtype=torch.float16):
                     rb = batched(lambda *c: tok.decode(list(c)).float(), *cb)
-                d_sw, d_rb = E.detect(sw[:, None])[:, 0], E.detect(rb[:, None])[:, 0]
+                with torch.autocast("cuda", dtype=torch.float16):
+                    ra = batched(lambda *c: tok.decode(list(c)).float(), *ca)
+                glyphs = vsrc.last_glyphs
                 tb, ta = pos_b[:, 5:], pos_a[:, 5:]
                 after = (torch.arange(5, 15)[None] > torch.as_tensor(info[:, 1])[:, None])          # N, 10
                 dg = torch.as_tensor(info[:, 0]).long()
                 ar = torch.arange(len(dg))
-                e_sw, e_rb = digit_err(d_sw, tb), digit_err(d_rb, tb)                              # N, 10, 2
-                chg = lambda e: e[ar, :, dg]                                                       # changed digit
-                oth = lambda e: e[ar, :, 1 - dg]
-                r["swap_acc"] = dict(
-                    changed_digit_after_px=round(float(chg(e_sw)[after].mean()), 3),
-                    changed_digit_after_floor_px=round(float(chg(e_rb)[after].mean()), 3),
-                    other_digit_px=round(float(oth(e_sw).mean()), 3), other_digit_floor_px=round(float(oth(e_rb).mean()), 3),
-                    before_draw_px=round(float(e_sw[~after].mean()), 3) if (~after).any() else None,
-                    before_draw_floor_px=round(float(e_rb[~after].mean()), 3) if (~after).any() else None,
-                    swap_psnr_vs_b=round(float(psnr(sw, pb).mean()), 3), recon_psnr_b=round(float(psnr(rb, pb).mean()), 3),
-                    no_swap_changed_digit_after_px=round(float(chg(digit_err(E.detect(batched(lambda *c: tok.decode(list(c)).float(), *ca)[:, None])[:, 0], tb))[after].mean()), 3))
+                assert torch.equal(ta[ar, :, 1 - dg], tb[ar, :, 1 - dg]), "unaffected digit differs between a and b"
+                r["swap_outcomes"] = {nm: intervention_rates(y, glyphs, ta, tb, dg, after) for nm, y in
+                                      (("swap", sw), ("no_edit_decode_a", ra), ("floor_recon_b", rb), ("truth_b_sanity", pb))}
+                r["swap_outcomes"]["swap_psnr_vs_b"] = round(float(psnr(sw, pb).mean()), 3)
+                r["swap_outcomes"]["recon_psnr_b"] = round(float(psnr(rb, pb).mean()), 3)
+                # legacy unordered metric (E0), kept for continuity only
+                d_sw, d_rb = E.detect(sw[:, None])[:, 0], E.detect(rb[:, None])[:, 0]
+                e_sw, e_rb = digit_err(d_sw, tb), digit_err(d_rb, tb)
+                r["swap_acc_unordered_legacy"] = dict(
+                    changed_digit_after_px=round(float(e_sw[ar, :, dg][after].mean()), 3),
+                    changed_digit_after_floor_px=round(float(e_rb[ar, :, dg][after].mean()), 3),
+                    other_digit_px=round(float(e_sw[ar, :, 1 - dg].mean()), 3), other_digit_floor_px=round(float(e_rb[ar, :, 1 - dg].mean()), 3))
+            # held-out pair-member reconstruction (all arms)
+        with torch.autocast("cuda", dtype=torch.float16):
+            ra_ = batched(lambda *c: tok.decode(list(c)).float(), *ca); rb_ = batched(lambda *c: tok.decode(list(c)).float(), *cb)
+        r["recon_psnr_pair_members"] = round(float(torch.cat([psnr(ra_, pa), psnr(rb_, pb)]).mean()), 3)
+        # locality of the representation change: tokens whose cell overlaps the pixels where a and b differ
+        pdiff = (pa - pb).abs() > 0.1                                                              # N, 10, 64, 64
+        cm = CELLS.to(dev).flatten(1).half()
+        ov = torch.cat([(pdiff[i:i + 256].flatten(1).half() @ cm.T) > 0 for i in range(0, len(pdiff), 256)])  # N, 340
+        chg = torch.cat([(u != v) for u, v in zip(ca, cb)], 1)
+        loc = dict(chance_share_tokens_overlapping=round(float(ov.float().mean()), 4),
+                   changed_codes_share_in_overlapping=round(float((chg & ov).sum() / chg.sum().clamp_min(1)), 4))
+        if Q:
+            dz = torch.as_tensor(delta, device=dev)
+            loc["delta_mass_share_in_overlapping"] = round(float((dz * ov).sum() / dz.sum()), 4)
+            loc["delta_mass_share_in_overlapping_by_group"] = [round(float((dz * ov)[:, Mo.OFFS[g]:Mo.OFFS[g + 1]].sum() / dz[:, Mo.OFFS[g]:Mo.OFFS[g + 1]].sum().clamp_min(1e-9)), 4) for g in range(4)]
+            loc["chance_by_group"] = [round(float(ov[:, Mo.OFFS[g]:Mo.OFFS[g + 1]].float().mean()), 4) for g in range(4)]
+        r["change_locality"] = loc
         out[f"pairs_{kind}"] = r
         job.tick(force=True)
     # influence maps
@@ -167,7 +267,10 @@ def main():
                 px, py = int(pos[i, t, d, 0]), int(pos[i, t, d, 1])
                 win[i, t, d, py:py + 32, px:px + 32] = 1
     flat = torch.cat(cs, 1)
-    infl = dict(area=torch.zeros(340), frames=torch.zeros(340), digit_share=torch.zeros(340))
+    infl = dict(area=torch.zeros(340), frames=torch.zeros(340), digit_share=torch.zeros(340),
+                own_cell_share=torch.zeros(340), own_frames_share=torch.zeros(340), cell_volume_share=torch.zeros(340),
+                frames_volume_share=torch.zeros(340))
+    cells = CELLS.to(dev)
     g = torch.Generator(device=dev).manual_seed(0)
     for tokn in range(Mo.N_TOK):
         rep = flat.repeat(4, 1)
@@ -181,6 +284,12 @@ def main():
         w = win.repeat(4, 1, 1, 1, 1)
         inside = (diff[:, :, None] * w).sum((1, 3, 4))                     # 128, 2
         infl["digit_share"][tokn] = (inside.max(1).values / diff.sum((1, 2, 3)).clamp_min(1e-6)).clamp(max=1).mean()
+        tot = diff.sum((1, 2, 3)).clamp_min(1e-6)
+        cmask = cells[tokn]; fmask = cmask.any(-1).any(-1)                 # 10, 64, 64 ; 10
+        infl["own_cell_share"][tokn] = ((diff * cmask).sum((1, 2, 3)) / tot).mean()
+        infl["own_frames_share"][tokn] = (diff[:, fmask].sum((1, 2, 3)) / tot).mean()
+        infl["cell_volume_share"][tokn] = cmask.float().mean()
+        infl["frames_volume_share"][tokn] = fmask.float().mean()
     out["influence_by_group"] = {k: [round(float(v[Mo.OFFS[q]:Mo.OFFS[q + 1]].mean()), 4) for q in range(4)] for k, v in infl.items()}
     job.tick(force=True)
     if Q:

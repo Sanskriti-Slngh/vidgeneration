@@ -1,6 +1,8 @@
 """Run a resumable job until it exits 0, restarting it after native crashes (this VM's intermittent access
 violations, REVIEW_RESPONSE.md). Any other non-zero exit (a Python exception: a real bug or a technical-gate failure)
 stops supervision immediately. Every attempt is logged to results/cpu_crash_log.jsonl.
+With SUPERVISE_GPU=1 every attempt's full wall-clock interval is also entered in the GPU ledger (failed and crashed
+attempts included; the ledger counts the union of intervals, so this never double-counts the job's own entry).
 usage: python rncm/tools/supervise.py MAX_RESTARTS LOGFILE script.py [args...]"""
 import json, os, subprocess, sys, time
 
@@ -14,6 +16,15 @@ for k in range(1, n + 2):
     with open(log, "a") as f:
         f.write(json.dumps(dict(cmd=sys.argv[3:], attempt=k, code=r.returncode, s=round(time.time() - t, 1),
                                 time=time.strftime("%Y-%m-%d %H:%M:%S"))) + "\n")
+    if os.environ.get("SUPERVISE_GPU") == "1":
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import ledger
+        with ledger._Lock():
+            d = ledger._load()
+            d["jobs"].append(dict(label=f"supervisor attempt {k} (exit {r.returncode}): {' '.join(sys.argv[3:])}",
+                                  start=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t)), t0=t, t1=time.time(),
+                                  hours=round((time.time() - t) / 3600, 4), done=True))
+            ledger._save(d)
     if r.returncode == 0:
         sys.exit(0)
     if r.returncode not in CRASH:
