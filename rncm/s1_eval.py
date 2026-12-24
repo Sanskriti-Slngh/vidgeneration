@@ -23,7 +23,13 @@ import splits, ledger  # noqa: E402
 import importlib.util as _ilu  # noqa: E402
 _spec = _ilu.spec_from_file_location("rncm_train_gen", os.path.join(HERE, "train_gen.py"))  # rncm's, not ncm_mac/src's
 _tg = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_tg)
-load_tok = _tg.load_tok; encode_batch = _tg.encode_batch
+load_tok = _tg.load_tok
+
+
+def encode_batch(tok, x, bs=256):
+    """rncm train_gen.encode_batch in chunks (one call on 2,048 videos needs > 20 GiB)."""
+    cs, xs = zip(*[_tg.encode_batch(tok, x[i:i + bs].to(dev)) for i in range(0, len(x), bs)])
+    return torch.cat(cs), torch.cat(xs)
 
 dev = torch.device("cuda")
 SETTINGS = ("fwd1", "fwd2", "fwd4", "f2c16", "blind16", "rand16", "fwd2_f2c8", "f2cb1_16")
@@ -66,7 +72,7 @@ def gen_stage(arm, ckpt, i3d):
     d = outdir(arm, ckpt)
     tok, gen = load_tok(arm), load_gen(arm, ckpt)
     ev = S.EvalSet.cached("dev", splits.seed("dev"), 2048, 64, "train", 16)
-    _, ctx_all = encode_batch(tok, ev.frames.to(dev))
+    _, ctx_all = encode_batch(tok, ev.frames)
     settings = SETTINGS if ckpt == "gen" else ("fwd2",)
     for s in settings:
         p = os.path.join(d, f"{s}.pt")
@@ -90,7 +96,7 @@ def gen_stage(arm, ckpt, i3d):
     p = os.path.join(d, "heldout_fwd2.pt")
     if not os.path.exists(p):
         eh = S.EvalSet.cached("dev_heldout", splits.seed("dev") + 1, 512, 64, "heldout", 16)
-        _, hctx = encode_batch(tok, eh.frames.to(dev))
+        _, hctx = encode_batch(tok, eh.frames)
         codes, fr, passes = sample_and_decode(gen, tok, hctx, "fwd2", seed=3)
         cc, cfr, _ = sample_and_decode(gen, tok, hctx[:128].repeat_interleave(K, 0), "fwd2", seed=4)
         torch.save(dict(setting="fwd2", passes=passes, codes=codes.cpu(), frames_u8=(fr.float().clamp(0, 1) * 255).round().byte().cpu(),
@@ -139,7 +145,7 @@ def dp_checks(gen, tok, ev, ctx_all, d):
     if os.path.exists(p):
         return
     n = 512
-    real, _ = encode_batch(tok, ev.frames[:n].to(dev))
+    real, _ = encode_batch(tok, ev.frames[:n])
     res = {}
     for start in ("real", "draft"):
         torch.manual_seed(7)
@@ -180,7 +186,7 @@ def corrective_information(gen, tok, ev, ctx_all, d):
     if os.path.exists(p):
         return
     det_ctx = np.flatnonzero(ev.det.all((1, 2)).numpy())[:512]
-    oracle, _ = encode_batch(tok, ev.frames[det_ctx].to(dev))
+    oracle, _ = encode_batch(tok, ev.frames[det_ctx])
     ctx = ctx_all[det_ctx]
     torch.manual_seed(9)
     gid = Mo.GROUP_OF.to(dev)

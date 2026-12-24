@@ -135,27 +135,41 @@ def line_plot(series, path, title, xlab, ylab, W=640, H=360):
     img.save(path)
 
 
+def _dedup(rows, key):
+    """a resumed run re-executes the steps after its checkpoint: keep the last row per step."""
+    d = {}
+    for r in rows:
+        d[key(r)] = r
+    return [d[k] for k in sorted(d)]
+
+
 def curves():
-    tok_ser = {k: {} for k in ("bce_train", "psnr_all", "psnr_L0", "usage_L0", "usage_L3")}
-    gen_ser = {k: {} for k in ("loss", "fwd_ce_G0", "fwd_ce_G1", "fwd_ce_G3", "ao_ce")}
+    tok_ser = {k: {} for k in ("bce_train", "psnr_heldout_pairs", "perplexity_L0", "perplexity_L3")
+               + tuple(f"psnr_upto_L{g}" for g in range(4)) + tuple(f"usage_L{g}" for g in range(4))}
+    gen_ser = {k: {} for k in ("loss", "fwd_ce_G0", "fwd_ce_G1", "fwd_ce_G2", "fwd_ce_G3", "ao_ce")}
     for arm in ARMS:
         p = os.path.join(HERE, "runs", "s1", f"tok_{arm}", "log.jsonl")
         if os.path.exists(p):
             rows = [json.loads(l) for l in open(p)]
-            tr = [r for r in rows if "eval" not in r and r.get("kind") == "single"]
-            ev = [r["eval"] for r in rows if "eval" in r]
-            tok_ser["bce_train"][arm] = ([r["s_done"] + r["p_done"] for r in tr], [r["bce"] for r in tr])
-            tok_ser["psnr_all"][arm] = ([e["videos_equiv"] for e in ev], [e["psnr_upto"][3] for e in ev])
-            tok_ser["psnr_L0"][arm] = ([e["videos_equiv"] for e in ev], [e["psnr_upto"][0] for e in ev])
-            tok_ser["usage_L0"][arm] = ([e["videos_equiv"] for e in ev], [e["usage"][0] for e in ev])
-            tok_ser["usage_L3"][arm] = ([e["videos_equiv"] for e in ev], [e["usage"][3] for e in ev])
+            tr = _dedup([r for r in rows if "eval" not in r and r.get("kind") == "single"], lambda r: r["step"])
+            ev = _dedup([r["eval"] for r in rows if "eval" in r], lambda e: e["step"])
+            tok_ser["bce_train"][arm] = ([16 * (r["s_done"] + 2.58 * r["p_done"]) for r in tr], [r["bce"] for r in tr])
+            x = [e["videos_equiv"] for e in ev]
+            for g in range(4):
+                tok_ser[f"psnr_upto_L{g}"][arm] = (x, [e["psnr_upto"][g] for e in ev])
+                tok_ser[f"usage_L{g}"][arm] = (x, [e["usage"][g] for e in ev])
+            for g in (0, 3):
+                tok_ser[f"perplexity_L{g}"][arm] = (x, [e["perplexity"][g] for e in ev])
+            hp = [(e["videos_equiv"], e["psnr_heldout_pair_members"]) for e in ev if "psnr_heldout_pair_members" in e]
+            if hp:
+                tok_ser["psnr_heldout_pairs"][arm] = tuple(map(list, zip(*hp)))
         p = os.path.join(HERE, "runs", "s1", f"gen_{arm}", "log.jsonl")
         if os.path.exists(p):
             rows = [json.loads(l) for l in open(p)]
-            tr = [r for r in rows if "eval" not in r]
-            ev = [r["eval"] for r in rows if "eval" in r]
+            tr = _dedup([r for r in rows if "eval" not in r], lambda r: r["step"])
+            ev = _dedup([r["eval"] for r in rows if "eval" in r], lambda e: e["step"])
             gen_ser["loss"][arm] = ([r["videos"] for r in tr], [r["loss"] for r in tr])
-            for g in (0, 1, 3):
+            for g in range(4):
                 gen_ser[f"fwd_ce_G{g}"][arm] = ([e["videos"] for e in ev], [e["fwd_ce"][g] for e in ev])
             gen_ser["ao_ce"][arm] = ([e["videos"] for e in ev], [e["ao_ce_r05"] for e in ev])
     for k, s in tok_ser.items():
