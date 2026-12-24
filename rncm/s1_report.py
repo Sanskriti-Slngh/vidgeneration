@@ -260,6 +260,31 @@ def main():
                                                                    CI=ci, f2c_vs_rand=[compare(Z[arm]["f2c16"], Z[arm]["rand16"], m) for m in PRIMARY],
                                                                    f2c_vs_fwd4=[compare(Z[arm]["f2c16"], Z[arm]["fwd4"], m) for m in PRIMARY],
                                                                    b1_vs_b2=[compare(Z[arm]["f2cb1_16"], Z[arm]["f2c16"], m) for m in PRIMARY])
+    # generator vs tokenizer separation (prereg/S1.md section 7 item 5): each arm's recon_truth (its tokenizer ceiling)
+    # and sim_truth (metric floor); per-context gap = generator fwd2 - recon_truth; arms' gaps compared with the same
+    # paired bootstrap (secondary readout; the preregistered comparisons above are unchanged)
+    C_ = {arm: {k: load(arm, "gen", k) for k in ("recon_truth", "sim_truth")} for arm in ARMS}
+    for arm in ARMS:
+        for k, z in C_[arm].items():
+            if z is not None:
+                out["arms"][arm][k] = summary(z)
+    def gap(arm, key):
+        g, r = Z[arm]["fwd2"], C_[arm]["recon_truth"]
+        return None if g is None or r is None else g[key] - r[key]
+    sep = {}
+    for a, b in (("C", "D"), ("C", "B"), ("B", "A"), ("D", "B"), ("C", "A")):
+        rows = {}
+        for m, (key, lower, mes, rel) in PRIMARY.items():
+            ga, gb = gap(a, key), gap(b, key)
+            if ga is None or gb is None:
+                continue
+            r = E.paired_boot(ga, gb)
+            sign = -1 if lower else 1
+            rows[m] = dict(gap_a=float(np.nanmean(ga)), gap_b=float(np.nanmean(gb)), diff_a_better=sign * r["est"],
+                           ci95_a_better=sorted(sign * v for v in r["ci95"]))
+        if rows:
+            sep[f"{a}_vs_{b}"] = rows
+    out["generator_minus_tokenizer_ceiling"] = sep
     # secondary: M1 step curve, M3, M4
     for arm in ARMS:
         a = out["arms"][arm]
@@ -279,7 +304,7 @@ def main():
     from fvd import frechet
     real = np.load(os.path.join(HERE, "runs", "evalsets", "dev_i3d_real2048.npy"))
     for arm in ARMS:
-        for s in SETTINGS:
+        for s in SETTINGS + ("recon_truth", "sim_truth"):
             p = os.path.join(EV, f"{arm}_gen", f"{s}.pt")
             if os.path.exists(p):
                 r = torch.load(p, weights_only=False)

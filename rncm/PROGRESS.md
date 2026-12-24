@@ -136,3 +136,11 @@ The metric debugging was timeboxed at the user's request. Deferred: morph detect
 | ncm_bidir | stopped at G3 |
 | A-NCM | plan never approved |
 | R-NCM v2 | superseded by v3 (git b3113a0) |
+
+## Study 1 log (2026-12-24)
+
+- **14:25** S1a started: tokenizers A and B concurrently (each under `tools/supervise.py`, `SUPERVISE_GPU=1`). Two concurrent jobs: 0.215 / 0.235 s per step vs 0.272 s for one step of each in sequence.
+- **Bug fixed (diagnostics).** `s1_tokdiag.py`, `probes.py` and `s1_eval.py` imported `train_gen` by name and got `ncm_mac/src/train_gen.py` (which `models.py` puts first on `sys.path`). They now load rncm's file by path. Found by a smoke run of the diagnostics on the E0 C tokenizer (`results/s1/tokdiag_C_e0smoke.json`, a code check, not a result).
+- **Memory fix and restart.** The new held-out pair reconstruction in the training evaluation decoded 256 videos at once in fp32; the caching allocator then held 23.4 GB of the shared 24 GB GPU. The evaluation now decodes in chunks of 64 and empties the cache. A and B were stopped just after their step-7,000 and step-6,000 checkpoints and resumed (RNG-exact resume); the steps redone after the checkpoints count in the ledger.
+- **Tokenizer ceiling items.** `s1_eval.py` adds `sim_truth` (simulator videos) and `recon_truth` (the arm's tokenizer reconstruction of the same videos; COV/PREC on 16 fresh simulator futures of contexts 0..255 rendered with the context glyphs, identical across arms). `s1_report.py` reports per-context generator − ceiling gaps and compares them between arms (secondary).
+- **Intervention examples.** `s1_tokdiag.py` saves `fig_swap_<arm>.png` (first 6 held-out single-intervention pairs: a, b, swap, decode a).

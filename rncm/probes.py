@@ -24,7 +24,10 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "tools"))
 import models as Mo  # noqa: E402
 import simcoupled as S  # noqa: E402
 import splits, ledger  # noqa: E402
-from train_gen import load_tok, encode_batch  # noqa: E402
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("rncm_train_gen", os.path.join(HERE, "train_gen.py"))  # rncm's, not ncm_mac/src's
+_tg = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_tg)
+load_tok = _tg.load_tok; encode_batch = _tg.encode_batch
 
 dev = torch.device("cuda")
 N_EVAL, ORDERS = 256, 8

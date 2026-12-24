@@ -48,7 +48,8 @@ def evaluate(tok, val, pa, pb, pinfo):
         out["usage"].append(int((h > 0).sum()))
         out["perplexity"].append(round(float(torch.exp(-(p[p > 0] * p[p > 0].log()).sum())), 1))
     ca, cb = tok.encode(pa), tok.encode(pb)
-    out["psnr_heldout_pair_members"] = round(float(torch.cat([psnr(tok.decode(ca).float(), pa), psnr(tok.decode(cb).float(), pb)]).mean()), 3)
+    ps = [psnr(tok.decode([c[i:i + 64] for c in cc]).float(), x[i:i + 64]) for cc, x in ((ca, pa), (cb, pb)) for i in range(0, len(x), 64)]
+    out["psnr_heldout_pair_members"] = round(float(torch.cat(ps).mean()), 3)
     out["pair_changed_codes_per_group"] = [round(float((a != b).float().sum(1).mean()), 2) for a, b in zip(ca, cb)]
     if tok.kind == "Q":
         za, zb = tok.embed(pa), tok.embed(pb)
@@ -58,10 +59,11 @@ def evaluate(tok, val, pa, pb, pinfo):
         dg = swap_select.diagnostics(delta, Sel, kinds)
         out["swap_diag"] = {k: (v if not isinstance(v, (np.floating, float)) else round(float(v), 4)) for k, v in dg.items()}
         sw = torch.where(torch.as_tensor(Sel, device=dev)[..., None], zb, za)
-        rec_sw = torch.sigmoid(tok.dec_from_q(tok.vq(sw, update=False)[0]).float())
+        rec_sw = torch.cat([torch.sigmoid(tok.dec_from_q(tok.vq(sw[i:i + 64], update=False)[0]).float()) for i in range(0, len(sw), 64)])
         out["swap_psnr_vs_b"] = round(float(psnr(rec_sw, pb).mean()), 3)
         out["swap_psnr_vs_a"] = round(float(psnr(rec_sw, pa).mean()), 3)
     tok.train()
+    torch.cuda.empty_cache()   # return the evaluation's cached blocks: the GPU is shared with other users' jobs
     return out
 
 

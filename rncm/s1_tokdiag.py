@@ -36,7 +36,10 @@ import models as Mo  # noqa: E402
 import simcoupled as S  # noqa: E402
 import evalmetrics as E  # noqa: E402
 import splits, ledger, swap_select  # noqa: E402
-from train_gen import load_tok  # noqa: E402
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("rncm_train_gen", os.path.join(HERE, "train_gen.py"))  # rncm's, not ncm_mac/src's
+_tg = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_tg)
+load_tok = _tg.load_tok
 
 dev = torch.device("cuda")
 RES = os.path.join(HERE, "results", "s1")
@@ -226,6 +229,12 @@ def main():
                 assert torch.equal(ta[ar, :, 1 - dg], tb[ar, :, 1 - dg]), "unaffected digit differs between a and b"
                 r["swap_outcomes"] = {nm: intervention_rates(y, glyphs, ta, tb, dg, after) for nm, y in
                                       (("swap", sw), ("no_edit_decode_a", ra), ("floor_recon_b", rb), ("truth_b_sanity", pb))}
+                rows_, labs_ = [], []
+                for i in range(6):   # representative intervention examples (first 6 held-out pairs, not selected)
+                    t = int(info[i, 1])
+                    rows_ += [strip(pa[i]), strip(pb[i]), strip(sw[i]), strip(ra[i])]
+                    labs_ += [f"pair {i} a (digit {int(dg[i])}", f"b  redraw @f{t})", "swap a<-S(b)", "decode a (no edit)"]
+                figure(rows_, labs_, os.path.join(RES, f"fig_swap_{a.arm}{a.tag}.png"))
                 r["swap_outcomes"]["swap_psnr_vs_b"] = round(float(psnr(sw, pb).mean()), 3)
                 r["swap_outcomes"]["recon_psnr_b"] = round(float(psnr(rb, pb).mean()), 3)
                 # legacy unordered metric (E0), kept for continuity only

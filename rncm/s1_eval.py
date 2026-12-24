@@ -20,7 +20,10 @@ sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(HERE, "tools"))
 import models as Mo  # noqa: E402
 import simcoupled as S  # noqa: E402
 import splits, ledger  # noqa: E402
-from train_gen import load_tok, encode_batch  # noqa: E402
+import importlib.util as _ilu  # noqa: E402
+_spec = _ilu.spec_from_file_location("rncm_train_gen", os.path.join(HERE, "train_gen.py"))  # rncm's, not ncm_mac/src's
+_tg = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_tg)
+load_tok = _tg.load_tok; encode_batch = _tg.encode_batch
 
 dev = torch.device("cuda")
 SETTINGS = ("fwd1", "fwd2", "fwd4", "f2c16", "blind16", "rand16", "fwd2_f2c8", "f2cb1_16")
@@ -82,6 +85,7 @@ def gen_stage(arm, ckpt, i3d):
         JOB.tick(force=True)
     if ckpt != "gen":
         return
+    ceiling_items(tok, ev, d, i3d)
     # held-out class pairs (M4)
     p = os.path.join(d, "heldout_fwd2.pt")
     if not os.path.exists(p):
@@ -95,6 +99,37 @@ def gen_stage(arm, ckpt, i3d):
     dp_checks(gen, tok, ev, ctx_all, d)
     corrective_information(gen, tok, ev, ctx_all, d)
     coupled_edits(gen, tok, d)
+
+
+@torch.no_grad()
+def ceiling_items(tok, ev, d, i3d):
+    """Generator-vs-tokenizer separation (prereg/S1.md section 7 item 5). Two items in the samplers' format, scored the
+    same way: sim_truth = simulator videos (the metric floor, no tokenizer); recon_truth = this arm's tokenizer
+    reconstruction of the same videos (the best any generator on this arm's codes can score). Values: the recorded
+    future of the 2,048 dev contexts; for COV / PREC, 16 fresh simulator futures of contexts 0..255 rendered with the
+    context's glyphs (fixed seed, identical for every arm)."""
+    if all(os.path.exists(os.path.join(d, f"{k}.pt")) for k in ("sim_truth", "recon_truth")):
+        return
+    rng = np.random.default_rng(splits.seed("dev") + 99)
+    st = np.repeat(ev.state4[:N_COV], K, 0)
+    g = ev.glyphs[:N_COV].numpy().repeat(K, 0)
+    U = rng.random((len(st), 2, S.KMAX, 2))
+    fut = torch.from_numpy(S.simulate(st, U, 11, g)["frames"][:, 1:])          # N_COV*K, 10 (frames 5..14)
+    truth = ev.frames[:N_VAL, 5:]
+    def rec(x):
+        out = []
+        for i in range(0, len(x), BS):
+            with torch.autocast("cuda", dtype=torch.float16):
+                out.append(tok.decode(tok.encode(x[i:i + BS].to(dev))).float().clamp(0, 1).cpu())
+        return torch.cat(out)
+    for name, f in (("sim_truth", lambda x: x.float()), ("recon_truth", rec)):
+        p = os.path.join(d, f"{name}.pt")
+        if os.path.exists(p):
+            continue
+        fr, cfr = f(truth), f(fut)
+        torch.save(dict(setting=name, passes=0, frames_u8=(fr.clamp(0, 1) * 255).round().byte(), det=detect(fr),
+                        cov_det=detect(cfr).view(N_COV, K, 10, 2, 2), i3d=i3d(fr) if i3d is not None else None), p)
+        JOB.tick(force=True)
 
 
 @torch.no_grad()

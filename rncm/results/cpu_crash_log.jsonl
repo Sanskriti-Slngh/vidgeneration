@@ -37,3 +37,5 @@
 {"cmd": ["rncm/train_gen.py", "--arm", "B", "--tok", "rncm/runs/e0/tok_B_overfit/tok.pt", "--overfit", "64", "--videos", "48000", "--out", "rncm/runs/e0/gen_B_overfit"], "attempt": 1, "code": 0, "s": 587.3, "time": "2026-12-23 21:55:34"}
 {"cmd": ["rncm/train_tok.py", "--arm", "A", "--overfit", "64", "--budget", "128000", "--out", "rncm/runs/e0/tok_A_overfit8k"], "attempt": 1, "code": 0, "s": 3332.9, "time": "2026-12-23 22:41:03"}
 {"cmd": ["rncm/train_tok.py", "--arm", "C", "--overfit", "64", "--budget", "128000", "--out", "rncm/runs/e0/tok_C_overfit8k"], "attempt": 1, "code": 0, "s": 3499.2, "time": "2026-12-23 22:43:50"}
+{"cmd": ["train_tok.py", "--arm", "A"], "attempt": 1, "code": 1, "s": 1965.1, "time": "2026-12-24 14:57:54"}
+{"cmd": ["train_tok.py", "--arm", "B"], "attempt": 1, "code": 1, "s": 1962.2, "time": "2026-12-24 14:57:57"}
