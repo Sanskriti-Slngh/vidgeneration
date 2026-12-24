@@ -83,7 +83,7 @@ def overfit():
     fa, fb = fa[:, 5:].to(dev), fb[:, 5:].to(dev)
     for arm in ("A", "B", "C"):
         tok = Mo.make_tokenizer(arm).to(dev)
-        tok.load_state_dict(torch.load(os.path.join(HERE, "runs", "e0", f"tok_{arm}_overfit", "tok.pt"), map_location="cpu"))
+        tok.load_state_dict(torch.load(os.path.join(HERE, "runs", "e0", f"tok_{arm}_overfit8k", "tok.pt"), map_location="cpu"))
         tok.eval()
         x = fa if arm == "C" else fixed
         rec = tok.decode(tok.encode(x)).float()

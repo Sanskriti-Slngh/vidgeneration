@@ -31,5 +31,31 @@
   "copy_last_vs_real": 383.59,
   "pass": true,
   "note": "gen_ncm_10k continuity check on dev deferred (continuity only; no study-1 decision depends on it)"
+ },
+ "overfit": {
+  "tok_A_psnr": 31.81,
+  "tok_B_psnr": 37.92,
+  "tok_C_psnr": 29.68,
+  "swap_err_px": 0.213,
+  "recon_floor_px": 0.393,
+  "swap_selected_median": 9.0,
+  "ao_recovered_r05": 1.0,
+  "pass": false
+ },
+ "overfit_followup": {
+  "note": "Additional measurements, recorded after the verdict above; the verdict is NOT changed. Decision on whether the overfit gate is met is left to the user.",
+  "tok_C_psnr_on_64_single_videos": 34.13,
+  "tok_C_psnr_on_pair_members_a_as_in_check": 29.68,
+  "steps": {
+   "A": 8000,
+   "B": 4000,
+   "C": 5551,
+   "cap_declared_before_rerun": 8000
+  },
+  "first_attempt_1500_steps": {
+   "A": 19.5,
+   "B": 20.0,
+   "C": 18.2
+  }
  }
 }
