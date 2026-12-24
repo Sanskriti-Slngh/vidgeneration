@@ -57,12 +57,67 @@ The metric debugging was timeboxed at the user's request. Deferred: morph detect
 
 **Process.** No GPU work was launched. No file outside `rncm/` was changed. The torch CPU convolution defect is logged in `results/cpu_crash_log.jsonl`: 21 of 22 attempts crashed.
 
+### 2026-12-23 (c): E0 executed (approved: E0 + study 1, cap 16 GPU-h)
+
+**User approval**, 2026-12-23: E0 and study 1, implementation and training, capped at 16 GPU-h. D's generator is always trained. Pause only for design changes, failed gates or budget increases.
+
+**New code.**
+
+| file | role |
+|---|---|
+| `simcoupled.py` | the coupled simulator |
+| `models.py` | tokenizers A / Q, AOGen, samplers |
+| `train_tok.py`, `train_gen.py` | tokenizer and generator training |
+| `probes.py` | information probes |
+| `s1_tokdiag.py` | tokenizer diagnostics |
+| `s1_eval.py` | generation evaluation |
+| `s1_report.py` | report and figures |
+| `evalmetrics.py` | metrics on generated futures |
+| `e0_checks.py` | E0 checks |
+| `profile_s1.py` | throughput profiling |
+| `build_evalsets.py` | dev and metric_cal evaluation sets |
+| `tools/ledger.py` | GPU-hour ledger: union of job intervals, hard stop at 16 h |
+| `tools/supervise.py` | restarts a job after a native crash |
+| `prereg/S1.md` | the study-1 preregistration |
+
+**E0 results.**
+
+| item | result |
+|---|---|
+| simulator | χ² vs `make_batch` over 200k videos each (Holm p 0.16 / 0.37 / 0.73): pass. Coupling exact on 10k pairs per kind. 0 held-out pairs in 10⁶ draws. Truth and references legal under the new 11-layer graphs |
+| leakage | AO output bit-identical under masked-code swaps; zero gradient on masked-only codes; decoders depend on codes only; Gumbel tables reproducible; every 16-pass sampler uses exactly 16 passes: pass |
+| metric re-check (GPU, 1,024 metric_cal) | ILL false alarms 1.56%, IDN 0.90% (limit 2.5%): pass |
+| FVD sanity (dev) | real vs real 22.9 < copy-last 383.6: pass |
+| profiling | fp16 (bf16 4–8× slower on Turing). Projection 12.6 GPU-h + probes, ≤ 16: no scaling; A0 admissible |
+| overfit | **criterion PSNR > 30 dB on 64 videos not met at ~1.5k steps** (A 19.5, B 20.0, C 18.2 dB; no plateau). Re-run to a fixed cap of 8k steps, declared before seeing the result. If any arm stays < 30 dB: stop and ask the user |
+
+**Implementation fixes found in E0** (bugs or instrument repairs; no criterion changed).
+
+1. **Legality geometry.** `probe.Truth`'s graph contains the velocity drawn at frame 4, which the context does not show. The graphs and references now start before frame 4's wall check (instrument repair).
+2. **Arm A grid.** Every level is upsampled to the (10, 8, 8) latent.
+3. **Forward s = 4** used 15 passes (G0 skipped a step). Now at least one token per pass.
+4. **Q tokenizers (B/C/D) did not learn.** Training stalled at the mean frame; even without the quantizer the loss was flat for 400 steps, and with it every group collapsed to one code within 50 steps. Diagnosed step by step (`runs/e0/debug_q*.py`):
+   - a decoder that attended to the encoder features directly did learn;
+   - so the cause was content-free queries (all tokens began with the mean feature) plus commitment-driven collapse.
+
+   Fixes, all shared by B, C and D:
+   - **positional prior.** Each query, and each token key on the decoder side, adds the Fourier position of a cell of A's level grid.
+   - **content initialization.** Each query starts from the encoder latent area-pooled to its cell, plus its learned embedding.
+   - **cosine codebook.** ℓ2-normalized codes.
+   - **quantizer warm-up.** Continuous until step min(1000, total / 5), then data-initialized codes.
+   - **dead-code restarts.** Threshold 1e-3; A gets the same rule.
+
+   With these the loss falls steadily and code usage recovers. **These change how the Q tokenizer starts (its inductive bias), not what it is trained for.** They are reported for the user's review (prereg/S1.md §4).
+5. **Native crashes.** This VM's crashes also occur in pure Python (a dict insert in `probe._graph`), not only in CPU convolutions. Mitigations:
+   - evaluation graphs are built in cached chunks;
+   - long jobs run under `tools/supervise.py`.
+
 ## Status
 
 | item | status |
 |---|---|
-| AP0: E0 + study 1, cap 16 GPU-h | **awaiting user approval** |
-| E0 (CPU parts) | metrics, samplers, information terms, selection and splits done; simulator, leakage, overfit and profiling remain |
+| AP0: E0 + study 1, cap 16 GPU-h | **approved 2026-12-23** |
+| E0 | all items pass except the overfit criterion (re-run to 8k steps in progress) |
 | study 1, S2 and later | not started |
 
 ## Preregistration hashes

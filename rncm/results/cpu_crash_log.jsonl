@@ -32,3 +32,5 @@
 {"cmd": ["rncm/e0_checks.py", "metrics"], "attempt": 1, "code": 0, "s": 23.4, "time": "2026-12-23 21:10:54"}
 {"cmd": ["rncm/e0_checks.py", "fvd"], "attempt": 1, "code": 0, "s": 56.3, "time": "2026-12-23 21:11:50"}
 {"cmd": ["rncm/train_tok.py", "--arm", "A", "--overfit", "64", "--budget", "24000", "--out", "rncm/runs/e0/tok_A_overfit"], "attempt": 1, "code": 0, "s": 442.0, "time": "2026-12-23 21:17:44"}
+{"cmd": ["rncm/train_tok.py", "--arm", "C", "--overfit", "64", "--budget", "24000", "--out", "rncm/runs/e0/tok_C_overfit"], "attempt": 1, "code": 0, "s": 498.2, "time": "2026-12-23 21:43:54"}
+{"cmd": ["rncm/train_tok.py", "--arm", "B", "--overfit", "64", "--budget", "24000", "--out", "rncm/runs/e0/tok_B_overfit"], "attempt": 1, "code": 0, "s": 505.0, "time": "2026-12-23 21:44:01"}
