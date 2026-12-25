@@ -84,6 +84,8 @@ def jobs():
     J += [tok_job("A_ovr"), tok_job("B_res")]
     for name in ("A_att", "A_T", "A_ovr", "B_res"):
         J += [gen_job(name)] + eval_jobs(name)
+    J += [dict(name=f"h6_S1{arm}", kind="gpu", args=["study2/eval2.py", "gen", "--name", f"S1{arm}", "--tok_arm", arm, "--gen", S1GEN[arm],
+               "--natural_only"], done=f(R2, "eval", f"S1{arm}", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4) for arm in "BA"]
     J += [dict(name=f"h9_{arm}", kind="gpu", args=["study2/h9_ci.py", "gen", "--arm", arm], done=f(R2, "h9", arm, "DONE_gen"),
                deps=[], wall_h=1.5, mem_gb=8.4) for arm in "BA"]
     J += [dict(name=f"h9score_{arm}", kind="cpu", args=["study2/h9_ci.py", "score", "--arm", arm], done=f(R2, "h9", arm, "DONE_score"),

@@ -20,3 +20,28 @@
   DECISION_TREE, COMPUTE (provisional estimate §6).
 - Deviation from the design documents, made before any result: new tokenizer arms train on Study 1's data stream
   (identical data to A and B), and all 240k generators share one stream / seed, to match training data as the reviewer asked.
+
+## 2026-12-25: implementation (S2-0) and launch
+
+- Preregistration commit: **892bd6e** (before any experiment). Code / tests: 347e61c, a2b683a, c216798.
+- S2-0 passed:
+  - unit tests (`results/s2/unit_tests.json`);
+  - resume equivalence for B_res, A_ovr, the hierarchical generator and the fine-only generator (`results/s2/resume_repro.json`);
+  - profiling and FLOPs (`profile.json`, `flops_arms.json`);
+  - 200-step smoke runs of every arm and generator mode;
+  - a 1,500-step collapse check (B, B_flat, B_res: no collapse; the usage of 1 at 200 steps was a short-schedule artifact);
+  - D1 smoke on 256 contexts (GPU + CPU stages).
+- Pools built: det2 512 (all fully determined), dev2 2,048, mcal2 512.
+- Scheduler launched at ledger 0.49 h: D1 on B, tokenizers B_flat and A_att first.
+- Implementation choices fixed **before any result is read** (not in the prereg text, no threshold affected):
+  - **MES reference value:** comparisons of an A-family arm with A use A_ref240's value; comparisons with B use B_ref240's;
+    the H1 main effects use A_ref240's value; D1 uses DET_gen of the same arm (as prereg).
+  - **Holm-adjusted CIs:** bootstrap p-values (two-sided, share of resamples on the other side of 0, ×2), step-down order,
+    and each test's CI at level 1 − α/(m − rank + 1).
+  - **Scoring is chunked** (256 contexts; 32 for COV) because native CPU crashes are frequent during scoring (about 20 per
+    scoring job).
+  - **H6 data source:** H6 uses Study 1's A and B generators on det2 (job h6_S1A / h6_S1B); the 240k arms get the same
+    table as a secondary readout.
+- Process error, corrected: a supervisor started by hand without the Study 2 environment appended 17 crash entries to
+  Study 1's `results/cpu_crash_log.jsonl`. They were moved to `results/s2/cpu_crash_log.jsonl`, and the Study 1 file was
+  restored with git.

@@ -27,6 +27,10 @@ psnr = lambda a, b: 10 * torch.log10(1 / (a - b).pow(2).flatten(1).mean(1).clamp
 JOB = None
 
 
+def done_(d, item):
+    return os.path.exists(os.path.join(d, f"{item}.pt"))
+
+
 def null_plan(tok):
     """per-position modal code of G0-G2 over 4,096 training videos (stream Source(40_999)); B's tokenizer."""
     p = os.path.join(C.RUNS2, "nullplan_B.pt")
@@ -65,7 +69,13 @@ def gen_stage(a):
         N_VAL, N_COV = a.limit, 32
     tok, gen = C.load_tok(a.tok_arm), C.load_gen(a.gen)
     ctx_tok = C.load_tok(a.ctx_arm) if a.ctx_arm else None
-    plan = null_plan(C.load_tok("B")) if a.fine_only or a.name.startswith("B_ref240") else None
+    plan = null_plan(C.load_tok("B")) if (a.fine_only or a.name.startswith("B_ref240")) and not a.natural_only else None
+    if a.natural_only:      # H6 on the Study 1 generators (prereg 4.3)
+        if not done_(d, "natural_errors"):
+            r = dict(item="natural_errors", **natural_errors(tok, gen, ctx_tok, E))
+            torch.save(r, os.path.join(d, "natural_errors.pt"))
+        open(os.path.join(d, "DONE_gen"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
+        return
     ev = C.dev2()
     true, ctx = C.encode(tok, ev.frames[:N_VAL], ctx_tok)
     truth = ev.frames[:N_VAL, 5:].float()
@@ -220,6 +230,7 @@ def main():
     ap.add_argument("--gen")
     ap.add_argument("--ctx_arm", default=None)
     ap.add_argument("--fine_only", action="store_true")
+    ap.add_argument("--natural_only", action="store_true", help="only the H6 natural-error table (Study 1 generators)")
     ap.add_argument("--limit", type=int, default=0, help="smoke test: N contexts (COV 32 x 16); output <name>_smoke")
     a = ap.parse_args()
     if a.stage == "gen":
