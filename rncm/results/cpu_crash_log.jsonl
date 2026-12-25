@@ -50,3 +50,43 @@
 {"cmd": ["s1_tokdiag.py", "--arm", "D"], "attempt": 1, "code": 0, "s": 684.0, "time": "2026-12-24 20:45:10"}
 {"cmd": ["train_gen.py", "--arm", "C"], "attempt": 1, "code": 0, "s": 9611.7, "time": "2026-12-24 22:04:56"}
 {"cmd": ["probes.py", "--arm", "A"], "attempt": 1, "code": 0, "s": 5442.4, "time": "2026-12-24 22:15:58"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "A", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 419.0, "time": "2026-12-24 22:24:16"}
+{"cmd": ["s1_eval.py", "score", "--arm", "A", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 54.6, "time": "2026-12-24 22:25:39"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "A", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 277.2, "time": "2026-12-24 22:29:22"}
+{"cmd": ["s1_eval.py", "score", "--arm", "A", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 60.3, "time": "2026-12-24 22:30:46"}
+{"cmd": ["train_gen.py", "--arm", "D"], "attempt": 1, "code": 0, "s": 11097.6, "time": "2026-12-24 23:38:13"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "A", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 5106.8, "time": "2026-12-24 23:42:24"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "B", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 4470.9, "time": "2026-12-24 23:44:17"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "B", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 459.3, "time": "2026-12-24 23:46:12"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "B", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 381.0, "time": "2026-12-24 23:49:00"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "C", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 503.2, "time": "2026-12-24 23:55:19"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "C", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 464.9, "time": "2026-12-24 23:57:07"}
+{"cmd": ["s1_eval.py", "score", "--arm", "A", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 1169.4, "time": "2026-12-25 00:02:08"}
+{"cmd": ["s1_eval.py", "score", "--arm", "B", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 80.0, "time": "2026-12-25 00:03:38"}
+{"cmd": ["s1_eval.py", "score", "--arm", "B", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 1175.3, "time": "2026-12-25 00:04:04"}
+{"cmd": ["s1_eval.py", "score", "--arm", "B", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 58.0, "time": "2026-12-25 00:04:58"}
+{"cmd": ["s1_eval.py", "score", "--arm", "C", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 59.8, "time": "2026-12-25 00:05:33"}
+{"cmd": ["s1_eval.py", "score", "--arm", "C", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 51.3, "time": "2026-12-25 00:06:31"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "D", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 572.9, "time": "2026-12-25 00:07:12"}
+{"cmd": ["s1_eval.py", "score", "--arm", "D", "--ckpt", "gen_120k"], "attempt": 1, "code": 0, "s": 53.2, "time": "2026-12-25 00:08:10"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "D", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 496.4, "time": "2026-12-25 00:15:34"}
+{"cmd": ["s1_eval.py", "score", "--arm", "D", "--ckpt", "gen_240k"], "attempt": 1, "code": 0, "s": 53.8, "time": "2026-12-25 00:16:36"}
+{"cmd": ["s1_report.py"], "attempt": 1, "code": 3221225477, "s": 4.7, "time": "2026-12-25 00:26:31"}
+{"cmd": ["s1_report.py"], "attempt": 2, "code": 3221225477, "s": 4.4, "time": "2026-12-25 00:26:35"}
+{"cmd": ["s1_report.py"], "attempt": 3, "code": 3221225477, "s": 3.2, "time": "2026-12-25 00:26:39"}
+{"cmd": ["s1_report.py"], "attempt": 4, "code": 3221225477, "s": 3.4, "time": "2026-12-25 00:26:42"}
+{"cmd": ["s1_report.py"], "attempt": 5, "code": 3221225477, "s": 3.4, "time": "2026-12-25 00:26:45"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "C", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 6512.8, "time": "2026-12-25 01:33:01"}
+{"cmd": ["s1_eval.py", "score", "--arm", "C", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 813.9, "time": "2026-12-25 01:47:01"}
+{"cmd": ["s1_eval.py", "gen", "--arm", "D", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 7081.2, "time": "2026-12-25 01:53:57"}
+{"cmd": ["s1_eval.py", "score", "--arm", "D", "--ckpt", "gen"], "attempt": 1, "code": 0, "s": 839.7, "time": "2026-12-25 02:08:25"}
+{"cmd": ["s1_report.py"], "attempt": 1, "code": 3221225477, "s": 24.2, "time": "2026-12-25 02:08:56"}
+{"cmd": ["s1_report.py"], "attempt": 2, "code": 3221225477, "s": 21.4, "time": "2026-12-25 02:09:18"}
+{"cmd": ["s1_report.py"], "attempt": 3, "code": 3221225477, "s": 68.7, "time": "2026-12-25 02:10:26"}
+{"cmd": ["s1_report.py"], "attempt": 4, "code": 3221225477, "s": 21.3, "time": "2026-12-25 02:10:48"}
+{"cmd": ["s1_report.py"], "attempt": 5, "code": 3221225477, "s": 68.7, "time": "2026-12-25 02:11:56"}
+{"cmd": ["s1_report.py"], "attempt": 6, "code": 3221225477, "s": 21.3, "time": "2026-12-25 02:12:18"}
+{"cmd": ["s1_report.py"], "attempt": 7, "code": 3221225477, "s": 68.7, "time": "2026-12-25 02:13:26"}
+{"cmd": ["s1_report.py"], "attempt": 1, "code": 3221225477, "s": 47.0, "time": "2026-12-25 02:16:27"}
+{"cmd": ["s1_report.py"], "attempt": 2, "code": 3221225477, "s": 21.3, "time": "2026-12-25 02:16:48"}
+{"cmd": ["s1_report.py"], "attempt": 3, "code": 0, "s": 21.2, "time": "2026-12-25 02:17:09"}

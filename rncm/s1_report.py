@@ -20,6 +20,40 @@ PRIMARY = dict(ILL=("val_ill", True, 0.10, True), IDN=("val_idn", True, 0.10, Tr
                COVc=("cov_cov", False, 0.03, False), DET=("val_det_px", True, 0.10, True))
 
 
+# Disk cache for the expensive CPU steps (paired bootstraps, Frechet distances): this VM's native crashes strike at
+# random during long numpy work (REVIEW_RESPONSE.md), so a supervised restart resumes instead of starting over.
+import hashlib, pickle  # noqa: E402
+CACHE = os.path.join(HERE, "runs", "s1", "report_cache")
+
+
+def cached(fn):
+    def wrap(*args, **kw):
+        h = hashlib.sha1(fn.__name__.encode())
+        for x in list(args) + sorted(kw.items()):
+            if isinstance(x, tuple):
+                h.update(repr(x[0]).encode()); x = x[1]
+            if isinstance(x, np.ndarray):
+                h.update(np.ascontiguousarray(x).tobytes())
+            elif isinstance(x, dict):
+                for k in sorted(x):
+                    h.update(k.encode()); v = x[k]
+                    h.update(np.ascontiguousarray(v).tobytes() if isinstance(v, np.ndarray) else repr(v).encode())
+            else:
+                h.update(repr(x).encode())
+        os.makedirs(CACHE, exist_ok=True)
+        p = os.path.join(CACHE, h.hexdigest() + ".pkl")
+        if os.path.exists(p):
+            with open(p, "rb") as fh:
+                return pickle.load(fh)
+        r = fn(*args, **kw)
+        with open(p + ".tmp", "wb") as fh:
+            pickle.dump(r, fh)
+        os.replace(p + ".tmp", p)
+        return r
+    wrap.__name__ = fn.__name__
+    return wrap
+
+
 def load(arm, ckpt="gen", item="fwd2"):
     p = os.path.join(EV, f"{arm}_{ckpt}", f"{item}.npz")
     return dict(np.load(p)) if os.path.exists(p) else None
@@ -37,6 +71,12 @@ def summary(z):
     return s
 
 
+@cached
+def cached_boot(a, b):
+    return E.paired_boot(a, b)
+
+
+@cached
 def compare(za, zb, name):
     """a vs b on one primary metric: difference a - b with paired bootstrap; 'better' oriented so that positive = a better.
     COV / ceiling: difference of COV divided by the mean ceiling (a ratio of means, as in the summary)."""
@@ -315,7 +355,7 @@ def main():
             ga, gb = gap(a, key), gap(b, key)
             if ga is None or gb is None:
                 continue
-            r = E.paired_boot(ga, gb)
+            r = cached_boot(ga, gb)
             sign = -1 if lower else 1
             rows[m] = dict(gap_a=float(np.nanmean(ga)), gap_b=float(np.nanmean(gb)), diff_a_better=sign * r["est"],
                            ci95_a_better=sorted(sign * v for v in r["ci95"]))
@@ -370,7 +410,8 @@ def main():
     # FVD per arm and setting (dev real features)
     import scipy.linalg  # noqa: F401  (shim)
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "ncm_mac", "src"))
-    from fvd import frechet
+    from fvd import frechet as _frechet
+    frechet = cached(_frechet)
     real = np.load(os.path.join(HERE, "runs", "evalsets", "dev_i3d_real2048.npy"))
     for arm in ARMS:
         for s in SETTINGS + ("recon_truth", "sim_truth") + tuple(f"{k}_budget{g}" for k in ("gen", "recon") for g in range(3)):

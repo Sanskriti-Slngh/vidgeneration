@@ -509,9 +509,9 @@
    "label": "S1b generator D",
    "start": "2026-12-24 20:33:19",
    "t0": 1798173199.4372451,
-   "t1": 1798179487.2662203,
-   "hours": 1.7466,
-   "done": false
+   "t1": 1798184291.2826076,
+   "hours": 3.0811,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): train_gen.py --arm A",
@@ -581,18 +581,234 @@
    "label": "S1b eval gen A gen_120k",
    "start": "2026-12-24 22:17:21",
    "t0": 1798179441.2037861,
-   "t1": 1798179441.2037861,
-   "hours": 0.0,
-   "done": false
+   "t1": 1798179854.8844345,
+   "hours": 0.1149,
+   "done": true
   },
   {
    "label": "S1b eval gen A gen",
    "start": "2026-12-24 22:17:21",
    "t0": 1798179441.2097871,
-   "t1": 1798179441.2097871,
-   "hours": 0.0,
+   "t1": 1798184541.5348978,
+   "hours": 1.4168,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm A --ckpt gen_120k",
+   "start": "2026-12-24 22:17:17",
+   "t0": 1798179437.9385142,
+   "t1": 1798179856.9546604,
+   "hours": 0.1164,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen A gen_240k",
+   "start": "2026-12-24 22:24:48",
+   "t0": 1798179888.0597591,
+   "t1": 1798180160.5071716,
+   "hours": 0.0757,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm A --ckpt gen_240k",
+   "start": "2026-12-24 22:24:44",
+   "t0": 1798179884.9191287,
+   "t1": 1798180162.07581,
+   "hours": 0.077,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen B gen",
+   "start": "2026-12-24 22:29:55",
+   "t0": 1798180195.4780462,
+   "t1": 1798184653.6292365,
+   "hours": 1.2384,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): train_gen.py --arm D",
+   "start": "2026-12-24 20:33:16",
+   "t0": 1798173196.0291111,
+   "t1": 1798184293.588207,
+   "hours": 3.0827,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen B gen_120k",
+   "start": "2026-12-24 23:38:37",
+   "t0": 1798184317.2037528,
+   "t1": 1798184766.4680393,
+   "hours": 0.1248,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm A --ckpt gen",
+   "start": "2026-12-24 22:17:17",
+   "t0": 1798179437.919516,
+   "t1": 1798184544.6938844,
+   "hours": 1.4185,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen B gen_240k",
+   "start": "2026-12-24 23:42:42",
+   "t0": 1798184562.8146472,
+   "t1": 1798184937.0249271,
+   "hours": 0.1039,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm B --ckpt gen",
+   "start": "2026-12-24 22:29:46",
+   "t0": 1798180186.5262425,
+   "t1": 1798184657.465021,
+   "hours": 1.2419,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen C gen",
+   "start": "2026-12-24 23:44:33",
+   "t0": 1798184673.2360218,
+   "t1": 1798191179.0704932,
+   "hours": 1.8072,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm B --ckpt gen_120k",
+   "start": "2026-12-24 23:38:33",
+   "t0": 1798184313.6065886,
+   "t1": 1798184772.9329653,
+   "hours": 0.1276,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen C gen_120k",
+   "start": "2026-12-24 23:47:01",
+   "t0": 1798184821.8384202,
+   "t1": 1798185313.1632776,
+   "hours": 0.1365,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm B --ckpt gen_240k",
+   "start": "2026-12-24 23:42:39",
+   "t0": 1798184559.5219536,
+   "t1": 1798184940.5527406,
+   "hours": 0.1058,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen C gen_240k",
+   "start": "2026-12-24 23:49:28",
+   "t0": 1798184968.9252543,
+   "t1": 1798185424.6496828,
+   "hours": 0.1266,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm C --ckpt gen_120k",
+   "start": "2026-12-24 23:46:56",
+   "t0": 1798184816.3553035,
+   "t1": 1798185319.5547853,
+   "hours": 0.1398,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen D gen",
+   "start": "2026-12-24 23:56:01",
+   "t0": 1798185361.0299673,
+   "t1": 1798192435.2031822,
+   "hours": 1.965,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm C --ckpt gen_240k",
+   "start": "2026-12-24 23:49:22",
+   "t0": 1798184962.9386845,
+   "t1": 1798185427.8268967,
+   "hours": 0.1291,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen D gen_120k",
+   "start": "2026-12-24 23:57:44",
+   "t0": 1798185464.1415982,
+   "t1": 1798186030.0209122,
+   "hours": 0.1572,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm D --ckpt gen_120k",
+   "start": "2026-12-24 23:57:39",
+   "t0": 1798185459.7235723,
+   "t1": 1798186032.6453414,
+   "hours": 0.1591,
+   "done": true
+  },
+  {
+   "label": "S1b eval gen D gen_240k",
+   "start": "2026-12-25 00:07:21",
+   "t0": 1798186041.0577104,
+   "t1": 1798186530.9422402,
+   "hours": 0.1361,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm D --ckpt gen_240k",
+   "start": "2026-12-25 00:07:17",
+   "t0": 1798186037.7781243,
+   "t1": 1798186534.1967049,
+   "hours": 0.1379,
+   "done": true
+  },
+  {
+   "label": "S1a probes B",
+   "start": "2026-12-25 00:15:46",
+   "t0": 1798186546.082008,
+   "t1": 1798193890.8799646,
+   "hours": 2.0402,
    "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm C --ckpt gen",
+   "start": "2026-12-24 23:44:29",
+   "t0": 1798184669.1708004,
+   "t1": 1798191181.964272,
+   "hours": 1.8091,
+   "done": true
+  },
+  {
+   "label": "S1a probes C",
+   "start": "2026-12-25 01:33:30",
+   "t0": 1798191210.8091614,
+   "t1": 1798194203.0028508,
+   "hours": 0.8312,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm D --ckpt gen",
+   "start": "2026-12-24 23:55:56",
+   "t0": 1798185356.5650117,
+   "t1": 1798192437.7875001,
+   "hours": 1.967,
+   "done": true
+  },
+  {
+   "label": "S1a probes D",
+   "start": "2026-12-25 01:54:28",
+   "t0": 1798192468.5290785,
+   "t1": 1798194169.0244517,
+   "hours": 0.4724,
+   "done": false
+  },
+  {
+   "label": "S1 post-hoc decoder robustness",
+   "start": "2026-12-25 02:18:04",
+   "t0": 1798193884.3996933,
+   "t1": 1798194061.6978252,
+   "hours": 0.0492,
+   "done": true
   }
  ],
- "total_h": 9.1889
+ "total_h": 13.2766
 }

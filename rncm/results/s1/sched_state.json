@@ -1,12 +1,38 @@
 {
  "running": [
-  "evalgen_A_gen",
-  "evalgen_A_gen_120k"
+  "probes_B",
+  "probes_C",
+  "probes_D"
  ],
  "done": [
+  "evalgen_A_gen",
+  "evalgen_A_gen_120k",
+  "evalgen_A_gen_240k",
+  "evalgen_B_gen",
+  "evalgen_B_gen_120k",
+  "evalgen_B_gen_240k",
+  "evalgen_C_gen",
+  "evalgen_C_gen_120k",
+  "evalgen_C_gen_240k",
+  "evalgen_D_gen",
+  "evalgen_D_gen_120k",
+  "evalgen_D_gen_240k",
+  "evalscore_A_gen",
+  "evalscore_A_gen_120k",
+  "evalscore_A_gen_240k",
+  "evalscore_B_gen",
+  "evalscore_B_gen_120k",
+  "evalscore_B_gen_240k",
+  "evalscore_C_gen",
+  "evalscore_C_gen_120k",
+  "evalscore_C_gen_240k",
+  "evalscore_D_gen",
+  "evalscore_D_gen_120k",
+  "evalscore_D_gen_240k",
   "gen_A",
   "gen_B",
   "gen_C",
+  "gen_D",
   "probes_A",
   "tok_D",
   "tokdiag_A",
@@ -14,5 +40,5 @@
   "tokdiag_C",
   "tokdiag_D"
  ],
- "ledger_h": 9.172
+ "ledger_h": 13.277
 }

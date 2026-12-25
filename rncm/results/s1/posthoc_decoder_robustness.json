@@ -1,0 +1,122 @@
+{
+ "A": {
+  "0.0": {
+   "psnr_vs_clean": null,
+   "psnr_vs_truth": 22.04,
+   "sharpness_rel": 1.0,
+   "ill": 0.064,
+   "det_px": 1.254
+  },
+  "0.05": {
+   "psnr_vs_clean": 31.49,
+   "psnr_vs_truth": 21.51,
+   "sharpness_rel": 0.982,
+   "ill": 0.072,
+   "det_px": 1.334
+  },
+  "0.1": {
+   "psnr_vs_clean": 27.97,
+   "psnr_vs_truth": 21.0,
+   "sharpness_rel": 0.963,
+   "ill": 0.094,
+   "det_px": 1.434
+  },
+  "0.2": {
+   "psnr_vs_clean": 24.2,
+   "psnr_vs_truth": 19.94,
+   "sharpness_rel": 0.923,
+   "ill": 0.186,
+   "det_px": 1.709
+  }
+ },
+ "B": {
+  "0.0": {
+   "psnr_vs_clean": null,
+   "psnr_vs_truth": 26.3,
+   "sharpness_rel": 1.0,
+   "ill": 0.023,
+   "det_px": 0.979
+  },
+  "0.05": {
+   "psnr_vs_clean": 27.52,
+   "psnr_vs_truth": 23.7,
+   "sharpness_rel": 0.985,
+   "ill": 0.043,
+   "det_px": 1.115
+  },
+  "0.1": {
+   "psnr_vs_clean": 24.06,
+   "psnr_vs_truth": 21.95,
+   "sharpness_rel": 0.969,
+   "ill": 0.066,
+   "det_px": 1.239
+  },
+  "0.2": {
+   "psnr_vs_clean": 20.62,
+   "psnr_vs_truth": 19.56,
+   "sharpness_rel": 0.936,
+   "ill": 0.121,
+   "det_px": 1.61
+  }
+ },
+ "C": {
+  "0.0": {
+   "psnr_vs_clean": null,
+   "psnr_vs_truth": 25.47,
+   "sharpness_rel": 1.0,
+   "ill": 0.041,
+   "det_px": 1.002
+  },
+  "0.05": {
+   "psnr_vs_clean": 25.31,
+   "psnr_vs_truth": 21.95,
+   "sharpness_rel": 0.83,
+   "ill": 0.537,
+   "det_px": 2.15
+  },
+  "0.1": {
+   "psnr_vs_clean": 21.29,
+   "psnr_vs_truth": 19.66,
+   "sharpness_rel": 0.678,
+   "ill": 0.848,
+   "det_px": 4.07
+  },
+  "0.2": {
+   "psnr_vs_clean": 17.87,
+   "psnr_vs_truth": 17.06,
+   "sharpness_rel": 0.473,
+   "ill": 0.977,
+   "det_px": 7.64
+  }
+ },
+ "D": {
+  "0.0": {
+   "psnr_vs_clean": null,
+   "psnr_vs_truth": 25.06,
+   "sharpness_rel": 1.0,
+   "ill": 0.049,
+   "det_px": 1.022
+  },
+  "0.05": {
+   "psnr_vs_clean": 23.37,
+   "psnr_vs_truth": 20.64,
+   "sharpness_rel": 0.674,
+   "ill": 0.738,
+   "det_px": 2.968
+  },
+  "0.1": {
+   "psnr_vs_clean": 19.94,
+   "psnr_vs_truth": 18.56,
+   "sharpness_rel": 0.512,
+   "ill": 0.941,
+   "det_px": 5.228
+  },
+  "0.2": {
+   "psnr_vs_clean": 17.14,
+   "psnr_vs_truth": 16.39,
+   "sharpness_rel": 0.358,
+   "ill": 0.992,
+   "det_px": 8.432
+  }
+ }
+}
