@@ -365,6 +365,14 @@ def h6():
 
 
 # ------------------------------------------------------------------------------------------------------------ H9
+def draft_err(d):
+    """per-context mean position error of the det2 draft (same formula as h9_ci's per-round callback)."""
+    det = torch.load(os.path.join(d, "det2_R0.pt"), weights_only=False)["det"].float()
+    pp = C.det2().pos[:len(det), 1:].float()
+    e1 = (det - pp).norm(dim=-1).mean(-1); e2 = (det - pp.flip(2)).norm(dim=-1).mean(-1)
+    return torch.minimum(e1, e2).mean(1)
+
+
 def h9():
     out, tests = {}, []
     for arm in "BA":
@@ -393,11 +401,14 @@ def h9():
                 r[f"{variant}_block_change_feedback"] = meta[f"dev2_{variant}_feedback"][k]
                 r[f"{variant}_block_change_blind"] = meta[f"dev2_{variant}_blind"][k]
             pr = {mode: torch.load(os.path.join(d, f"det2_{variant}_{mode}_per_round_pos_err.pt")) for mode in ("feedback", "blind")}
-            r[f"{variant}_per_round_pos_err"] = {mode: v.mean(0).tolist() for mode, v in pr.items()}
-            r[f"{variant}_per_round_improve_worsen"] = {mode: dict(
-                improve=[float(((v[:, i] < (v[:, i - 1] if i else base) - 0.5)).float().mean()) for i in range(v.shape[1])],
-                worsen=[float(((v[:, i] > (v[:, i - 1] if i else base) + 0.5)).float().mean()) for i in range(v.shape[1])])
-                for mode, v in pr.items() for base in [pr[mode][:, 0]]}
+            e0 = draft_err(d)
+            r[f"{variant}_per_round_pos_err"] = {mode: [float(e0.mean())] + v.mean(0).tolist() for mode, v in pr.items()}
+            rates = {}
+            for mode, v in pr.items():
+                full = torch.cat([e0[:, None], v], 1)
+                dlt = full[:, 1:] - full[:, :-1]
+                rates[mode] = dict(improve=(dlt < -0.5).float().mean(0).tolist(), worsen=(dlt > 0.5).float().mean(0).tolist())
+            r[f"{variant}_per_round_improve_worsen(0.5px)"] = rates
         out[arm] = r
     if tests:
         tests = classify(tests)
