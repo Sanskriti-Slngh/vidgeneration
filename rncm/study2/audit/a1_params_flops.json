@@ -1,0 +1,45 @@
+{
+ "A": {
+  "total": 5180545,
+  "encoder": 2454208,
+  "decoder_conv": 2283713,
+  "quantizer_phi": 442624,
+  "flops_encode": 7452840960,
+  "flops_decode": 10091545600,
+  "flops_decode_upto2": 9949660160,
+  "flops_train_forward": 17021096960,
+  "flops_encode_G": 7.453,
+  "flops_decode_G": 10.092,
+  "flops_decode_upto2_G": 9.95,
+  "flops_train_forward_G": 17.021
+ },
+ "B": {
+  "total": 7424673,
+  "encoder": 2454208,
+  "decoder_conv": 2283713,
+  "query_transformer": 1285440,
+  "code_maps": 12512,
+  "decoder_transformer": 1388800,
+  "flops_encode": 7795148800,
+  "flops_decode": 10978621440,
+  "flops_decode_upto2": 10978621440,
+  "flops_conv_encoder": 6839336960,
+  "flops_conv_decoder": 9523691520,
+  "flops_train_forward": 18796052480,
+  "flops_encode_G": 7.795,
+  "flops_decode_G": 10.979,
+  "flops_decode_upto2_G": 10.979,
+  "flops_conv_encoder_G": 6.839,
+  "flops_conv_decoder_G": 9.524,
+  "flops_train_forward_G": 18.796
+ },
+ "gen": {
+  "total": 12634816,
+  "flops_per_pass": 13219430400,
+  "seq_len": 660,
+  "note": "every pass runs the full 660-token sequence whatever the mask; a budget-84 generation runs 6 such passes, fwd1 4, fwd2 8",
+  "flops_per_pass_if_truncated_to_84": 7942963200,
+  "flops_per_pass_full_transformer_only": 12976128000,
+  "flops_per_pass_G": 13.219
+ }
+}
