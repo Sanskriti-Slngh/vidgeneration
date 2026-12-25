@@ -1,5 +1,12 @@
 # Study 2: conditional experiment roadmap
 
+> **Amendment 1 (2026-12-25).** The reviewer approved a *modified* 12 GPU-h plan (36 h and 72 h plans not approved).
+> `rncm/prereg/S2.md` supersedes this file where they differ: new stage D1 (coarse-information dependence on existing
+> checkpoints, prereg §3), arms B_flat, B_fine (no coarse generation), A_att, A_T, A_ovr, B_res, B_ctxA, references
+> A_ref240 / B_ref240 and a second B generator seed; S2-1 is reduced to H9 + CI_fine (repair curve folded into D1,
+> best-of-N kept as a headroom readout); S2-3b is last in priority and conditional; simulator v2, adaptive depth and M2 are
+> deferred. confirm2 stays sealed in this stage. New tokenizers use Study 1's training stream (identical data to A and B).
+
 This roadmap is for review. **Nothing in it has been run.** The GPU times are planning estimates derived from Study 1's measured throughput (COMPUTE.md). The three plans are scenarios, not approved budgets.
 
 ## 0. Standards that apply to every stage

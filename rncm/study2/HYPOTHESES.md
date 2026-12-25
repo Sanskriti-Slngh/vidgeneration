@@ -1,5 +1,10 @@
 # Study 2 hypotheses
 
+> **Amendment 1 (2026-12-25, reviewer approval of a modified 12 GPU-h plan).** `rncm/prereg/S2.md` supersedes this file
+> where they differ. Added: H-A…H-D and the D1 coarse-dependence rules (prereg §3.5), H3b (no coarse generation), the
+> seed-noise rule (§1.1), the H9 reporting constraint (§5.1) and the consequence-class CI_fine target (§5.2, replacing the
+> PSNR class). In this stage every hypothesis is a single-pipeline screen; H7, H8, H10–H12 are not tested.
+
 **Status of this file.** These hypotheses are fixed before any Study 2 run, and the thresholds are fixed with them. They go into `prereg/S2.md` (hashed in PROGRESS.md) after the reviewer approves the roadmap. They may not change after any Study 2 result is seen. Study 1's hypotheses and gates (H-Q promoted; H-EF not promoted; H-R not supported; E0 FAIL; D-TECH FAIL) stay as recorded.
 
 ## Shared rules

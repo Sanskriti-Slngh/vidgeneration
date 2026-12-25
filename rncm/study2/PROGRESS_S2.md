@@ -10,3 +10,13 @@
 - Design documents written: AUDIT, LITERATURE, NOVELTY, ARCHITECTURE, HYPOTHESES, EXPERIMENT_ROADMAP, DECISION_TREE, COMPUTE, RISKS, README (executive summary).
 - GPU ledger unchanged at 13.93 h. No training, no download, the final pool untouched.
 - **Stopped for reviewer approval.**
+
+## 2026-12-25: reviewer approval of a modified 12 GPU-h plan; preregistration
+
+- Approved: modified 12 GPU-h plan (36 / 72 h not approved); pools dev2, det2, mcal2; confirm2 and Study 1 final sealed.
+- Preregistration written **before any Study 2 experiment**: `rncm/prereg/S2.md` (D1 coarse-dependence diagnostic with
+  H-A…H-D and repair-mechanism labels; attribution screen H1–H6, H3b; controlled H9 and consequence-class CI_fine; H0;
+  seed-noise rule; reviewer's priority order; safeguards). Amendment headers added to HYPOTHESES, EXPERIMENT_ROADMAP,
+  DECISION_TREE, COMPUTE (provisional estimate §6).
+- Deviation from the design documents, made before any result: new tokenizer arms train on Study 1's data stream
+  (identical data to A and B), and all 240k generators share one stream / seed, to match training data as the reviewer asked.

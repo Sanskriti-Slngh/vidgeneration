@@ -1,5 +1,9 @@
 # Study 2 compute plan
 
+> **Amendment 1 (2026-12-25).** Hard cap 12.0 union GPU-h for Study 2 on its own ledger. The fallback order in §3 is
+> superseded by prereg/S2.md §2. The provisional amended estimate is in §6 below; it is revised from measured profiling
+> (S2-0b) before the execution schedule is committed.
+
 **Unit.** Union GPU-hours on the shared 24 GB TITAN RTX: the union of job intervals, as counted by `tools/ledger.py` in Study 1. These are **planning scenarios, not approved budgets**.
 
 ## 1. Measured throughput from Study 1 (basis of the estimates)
@@ -93,3 +97,24 @@ Specified in ARCHITECTURE.md §7 and EXPERIMENT_ROADMAP.md §0.5:
 - failed and crashed attempts are counted;
 - other users' GPU programs are never touched;
 - a CPU crash supervisor with resumable CPU jobs (this VM's native crashes: 11 in this audit's A2 alone).
+
+## 6. Amendment 1: provisional estimate for the approved 12 GPU-h stage (before profiling)
+
+Units as in §1 (3-way packing). Revised in §7 from S2-0b measurements before the schedule is committed.
+
+| priority | item | union GPU-h |
+|---|---|---|
+| 1 | S2-0: smoke runs of every new arm and script, resume tests, profiling | 0.40 |
+| 2 | D1 on Study 1 A and B (all k, X, cases; COV subset) | 0.50 |
+| 3 | B_flat tokenizer 0.80 + generator 0.45; B_fine generator 0.45 | 1.70 |
+| 3 | references A_ref240, B_ref240 (needed by every screen) | 0.90 |
+| 4 | A_att tokenizer 0.85 + generator 0.45 | 1.30 |
+| 5 | A_T tokenizer 0.80 + generator 0.45 | 1.25 |
+| 6 | A_ovr 0.80 + 0.45; B_res 1.00 + 0.45 | 2.70 |
+| 3–8 | fwd-core evaluation incl. D1-core, 9 generators × 0.10 | 0.90 |
+| 7 | H9 pair, CI_fine, natural errors (H6) | 0.60 |
+| 8 | B_ctxA generator | 0.45 |
+| — | **subtotal, items 1–8** | **10.70** |
+| §1.1 | B_ref240 seed 41 + evaluation | 0.55 |
+| 9 | decoder adaptation, reduced (only if ≥ 1.0 h projected to remain) | 0.65 |
+| — | contingency within the cap (without items §1.1 and 9) | 1.30 |

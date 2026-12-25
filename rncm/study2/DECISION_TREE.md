@@ -1,5 +1,10 @@
 # Study 2 decision tree
 
+> **Amendment 1 (2026-12-25).** For this 12 GPU-h stage the tree is replaced by prereg/S2.md §2 (priority order) and the
+> mechanical rules of §3.5 (H-A…H-D; IGNORE / USE-AND-COMPENSATE / USE-NO-COMPENSATE), §4.3 (H1–H6, H3b, REF gate) and
+> §5.1 (H9). Branch consequences below remain the plan for a *later* study; nothing in this stage launches S2-2C, S2-4,
+> S2-5 or later stages. The stage ends with the report; no further study is started.
+
 Each node runs only when its dependencies are met. Hypothesis IDs refer to HYPOTHESES.md and stage names to EXPERIMENT_ROADMAP.md. Unrelated branches keep running after one branch fails: a negative result in T4 (revision) does not stop T1, T2 or T3. Every branch distinguishes four outcomes:
 
 | class | meaning | what it does to the branch |
