@@ -1,0 +1,18 @@
+{
+ "test_ledger_is_study2": "PASS",
+ "test_pools_sealed_and_disjoint": "PASS",
+ "test_det2_determined": "PASS",
+ "params": {
+  "A": 5180545,
+  "B": 7424673,
+  "B_flat": 7424673,
+  "A_att": 7420241,
+  "A_T": 5205585,
+  "A_ovr": 5197249,
+  "B_res": 7424673
+ },
+ "test_param_match": "PASS",
+ "test_study1_weights_reproduce": "PASS",
+ "test_controlled_sampler_reproduces_and_is_batch_invariant": "PASS",
+ "test_fine_only_masks": "PASS"
+}

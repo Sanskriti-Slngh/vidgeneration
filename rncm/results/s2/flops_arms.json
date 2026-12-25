@@ -1,0 +1,37 @@
+{
+ "A": {
+  "train_step_b16_GF": 804.64,
+  "encode_GF": 7.453,
+  "decode_GF": 10.092
+ },
+ "B": {
+  "train_step_b16_GF": 981.75,
+  "encode_GF": 8.307,
+  "decode_GF": 11.942
+ },
+ "B_flat": {
+  "train_step_b16_GF": 981.75,
+  "encode_GF": 8.307,
+  "decode_GF": 11.942
+ },
+ "A_att": {
+  "train_step_b16_GF": 1018.36,
+  "encode_GF": 9.573,
+  "decode_GF": 12.211
+ },
+ "A_T": {
+  "train_step_b16_GF": 795.28,
+  "encode_GF": 7.127,
+  "decode_GF": 9.767
+ },
+ "A_ovr": {
+  "train_step_b16_GF": 832.91,
+  "encode_GF": 6.885,
+  "decode_GF": 10.113
+ },
+ "B_res": {
+  "train_step_b16_GF": 1305.23,
+  "encode_GF": 17.22,
+  "decode_GF": 17.867
+ }
+}

@@ -8,8 +8,10 @@ tick() raises, when the total would exceed CAP_H. Also caps this process at 20 G
 """
 import json, os, time
 
-CAP_H = 16.0
-PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "gpu_ledger.json")
+# Study 2 (2026-12-25) points RNCM_LEDGER / RNCM_LEDGER_CAP at its own ledger (results/s2/gpu_ledger.json, cap 12.0);
+# the defaults are Study 1's, unchanged.
+CAP_H = float(os.environ.get("RNCM_LEDGER_CAP", "16.0"))
+PATH = os.environ.get("RNCM_LEDGER") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "gpu_ledger.json")
 
 
 class BudgetExceeded(RuntimeError):
@@ -65,6 +67,14 @@ class _Lock:
 
 def total():
     return _union_h(_load()["jobs"])
+
+
+def live_total(now=None):
+    """Union including every job still running, extended to now (the external watchdog's count: a job that hangs
+    between ticks is still counted)."""
+    now = now or time.time()
+    jobs = [dict(j, t1=now if not j.get("done", True) else j["t1"]) for j in _load()["jobs"]]
+    return _union_h(jobs)
 
 
 class Job:

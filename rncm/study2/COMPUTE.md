@@ -118,3 +118,38 @@ Units as in §1 (3-way packing). Revised in §7 from S2-0b measurements before t
 | §1.1 | B_ref240 seed 41 + evaluation | 0.55 |
 | 9 | decoder adaptation, reduced (only if ≥ 1.0 h projected to remain) | 0.65 |
 | — | contingency within the cap (without items §1.1 and 9) | 1.30 |
+
+## 7. Amendment 1: revised from S2-0b measurements (execution schedule)
+
+**Measured** (`results/s2/profile.json`, `flops_arms.json`, smoke logs):
+- Isolated tokenizer step times are 0.118–0.197 s.
+- With 3 tokenizers sharing the GPU, the step takes 0.327 s (B, B_flat) or 0.380 s (B_res). That is a packing gain of 1.33×.
+- Generator: train step 0.123 s isolated (b32, without encoding); one pass at b256 takes 0.244 s; the controlled fwd1 sampler
+  takes 1.09 s per 256 contexts (8% above Study 1's sampler).
+- Already spent on S2-0 (tests, resume checks, profiling, smoke runs, the 1,500-step collapse check): **0.37 h**.
+
+| priority | item | basis | union GPU-h |
+|---|---|---|---|
+| 1 | S2-0 (spent) | ledger | 0.37 |
+| 2 | D1 on A and B, full plan (about 105 det2 + 75 dev2 items each, token KL, COV) | about 1.4 s per 256-video item batch, isolated | 0.60 |
+| 3 | B_flat tokenizer (25k × 0.327 s / 3) | packed | 0.76 |
+| 3 | generators B_ref240, A_ref240, B_flat, B_fine (4 × 0.45) | Study 1: 480k = 0.9 | 1.80 |
+| 4 | A_att tokenizer 0.81 + generator 0.45 | | 1.26 |
+| 5 | A_T tokenizer 0.74 + generator 0.45 | | 1.19 |
+| 6 | A_ovr tokenizer 0.62 + generator 0.45; B_res tokenizer 0.88 + generator 0.45 | | 2.40 |
+| 3–8 | fwd-core + D1-core for 9 generators (about 0.13 h isolated each) | | 0.90 |
+| 7 | H9 pair (2 arms × 2 variants × fb/blind, R ≤ 8), CI_fine (2 × 128 contexts × 20 tokens × ≤ 33 candidates), H6 | | 0.55 |
+| 8 | B_ctxA generator | | 0.45 |
+| — | **projected total for items 1–8** | | **10.28** |
+| §1.1 | B_ref240 seed 41 + evaluation | | 0.55 → 10.83 |
+| 9 | decoder adaptation: runs only if ≥ 1.0 h is projected to remain after §1.1 | projected remainder 1.17 | marginal; decided at that point from the live ledger |
+
+**Schedule.** At most 3 GPU jobs at a time, launched in priority order as their dependencies are met. Short D1 / evaluation
+jobs fill slots between the long ones.
+
+**Wall-clock limits.** Each job's limit is 1.5× its packed estimate:
+- tokenizers 4.0 h (B_res 4.5 h);
+- generators 2.5 h;
+- evaluations 1.5 h.
+
+**Hard stop.** The scheduler watchdog stops launching at 11.8 h live. It terminates its own jobs at 12.0 h.
