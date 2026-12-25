@@ -1,0 +1,80 @@
+"""Study 2 job list for s2_sched.py, in launch-priority order (prereg/S2.md section 2; COMPUTE.md section 7).
+Each job: name, kind (gpu / cpu), args (script relative to rncm/ + arguments), done (file that marks completion),
+deps (files that must exist), wall_h (limit; training scripts get --max_wall_h too), mem_gb (per-process cap)."""
+import os
+
+RNCM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R2 = os.path.join(RNCM, "runs", "s2")
+RES2 = os.path.join(RNCM, "results", "s2")
+f = os.path.join
+TOK_WALL = dict(B_flat=4.0, A_att=4.0, A_T=4.0, A_ovr=4.0, B_res=4.5)
+S1GEN = dict(A=f(RNCM, "runs", "s1", "gen_A", "gen.pt"), B=f(RNCM, "runs", "s1", "gen_B", "gen.pt"))
+
+
+def tok_done(arm):
+    return f(RNCM, "runs", "s1", f"tok_{arm}", "tok.pt") if arm in ("A", "B") else f(R2, f"tok_{arm}", "tok.pt")
+
+
+# 240k generators: name -> (tokenizer arm, extra args)
+GENS = dict(B_ref240=("B", []), A_ref240=("A", []), B_fine=("B", ["--fine_only"]), B_flat=("B_flat", []),
+            A_att=("A_att", []), A_T=("A_T", []), A_ovr=("A_ovr", []), B_res=("B_res", []),
+            B_ctxA=("B", ["--ctx_arm", "A"]), B_ref240_s41=("B", ["--seed", "41"]))
+
+
+def gen_job(name):
+    arm, extra = GENS[name]
+    return dict(name=f"gen_{name}", kind="gpu", args=["study2/train_gen2.py", "--arm", arm, "--name", name, "--max_wall_h", "2.3"] + extra,
+                done=f(R2, f"gen_{name}", "gen.pt"), deps=[tok_done(arm)] + ([tok_done("A")] if "--ctx_arm" in extra else []),
+                wall_h=2.5, mem_gb=7.2)
+
+
+def tok_job(arm):
+    return dict(name=f"tok_{arm}", kind="gpu", args=["study2/train_tok2.py", "--arm", arm, "--max_wall_h", str(TOK_WALL[arm] - 0.2)],
+                done=tok_done(arm), deps=[], wall_h=TOK_WALL[arm], mem_gb=7.2)
+
+
+def eval_jobs(name):
+    """fwd-core evaluation (+ D1-core) of a 240k generator, then CPU scoring."""
+    arm, extra = GENS[name]
+    g = f(R2, f"gen_{name}", "gen.pt")
+    ev = f(R2, "eval", name)
+    out = [dict(name=f"eval_{name}", kind="gpu", args=["study2/eval2.py", "gen", "--name", name, "--tok_arm", arm, "--gen", g]
+                + (["--fine_only"] if "--fine_only" in extra else []) + (["--ctx_arm", "A"] if "--ctx_arm" in extra else []),
+                done=f(ev, "DONE_gen"), deps=[g], wall_h=1.5, mem_gb=8.4),
+           dict(name=f"score_{name}", kind="cpu", args=["study2/eval2.py", "score", "--name", name], done=f(ev, "DONE_score"),
+                deps=[f(ev, "DONE_gen")], wall_h=3.0, restarts=40)]
+    if "--fine_only" not in extra:   # D1-core is undefined for a generator without coarse levels
+        out += [dict(name=f"d1core_{name}", kind="gpu", args=["study2/d1_coarse.py", "gen", "--name", name, "--tok_arm", arm, "--gen", g, "--core"]
+                     + (["--ctx_arm", "A"] if "--ctx_arm" in extra else []),
+                     done=f(R2, "d1", name, "DONE_gen"), deps=[g], wall_h=1.5, mem_gb=8.4),
+                dict(name=f"d1score_{name}", kind="cpu", args=["study2/d1_coarse.py", "score", "--name", name],
+                     done=f(R2, "d1", name, "DONE_score"), deps=[f(R2, "d1", name, "DONE_gen")], wall_h=3.0, restarts=40)]
+    return out
+
+
+def d1_full(arm):
+    return [dict(name=f"d1_{arm}", kind="gpu", args=["study2/d1_coarse.py", "gen", "--name", arm, "--tok_arm", arm, "--gen", S1GEN[arm]],
+                 done=f(R2, "d1", arm, "DONE_gen"), deps=[], wall_h=1.5, mem_gb=8.4),
+            dict(name=f"d1score_{arm}", kind="cpu", args=["study2/d1_coarse.py", "score", "--name", arm],
+                 done=f(R2, "d1", arm, "DONE_score"), deps=[f(R2, "d1", arm, "DONE_gen")], wall_h=6.0, restarts=80)]
+
+
+def jobs():
+    J = []
+    J += d1_full("B")[:1] + [tok_job("B_flat"), tok_job("A_att")] + d1_full("A")[:1]
+    J += d1_full("B")[1:] + d1_full("A")[1:]
+    for name in ("B_ref240", "A_ref240"):
+        J += [gen_job(name)] + eval_jobs(name)
+    J += [tok_job("A_T")]
+    for name in ("B_fine", "B_flat"):
+        J += [gen_job(name)] + eval_jobs(name)
+    J += [tok_job("A_ovr"), tok_job("B_res")]
+    for name in ("A_att", "A_T", "A_ovr", "B_res"):
+        J += [gen_job(name)] + eval_jobs(name)
+    J += [dict(name=f"h9_{arm}", kind="gpu", args=["study2/h9_ci.py", "gen", "--arm", arm], done=f(R2, "h9", arm, "DONE_gen"),
+               deps=[], wall_h=1.5, mem_gb=8.4) for arm in "BA"]
+    J += [dict(name=f"h9score_{arm}", kind="cpu", args=["study2/h9_ci.py", "score", "--arm", arm], done=f(R2, "h9", arm, "DONE_score"),
+               deps=[f(R2, "h9", arm, "DONE_gen")], wall_h=4.0, restarts=60) for arm in "BA"]
+    for name in ("B_ctxA", "B_ref240_s41"):
+        J += [gen_job(name)] + eval_jobs(name)
+    return J

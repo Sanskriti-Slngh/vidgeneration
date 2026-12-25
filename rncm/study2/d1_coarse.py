@@ -65,15 +65,16 @@ def batched(fn, N, *arrs):
 @torch.no_grad()
 def gen_stage(a):
     import evalmetrics as E
-    d = os.path.join(C.RUNS2, "d1", a.name); os.makedirs(d, exist_ok=True)
+    d = os.path.join(C.RUNS2, "d1", a.name + ("_smoke" if a.limit else "")); os.makedirs(d, exist_ok=True)
     tok, gen = C.load_tok(a.tok_arm), C.load_gen(a.gen)
+    ctx_tok = C.load_tok(a.ctx_arm) if a.ctx_arm else None
     gid = Mo.GROUP_OF.to(dev)
     todo = plan(a.core)
     for pool in ("det2", "dev2"):
         ev = C.det2() if pool == "det2" else C.dev2()
-        N, sd = ev.n, SEED[pool]
-        x = ev.frames
-        true, ctx = C.encode(tok, x)
+        N, sd = min(ev.n, a.limit or ev.n), SEED[pool]
+        x = ev.frames[:N]
+        true, ctx = C.encode(tok, x, ctx_tok)
         ids = torch.arange(N, device=dev)
         draft = batched(lambda i, c, j: CSampler(gen, c, j, sd).forward(1)[0], N, ctx, ids)
         base_fr = C.decode(tok, draft)
@@ -178,13 +179,14 @@ def gen_stage(a):
                 torch.save(dict(X=X, cov_det=E.detect(fr[:, None])[:, 0].view(N_COV, K_COV, 10, 2, 2)), p)
                 JOB.tick(force=True)
         torch.cuda.empty_cache()
+    open(os.path.join(d, "DONE_gen"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
 
 
 # ----------------------------------------------------------------------------------------------------------- score
 def score_stage(a):
     import evalmetrics as E
     import metrics as M
-    d = os.path.join(C.RUNS2, "d1", a.name)
+    d = os.path.join(C.RUNS2, "d1", a.name + ("_smoke" if a.limit else ""))
     evs = dict(det2=C.det2(), dev2=C.dev2())
     track = {}
 
@@ -230,6 +232,7 @@ def score_stage(a):
         tp = tracked(ev, alt["det"], "dev2", "altrecon")
         np.savez(os.path.join(d, "dev2_altrecon.npz"), alt_dist=M.traj_dist(tp, alt["alt_pos"]).numpy(),
                  truth_dist=M.traj_dist(tp, ev.pos).numpy())
+    open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
 
 
 JOB = None
@@ -243,9 +246,11 @@ def main():
     ap.add_argument("--tok_arm", default=None)
     ap.add_argument("--gen", default=None)
     ap.add_argument("--core", action="store_true")
+    ap.add_argument("--ctx_arm", default=None)
+    ap.add_argument("--limit", type=int, default=0, help="smoke test: first N contexts of each pool (output dir <name>_smoke)")
     a = ap.parse_args()
     if a.stage == "gen":
-        JOB = ledger.Job(f"S2 D1 gen {a.name}{' core' if a.core else ''}", mem_gib=C.MEM_EVAL)
+        JOB = ledger.Job(f"S2 D1 gen {a.name}{' core' if a.core else ''}{' smoke' if a.limit else ''}", mem_gib=C.MEM_EVAL)
         gen_stage(a)
         JOB.close()
     else:
