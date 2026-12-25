@@ -1,13 +1,18 @@
 {
  "running": [
-  "gen_A",
-  "gen_B",
-  "tok_D"
+  "evalgen_A_gen",
+  "evalgen_A_gen_120k"
  ],
  "done": [
+  "gen_A",
+  "gen_B",
+  "gen_C",
+  "probes_A",
+  "tok_D",
   "tokdiag_A",
   "tokdiag_B",
-  "tokdiag_C"
+  "tokdiag_C",
+  "tokdiag_D"
  ],
- "ledger_h": 4.826
+ "ledger_h": 9.172
 }

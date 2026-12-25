@@ -44,3 +44,9 @@
 {"cmd": ["s1_tokdiag.py", "--arm", "A"], "attempt": 1, "code": 0, "s": 490.2, "time": "2026-12-24 16:54:05"}
 {"cmd": ["s1_tokdiag.py", "--arm", "B"], "attempt": 1, "code": 0, "s": 595.7, "time": "2026-12-24 17:04:20"}
 {"cmd": ["train_tok.py", "--arm", "C"], "attempt": 1, "code": 0, "s": 8339.8, "time": "2026-12-24 17:29:06"}
+{"cmd": ["train_tok.py", "--arm", "D"], "attempt": 1, "code": 0, "s": 5366.9, "time": "2026-12-24 19:24:38"}
+{"cmd": ["train_gen.py", "--arm", "B"], "attempt": 1, "code": 0, "s": 9474.3, "time": "2026-12-24 20:33:06"}
+{"cmd": ["train_gen.py", "--arm", "A"], "attempt": 1, "code": 0, "s": 9489.8, "time": "2026-12-24 20:33:21"}
+{"cmd": ["s1_tokdiag.py", "--arm", "D"], "attempt": 1, "code": 0, "s": 684.0, "time": "2026-12-24 20:45:10"}
+{"cmd": ["train_gen.py", "--arm", "C"], "attempt": 1, "code": 0, "s": 9611.7, "time": "2026-12-24 22:04:56"}
+{"cmd": ["probes.py", "--arm", "A"], "attempt": 1, "code": 0, "s": 5442.4, "time": "2026-12-24 22:15:58"}

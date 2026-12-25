@@ -1,0 +1,272 @@
+{
+ "arm": "D",
+ "psnr_upto": [
+  15.923,
+  17.786,
+  20.654,
+  25.05
+ ],
+ "psnr_upto_dev_heldout": [
+  15.917,
+  17.693,
+  20.453,
+  24.884
+ ],
+ "psnr_gain_per_group": [
+  15.923,
+  1.863,
+  2.868,
+  4.396
+ ],
+ "usage": [
+  1022,
+  1024,
+  1024,
+  1024
+ ],
+ "perplexity": [
+  923.6,
+  980.8,
+  981.9,
+  870.1
+ ],
+ "rfvd": 75.18,
+ "pairs_single": {
+  "changed_codes_per_group": [
+   2.51,
+   9.92,
+   33.54,
+   140.41
+  ],
+  "changed_share_per_group": [
+   0.6263,
+   0.6199,
+   0.524,
+   0.5485
+  ],
+  "swap_diag": {
+   "n_pairs": 4096,
+   "n_tokens": 340,
+   "k_max": 85,
+   "size_quantiles": {
+    "0.05": 1.0,
+    "0.25": 4.0,
+    "0.5": 8.0,
+    "0.75": 14.0,
+    "0.95": 27.0
+   },
+   "share_empty": 0.03173828125,
+   "share_over_kmax": 0.0,
+   "n_eff_median": 36.72160758795272,
+   "leak_median": 0.5998744946824618,
+   "share_degenerate": 0.808837890625,
+   "max_token_load_per_kind": {
+    "0": 0.18570057581573896,
+    "1": 0.1794234592445328
+   },
+   "typical_set_jaccard": 1.0,
+   "max_shared_token_load": 0.1794234592445328,
+   "collapse_flag": true
+  },
+  "selected_share_by_group": [
+   0.0047,
+   0.0475,
+   0.345,
+   0.6027
+  ],
+  "delta_mass_share_by_group": [
+   0.0145,
+   0.0741,
+   0.2941,
+   0.6172
+  ],
+  "swap_outcomes": {
+   "swap": {
+    "n_pairs": 4096,
+    "n_discriminative": 3364,
+    "changed_object_accuracy": 0.0996,
+    "changed_still_at_a": 0.0812,
+    "changed_after_err_px": 9.565,
+    "unaffected_object_preserved": 0.5181,
+    "unaffected_err_px": 2.966,
+    "pre_draw_preserved": 0.8754,
+    "joint_success": 0.0648
+   },
+   "no_edit_decode_a": {
+    "n_pairs": 4096,
+    "n_discriminative": 3364,
+    "changed_object_accuracy": 0.0116,
+    "changed_still_at_a": 0.9444,
+    "changed_after_err_px": 10.141,
+    "unaffected_object_preserved": 0.905,
+    "unaffected_err_px": 1.103,
+    "pre_draw_preserved": 0.9545,
+    "joint_success": 0.0092
+   },
+   "floor_recon_b": {
+    "n_pairs": 4096,
+    "n_discriminative": 3364,
+    "changed_object_accuracy": 0.9444,
+    "changed_still_at_a": 0.0172,
+    "changed_after_err_px": 1.133,
+    "unaffected_object_preserved": 0.9038,
+    "unaffected_err_px": 1.097,
+    "pre_draw_preserved": 0.9572,
+    "joint_success": 0.8704
+   },
+   "truth_b_sanity": {
+    "n_pairs": 4096,
+    "n_discriminative": 3364,
+    "changed_object_accuracy": 0.9673,
+    "changed_still_at_a": 0.0119,
+    "changed_after_err_px": 0.892,
+    "unaffected_object_preserved": 0.9285,
+    "unaffected_err_px": 0.903,
+    "pre_draw_preserved": 0.9586,
+    "joint_success": 0.912
+   },
+   "swap_psnr_vs_b": 21.025,
+   "recon_psnr_b": 24.989
+  },
+  "swap_acc_unordered_legacy": {
+   "changed_digit_after_px": 8.775,
+   "changed_digit_after_floor_px": 1.089,
+   "other_digit_px": 2.614,
+   "other_digit_floor_px": 1.05
+  },
+  "recon_psnr_pair_members": 25.014,
+  "change_locality": {
+   "chance_share_tokens_overlapping": 0.1904,
+   "changed_codes_share_in_overlapping": 0.3143,
+   "delta_mass_share_in_overlapping": 0.8854,
+   "delta_mass_share_in_overlapping_by_group": [
+    0.9934,
+    0.894,
+    0.8294,
+    0.9084
+   ],
+   "chance_by_group": [
+    0.8159,
+    0.5036,
+    0.2464,
+    0.147
+   ]
+  }
+ },
+ "pairs_rand": {
+  "changed_codes_per_group": [
+   3.45,
+   13.68,
+   48.59,
+   199.52
+  ],
+  "changed_share_per_group": [
+   0.8635,
+   0.8549,
+   0.7593,
+   0.7794
+  ],
+  "swap_diag": {
+   "n_pairs": 4096,
+   "n_tokens": 340,
+   "k_max": 85,
+   "size_quantiles": {
+    "0.05": 4.0,
+    "0.25": 9.0,
+    "0.5": 15.0,
+    "0.75": 22.0,
+    "0.95": 35.0
+   },
+   "share_empty": 0.0048828125,
+   "share_over_kmax": 0.0,
+   "n_eff_median": 75.45028771068382,
+   "leak_median": 0.6537663606880935,
+   "share_degenerate": 0.914306640625
+  },
+  "selected_share_by_group": [
+   0.005,
+   0.0575,
+   0.3853,
+   0.5522
+  ],
+  "delta_mass_share_by_group": [
+   0.0151,
+   0.0763,
+   0.297,
+   0.6116
+  ],
+  "recon_psnr_pair_members": 24.991,
+  "change_locality": {
+   "chance_share_tokens_overlapping": 0.3184,
+   "changed_codes_share_in_overlapping": 0.3899,
+   "delta_mass_share_in_overlapping": 0.9044,
+   "delta_mass_share_in_overlapping_by_group": [
+    0.9984,
+    0.9246,
+    0.8535,
+    0.9242
+   ],
+   "chance_by_group": [
+    0.9567,
+    0.7041,
+    0.4168,
+    0.2597
+   ]
+  }
+ },
+ "influence_by_group": {
+  "area": [
+   0.0,
+   0.0,
+   0.0135,
+   0.0021
+  ],
+  "frames": [
+   0.0117,
+   0.0215,
+   3.4224,
+   2.0637
+  ],
+  "digit_share": [
+   0.8069,
+   0.813,
+   0.8207,
+   0.872
+  ],
+  "own_cell_share": [
+   0.3376,
+   0.1138,
+   0.0822,
+   0.0541
+  ],
+  "own_frames_share": [
+   1.0,
+   1.0,
+   0.5347,
+   0.6414
+  ],
+  "cell_volume_share": [
+   0.25,
+   0.0625,
+   0.0156,
+   0.0039
+  ],
+  "frames_volume_share": [
+   1.0,
+   1.0,
+   0.25,
+   0.25
+  ]
+ },
+ "composition": {
+  "n": 512,
+  "psnr_vs_x11": 18.766,
+  "floor_psnr_recon_x11": 24.729,
+  "no_edit_psnr_x00_vs_x11": 14.943,
+  "pos_err_px": 6.114,
+  "floor_pos_err_px": 1.076,
+  "no_edit_pos_err_px": 5.895,
+  "overlap_S1_S2_jaccard": 0.028
+ },
+ "sec": 679.4
+}

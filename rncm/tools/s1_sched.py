@@ -36,13 +36,24 @@ for a in "ABCD":
 for a in "ABD":
     add(f"tokdiag_{a}", "gpu", ["s1_tokdiag.py", "--arm", a], f(RES, f"tokdiag_{a}.json"), [tok[a]])
 for a in "ABCD":
-    add(f"probes_{a}", "gpu", ["probes.py", "--arm", a], f(RES, f"probes_{a}.json"), [tok[a]])
-for a in "ABCD":
     for ck in ("gen", "gen_120k", "gen_240k"):
         mark = f(R, "eval", f"{a}_{ck}", "edits.pt" if ck == "gen" else "fwd2.pt")
         add(f"evalgen_{a}_{ck}", "gpu", ["s1_eval.py", "gen", "--arm", a, "--ckpt", ck], mark, [gen[a]])
         add(f"evalscore_{a}_{ck}", "cpu", ["s1_eval.py", "score", "--arm", a, "--ckpt", ck],
             f(R, "eval", f"{a}_{ck}", "edits.json" if ck == "gen" else "fwd2.npz"), [mark])
+
+
+# probes last (2026-12-24, 22:20): probes A took 90 min on the shared GPU; the generator evaluations are the primary
+# readouts and the probes feed only the H-EF signature (not promotable after D-TECH), so they run after the evaluations
+for a in "ABCD":
+    add(f"probes_{a}", "gpu", ["probes.py", "--arm", a], f(RES, f"probes_{a}.json"), [tok[a]])
+
+
+def running_elsewhere(job):
+    """True if a process with this job's command line is already running (e.g. started by an earlier scheduler)."""
+    r = subprocess.run(["wmic", "process", "where", "name='python.exe'", "get", "commandline"], capture_output=True, text=True)
+    want = " ".join(job["args"])
+    return any(want in " ".join(line.split()) and "supervise.py" not in line for line in r.stdout.splitlines())
 
 
 def log(msg):
@@ -92,8 +103,11 @@ def main():
             if j["name"] not in done and os.path.exists(j["done"]) and j["name"] not in running:
                 done.add(j["name"])
         n_gpu = sum(1 for _, (p, jj) in running.items() if jj["kind"] == "gpu")
-        n_gpu += sum(1 for a in "ABC" if not os.path.exists(tok[a]) and os.path.exists(f(R, f"tok_{a}", "config.json")))  # tokenizers started by hand
-        n_cpu = sum(1 for _, (p, jj) in running.items() if jj["kind"] == "cpu")
+        ext = [j for j in pending if running_elsewhere(j)]
+        n_gpu += sum(1 for j in ext if j["kind"] == "gpu")
+        n_cpu_ext = sum(1 for j in ext if j["kind"] == "cpu")
+        pending = [j for j in pending if j not in ext]
+        n_cpu = sum(1 for _, (p, jj) in running.items() if jj["kind"] == "cpu") + n_cpu_ext
         for j in pending:
             if not all(os.path.exists(d) for d in j["deps"]):
                 continue
@@ -113,7 +127,7 @@ def main():
                 n_cpu += 1
         json.dump(dict(running=sorted(running), done=sorted(done), ledger_h=round(ledger.total(), 3)),
                   open(f(RES, "sched_state.json"), "w"), indent=1)
-        if not running and all(j["name"] in done or os.path.exists(j["done"]) for j in JOBS):
+        if not running and not ext and all(j["name"] in done or os.path.exists(j["done"]) for j in JOBS):
             log("all scheduled S1 jobs done"); return
         time.sleep(30)
 
