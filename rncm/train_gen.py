@@ -117,7 +117,8 @@ def main():
     src = S.Source(20_000 + a.seed * 1000)  # state restored on resume
     ev = S.EvalSet.cached("dev", splits.seed("dev"), 2048, 64, "train", 16)
     vx = ev.frames[:512].to(dev)
-    vcodes, vctx = encode_batch(tok, vx)
+    vcodes, vctx = [torch.cat(t) for t in zip(*[encode_batch(tok, vx[i:i + 128]) for i in range(0, len(vx), 128)])]
+    torch.cuda.empty_cache()   # shared GPU: return the start-up encoding's cached blocks
     rec_x = ev.frames[1024:1032].to(dev)  # visual record contexts (never used for decisions)
     if a.overfit:
         fx = S.Source(777).single(a.overfit).to(dev)
@@ -170,6 +171,7 @@ def main():
             with rngstate.isolated():
                 vout = val_ce(gen, vcodes, vctx)
             e = dict(step=step, videos=videos, **vout, sec=round(time.time() - t0, 1))
+            torch.cuda.empty_cache()
             log.write(json.dumps(dict(eval=e)) + "\n"); log.flush()
             print(json.dumps(dict(eval=e)), flush=True)
         if not a.overfit and (videos % 60_000 < a.batch or step == total):

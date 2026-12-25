@@ -1,7 +1,13 @@
 {
- "stopped": "technical gate D-TECH: share degenerate 0.8618 > 0.5",
+ "running": [
+  "gen_A",
+  "gen_B",
+  "tok_D"
+ ],
  "done": [
   "tokdiag_A",
-  "tokdiag_B"
- ]
+  "tokdiag_B",
+  "tokdiag_C"
+ ],
+ "ledger_h": 4.826
 }
