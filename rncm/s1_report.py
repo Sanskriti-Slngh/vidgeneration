@@ -30,8 +30,9 @@ def summary(z):
     for k in ("val_ill", "val_idn", "val_idn_swap", "val_idn_lost", "val_det_px", "cov_cov", "cov_prec"):
         if k in z:
             s[k] = float(np.nanmean(z[k]))
-    s["cov_over_ceiling"] = float(np.nanmean(z["cov_cov"]) / np.nanmean(z["cov_cov_ceiling_ctx"]))
-    s["spread_ratio"] = float(np.nanmean(z["cov_spread_model"]) / np.nanmean(z["cov_spread_sim"]))
+    if "cov_cov" in z:
+        s["cov_over_ceiling"] = float(np.nanmean(z["cov_cov"]) / np.nanmean(z["cov_cov_ceiling_ctx"]))
+        s["spread_ratio"] = float(np.nanmean(z["cov_spread_model"]) / np.nanmean(z["cov_spread_sim"]))
     s["undeterminable_share"] = float(np.mean(np.isnan(z["val_idn"])))
     return s
 
@@ -195,6 +196,28 @@ def sample_figures():
                     rows.append(strip(np.concatenate([ev.frames[i, :5].numpy(), r["frames_u8"][i].float().numpy() / 255])))
                     labels.append(f"  {arm} fwd s=2")
         figure(rows, labels, os.path.join(RES, f"fig_samples_{ids[0]}.png"))
+    # cross-arm: partial reconstructions and budget-truncated generations on the same contexts
+    for i in (0, 3):
+        rows, labels = [strip(ev.frames[i, 5:].numpy())], [f"dev {i} truth (f5-14)"]
+        for arm in ARMS:
+            for g in range(3):
+                p = os.path.join(EV, f"{arm}_gen", f"recon_budget{g}.pt")
+                if os.path.exists(p):
+                    rows.append(strip(torch.load(p, weights_only=False)["frames_u8"][i].float().numpy() / 255)); labels.append(f"{arm} recon L0-{g}")
+            p = os.path.join(EV, f"{arm}_gen", "recon_truth.pt")
+            if os.path.exists(p):
+                rows.append(strip(torch.load(p, weights_only=False)["frames_u8"][i].float().numpy() / 255)); labels.append(f"{arm} recon all")
+        figure(rows, labels, os.path.join(RES, f"fig_partial_cross_arm_{i}.png"))
+        rows, labels = [strip(ev.frames[i, 5:].numpy())], [f"dev {i} truth (f5-14)"]
+        for arm in ARMS:
+            for g in range(3):
+                p = os.path.join(EV, f"{arm}_gen", f"gen_budget{g}.pt")
+                if os.path.exists(p):
+                    rows.append(strip(torch.load(p, weights_only=False)["frames_u8"][i].float().numpy() / 255)); labels.append(f"{arm} gen L0-{g}")
+            p = os.path.join(EV, f"{arm}_gen", "fwd2.pt")
+            if os.path.exists(p):
+                rows.append(strip(torch.load(p, weights_only=False)["frames_u8"][i].float().numpy() / 255)); labels.append(f"{arm} gen all")
+        figure(rows, labels, os.path.join(RES, f"fig_budget_gen_cross_arm_{i}.png"))
     # revision settings for arm C (and the others) on one context
     for arm in ARMS:
         rows, labels = [], []
@@ -299,6 +322,38 @@ def main():
         if rows:
             sep[f"{a}_vs_{b}"] = rows
     out["generator_minus_tokenizer_ceiling"] = sep
+    # token budget and passes (user request 2026-12-24): generation (fwd2 truncated after group g, 2(g+1) passes) vs the
+    # tokenizer's reconstruction at the same budget; B vs A paired bootstrap at each budget (secondary)
+    bud = {}
+    for arm in ARMS:
+        rows = {}
+        for g in range(4):
+            zg = load(arm, "gen", f"gen_budget{g}") if g < 3 else Z[arm]["fwd2"]
+            zr = load(arm, "gen", f"recon_budget{g}") if g < 3 else C_[arm]["recon_truth"]
+            rows[f"groups<={g} ({[4, 20, 84, 340][g]} tokens)"] = dict(gen=summary(zg) if zg is not None else None,
+                                                                    recon=summary(zr) if zr is not None else None)
+        bud[arm] = rows
+    out["token_budget"] = bud
+    bvsa = {}
+    for g in range(4):
+        za = load("A", "gen", f"gen_budget{g}") if g < 3 else Z["A"]["fwd2"]
+        zb = load("B", "gen", f"gen_budget{g}") if g < 3 else Z["B"]["fwd2"]
+        if za is not None and zb is not None:
+            bvsa[f"groups<={g}"] = [compare(zb, za, m) for m in PRIMARY if PRIMARY[m][0] in za and PRIMARY[m][0] in zb]
+    # B's 84 tokens vs A's 340 (the user's observation: equal reconstruction at a quarter of the tokens)
+    zb2, za3 = load("B", "gen", "gen_budget2"), Z["A"]["fwd2"]
+    if zb2 is not None and za3 is not None:
+        bvsa["B_groups<=2_vs_A_all"] = [compare(zb2, za3, m) for m in PRIMARY]
+    out["B_vs_A_by_budget"] = bvsa
+    # predictability: generator validation CE per group (nats / token) and the probes' entropy terms
+    pred = {}
+    for arm in ARMS:
+        pth = os.path.join(HERE, "runs", "s1", f"gen_{arm}", "final_eval.json")
+        if os.path.exists(pth):
+            fe = json.load(open(pth))
+            pred[arm] = dict(fwd_ce_per_group=fe["fwd_ce"], ao_ce_r05=fe["ao_ce_r05"],
+                             fwd_nats_per_video=float(sum(c * n for c, n in zip(fe["fwd_ce"], (4, 16, 64, 256)))))
+    out["predictability"] = pred
     # secondary: M1 step curve, M3, M4
     for arm in ARMS:
         a = out["arms"][arm]
@@ -318,12 +373,21 @@ def main():
     from fvd import frechet
     real = np.load(os.path.join(HERE, "runs", "evalsets", "dev_i3d_real2048.npy"))
     for arm in ARMS:
-        for s in SETTINGS + ("recon_truth", "sim_truth"):
+        for s in SETTINGS + ("recon_truth", "sim_truth") + tuple(f"{k}_budget{g}" for k in ("gen", "recon") for g in range(3)):
             p = os.path.join(EV, f"{arm}_gen", f"{s}.pt")
             if os.path.exists(p):
                 r = torch.load(p, weights_only=False)
                 if r.get("i3d") is not None:
-                    out["arms"][arm].setdefault(s, {})["fvd"] = round(frechet(r["i3d"], real), 2)
+                    fv = round(frechet(r["i3d"], real), 2)
+                    out["arms"][arm].setdefault(s, {})["fvd"] = fv
+                    for g in range(3):
+                        for k in ("gen", "recon"):
+                            if s == f"{k}_budget{g}" and out["token_budget"][arm][f"groups<={g} ({[4, 20, 84, 340][g]} tokens)"][k]:
+                                out["token_budget"][arm][f"groups<={g} ({[4, 20, 84, 340][g]} tokens)"][k]["fvd"] = fv
+                    if s in ("fwd2", "recon_truth"):
+                        k = "gen" if s == "fwd2" else "recon"
+                        if out["token_budget"][arm]["groups<=3 (340 tokens)"][k]:
+                            out["token_budget"][arm]["groups<=3 (340 tokens)"][k]["fvd"] = fv
     json.dump(out, open(os.path.join(RES, "summary.json"), "w"), indent=1, default=float)
     curves()
     sample_figures()

@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.join(HERE, "tools"))
 import ledger  # noqa: E402
 
 PY = sys.executable
+# User decision 2026-12-24 (prereg/S1.md section 9): D-TECH stays recorded as FAIL; study 1 continues as exploratory.
+CONTINUE_AFTER_DTECH = "--continue_after_dtech" in sys.argv
 R, RES = os.path.join(HERE, "runs", "s1"), os.path.join(HERE, "results", "s1")
 MAX_GPU, MAX_CPU = 3, 2
 f = lambda *p: os.path.join(*p)
@@ -74,9 +76,10 @@ def main():
                 failed = f"{name} exited {rc}"; log(f"FAILED {failed}")
         share = gate_dtech()
         if share is not None and not gate_logged:
-            log(f"D-TECH gate: share of C's held-out pairs degenerate = {share:.4f} (stop if > 0.5)")
+            log(f"D-TECH gate: share of C's held-out pairs degenerate = {share:.4f} (stop if > 0.5)"
+                + (" -> FAIL recorded; continuing by user decision 2026-12-24" if CONTINUE_AFTER_DTECH and share > 0.5 else ""))
             gate_logged = True
-        if share is not None and share > 0.5:
+        if share is not None and share > 0.5 and not CONTINUE_AFTER_DTECH:
             failed = f"technical gate D-TECH: share degenerate {share:.4f} > 0.5"
         if failed:
             for name, (proc, _) in running.items():

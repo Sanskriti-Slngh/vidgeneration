@@ -92,6 +92,7 @@ def gen_stage(arm, ckpt, i3d):
     if ckpt != "gen":
         return
     ceiling_items(tok, ev, d, i3d)
+    budget_items(tok, ev, d, i3d)
     # held-out class pairs (M4)
     p = os.path.join(d, "heldout_fwd2.pt")
     if not os.path.exists(p):
@@ -136,6 +137,46 @@ def ceiling_items(tok, ev, d, i3d):
         torch.save(dict(setting=name, passes=0, frames_u8=(fr.clamp(0, 1) * 255).round().byte(), det=detect(fr),
                         cov_det=detect(cfr).view(N_COV, K, 10, 2, 2), i3d=i3d(fr) if i3d is not None else None), p)
         JOB.tick(force=True)
+
+
+@torch.no_grad()
+def budget_items(tok, ev, d, i3d):
+    """Token budget (user request 2026-12-24). The forward sampler generates group g from the context and groups < g
+    only, so decoding groups <= g of the fwd2 samples IS a generation with budget 4 / 20 / 84 tokens and 2(g + 1) passes
+    (gen_budget{g}). recon_budget{g}: the tokenizer's reconstruction of the true future from groups <= g (its ceiling at
+    that budget). Same contexts, metrics and scoring as every other item."""
+    src = torch.load(os.path.join(d, "fwd2.pt"), weights_only=False)
+    truth = ev.frames[:N_VAL, 5:]
+    def dec(codes, g):
+        out = []
+        for i in range(0, len(codes), BS):
+            with torch.autocast("cuda", dtype=torch.float16):
+                out.append(tok.decode(Mo.split_codes(codes[i:i + BS].to(dev)), upto=g).float().clamp(0, 1).cpu())
+        return torch.cat(out)
+    for g in range(3):
+        p = os.path.join(d, f"gen_budget{g}.pt")
+        if not os.path.exists(p):
+            fr = dec(src["codes"], g)
+            cfr = dec(src["cov_codes"].reshape(N_COV * K, -1), g)
+            torch.save(dict(setting=f"fwd2 groups<={g}", passes=2 * (g + 1), tokens=Mo.OFFS[g + 1], frames_u8=(fr * 255).round().byte(),
+                            det=detect(fr), cov_det=detect(cfr).view(N_COV, K, 10, 2, 2), i3d=i3d(fr) if i3d is not None else None), p)
+            JOB.tick(force=True)
+        p = os.path.join(d, f"recon_budget{g}.pt")
+        if not os.path.exists(p):
+            codes = encode_batch_codes(tok, truth)
+            fr = dec(codes, g)
+            torch.save(dict(setting=f"recon groups<={g}", passes=0, tokens=Mo.OFFS[g + 1], frames_u8=(fr * 255).round().byte(),
+                            det=detect(fr), cov_det=None, i3d=i3d(fr) if i3d is not None else None), p)
+            JOB.tick(force=True)
+
+
+@torch.no_grad()
+def encode_batch_codes(tok, x, bs=256):
+    out = []
+    for i in range(0, len(x), bs):
+        with torch.autocast("cuda", dtype=torch.float16):
+            out.append(torch.cat(tok.encode(x[i:i + bs].to(dev)), 1))
+    return torch.cat(out)
 
 
 @torch.no_grad()
@@ -277,8 +318,7 @@ def score_stage(arm, ckpt):
         e = S.EvalSet.cached("dev_heldout", splits.seed("dev") + 1, 512, 64, "heldout", 16) if f.startswith("heldout") else ev
         n = len(r["det"])
         val = E.score(r["det"][:, None], e, np.arange(n), frames=r["frames_u8"].float() / 255)
-        nc = len(r["cov_det"])
-        cov = E.score(r["cov_det"], e, np.arange(nc), cov=True)
+        cov = E.score(r["cov_det"], e, np.arange(len(r["cov_det"])), cov=True) if r.get("cov_det") is not None else {}
         np.savez(q, **{f"val_{k}": v for k, v in val.items()}, **{f"cov_{k}": v for k, v in cov.items()})
         print("scored", arm, ckpt, f, flush=True)
     dp = os.path.join(d, "dp_checks.pt")
