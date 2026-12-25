@@ -61,7 +61,20 @@ def d1_full(arm):
 
 def jobs():
     J = []
-    J += d1_full("B")[:1] + [tok_job("B_flat"), tok_job("A_att")] + d1_full("A")[:1]
+    J += d1_full("B")[:1] + [tok_job("B_flat"), tok_job("A_att")]
+    # smoke tests of eval2 (hierarchical and fine-only paths) on Study 1's B generator, 256 contexts, before real evaluations
+    J += [dict(name="smoke_eval2", kind="gpu", args=["study2/eval2.py", "gen", "--name", "S1B", "--tok_arm", "B", "--gen", S1GEN["B"],
+               "--limit", "256"], done=f(R2, "eval", "S1B_smoke", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4),
+          dict(name="smoke_eval2_fine", kind="gpu", args=["study2/eval2.py", "gen", "--name", "S1B_fine", "--tok_arm", "B", "--gen",
+               S1GEN["B"], "--limit", "256", "--fine_only"], done=f(R2, "eval", "S1B_fine_smoke", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4),
+          dict(name="smoke_score2", kind="cpu", args=["study2/eval2.py", "score", "--name", "S1B", "--limit", "256"],
+               done=f(R2, "eval", "S1B_smoke", "DONE_score"), deps=[f(R2, "eval", "S1B_smoke", "DONE_gen")], wall_h=1.0, restarts=40)]
+    J += [dict(name="smoke_h9", kind="gpu", args=["study2/h9_ci.py", "gen", "--arm", "B", "--limit", "64"],
+               done=f(R2, "h9", "B_smoke", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4),
+          dict(name="smoke_h9score", kind="cpu", args=["study2/h9_ci.py", "score", "--arm", "B", "--limit", "64"],
+               done=f(R2, "h9", "B_smoke", "DONE_score"), deps=[f(R2, "h9", "B_smoke", "DONE_gen")], wall_h=1.0, restarts=40)]
+    J += d1_full("A")[:1]
+    J += [dict(name="h0_metrics", kind="cpu", args=["study2/h0_metrics.py"], done=f(RES2, "h0_metrics.json"), deps=[], wall_h=4.0, restarts=80)]
     J += d1_full("B")[1:] + d1_full("A")[1:]
     for name in ("B_ref240", "A_ref240"):
         J += [gen_job(name)] + eval_jobs(name)

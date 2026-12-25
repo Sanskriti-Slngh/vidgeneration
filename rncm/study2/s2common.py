@@ -126,3 +126,41 @@ def decode(tok, codes, upto=3, bs=256):
 
 def u8(fr):
     return (fr.float().clamp(0, 1) * 255).round().byte()
+
+
+# ------------------------------------------------------------------------------------------------------------ scoring
+def score_chunked(cache, det, ev, frames=None, cov=False, chunk=256, extra=None):
+    """evalmetrics.score in chunks of contexts, each chunk cached as <cache>.c<i>.npz, so a native crash of this VM loses
+    at most one chunk. det (n, 10, 2, 2) [or (n, k, 10, 2, 2) with cov]; frames (n, 10, 64, 64) uint8 or None.
+    extra(idx, det_chunk) -> dict of per-context arrays computed alongside. Returns the concatenated dict."""
+    import evalmetrics as E
+    n = len(det)
+    parts = []
+    for i in range(0, n, chunk):
+        p = f"{cache}.c{i // chunk}.npz"
+        if not os.path.exists(p):
+            idx = np.arange(i, min(n, i + chunk))
+            dd = det[idx] if cov else det[idx][:, None]
+            fr = None if frames is None else frames[idx].float() / 255
+            sc = E.score(dd, ev, idx, frames=fr, cov=cov)
+            if extra is not None:
+                sc.update(extra(idx, det[idx]))
+            np.savez(p + ".tmp.npz", **sc)
+            os.replace(p + ".tmp.npz", p)
+        parts.append(dict(np.load(p)))
+    return {k: np.concatenate([q[k] for q in parts]) for k in parts[0]}
+
+
+def clear_chunks(cache):
+    d, b = os.path.dirname(cache), os.path.basename(cache)
+    for f in os.listdir(d):
+        if f.startswith(b + ".c") and f.endswith(".npz"):
+            os.remove(os.path.join(d, f))
+
+
+def tracked(ev, det, idx):
+    """legal-graph tracked trajectories (len(idx), 11, 2, 2) for detections det (len(idx), 10, 2, 2) of contexts idx."""
+    import evalmetrics as E
+    import metrics as M
+    raw = E.with_frame4(det[:, None], ev, idx)[:, 0]
+    return M.track_legal(raw, ev.pos[idx, 0], [ev.graphs[i] for i in idx]).float()

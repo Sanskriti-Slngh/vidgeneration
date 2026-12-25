@@ -184,54 +184,62 @@ def gen_stage(a):
 
 # ----------------------------------------------------------------------------------------------------------- score
 def score_stage(a):
-    import evalmetrics as E
+    """per item: evalmetrics.score + trajectory measures, in crash-safe chunks (s2common.score_chunked)."""
     import metrics as M
     d = os.path.join(C.RUNS2, "d1", a.name + ("_smoke" if a.limit else ""))
     evs = dict(det2=C.det2(), dev2=C.dev2())
-    track = {}
+    altp = os.path.join(d, "dev2_altrecon.pt")
+    alt = torch.load(altp, weights_only=False) if os.path.exists(altp) else None
+    drafts = {}
 
-    def tracked(ev, det, pool, key):
-        if key not in track:
-            n = len(det)
-            raw = E.with_frame4(det[:, None], ev, np.arange(n))[:, 0]
-            track[key] = M.track_legal(raw, ev.pos[:n, 0], [ev.graphs[i] for i in range(n)]).float()
-        return track[key]
+    def draft_track(pool, idx):
+        if pool not in drafts:
+            drafts[pool] = torch.load(os.path.join(d, f"{pool}_draft.pt"), weights_only=False)["det"]
+        return C.tracked(evs[pool], drafts[pool][idx], idx)
 
-    alt = torch.load(os.path.join(d, "dev2_altrecon.pt"), weights_only=False) if os.path.exists(os.path.join(d, "dev2_altrecon.pt")) else None
     files = sorted(f for f in os.listdir(d) if f.endswith(".pt") and not f.endswith(("tokenkl.pt", "altrecon.pt")))
     for f in files:
         q = os.path.join(d, f.replace(".pt", ".npz"))
         if os.path.exists(q):
             continue
         r = torch.load(os.path.join(d, f), weights_only=False)
+        cache = os.path.join(d, "chunks", f.replace(".pt", ""))
+        os.makedirs(os.path.dirname(cache), exist_ok=True)
         if f.startswith("cov_"):
-            sc = E.score(r["cov_det"], evs["dev2"], np.arange(N_COV), cov=True)
+            sc = C.score_chunked(cache, r["cov_det"], evs["dev2"], cov=True, chunk=32)
             np.savez(q, **{f"cov_{k}": v for k, v in sc.items()})
             print("scored", a.name, f, flush=True)
             continue
         pool = f.split("_")[0]
         ev = evs[pool]
-        n = len(r["det"])
-        sc = E.score(r["det"][:, None], ev, np.arange(n), frames=r["frames_u8"].float() / 255)
-        tp = tracked(ev, r["det"], pool, f)
-        base = tracked(ev, torch.load(os.path.join(d, f"{pool}_draft.pt"), weights_only=False)["det"], pool, f"{pool}_draft") \
-            if not f.endswith("draft.pt") else tp
-        out = {f"val_{k}": v for k, v in sc.items()}
-        out["traj_change_vs_draft"] = M.traj_dist(tp, base).numpy()
-        out["jerk"] = (tp[:, 2:] - 2 * tp[:, 1:-1] + tp[:, :-2]).norm(dim=-1).mean((1, 2)).numpy()
-        out["truth_dist"] = M.traj_dist(tp, ev.pos[:n]).numpy()          # CF uses det2 (unique truth)
-        if pool == "dev2" and alt is not None:
-            out["alt_dist"] = M.traj_dist(tp, alt["alt_pos"][:n]).numpy()  # PF uses altvalid items
+
+        def extra(idx, det, pool=pool, ev=ev, is_draft=f.endswith("draft.pt")):
+            tp = C.tracked(ev, det, idx)
+            base = tp if is_draft else draft_track(pool, idx)
+            o = dict(traj_change_vs_draft=M.traj_dist(tp, base).numpy(),
+                     jerk=(tp[:, 2:] - 2 * tp[:, 1:-1] + tp[:, :-2]).norm(dim=-1).mean((1, 2)).numpy(),
+                     truth_dist=M.traj_dist(tp, ev.pos[idx]).numpy())
+            if pool == "dev2" and alt is not None:
+                o["alt_dist"] = M.traj_dist(tp, alt["alt_pos"][idx]).numpy()
+            return o
+        sc = C.score_chunked(cache, r["det"], ev, frames=r["frames_u8"], extra=extra)
+        out = {(k if k in ("traj_change_vs_draft", "jerk", "truth_dist", "alt_dist") else f"val_{k}"): v for k, v in sc.items()}
         for k in ("psnr_truth", "psnr_draft", "sharp", "motion"):
             if k in r:
                 out[k] = r[k].float().cpu().numpy()
         np.savez(q, **out)
+        C.clear_chunks(cache)
         print("scored", a.name, f, flush=True)
     if alt is not None and not os.path.exists(os.path.join(d, "dev2_altrecon.npz")):
         ev = evs["dev2"]
-        tp = tracked(ev, alt["det"], "dev2", "altrecon")
-        np.savez(os.path.join(d, "dev2_altrecon.npz"), alt_dist=M.traj_dist(tp, alt["alt_pos"]).numpy(),
-                 truth_dist=M.traj_dist(tp, ev.pos).numpy())
+        n = len(alt["det"])
+        parts = []
+        for i in range(0, n, 256):
+            idx = np.arange(i, min(n, i + 256))
+            tp = C.tracked(ev, alt["det"][idx], idx)
+            parts.append((M.traj_dist(tp, alt["alt_pos"][idx]).numpy(), M.traj_dist(tp, ev.pos[idx]).numpy()))
+        np.savez(os.path.join(d, "dev2_altrecon.npz"), alt_dist=np.concatenate([p[0] for p in parts]),
+                 truth_dist=np.concatenate([p[1] for p in parts]))
     open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
 
 

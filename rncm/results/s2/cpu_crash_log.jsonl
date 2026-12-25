@@ -1,2 +1,24 @@
 {"cmd": ["study2/build_pools2.py"], "attempt": 1, "code": 3221225477, "s": 35.6, "time": "2026-12-25 14:27:35"}
 {"cmd": ["study2/build_pools2.py"], "attempt": 2, "code": 0, "s": 74.4, "time": "2026-12-25 14:28:50"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 1, "code": 3221225477, "s": 25.7, "time": "2026-12-25 15:09:35"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 2, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:10:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 3, "code": 3221225477, "s": 36.8, "time": "2026-12-25 15:11:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 4, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:11:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 5, "code": 3221225477, "s": 36.7, "time": "2026-12-25 15:12:35"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 6, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:13:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 7, "code": 3221225477, "s": 36.8, "time": "2026-12-25 15:14:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 8, "code": 3221225477, "s": 53.3, "time": "2026-12-25 15:14:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 9, "code": 3221225477, "s": 36.7, "time": "2026-12-25 15:15:35"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 10, "code": 3221225477, "s": 53.3, "time": "2026-12-25 15:16:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 11, "code": 3221225477, "s": 36.7, "time": "2026-12-25 15:17:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 12, "code": 3221225477, "s": 53.3, "time": "2026-12-25 15:17:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 13, "code": 3221225477, "s": 36.8, "time": "2026-12-25 15:18:35"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 14, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:19:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 15, "code": 3221225477, "s": 36.8, "time": "2026-12-25 15:20:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 16, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:20:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 17, "code": 3221225477, "s": 36.8, "time": "2026-12-25 15:21:35"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 18, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:22:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 19, "code": 3221225477, "s": 36.7, "time": "2026-12-25 15:23:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 20, "code": 3221225477, "s": 53.2, "time": "2026-12-25 15:23:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 21, "code": 3221225477, "s": 36.8, "time": "2026-12-25 15:24:35"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "B", "--limit", "256"], "attempt": 22, "code": 0, "s": 27.2, "time": "2026-12-25 15:25:03"}
