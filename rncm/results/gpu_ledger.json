@@ -325,17 +325,17 @@
    "label": "S1a tokenizer B",
    "start": "2026-12-24 14:58:02",
    "t0": 1798153082.1514916,
-   "t1": 1798153750.4767604,
-   "hours": 0.1856,
-   "done": false
+   "t1": 1798159550.1707914,
+   "hours": 1.7967,
+   "done": true
   },
   {
    "label": "S1a tokenizer A",
    "start": "2026-12-24 14:58:02",
    "t0": 1798153082.1584923,
-   "t1": 1798153749.3458204,
-   "hours": 0.1853,
-   "done": false
+   "t1": 1798158406.3041546,
+   "hours": 1.4789,
+   "done": true
   },
   {
    "label": "S1 eval smoke test",
@@ -352,7 +352,103 @@
    "t1": 1798153597.906674,
    "hours": 0.1067,
    "done": true
+  },
+  {
+   "label": "S1a tokenizer C",
+   "start": "2026-12-24 15:10:10",
+   "t0": 1798153810.0713556,
+   "t1": 1798162144.8509724,
+   "hours": 2.3152,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): train_tok.py --arm A",
+   "start": "2026-12-24 14:57:58",
+   "t0": 1798153078.9883816,
+   "t1": 1798158407.829957,
+   "hours": 1.4802,
+   "done": true
+  },
+  {
+   "label": "S1a tokenizer D",
+   "start": "2026-12-24 16:26:58",
+   "t0": 1798158418.3395329,
+   "t1": 1798162719.6904287,
+   "hours": 1.1948,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): train_tok.py --arm B",
+   "start": "2026-12-24 14:57:59",
+   "t0": 1798153079.0545557,
+   "t1": 1798159551.6167943,
+   "hours": 1.7979,
+   "done": true
+  },
+  {
+   "label": "S1a tokdiag A",
+   "start": "2026-12-24 16:45:58",
+   "t0": 1798159558.4734209,
+   "t1": 1798160043.4735456,
+   "hours": 0.1347,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_tokdiag.py --arm A",
+   "start": "2026-12-24 16:45:54",
+   "t0": 1798159554.8862436,
+   "t1": 1798160045.1332073,
+   "hours": 0.1362,
+   "done": true
+  },
+  {
+   "label": "S1a tokdiag B",
+   "start": "2026-12-24 16:54:28",
+   "t0": 1798160068.6083548,
+   "t1": 1798160659.2267847,
+   "hours": 0.1641,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): s1_tokdiag.py --arm B",
+   "start": "2026-12-24 16:54:25",
+   "t0": 1798160065.0780854,
+   "t1": 1798160660.733351,
+   "hours": 0.1655,
+   "done": true
+  },
+  {
+   "label": "S1a probes A",
+   "start": "2026-12-24 17:04:28",
+   "t0": 1798160668.8953035,
+   "t1": 1798162727.1999605,
+   "hours": 0.5718,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): train_tok.py --arm C",
+   "start": "2026-12-24 15:10:06",
+   "t0": 1798153806.378001,
+   "t1": 1798162146.2126434,
+   "hours": 2.3166,
+   "done": true
+  },
+  {
+   "label": "S1a tokdiag C",
+   "start": "2026-12-24 17:29:29",
+   "t0": 1798162169.2896473,
+   "t1": 1798162765.5618844,
+   "hours": 0.1656,
+   "done": true
+  },
+  {
+   "label": "S1 D-TECH diagnostic: C swap train/eval gap",
+   "start": "2026-12-24 17:41:31",
+   "t0": 1798162891.4357452,
+   "t1": 1798162929.2314436,
+   "hours": 0.0105,
+   "done": true
   }
  ],
- "total_h": 2.2898
+ "total_h": 4.8054
 }

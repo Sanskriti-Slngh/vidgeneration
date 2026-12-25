@@ -1,0 +1,63 @@
+{
+ "train_digits|train|fp16": {
+  "swap_b": 21.1344,
+  "swap_a": 20.1623,
+  "rec_b": 25.2197,
+  "loss_lswap": 0.074,
+  "sel": 9.9336
+ },
+ "train_digits|train|fp32": {
+  "swap_b": 21.1338,
+  "swap_a": 20.1607,
+  "rec_b": 25.2199,
+  "loss_lswap": 0.074,
+  "sel": 9.9316
+ },
+ "train_digits|eval|fp16": {
+  "swap_b": 21.1344,
+  "swap_a": 20.1623,
+  "rec_b": 25.2197,
+  "loss_lswap": 0.074,
+  "sel": 9.9336
+ },
+ "train_digits|eval|fp32": {
+  "swap_b": 21.1338,
+  "swap_a": 20.1607,
+  "rec_b": 25.2199,
+  "loss_lswap": 0.074,
+  "sel": 9.9316
+ },
+ "test_digits|train|fp16": {
+  "swap_b": 21.1793,
+  "swap_a": 20.1598,
+  "rec_b": 25.3395,
+  "loss_lswap": 0.0727,
+  "sel": 9.7168
+ },
+ "test_digits|train|fp32": {
+  "swap_b": 21.1793,
+  "swap_a": 20.1591,
+  "rec_b": 25.3409,
+  "loss_lswap": 0.0727,
+  "sel": 9.7148
+ },
+ "test_digits|eval|fp16": {
+  "swap_b": 21.1793,
+  "swap_a": 20.1598,
+  "rec_b": 25.3395,
+  "loss_lswap": 0.0727,
+  "sel": 9.7168
+ },
+ "test_digits|eval|fp32": {
+  "swap_b": 21.1793,
+  "swap_a": 20.1591,
+  "rec_b": 25.3409,
+  "loss_lswap": 0.0727,
+  "sel": 9.7148
+ },
+ "pair_loss_stats": {
+  "l_pair": 0.10900433361530304,
+  "l_swap": 0.06764072924852371,
+  "sel": 9.359375
+ }
+}

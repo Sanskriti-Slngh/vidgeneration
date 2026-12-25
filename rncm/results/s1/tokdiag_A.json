@@ -1,0 +1,117 @@
+{
+ "arm": "A",
+ "psnr_upto": [
+  15.204,
+  15.873,
+  18.67,
+  21.997
+ ],
+ "psnr_upto_dev_heldout": [
+  15.197,
+  15.831,
+  18.575,
+  21.86
+ ],
+ "psnr_gain_per_group": [
+  15.204,
+  0.669,
+  2.797,
+  3.327
+ ],
+ "usage": [
+  908,
+  996,
+  1024,
+  1024
+ ],
+ "perplexity": [
+  674.6,
+  741.8,
+  819.1,
+  793.7
+ ],
+ "rfvd": 118.88,
+ "pairs_single": {
+  "changed_codes_per_group": [
+   2.35,
+   9.75,
+   37.83,
+   151.38
+  ],
+  "changed_share_per_group": [
+   0.5875,
+   0.6094,
+   0.5911,
+   0.5913
+  ],
+  "recon_psnr_pair_members": 21.973,
+  "change_locality": {
+   "chance_share_tokens_overlapping": 0.1904,
+   "changed_codes_share_in_overlapping": 0.2841
+  }
+ },
+ "pairs_rand": {
+  "changed_codes_per_group": [
+   3.3,
+   13.19,
+   51.87,
+   203.21
+  ],
+  "changed_share_per_group": [
+   0.8254,
+   0.8245,
+   0.8104,
+   0.7938
+  ],
+  "recon_psnr_pair_members": 21.95,
+  "change_locality": {
+   "chance_share_tokens_overlapping": 0.3184,
+   "changed_codes_share_in_overlapping": 0.3774
+  }
+ },
+ "influence_by_group": {
+  "area": [
+   0.0087,
+   0.0029,
+   0.0015,
+   0.0004
+  ],
+  "frames": [
+   7.7988,
+   5.1328,
+   2.3031,
+   1.1382
+  ],
+  "digit_share": [
+   0.7924,
+   0.8303,
+   0.8457,
+   0.8659
+  ],
+  "own_cell_share": [
+   0.3518,
+   0.1272,
+   0.0689,
+   0.0191
+  ],
+  "own_frames_share": [
+   0.9961,
+   0.9985,
+   0.5844,
+   0.6214
+  ],
+  "cell_volume_share": [
+   0.25,
+   0.0625,
+   0.0156,
+   0.0039
+  ],
+  "frames_volume_share": [
+   1.0,
+   1.0,
+   0.25,
+   0.25
+  ]
+ },
+ "sec": 485.0
+}

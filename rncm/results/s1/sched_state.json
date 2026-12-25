@@ -1,0 +1,7 @@
+{
+ "stopped": "technical gate D-TECH: share degenerate 0.8618 > 0.5",
+ "done": [
+  "tokdiag_A",
+  "tokdiag_B"
+ ]
+}
