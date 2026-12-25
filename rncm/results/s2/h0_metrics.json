@@ -1,0 +1,199 @@
+{
+ "conditions": {
+  "clean": {
+   "sharp": 1.0,
+   "ill": 0.01171875,
+   "idn": 0.02594810379241517,
+   "idn_determinable": 0.978515625,
+   "det_px": 0.8792775273323059,
+   "ill_minus_clean": 0.0,
+   "idn_minus_clean": 0.0
+  },
+  "blur0.5": {
+   "sharp": 0.815351665019989,
+   "ill": 0.00390625,
+   "idn": 0.026,
+   "idn_determinable": 0.9765625,
+   "det_px": 0.8880240321159363,
+   "ill_minus_clean": -0.0078125,
+   "idn_minus_clean": 5.189620758483046e-05
+  },
+  "blur1.0": {
+   "sharp": 0.4769187569618225,
+   "ill": 0.02734375,
+   "idn": 0.024291497975708502,
+   "idn_determinable": 0.96484375,
+   "det_px": 1.1426548957824707,
+   "ill_minus_clean": 0.015625,
+   "idn_minus_clean": -0.001656605816706666
+  },
+  "blur1.5": {
+   "sharp": 0.2957083284854889,
+   "ill": 0.966796875,
+   "idn": 0.8712328767123287,
+   "idn_determinable": 0.712890625,
+   "det_px": 8.76744270324707,
+   "ill_minus_clean": 0.955078125,
+   "idn_minus_clean": 0.8452847729199136
+  },
+  "blur2.0": {
+   "sharp": 0.19149474799633026,
+   "ill": 0.994140625,
+   "idn": 0.997979797979798,
+   "idn_determinable": 0.966796875,
+   "det_px": 10.939386367797852,
+   "ill_minus_clean": 0.982421875,
+   "idn_minus_clean": 0.9720316941873828
+  },
+  "blur3.0": {
+   "sharp": 0.09360092133283615,
+   "ill": 0.99609375,
+   "idn": 0.998019801980198,
+   "idn_determinable": 0.986328125,
+   "det_px": 11.440009117126465,
+   "ill_minus_clean": 0.984375,
+   "idn_minus_clean": 0.9720716981877828
+  },
+  "ghost": {
+   "sharp": 0.8350620865821838,
+   "ill": 0.025390625,
+   "idn": 0.03413654618473896,
+   "idn_determinable": 0.97265625,
+   "det_px": 1.073771595954895,
+   "ill_minus_clean": 0.013671875,
+   "idn_minus_clean": 0.008188442392323789
+  },
+  "morph0.2": {
+   "sharp": 0.9435927867889404,
+   "ill": 0.013671875,
+   "idn": 0.026156941649899398,
+   "idn_determinable": 0.970703125,
+   "det_px": 0.8258858323097229,
+   "ill_minus_clean": 0.001953125,
+   "idn_minus_clean": 0.00020883785748422937
+  },
+  "morph0.4": {
+   "sharp": 0.9100981950759888,
+   "ill": 0.009765625,
+   "idn": 0.026052104208416832,
+   "idn_determinable": 0.974609375,
+   "det_px": 0.802291750907898,
+   "ill_minus_clean": -0.001953125,
+   "idn_minus_clean": 0.0001040004160016636
+  },
+  "morph0.6": {
+   "sharp": 0.9129605889320374,
+   "ill": 0.013671875,
+   "idn": 0.02012072434607646,
+   "idn_determinable": 0.970703125,
+   "det_px": 0.7800445556640625,
+   "ill_minus_clean": 0.001953125,
+   "idn_minus_clean": -0.00582737944633871
+  },
+  "morph0.8": {
+   "sharp": 0.952072262763977,
+   "ill": 0.013671875,
+   "idn": 0.16129032258064516,
+   "idn_determinable": 0.96875,
+   "det_px": 0.7848438024520874,
+   "ill_minus_clean": 0.001953125,
+   "idn_minus_clean": 0.13534221878823
+  },
+  "jitter2": {
+   "sharp": 0.9999877214431763,
+   "ill": 0.013671875,
+   "idn": 0.023952095808383235,
+   "idn_determinable": 0.978515625,
+   "det_px": 0.9336729645729065,
+   "ill_minus_clean": 0.001953125,
+   "idn_minus_clean": -0.0019960079840319334
+  },
+  "jitter4": {
+   "sharp": 0.9999108910560608,
+   "ill": 0.015625,
+   "idn": 0.01996007984031936,
+   "idn_determinable": 0.978515625,
+   "det_px": 1.0098600387573242,
+   "ill_minus_clean": 0.00390625,
+   "idn_minus_clean": -0.005988023952095807
+  },
+  "jitter6": {
+   "sharp": 0.9999256134033203,
+   "ill": 0.041015625,
+   "idn": 0.015968063872255488,
+   "idn_determinable": 0.978515625,
+   "det_px": 1.0900548696517944,
+   "ill_minus_clean": 0.029296875,
+   "idn_minus_clean": -0.00998003992015968
+  },
+  "jitter8": {
+   "sharp": 0.9997439384460449,
+   "ill": 0.408203125,
+   "idn": 0.022,
+   "idn_determinable": 0.9765625,
+   "det_px": 1.1789902448654175,
+   "ill_minus_clean": 0.396484375,
+   "idn_minus_clean": -0.00394810379241517
+  },
+  "freeze": {
+   "sharp": 0.9999857544898987,
+   "ill": 0.025390625,
+   "idn": 0.024,
+   "idn_determinable": 0.9765625,
+   "det_px": 1.0212496519088745,
+   "ill_minus_clean": 0.013671875,
+   "idn_minus_clean": -0.0019481037924151678
+  },
+  "swap": {
+   "sharp": 0.9995761513710022,
+   "ill": 0.021484375,
+   "idn": 0.9198396793587175,
+   "idn_determinable": 0.974609375,
+   "det_px": 0.8727297186851501,
+   "ill_minus_clean": 0.009765625,
+   "idn_minus_clean": 0.8938915755663023
+  },
+  "jitter8_blur1.5": {
+   "sharp": 0.29554057121276855,
+   "ill": 0.974609375,
+   "idn": 0.8517520215633423,
+   "idn_determinable": 0.724609375,
+   "det_px": 8.820941925048828,
+   "ill_minus_clean": 0.962890625,
+   "idn_minus_clean": 0.8258039177709271
+  },
+  "swap_blur1.5": {
+   "sharp": 0.2955653965473175,
+   "ill": 0.974609375,
+   "idn": 0.9005376344086021,
+   "idn_determinable": 0.7265625,
+   "det_px": 8.647964477539062,
+   "ill_minus_clean": 0.962890625,
+   "idn_minus_clean": 0.8745895306161869
+  }
+ },
+ "verdict": {
+  "ill_false_alarm_ok": {
+   "blur0.5": true,
+   "blur1.0": true,
+   "ghost": true,
+   "morph0.2": true,
+   "morph0.4": true
+  },
+  "idn_false_alarm_ok": {
+   "blur0.5": true,
+   "blur1.0": true,
+   "ghost": true
+  },
+  "ill_detection_ok": {
+   "jitter8": false,
+   "freeze": false
+  },
+  "idn_detection_ok": {
+   "swap": true,
+   "morph0.8": false
+  },
+  "note": "criteria fixed in prereg/S2.md section 6: false alarms and misses <= 10% within sharpness ratio >= 0.35; misses counted for faults > 6 px only; jitter 2/4/6 px reported (below or near the 4.361 px tolerance)"
+ },
+ "n": 512
+}

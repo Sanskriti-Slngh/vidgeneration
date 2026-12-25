@@ -45,3 +45,21 @@
 - Process error, corrected: a supervisor started by hand without the Study 2 environment appended 17 crash entries to
   Study 1's `results/cpu_crash_log.jsonl`. They were moved to `results/s2/cpu_crash_log.jsonl`, and the Study 1 file was
   restored with git.
+
+### H0 metric validity: result (2026-12-25 15:32; CPU, mcal2 n = 512); criteria from prereg section 6, unchanged
+- **False alarms: pass.** Every appearance-only degradation with sharpness ratio ≥ 0.35 stays within 10% for both metrics.
+  - ILL: blur0.5 −0.8 pp, blur1.0 +1.6, ghost +1.4, morph0.2 +0.2, morph0.4 −0.2.
+  - IDN: blur0.5 0.0, blur1.0 −0.2, ghost +0.8.
+- **Blur outside the valid range.** Blur ≥ 1.5 has sharpness ratio 0.30 or lower, below the 0.35 limit, and both metrics
+  saturate there (ILL 0.97–1.00, IDN 0.87–1.00, det_px 8.8–11.4).
+  - So ILL and IDN are uninterpretable for any arm or condition whose sharpness ratio is < 0.35. The report shows sharpness
+    next to every ILL / IDN value.
+- **Detection: FAIL on three faults.**
+  - ILL detects a single-frame 8 px jitter in only 41% of videos (miss 59%; 6 px: 4%). It detects a frozen frame in only
+    2.5% (miss 97%).
+  - IDN detects a digit swap in 92% (pass) but morph α = 0.8 in only 16% (miss 84%).
+- **Consequence (prereg section 6: restrict the metric's use; no threshold changed):**
+  - ILL is a valid **false-alarm-safe** legality measure but is **insensitive to isolated single-frame position faults and
+    to freezes**. An ILL improvement or equivalence therefore cannot exclude such faults.
+  - The report pairs ILL with DET (determined contexts) and jerk wherever single-frame errors matter (D1 repair curves, H9).
+  - IDN detects swaps but not near-complete glyph morphs. IDN equivalence does not exclude identity drift by morphing.
