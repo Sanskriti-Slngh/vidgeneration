@@ -90,3 +90,8 @@
 {"cmd": ["s1_report.py"], "attempt": 1, "code": 3221225477, "s": 47.0, "time": "2026-12-25 02:16:27"}
 {"cmd": ["s1_report.py"], "attempt": 2, "code": 3221225477, "s": 21.3, "time": "2026-12-25 02:16:48"}
 {"cmd": ["s1_report.py"], "attempt": 3, "code": 0, "s": 21.2, "time": "2026-12-25 02:17:09"}
+{"cmd": ["probes.py", "--arm", "B"], "attempt": 1, "code": 0, "s": 7772.1, "time": "2026-12-25 02:25:14"}
+{"cmd": ["probes.py", "--arm", "C"], "attempt": 1, "code": 0, "s": 4810.5, "time": "2026-12-25 02:53:37"}
+{"cmd": ["probes.py", "--arm", "D"], "attempt": 1, "code": 0, "s": 4100.7, "time": "2026-12-25 03:02:45"}
+{"cmd": ["s1_report.py"], "attempt": 1, "code": 3221225477, "s": 5.8, "time": "2026-12-25 03:03:18"}
+{"cmd": ["s1_report.py"], "attempt": 2, "code": 0, "s": 21.2, "time": "2026-12-25 03:03:39"}

@@ -11,9 +11,9 @@ Exploratory, one seed, dev pool only (the final evaluation pool stays sealed). P
 | D-TECH technical gate | **FAIL**: 86.2% of C's held-out single-intervention pairs degenerate (> 50%). Reviewer decision: continue as exploratory, no retraining or redesign (§9) |
 | S1b generators A, B, C, D | trained, 480k videos each; checkpoints 120k / 240k / 480k |
 | S1b evaluation | complete for all arms, all samplers, checkpoints, held-out pairs, edits, corrective information, plus the requested ceiling / budget items |
-| probes (information terms) | A complete; B, C, D: see §8 |
+| probes (information terms) | complete for A, B, C, D (§8); the H-EF signature rule is met mechanically but is an estimator artifact; H-EF not promoted |
 | A0 (forward-only generator) | not run: the reviewer excluded new training arms (§9) |
-| GPU ledger | see §10 (hard cap 16 h held) |
+| GPU ledger | **13.93 h of 16** (union of all study-1 job intervals, E0 included; crashed / failed / redone attempts and the reorder included) |
 
 ## 1. Headline results
 
@@ -145,7 +145,18 @@ Coupled edits (512 single-intervention pairs, Gumbel-coupled sampling; EFF = edi
 
 ## 8. Information probes and the H-EF signature
 
-Probe A (`results/s1/probes_A.json`; 2-layer probe, 200k videos, null-calibrated): TC per level 0 / 0.19 / 1.74 / 5.27 nats; I_within and I_up within ±0.2 nats of the null; R (nats per video of finer levels given coarser) 1,747 / 1,656 / 1,314. PROBES_PLACEHOLDER
+Probes (`results/s1/probes_<arm>.json`; one 2-layer probe per arm trained on 200k videos of its codes, plus a null probe on position-permuted codes; estimates in nats, evaluated on dev contexts 0–255):
+
+| arm | TC per level 0 / 1 / 2 / 3 | R_g (nats per video of finer levels given levels ≤ g), g = 0 / 1 / 2 | I_within − null, levels 1–3 | I_up − null, levels 1–3 |
+|---|---|---|---|---|
+| A | 0.00 / 0.18 / 1.74 / 5.26 | 1,747 / 1,656 / 1,314 | 0.03 / 0.04 / −0.20 | −0.07 / −0.15 / 0.00 |
+| B | 0.00 / −0.01 / −0.26 / 3.40 | 1,937 / 1,831 / 1,424 | 0.00 / −0.01 / 0.01 | −0.04 / 0.00 / 0.00 |
+| C | 0.00 / −0.31 / −0.53 / −0.85 | 2,003 / 1,906 / 1,525 | −0.10 / −0.04 / −0.03 | 0.01 / −0.01 / 0.00 |
+| D | 0.00 / 0.00 / −0.26 / −1.74 | 1,920 / 1,816 / 1,435 | 0.00 / −0.05 / −0.25 | −0.06 / 0.02 / 0.00 |
+
+**H-EF mechanism signature (preregistered: C's R_1 or TC_1 lower than D's with a CI excluding 0).** C − D: R_1 +90.1 [86.2, 93.9] (higher, not lower); TC_1 −0.315 [−0.396, −0.235] (lower). The rule is therefore met mechanically through TC_1, and with it `promote_with_signature` for C vs D. **It is not a valid signature:** total correlation is non-negative by definition, and C's and D's TC estimates are negative at levels 1–3, so the C − D difference measures the small probe's estimation bias, not structure in the codes. Together with D-TECH FAIL (preserved) and both arms' generation failure (§3, §6), **H-EF is not promoted**. C vs B: same pattern (TC_1 −0.31, R_1 +75), and C vs B fails the promotion rule anyway (harmful on all four metrics).
+
+Other probe readouts: I_within and I_up are within ±0.25 nats of the null in every arm, i.e. the small probe finds no measurable within-level or upward dependence beyond what the null probe produces; only A shows clearly positive TC at the fine levels (1.74 / 5.26). R_g is lowest for A and highest for C, in line with the per-token CE of the full generators (§5). Given the negative TC estimates, the probe numbers should be read as weak evidence only.
 
 ## 9. Architecture versus training objective
 

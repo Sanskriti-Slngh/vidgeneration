@@ -765,9 +765,9 @@
    "label": "S1a probes B",
    "start": "2026-12-25 00:15:46",
    "t0": 1798186546.082008,
-   "t1": 1798193890.8799646,
-   "hours": 2.0402,
-   "done": false
+   "t1": 1798194313.3798537,
+   "hours": 2.1576,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm C --ckpt gen",
@@ -781,9 +781,9 @@
    "label": "S1a probes C",
    "start": "2026-12-25 01:33:30",
    "t0": 1798191210.8091614,
-   "t1": 1798194203.0028508,
-   "hours": 0.8312,
-   "done": false
+   "t1": 1798196016.4965043,
+   "hours": 1.3349,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): s1_eval.py gen --arm D --ckpt gen",
@@ -797,9 +797,9 @@
    "label": "S1a probes D",
    "start": "2026-12-25 01:54:28",
    "t0": 1798192468.5290785,
-   "t1": 1798194169.0244517,
-   "hours": 0.4724,
-   "done": false
+   "t1": 1798196564.8365595,
+   "hours": 1.1379,
+   "done": true
   },
   {
    "label": "S1 post-hoc decoder robustness",
@@ -808,7 +808,31 @@
    "t1": 1798194061.6978252,
    "hours": 0.0492,
    "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): probes.py --arm B",
+   "start": "2026-12-25 00:15:42",
+   "t0": 1798186542.893184,
+   "t1": 1798194314.9918516,
+   "hours": 2.1589,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): probes.py --arm C",
+   "start": "2026-12-25 01:33:27",
+   "t0": 1798191207.3108811,
+   "t1": 1798196017.8171215,
+   "hours": 1.3363,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): probes.py --arm D",
+   "start": "2026-12-25 01:54:25",
+   "t0": 1798192465.290703,
+   "t1": 1798196565.9887562,
+   "hours": 1.1391,
+   "done": true
   }
  ],
- "total_h": 13.2766
+ "total_h": 13.933
 }

@@ -1,9 +1,5 @@
 {
- "running": [
-  "probes_B",
-  "probes_C",
-  "probes_D"
- ],
+ "running": [],
  "done": [
   "evalgen_A_gen",
   "evalgen_A_gen_120k",
@@ -34,11 +30,14 @@
   "gen_C",
   "gen_D",
   "probes_A",
+  "probes_B",
+  "probes_C",
+  "probes_D",
   "tok_D",
   "tokdiag_A",
   "tokdiag_B",
   "tokdiag_C",
   "tokdiag_D"
  ],
- "ledger_h": 13.277
+ "ledger_h": 13.933
 }
