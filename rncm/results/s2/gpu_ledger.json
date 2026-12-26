@@ -221,26 +221,170 @@
    "label": "S2 D1 gen B",
    "start": "2026-12-25 15:19:42",
    "t0": 1798240782.7248049,
-   "t1": 1798241390.2529583,
-   "hours": 0.1688,
-   "done": false
+   "t1": 1798243339.981455,
+   "hours": 0.7103,
+   "done": true
   },
   {
    "label": "S2 tokenizer B_flat",
    "start": "2026-12-25 15:19:43",
    "t0": 1798240783.0668747,
-   "t1": 1798241572.5323906,
-   "hours": 0.2193,
-   "done": false
+   "t1": 1798250733.8032947,
+   "hours": 2.7641,
+   "done": true
   },
   {
    "label": "S2 tokenizer A_att",
    "start": "2026-12-25 15:19:43",
    "t0": 1798240783.1548734,
-   "t1": 1798241572.7613888,
-   "hours": 0.2193,
+   "t1": 1798251886.1901934,
+   "hours": 3.0842,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name B --tok_arm B --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_B\\gen.pt",
+   "start": "2026-12-25 15:19:38",
+   "t0": 1798240778.8810675,
+   "t1": 1798243341.3131273,
+   "hours": 0.7118,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen S1B smoke",
+   "start": "2026-12-25 16:02:44",
+   "t0": 1798243364.835254,
+   "t1": 1798243437.519691,
+   "hours": 0.0202,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name S1B --tok_arm B --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_B\\gen.pt --limit 256",
+   "start": "2026-12-25 16:02:40",
+   "t0": 1798243360.9766593,
+   "t1": 1798243438.5683367,
+   "hours": 0.0216,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen S1B_fine smoke",
+   "start": "2026-12-25 16:04:15",
+   "t0": 1798243455.3067896,
+   "t1": 1798243541.5971577,
+   "hours": 0.024,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name S1B_fine --tok_arm B --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_B\\gen.pt --limit 256 --fine_only",
+   "start": "2026-12-25 16:04:11",
+   "t0": 1798243451.1395357,
+   "t1": 1798243542.876508,
+   "hours": 0.0255,
+   "done": true
+  },
+  {
+   "label": "S2 H9 + CI_fine gen B smoke",
+   "start": "2026-12-25 16:06:15",
+   "t0": 1798243575.483754,
+   "t1": 1798243704.3208497,
+   "hours": 0.0358,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/h9_ci.py gen --arm B --limit 64",
+   "start": "2026-12-25 16:06:11",
+   "t0": 1798243571.403478,
+   "t1": 1798243705.5299275,
+   "hours": 0.0373,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen A",
+   "start": "2026-12-25 16:08:45",
+   "t0": 1798243725.6050813,
+   "t1": 1798246297.887373,
+   "hours": 0.7145,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name A --tok_arm A --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_A\\gen.pt",
+   "start": "2026-12-25 16:08:41",
+   "t0": 1798243721.6005948,
+   "t1": 1798246299.3388875,
+   "hours": 0.716,
+   "done": true
+  },
+  {
+   "label": "S2 generator B_ref240",
+   "start": "2026-12-25 16:51:47",
+   "t0": 1798246307.381135,
+   "t1": 1798250762.4393077,
+   "hours": 1.2375,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_tok2.py --arm B_flat --max_wall_h 3.8",
+   "start": "2026-12-25 15:19:38",
+   "t0": 1798240778.9510674,
+   "t1": 1798250734.9396505,
+   "hours": 2.7656,
+   "done": true
+  },
+  {
+   "label": "S2 generator A_ref240",
+   "start": "2026-12-25 18:05:50",
+   "t0": 1798250750.9497657,
+   "t1": 1798251849.8085513,
+   "hours": 0.3052,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm B --name B_ref240 --max_wall_h 2.3",
+   "start": "2026-12-25 16:51:43",
+   "t0": 1798246303.4245162,
+   "t1": 1798250763.8048737,
+   "hours": 1.239,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen B_ref240",
+   "start": "2026-12-25 18:06:21",
+   "t0": 1798250781.2916625,
+   "t1": 1798251233.7339063,
+   "hours": 0.1257,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name B_ref240 --tok_arm B --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_ref240\\gen.pt",
+   "start": "2026-12-25 18:06:17",
+   "t0": 1798250777.20453,
+   "t1": 1798251235.4656217,
+   "hours": 0.1273,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen B_ref240 core",
+   "start": "2026-12-25 18:14:22",
+   "t0": 1798251262.1819263,
+   "t1": 1798251866.2959485,
+   "hours": 0.1678,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_tok2.py --arm A_att --max_wall_h 3.8",
+   "start": "2026-12-25 15:19:39",
+   "t0": 1798240779.0160677,
+   "t1": 1798251887.5415535,
+   "hours": 3.0857,
+   "done": true
+  },
+  {
+   "label": "S2 tokenizer A_T",
+   "start": "2026-12-25 18:24:51",
+   "t0": 1798251891.7630317,
+   "t1": 1798251897.4073296,
+   "hours": 0.0016,
    "done": false
   }
  ],
- "total_h": 0.7054
+ "total_h": 3.5732
 }

@@ -70,3 +70,14 @@
   of the two parallel CPU jobs occur at the same moments, so the cause looks system-wide. Scoring resumes per chunk, so
   the CPU-job restart caps were raised to 2,000 (the wall limits still bound the jobs) and the job was requeued.
   No result is affected.
+
+### Tokenizers trained (dev2 256-video eval; PSNR at prefixes up to levels 0, 1, 2, 3)
+- B_flat (2.77 h wall): 11.59 / 12.12 / 14.66 / **29.37** dB; usage 620 / 973 / 1024 / 1024.
+- A_att (3.09 h wall): 15.76 / 17.84 / 20.57 / **24.65** dB; usage 622 / 958 / 1023 / 1024.
+  Its VQ loss ran higher than A's (about 4 vs 1). The step-1 loss was identical to A, as zero-init requires.
+- For reference, Study 1 final evals (Study 1 dev pool, so not exactly comparable):
+  - A: 15.20 / 15.91 / 18.70 / 22.04 dB.
+  - B: 16.12 / 18.39 / 22.08 / 26.29 dB.
+- B_ref240 sanity check: dev2 fwd2 ILL 0.507, IDN 0.783. This is consistent with Study 1 B's 240k checkpoint of its 480k
+  schedule (ILL 0.476, IDN 0.737, Study 1 pool). The gap to Study 1's final B (ILL 0.360) is the shorter schedule fixed by
+  the prereg.
