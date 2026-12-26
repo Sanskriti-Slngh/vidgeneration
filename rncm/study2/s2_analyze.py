@@ -373,9 +373,9 @@ def draft_err(d):
     return torch.minimum(e1, e2).mean(1)
 
 
-def h9():
+def h9(arms=("B", "A")):
     out, tests = {}, []
-    for arm in "BA":
+    for arm in arms:
         d = os.path.join(H9, arm)
         if not os.path.exists(os.path.join(d, "DONE_score")):
             out[arm] = "incomplete"; continue
@@ -418,9 +418,9 @@ def h9():
     return out
 
 
-def ci_fine():
+def ci_fine(arms=("B", "A")):
     out = {}
-    for arm in "BA":
+    for arm in arms:
         d = os.path.join(H9, arm)
         if not os.path.exists(os.path.join(d, "ci_scored.npz")):
             out[arm] = "incomplete"; continue
