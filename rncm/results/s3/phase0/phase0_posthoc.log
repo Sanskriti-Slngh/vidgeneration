@@ -1,0 +1,8 @@
+i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_posthoc.py:47: RuntimeWarning: invalid value encountered in subtract
+  s = a[I].mean(1) - b[I].mean(1)
+i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_posthoc.py:48: RuntimeWarning: invalid value encountered in scalar subtract
+  return dict(est=float(a.mean() - b.mean()), ci95=[float(np.quantile(s, 0.025)), float(np.quantile(s, 0.975))], n=int(ok.sum()))
+part d1_decomp
+part ci_bounds_B
+part ci_bounds_A
+written results/s3/phase0/posthoc_phase0.json

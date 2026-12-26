@@ -202,6 +202,14 @@ extrapolating a determined trajectory.
   - The narrowing could be an off-distribution effect.
   - B_flat is equally off-distribution and narrows about a third as much, so the shift alone is not the whole effect. It
     is not excluded as part of it.
+  - > **Correction (Study 3 Phase 0 audit, 2026-12-26; interpretation only, every number and verdict above stands).**
+    > Instrumenting the actual sampler shows the masked condition is two passes. G2 is drawn under the all-hidden mask,
+    > the commonest training mask (7.46%, 5.3× *more* frequent than the normal G2 mask). G3 is then drawn under
+    > G0/G1-hidden, G2-visible, which `train_masks` never produces (10⁻⁷³). The 0.16% vs 11% comparison above measured
+    > two families that neither pass uses, so the "70× rarer" sentence is superseded. A post hoc decomposition on
+    > Study 1 A and B found the in-distribution part alone (k = 2 masked C3) already produces most of the legality and
+    > identity damage. The never-trained pass adds identity loss in B but nothing measurable in A. B_flat receives the
+    > same masks, so it remains an exact mask-matched control. Details: `study3/audit/PHASE0_AUDIT.md` §1.
 - **(b) Removal of shared sampling randomness.**
   - In gen, each sample's coarse draw injects randomness once, shared by all fine positions. Masked generation has
     randomness only at the fine positions, which can average out in the tracked trajectory.
@@ -219,6 +227,8 @@ extrapolating a determined trajectory.
 **Decisive next experiment (not run).** Train a generator in which a shared, non-hierarchical latent (e.g., a random code
 of the same size, not decoded) is sampled first, and compare coverage, spread and precision with B and with B_flat, at
 matched masks. Add a masked-prefix condition that appears in training at its D1 frequency.
+> Correction (2026-12-26): the pattern to train is G0/G1 hidden with G2 visible (never trained), and the all-hidden
+> parallel draw must be controlled separately (study3/audit/PHASE0_AUDIT.md §1.4).
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 3. Architectural attribution (240k generators)
@@ -439,6 +449,14 @@ fine level visible minus with it hidden.
   - Draft tokens outside their consequence class: B 3.0%, A 10.5%.
   - Mean class size: 22 of 23 candidates (B), 20 of 23 (A). Most substitutions are downstream-equivalent.
   - Covered probability mass: about 0.60 (B), 0.66 (A).
+  - > **Correction (Study 3 Phase 0 audit, 2026-12-26; verdicts unchanged).** With 34–40% of the probability mass
+    > uncovered, the class estimator is a difference of two lower bounds, not a bound. The class values (b) and (c) are
+    > identified only within about ±1.3 nats (B, case c), so their sign is not established. The classes are also nearly
+    > saturated: about 97% (B) and 90% (A) of candidates are in class. "Precondition not met" stays true of the
+    > preregistered estimator and is not evidence that the true quantity is ≤ 0. The exact-code result is unaffected:
+    > B's G1 positions, where both masks are trained, give −0.064 [−0.085, −0.042]. The G0 fine-hidden mask is never
+    > trained. The implemented candidate set (top-16 of four conditionals plus oracle and draft) is a superset of the
+    > preregistered one. Details: `study3/audit/PHASE0_AUDIT.md` §2.
 - **PSNR ≥ 35 dB rule vs consequence class:**
   - They agree on 96.7% of candidates in B and 86.5% in A.
   - PSNR-equivalent but consequence-non-equivalent codes move tracked positions by 0.90 px (B) and 1.09 px (A) on

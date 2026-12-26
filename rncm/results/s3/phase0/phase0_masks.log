@@ -1,0 +1,64 @@
+Traceback (most recent call last):
+  File "i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_masks.py", line 251, in <module>
+    main()
+  File "i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_masks.py", line 203, in main
+    rec = record_all()
+  File "i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_masks.py", line 183, in record_all
+    run(f"H9 {variant} {mode} (8 rounds x 2 passes)", f)
+  File "i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_masks.py", line 153, in run
+    fn(g)
+  File "i:\tiyavideoproj\vidgeneration\rncm\study3\audit\phase0_masks.py", line 182, in f
+    h9_ci.h9_run(g, ctx, ids, 41_001, codes0.clone(), variant, mode)
+  File "i:\tiyavideoproj\vidgeneration\rncm\study2\h9_ci.py", line 61, in h9_run
+    gid = Mo.GROUP_OF.to(dev)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\__init__.py", line 410, in _lazy_init
+    torch._C._cuda_init()
+RuntimeError: No CUDA GPUs are available
+draft fwd1 (D1 'gen', H9 / CI_fine draft)                      call  1 H/H/H/H          tgt [4, 0, 0, 0]       exact 7.461e-02 sig 7.461e-02 mc 7.430e-02 nb 1.459e-01
+draft fwd1 (D1 'gen', H9 / CI_fine draft)                      call  2 v/H/H/H          tgt [0, 16, 0, 0]      exact 2.828e-02 sig 2.828e-02 mc 2.842e-02 nb 4.983e-02
+draft fwd1 (D1 'gen', H9 / CI_fine draft)                      call  3 v/v/H/H          tgt [0, 0, 64, 0]      exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+draft fwd1 (D1 'gen', H9 / CI_fine draft)                      call  4 v/v/v/H          tgt [0, 0, 0, 256]     exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+draft fwd2 (screens)                                           call  1 H/H/H/H          tgt [1, 0, 0, 0]       exact 7.461e-02 sig 7.461e-02 mc 7.430e-02 nb 1.459e-01
+draft fwd2 (screens)                                           call  2 3h/H/H/H         tgt [3, 0, 0, 0]       exact 6.476e-03 sig 2.590e-02 mc 2.590e-02 nb 3.749e-02
+draft fwd2 (screens)                                           call  3 v/H/H/H          tgt [0, 5, 0, 0]       exact 2.828e-02 sig 2.828e-02 mc 2.842e-02 nb 4.983e-02
+draft fwd2 (screens)                                           call  4 v/11h/H/H        tgt [0, 11, 0, 0]      exact 1.510e-06 sig 6.598e-03 mc 6.621e-03 nb 3.385e-02
+draft fwd2 (screens)                                           call  5 v/v/H/H          tgt [0, 0, 19, 0]      exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+draft fwd2 (screens)                                           call  6 v/v/45h/H        tgt [0, 0, 45, 0]      exact 1.984e-19 sig 1.730e-03 mc 1.789e-03 nb 3.014e-02
+draft fwd2 (screens)                                           call  7 v/v/v/H          tgt [0, 0, 0, 75]      exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+draft fwd2 (screens)                                           call  8 v/v/v/181h       tgt [0, 0, 0, 181]     exact 5.993e-70 sig 5.699e-04 mc 6.140e-04 nb 3.755e-02
+D1 k=0 C3 prefix visible (oracle/other/random/altvalid)        call  1 v/H/H/H          tgt [0, 16, 0, 0]      exact 2.828e-02 sig 2.828e-02 mc 2.842e-02 nb 4.983e-02
+D1 k=0 C3 prefix visible (oracle/other/random/altvalid)        call  2 v/v/H/H          tgt [0, 0, 64, 0]      exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+D1 k=0 C3 prefix visible (oracle/other/random/altvalid)        call  3 v/v/v/H          tgt [0, 0, 0, 256]     exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+D1 k=0 C3 masked (hide_prefix)                                 call  1 H/H/H/H          tgt [0, 16, 0, 0]      exact 7.461e-02 sig 7.461e-02 mc 7.430e-02 nb 1.459e-01
+D1 k=0 C3 masked (hide_prefix)                                 call  2 H/v/H/H          tgt [0, 0, 64, 0]      exact 2.000e-30 sig 2.000e-30 mc 0.000e+00 nb 0.000e+00
+D1 k=0 C3 masked (hide_prefix)                                 call  3 H/v/v/H          tgt [0, 0, 0, 256]     exact 5.451e-83 sig 5.451e-83 mc 0.000e+00 nb 0.000e+00
+D1 k=0 C2 prefix visible                                       call  1 v/v/v/H          tgt [0, 0, 0, 256]     exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+D1 k=0 C2 masked (hide_prefix)                                 call  1 H/v/v/H          tgt [0, 0, 0, 256]     exact 5.451e-83 sig 5.451e-83 mc 0.000e+00 nb 0.000e+00
+D1 k=1 C3 prefix visible (oracle/other/random/altvalid)        call  1 v/v/H/H          tgt [0, 0, 64, 0]      exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+D1 k=1 C3 prefix visible (oracle/other/random/altvalid)        call  2 v/v/v/H          tgt [0, 0, 0, 256]     exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+D1 k=1 C3 masked (hide_prefix)                                 call  1 H/H/H/H          tgt [0, 0, 64, 0]      exact 7.461e-02 sig 7.461e-02 mc 7.430e-02 nb 1.459e-01
+D1 k=1 C3 masked (hide_prefix)                                 call  2 H/H/v/H          tgt [0, 0, 0, 256]     exact 7.756e-74 sig 7.756e-74 mc 0.000e+00 nb 0.000e+00
+D1 k=1 C2 prefix visible                                       call  1 v/v/v/H          tgt [0, 0, 0, 256]     exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+D1 k=1 C2 masked (hide_prefix)                                 call  1 H/H/v/H          tgt [0, 0, 0, 256]     exact 7.756e-74 sig 7.756e-74 mc 0.000e+00 nb 0.000e+00
+D1 k=2 C3 prefix visible (oracle/other/random/altvalid)        call  1 v/v/v/H          tgt [0, 0, 0, 256]     exact 9.147e-03 sig 9.147e-03 mc 9.131e-03 nb 6.293e-02
+D1 k=2 C3 masked (hide_prefix)                                 call  1 H/H/H/H          tgt [0, 0, 0, 256]     exact 7.461e-02 sig 7.461e-02 mc 7.430e-02 nb 1.459e-01
+D1 tokenKL k=1 first dependent level G2, prefix visible        call  1 v/v/H/H          tgt None               exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+D1 tokenKL k=1 first dependent level G2, masked                call  1 H/H/H/H          tgt None               exact 7.461e-02 sig 7.461e-02 mc 7.430e-02 nb 1.459e-01
+D1 tokenKL k=1 G3 (C2 conditional), masked                     call  1 H/H/v/H          tgt None               exact 7.756e-74 sig 7.756e-74 mc 0.000e+00 nb 0.000e+00
+H9 full feedback (8 rounds x 2 passes)                         call  1 2h/v/v/v         tgt [2, 0, 0, 0]       exact 1.078e-03 sig 6.468e-03 mc 6.578e-03 nb 7.082e-03
+H9 full feedback (8 rounds x 2 passes)                         call  2 v/v/H/H          tgt [0, 0, 64, 256]    exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+H9 full feedback (8 rounds x 2 passes)                         call  3 v/2h/v/v         tgt [0, 2, 0, 0]       exact 1.250e-05 sig 1.500e-03 mc 1.535e-03 nb 4.155e-02
+H9 full blind (8 rounds x 2 passes)                            call  1 2h/v/H/H         tgt [2, 0, 0, 0]       exact 5.530e-33 sig 3.318e-32 mc 0.000e+00 nb 0.000e+00
+H9 full blind (8 rounds x 2 passes)                            call  2 v/v/H/H          tgt [0, 0, 64, 256]    exact 1.409e-02 sig 1.409e-02 mc 1.427e-02 nb 5.289e-02
+H9 full blind (8 rounds x 2 passes)                            call  3 v/2h/H/H         tgt [0, 2, 0, 0]       exact 4.164e-05 sig 4.996e-03 mc 4.994e-03 nb 6.288e-02
+H9 eighth feedback (8 rounds x 2 passes)                       call  1 2h/v/v/v         tgt [2, 0, 0, 0]       exact 1.078e-03 sig 6.468e-03 mc 6.578e-03 nb 7.082e-03
+H9 eighth feedback (8 rounds x 2 passes)                       call  2 v/v/8h/32h       tgt [0, 0, 8, 32]      exact 3.230e-56 sig 8.327e-06 mc 6.000e-06 nb 5.944e-02
+H9 eighth feedback (8 rounds x 2 passes)                       call  3 v/2h/v/v         tgt [0, 2, 0, 0]       exact 1.250e-05 sig 1.500e-03 mc 1.535e-03 nb 4.155e-02
+H9 eighth blind (8 rounds x 2 passes)                          call  1 2h/v/H/H         tgt [2, 0, 0, 0]       exact 5.530e-33 sig 3.318e-32 mc 0.000e+00 nb 0.000e+00
+H9 eighth blind (8 rounds x 2 passes)                          call  2 v/v/8h/32h       tgt [0, 0, 8, 32]      exact 3.230e-56 sig 8.327e-06 mc 6.000e-06 nb 5.944e-02
+H9 eighth blind (8 rounds x 2 passes)                          call  3 v/2h/H/H         tgt [0, 2, 0, 0]       exact 4.164e-05 sig 4.996e-03 mc 4.994e-03 nb 6.288e-02
+CI_fine G0 token, fine visible                                 call  1 1h/v/v/v         tgt [1, 0, 0, 0]       exact 1.510e-03 sig 6.040e-03 mc 6.190e-03 nb 1.027e-02
+CI_fine G0 token, fine hidden                                  call  1 1h/v/H/H         tgt [1, 0, 0, 0]       exact 3.181e-34 sig 1.272e-33 mc 0.000e+00 nb 0.000e+00
+CI_fine G1 token, fine visible                                 call  1 v/1h/v/v         tgt [0, 1, 0, 0]       exact 9.524e-05 sig 1.524e-03 mc 1.508e-03 nb 3.967e-02
+CI_fine G1 token, fine hidden                                  call  1 v/1h/H/H         tgt [0, 1, 0, 0]       exact 3.111e-04 sig 4.977e-03 mc 5.037e-03 nb 5.778e-02
+max |z| analytic vs MC: 1.9358368231869922

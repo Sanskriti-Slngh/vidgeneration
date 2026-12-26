@@ -1,0 +1,3680 @@
+{
+ "note": "Masks recorded from the actual Study 2 sampler code (csampler, h9_ci) with a recording stand-in generator; exposure under models.train_masks. 'pattern' per group: H = fully hidden, v = fully visible, nh = n hidden.",
+ "mc_draws": 1000000,
+ "rows": [
+  {
+   "condition": "draft fwd1 (D1 'gen', H9 / CI_fine draft)",
+   "call": 1,
+   "pattern": "H/H/H/H",
+   "targets_per_group": [
+    4,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.07460683304485469,
+   "exact_any_order_log10": -1.76716979119982,
+   "signature": 0.07460683304485469,
+   "signature_by_kind": {
+    "forward": 0.05751336404065398,
+    "any_order": 0.017093469004200716,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "signature_mc": 0.074304,
+   "neighbourhood_mc_0.125": 0.145868
+  },
+  {
+   "condition": "draft fwd1 (D1 'gen', H9 / CI_fine draft)",
+   "call": 2,
+   "pattern": "v/H/H/H",
+   "targets_per_group": [
+    0,
+    16,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.028283520571729504,
+   "exact_any_order_log10": -11.130814365097645,
+   "signature": 0.028283520571729504,
+   "signature_by_kind": {
+    "forward": 0.02828352056433029,
+    "any_order": 7.39921479628984e-12,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 13576.089874430161,
+    "Study 2 240k generators": 6788.044937215081
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 13576.089874430161,
+    "Study 2 240k generators": 6788.044937215081
+   },
+   "signature_mc": 0.028418,
+   "neighbourhood_mc_0.125": 0.049832
+  },
+  {
+   "condition": "draft fwd1 (D1 'gen', H9 / CI_fine draft)",
+   "call": 3,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "draft fwd1 (D1 'gen', H9 / CI_fine draft)",
+   "call": 4,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 1,
+   "pattern": "H/H/H/H",
+   "targets_per_group": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.07460683304485469,
+   "exact_any_order_log10": -1.76716979119982,
+   "signature": 0.07460683304485469,
+   "signature_by_kind": {
+    "forward": 0.05751336404065398,
+    "any_order": 0.017093469004200716,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "signature_mc": 0.074304,
+   "neighbourhood_mc_0.125": 0.145868
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 2,
+   "pattern": "3h/H/H/H",
+   "targets_per_group": [
+    3,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    3,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.00647583432898025,
+   "exact_any_order_log10": -4.681060487365318,
+   "signature": 0.025903337315920972,
+   "signature_by_kind": {
+    "forward": 0.02581996929267937,
+    "any_order": 8.336802324160217e-05,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 3108.40047791052,
+    "Study 2 240k generators": 1554.20023895526
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 12433.601911642067,
+    "Study 2 240k generators": 6216.800955821033
+   },
+   "signature_mc": 0.025904,
+   "neighbourhood_mc_0.125": 0.037492
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 3,
+   "pattern": "v/H/H/H",
+   "targets_per_group": [
+    0,
+    5,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.028283520571729504,
+   "exact_any_order_log10": -11.130814365097645,
+   "signature": 0.028283520571729504,
+   "signature_by_kind": {
+    "forward": 0.02828352056433029,
+    "any_order": 7.39921479628984e-12,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 13576.089874430161,
+    "Study 2 240k generators": 6788.044937215081
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 13576.089874430161,
+    "Study 2 240k generators": 6788.044937215081
+   },
+   "signature_mc": 0.028418,
+   "neighbourhood_mc_0.125": 0.049832
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 4,
+   "pattern": "v/11h/H/H",
+   "targets_per_group": [
+    0,
+    11,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    11,
+    64,
+    256
+   ],
+   "exact": 1.5104640772220959e-06,
+   "exact_any_order_log10": -19.73113893418063,
+   "signature": 0.0065977070893061,
+   "signature_by_kind": {
+    "forward": 0.006597707089306019,
+    "any_order": 8.11229425869408e-17,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 0.725022757066606,
+    "Study 2 240k generators": 0.362511378533303
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3166.899402866928,
+    "Study 2 240k generators": 1583.449701433464
+   },
+   "signature_mc": 0.006621,
+   "neighbourhood_mc_0.125": 0.033854
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 5,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    19,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 6,
+   "pattern": "v/v/45h/H",
+   "targets_per_group": [
+    0,
+    0,
+    45,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    45,
+    256
+   ],
+   "exact": 1.9841756805594193e-19,
+   "exact_any_order_log10": -54.28729074161258,
+   "signature": 0.0017301770114303131,
+   "signature_by_kind": {
+    "forward": 0.0017301770114303131,
+    "any_order": 4.500074185970007e-39,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 9.524043266685212e-14,
+    "Study 2 240k generators": 4.762021633342606e-14
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 830.4849654865503,
+    "Study 2 240k generators": 415.24248274327516
+   },
+   "signature_mc": 0.001789,
+   "neighbourhood_mc_0.125": 0.03014
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 7,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    75
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "draft fwd2 (screens)",
+   "call": 8,
+   "pattern": "v/v/v/181h",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    181
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    181
+   ],
+   "exact": 5.992896103100036e-70,
+   "exact_any_order_log10": -103.78929959567994,
+   "signature": 0.0005698624830121953,
+   "signature_by_kind": {
+    "forward": 0.00043835575616322717,
+    "any_order": 1.5446629218476152e-38,
+    "single": 0.00013150672684896815
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.876590129488017e-64,
+    "Study 2 240k generators": 1.4382950647440085e-64
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 273.53399184585373,
+    "Study 2 240k generators": 136.76699592292687
+   },
+   "signature_mc": 0.000614,
+   "neighbourhood_mc_0.125": 0.037549
+  },
+  {
+   "condition": "D1 k=0 C3 prefix visible (oracle/other/random/altvalid)",
+   "call": 1,
+   "pattern": "v/H/H/H",
+   "targets_per_group": [
+    0,
+    16,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.028283520571729504,
+   "exact_any_order_log10": -11.130814365097645,
+   "signature": 0.028283520571729504,
+   "signature_by_kind": {
+    "forward": 0.02828352056433029,
+    "any_order": 7.39921479628984e-12,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 13576.089874430161,
+    "Study 2 240k generators": 6788.044937215081
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 13576.089874430161,
+    "Study 2 240k generators": 6788.044937215081
+   },
+   "signature_mc": 0.028418,
+   "neighbourhood_mc_0.125": 0.049832
+  },
+  {
+   "condition": "D1 k=0 C3 prefix visible (oracle/other/random/altvalid)",
+   "call": 2,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "D1 k=0 C3 prefix visible (oracle/other/random/altvalid)",
+   "call": 3,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "D1 k=0 C3 masked (hide_prefix)",
+   "call": 1,
+   "pattern": "H/H/H/H",
+   "targets_per_group": [
+    0,
+    16,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.07460683304485469,
+   "exact_any_order_log10": -1.76716979119982,
+   "signature": 0.07460683304485469,
+   "signature_by_kind": {
+    "forward": 0.05751336404065398,
+    "any_order": 0.017093469004200716,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "signature_mc": 0.074304,
+   "neighbourhood_mc_0.125": 0.145868
+  },
+  {
+   "condition": "D1 k=0 C3 masked (hide_prefix)",
+   "call": 2,
+   "pattern": "H/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    0
+   ],
+   "hidden_per_group": [
+    4,
+    0,
+    64,
+    256
+   ],
+   "exact": 1.999658912032932e-30,
+   "exact_any_order_log10": -29.69904407696349,
+   "signature": 1.999658912032932e-30,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.999658912032932e-30,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 9.598362777758073e-25,
+    "Study 2 240k generators": 4.799181388879036e-25
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 9.598362777758073e-25,
+    "Study 2 240k generators": 4.799181388879036e-25
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "D1 k=0 C3 masked (hide_prefix)",
+   "call": 3,
+   "pattern": "H/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    4,
+    0,
+    0,
+    256
+   ],
+   "exact": 5.450828255410546e-83,
+   "exact_any_order_log10": -82.26353750149872,
+   "signature": 5.450828255410546e-83,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 5.450828255410546e-83,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.616397562597062e-77,
+    "Study 2 240k generators": 1.308198781298531e-77
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2.616397562597062e-77,
+    "Study 2 240k generators": 1.308198781298531e-77
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "D1 k=0 C2 prefix visible",
+   "call": 1,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "D1 k=0 C2 masked (hide_prefix)",
+   "call": 1,
+   "pattern": "H/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    4,
+    0,
+    0,
+    256
+   ],
+   "exact": 5.450828255410546e-83,
+   "exact_any_order_log10": -82.26353750149872,
+   "signature": 5.450828255410546e-83,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 5.450828255410546e-83,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.616397562597062e-77,
+    "Study 2 240k generators": 1.308198781298531e-77
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2.616397562597062e-77,
+    "Study 2 240k generators": 1.308198781298531e-77
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "D1 k=1 C3 prefix visible (oracle/other/random/altvalid)",
+   "call": 1,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "D1 k=1 C3 prefix visible (oracle/other/random/altvalid)",
+   "call": 2,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "D1 k=1 C3 masked (hide_prefix)",
+   "call": 1,
+   "pattern": "H/H/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    0
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.07460683304485469,
+   "exact_any_order_log10": -1.76716979119982,
+   "signature": 0.07460683304485469,
+   "signature_by_kind": {
+    "forward": 0.05751336404065398,
+    "any_order": 0.017093469004200716,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "signature_mc": 0.074304,
+   "neighbourhood_mc_0.125": 0.145868
+  },
+  {
+   "condition": "D1 k=1 C3 masked (hide_prefix)",
+   "call": 2,
+   "pattern": "H/H/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    0,
+    256
+   ],
+   "exact": 7.755962697979303e-74,
+   "exact_any_order_log10": -73.11036428831183,
+   "signature": 7.755962697979303e-74,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 7.755962697979303e-74,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 3.7228620950300656e-68,
+    "Study 2 240k generators": 1.8614310475150328e-68
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.7228620950300656e-68,
+    "Study 2 240k generators": 1.8614310475150328e-68
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "D1 k=1 C2 prefix visible",
+   "call": 1,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "D1 k=1 C2 masked (hide_prefix)",
+   "call": 1,
+   "pattern": "H/H/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    0,
+    256
+   ],
+   "exact": 7.755962697979303e-74,
+   "exact_any_order_log10": -73.11036428831183,
+   "signature": 7.755962697979303e-74,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 7.755962697979303e-74,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 3.7228620950300656e-68,
+    "Study 2 240k generators": 1.8614310475150328e-68
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.7228620950300656e-68,
+    "Study 2 240k generators": 1.8614310475150328e-68
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "D1 k=2 C3 prefix visible (oracle/other/random/altvalid)",
+   "call": 1,
+   "pattern": "v/v/v/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "exact": 0.009146816714719804,
+   "exact_any_order_log10": -84.25678408203447,
+   "signature": 0.009146816714719804,
+   "signature_by_kind": {
+    "forward": 0.007036012857476773,
+    "any_order": 5.536252864058027e-85,
+    "single": 0.002110803857243032
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 4390.472023065506,
+    "Study 2 240k generators": 2195.236011532753
+   },
+   "signature_mc": 0.009131,
+   "neighbourhood_mc_0.125": 0.06293
+  },
+  {
+   "condition": "D1 k=2 C3 masked (hide_prefix)",
+   "call": 1,
+   "pattern": "H/H/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "hidden_per_group": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.07460683304485469,
+   "exact_any_order_log10": -1.76716979119982,
+   "signature": 0.07460683304485469,
+   "signature_by_kind": {
+    "forward": 0.05751336404065398,
+    "any_order": 0.017093469004200716,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "signature_mc": 0.074304,
+   "neighbourhood_mc_0.125": 0.145868
+  },
+  {
+   "condition": "D1 tokenKL k=1 first dependent level G2, prefix visible",
+   "call": 1,
+   "pattern": "v/v/H/H",
+   "targets_per_group": null,
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "D1 tokenKL k=1 first dependent level G2, masked",
+   "call": 1,
+   "pattern": "H/H/H/H",
+   "targets_per_group": null,
+   "hidden_per_group": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "exact": 0.07460683304485469,
+   "exact_any_order_log10": -1.76716979119982,
+   "signature": 0.07460683304485469,
+   "signature_by_kind": {
+    "forward": 0.05751336404065398,
+    "any_order": 0.017093469004200716,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 35811.27986153025,
+    "Study 2 240k generators": 17905.639930765126
+   },
+   "signature_mc": 0.074304,
+   "neighbourhood_mc_0.125": 0.145868
+  },
+  {
+   "condition": "D1 tokenKL k=1 G3 (C2 conditional), masked",
+   "call": 1,
+   "pattern": "H/H/v/H",
+   "targets_per_group": null,
+   "hidden_per_group": [
+    4,
+    16,
+    0,
+    256
+   ],
+   "exact": 7.755962697979303e-74,
+   "exact_any_order_log10": -73.11036428831183,
+   "signature": 7.755962697979303e-74,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 7.755962697979303e-74,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 3.7228620950300656e-68,
+    "Study 2 240k generators": 1.8614310475150328e-68
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.7228620950300656e-68,
+    "Study 2 240k generators": 1.8614310475150328e-68
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 1,
+   "pattern": "2h/v/v/v",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "exact": 0.0010779619143338008,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.006467771486002805,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 6.823014027511846e-08,
+    "single": 0.006467703255862529
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 517.4217188802244,
+    "Study 2 240k generators": 258.7108594401122
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3104.530313281346,
+    "Study 2 240k generators": 1552.265156640673
+   },
+   "signature_mc": 0.006578,
+   "neighbourhood_mc_0.125": 0.007082
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 2,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 3,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 4,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 5,
+   "pattern": "2h/v/v/v",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "exact": 0.0010779619143338008,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.006467771486002805,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 6.823014027511846e-08,
+    "single": 0.006467703255862529
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 517.4217188802244,
+    "Study 2 240k generators": 258.7108594401122
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3104.530313281346,
+    "Study 2 240k generators": 1552.265156640673
+   },
+   "signature_mc": 0.006578,
+   "neighbourhood_mc_0.125": 0.007082
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 6,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 7,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 8,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 9,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 10,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 11,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 12,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 13,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 14,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 15,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 full feedback (8 rounds x 2 passes)",
+   "call": 16,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 1,
+   "pattern": "2h/v/H/H",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    64,
+    256
+   ],
+   "exact": 5.530079178449011e-33,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 3.318047507069405e-32,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 3.318047507069405e-32,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.654438005655525e-27,
+    "Study 2 240k generators": 1.3272190028277626e-27
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 1.5926628033933143e-26,
+    "Study 2 240k generators": 7.963314016966572e-27
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 2,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 3,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 4,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 5,
+   "pattern": "2h/v/H/H",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    64,
+    256
+   ],
+   "exact": 5.530079178449011e-33,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 3.318047507069405e-32,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 3.318047507069405e-32,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.654438005655525e-27,
+    "Study 2 240k generators": 1.3272190028277626e-27
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 1.5926628033933143e-26,
+    "Study 2 240k generators": 7.963314016966572e-27
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 6,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 7,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 8,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 9,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 10,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 11,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 12,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 13,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 14,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 15,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 full blind (8 rounds x 2 passes)",
+   "call": 16,
+   "pattern": "v/v/H/H",
+   "targets_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "exact": 0.014085824118999814,
+   "exact_any_order_log10": -34.71348679333674,
+   "signature": 0.014085824118999814,
+   "signature_by_kind": {
+    "forward": 0.014085824118999814,
+    "any_order": 1.934252677315868e-35,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6761.195577119911,
+    "Study 2 240k generators": 3380.5977885599555
+   },
+   "signature_mc": 0.014273,
+   "neighbourhood_mc_0.125": 0.05289
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 1,
+   "pattern": "2h/v/v/v",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "exact": 0.0010779619143338008,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.006467771486002805,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 6.823014027511846e-08,
+    "single": 0.006467703255862529
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 517.4217188802244,
+    "Study 2 240k generators": 258.7108594401122
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3104.530313281346,
+    "Study 2 240k generators": 1552.265156640673
+   },
+   "signature_mc": 0.006578,
+   "neighbourhood_mc_0.125": 0.007082
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 2,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 3,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 4,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 5,
+   "pattern": "2h/v/v/v",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "exact": 0.0010779619143338008,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.006467771486002805,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 6.823014027511846e-08,
+    "single": 0.006467703255862529
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 517.4217188802244,
+    "Study 2 240k generators": 258.7108594401122
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3104.530313281346,
+    "Study 2 240k generators": 1552.265156640673
+   },
+   "signature_mc": 0.006578,
+   "neighbourhood_mc_0.125": 0.007082
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 6,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 7,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 8,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 9,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 10,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 11,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 12,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 13,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 14,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 15,
+   "pattern": "v/2h/v/v",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "exact": 1.2502462255970586e-05,
+   "exact_any_order_log10": -7.944174986231873,
+   "signature": 0.0015002954707164686,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.3646028055023682e-06,
+    "single": 0.0014989308679109663
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 6.001181882865881,
+    "Study 2 240k generators": 3.0005909414329404
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 720.1418259439049,
+    "Study 2 240k generators": 360.07091297195245
+   },
+   "signature_mc": 0.001535,
+   "neighbourhood_mc_0.125": 0.041554
+  },
+  {
+   "condition": "H9 eighth feedback (8 rounds x 2 passes)",
+   "call": 16,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 1,
+   "pattern": "2h/v/H/H",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    64,
+    256
+   ],
+   "exact": 5.530079178449011e-33,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 3.318047507069405e-32,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 3.318047507069405e-32,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.654438005655525e-27,
+    "Study 2 240k generators": 1.3272190028277626e-27
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 1.5926628033933143e-26,
+    "Study 2 240k generators": 7.963314016966572e-27
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 2,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 3,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 4,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 5,
+   "pattern": "2h/v/H/H",
+   "targets_per_group": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    2,
+    0,
+    64,
+    256
+   ],
+   "exact": 5.530079178449011e-33,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 3.318047507069405e-32,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 3.318047507069405e-32,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 2.654438005655525e-27,
+    "Study 2 240k generators": 1.3272190028277626e-27
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 1.5926628033933143e-26,
+    "Study 2 240k generators": 7.963314016966572e-27
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 6,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 7,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 8,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 9,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 10,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 11,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 12,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 13,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 14,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 15,
+   "pattern": "v/2h/H/H",
+   "targets_per_group": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "exact": 4.163696855308244e-05,
+   "exact_any_order_log10": -32.25726865051857,
+   "signature": 0.004996436226369888,
+   "signature_by_kind": {
+    "forward": 0.004996436226369888,
+    "any_order": 6.636095014138806e-31,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 19.98574490547957,
+    "Study 2 240k generators": 9.992872452739785
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2398.289388657546,
+    "Study 2 240k generators": 1199.144694328773
+   },
+   "signature_mc": 0.004994,
+   "neighbourhood_mc_0.125": 0.06288
+  },
+  {
+   "condition": "H9 eighth blind (8 rounds x 2 passes)",
+   "call": 16,
+   "pattern": "v/v/8h/32h",
+   "targets_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "hidden_per_group": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "exact": 3.2301636940285784e-56,
+   "exact_any_order_log10": -55.490775468501106,
+   "signature": 8.327368623922334e-06,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 8.327368623922334e-06,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5504785731337177e-50,
+    "Study 2 240k generators": 7.752392865668588e-51
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 3.9971369394827208,
+    "Study 2 240k generators": 1.9985684697413604
+   },
+   "signature_mc": 6e-06,
+   "neighbourhood_mc_0.125": 0.059439
+  },
+  {
+   "condition": "CI_fine G0 token, fine visible",
+   "call": 1,
+   "pattern": "1h/v/v/v",
+   "targets_per_group": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "exact": 0.0015100016708230963,
+   "exact_any_order_log10": -5.715009040616925,
+   "signature": 0.006040006683292378,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 7.709939154910722e-06,
+    "single": 0.006032296744137467
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 724.8008019950862,
+    "Study 2 240k generators": 362.4004009975431
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2899.2032079803416,
+    "Study 2 240k generators": 1449.6016039901708
+   },
+   "signature_mc": 0.00619,
+   "neighbourhood_mc_0.125": 0.010274
+  },
+  {
+   "condition": "CI_fine G0 token, fine hidden",
+   "call": 1,
+   "pattern": "1h/v/H/H",
+   "targets_per_group": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    1,
+    0,
+    64,
+    256
+   ],
+   "exact": 3.1806964387222194e-34,
+   "exact_any_order_log10": -33.49747777738076,
+   "signature": 1.2722785754888926e-33,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 1.2722785754888926e-33,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 1.5267342905866654e-28,
+    "Study 2 240k generators": 7.633671452933327e-29
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 6.106937162346684e-28,
+    "Study 2 240k generators": 3.053468581173342e-28
+   },
+   "signature_mc": 0.0,
+   "neighbourhood_mc_0.125": 0.0
+  },
+  {
+   "condition": "CI_fine G1 token, fine visible",
+   "call": 1,
+   "pattern": "v/1h/v/v",
+   "targets_per_group": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "exact": 9.524315401976844e-05,
+   "exact_any_order_log10": -5.715009040616925,
+   "signature": 0.0015238904643162954,
+   "signature_by_kind": {
+    "forward": 0.0,
+    "any_order": 3.083975661964295e-05,
+    "single": 0.0014930507076966525
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 45.71671392948885,
+    "Study 2 240k generators": 22.858356964744424
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 731.4674228718218,
+    "Study 2 240k generators": 365.7337114359109
+   },
+   "signature_mc": 0.001508,
+   "neighbourhood_mc_0.125": 0.039672
+  },
+  {
+   "condition": "CI_fine G1 token, fine hidden",
+   "call": 1,
+   "pattern": "v/1h/H/H",
+   "targets_per_group": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "hidden_per_group": [
+    0,
+    1,
+    64,
+    256
+   ],
+   "exact": 0.00031105223077013583,
+   "exact_any_order_log10": -33.49747777738076,
+   "signature": 0.004976835692322175,
+   "signature_by_kind": {
+    "forward": 0.004976835692322175,
+    "any_order": 5.0891143019555894e-33,
+    "single": 0.0
+   },
+   "expected_training_draws": {
+    "Study 1 generators (480k videos)": 149.3050707696652,
+    "Study 2 240k generators": 74.6525353848326
+   },
+   "expected_training_draws_signature": {
+    "Study 1 generators (480k videos)": 2388.881132314644,
+    "Study 2 240k generators": 1194.440566157322
+   },
+   "signature_mc": 0.005037,
+   "neighbourhood_mc_0.125": 0.057784
+  }
+ ],
+ "analytic_vs_mc": [
+  {
+   "signature": [
+    0,
+    0,
+    0,
+    181
+   ],
+   "analytic": 0.0005698624830121953,
+   "mc": 0.000614,
+   "z": 1.849467244502062
+  },
+  {
+   "signature": [
+    0,
+    0,
+    0,
+    256
+   ],
+   "analytic": 0.009146816714719804,
+   "mc": 0.009131,
+   "z": -0.16614093056603746
+  },
+  {
+   "signature": [
+    0,
+    0,
+    8,
+    32
+   ],
+   "analytic": 8.327368623922334e-06,
+   "mc": 6e-06,
+   "z": -0.8065161875482028
+  },
+  {
+   "signature": [
+    0,
+    0,
+    45,
+    256
+   ],
+   "analytic": 0.0017301770114303131,
+   "mc": 0.001789,
+   "z": 1.415395613901905
+  },
+  {
+   "signature": [
+    0,
+    0,
+    64,
+    256
+   ],
+   "analytic": 0.014085824118999814,
+   "mc": 0.014273,
+   "z": 1.5883243710866
+  },
+  {
+   "signature": [
+    0,
+    1,
+    0,
+    0
+   ],
+   "analytic": 0.0015238904643162954,
+   "mc": 0.001508,
+   "z": -0.40737171618867196
+  },
+  {
+   "signature": [
+    0,
+    1,
+    64,
+    256
+   ],
+   "analytic": 0.004976835692322175,
+   "mc": 0.005037,
+   "z": 0.8549597638296031
+  },
+  {
+   "signature": [
+    0,
+    2,
+    0,
+    0
+   ],
+   "analytic": 0.0015002954707164686,
+   "mc": 0.001535,
+   "z": 0.8966517259283397
+  },
+  {
+   "signature": [
+    0,
+    2,
+    64,
+    256
+   ],
+   "analytic": 0.004996436226369888,
+   "mc": 0.004994,
+   "z": -0.034552155640918514
+  },
+  {
+   "signature": [
+    0,
+    11,
+    64,
+    256
+   ],
+   "analytic": 0.0065977070893061,
+   "mc": 0.006621,
+   "z": 0.28771643281361897
+  },
+  {
+   "signature": [
+    0,
+    16,
+    64,
+    256
+   ],
+   "analytic": 0.028283520571729504,
+   "mc": 0.028418,
+   "z": 0.8111839264290825
+  },
+  {
+   "signature": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "analytic": 0.006040006683292378,
+   "mc": 0.00619,
+   "z": 1.9358368231869922
+  },
+  {
+   "signature": [
+    1,
+    0,
+    64,
+    256
+   ],
+   "analytic": 1.2722785754888926e-33,
+   "mc": 0.0,
+   "z": -1.2722785754888924e-24
+  },
+  {
+   "signature": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "analytic": 0.006467771486002805,
+   "mc": 0.006578,
+   "z": 1.3750726346975701
+  },
+  {
+   "signature": [
+    2,
+    0,
+    64,
+    256
+   ],
+   "analytic": 3.318047507069405e-32,
+   "mc": 0.0,
+   "z": -3.318047507069405e-23
+  },
+  {
+   "signature": [
+    3,
+    16,
+    64,
+    256
+   ],
+   "analytic": 0.025903337315920972,
+   "mc": 0.025904,
+   "z": 0.004171840045470573
+  },
+  {
+   "signature": [
+    4,
+    0,
+    0,
+    256
+   ],
+   "analytic": 5.450828255410546e-83,
+   "mc": 0.0,
+   "z": -5.4508282554105455e-74
+  },
+  {
+   "signature": [
+    4,
+    0,
+    64,
+    256
+   ],
+   "analytic": 1.999658912032932e-30,
+   "mc": 0.0,
+   "z": -1.999658912032932e-21
+  },
+  {
+   "signature": [
+    4,
+    16,
+    0,
+    256
+   ],
+   "analytic": 7.755962697979303e-74,
+   "mc": 0.0,
+   "z": -7.755962697979302e-65
+  },
+  {
+   "signature": [
+    4,
+    16,
+    64,
+    256
+   ],
+   "analytic": 0.07460683304485469,
+   "mc": 0.074304,
+   "z": -1.1525262254398083
+  }
+ ],
+ "max_abs_z": 1.9358368231869922,
+ "study2_reported_family": "'D1 masked k=1: levels <=1 hidden while level 2 partly visible' = 0.001619 vs 'D1 generate level 2, later passes' = 0.110703 (s2_analyze.mask_freqs)"
+}
