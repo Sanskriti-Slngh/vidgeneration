@@ -205,3 +205,20 @@
 - h9_B finished (0.70 h wall), h9_A finished (0.69 h wall). d1core_B_ctxA started at 02:05 (live 11.26 h). This is the last GPU job; seed 41 stays gated (no allow_s41).
 - score_B_res and score_B_ctxA were started manually at about 01:55 to use spare CPU. The scheduler still listed them as pending and would have started duplicates writing the same files when a CPU slot freed. `runs/s2/failed/score_{B_res,B_ctxA}` now hold **skip markers (not failures)**, so the scheduler passes over them. A watcher removes each marker once its DONE_score exists.
 - CPU is at 100% (16 cores), so H9 scoring is not started by hand. It runs in the scheduler's order after d1score_A_ovr / d1score_B_res.
+
+## 02:30 2026-12-26: scheduler bookkeeping fix (live total counted CPU jobs)
+- All GPU work is done. Ledger: 11.425 h, the authoritative union of every GPU-holding process.
+- **Bug.** `s2_sched.live_total` added [launch, now] for *every* running job, CPU-only scoring included. Those jobs run with
+  CUDA_VISIBLE_DEVICES=-1 and open no ledger Job.
+  - The scheduler's "live" total therefore rose at wall-clock rate during CPU-only scoring: 11.44 → 11.60 h in 10 minutes.
+  - It would have reached the 12.0 h hard stop at about 02:50, killing the CPU scoring (H9, D1) and exiting.
+  - The cap itself was never in danger: the GPU was idle.
+- **Fix** (`study2/s2_sched.py`): `live_total` counts only `kind == "gpu"` running jobs. The cap (12.0), the stop-launch
+  threshold (11.8) and the ledger are unchanged.
+- **Restart.**
+  - Stopped only the scheduler processes (PIDs 21156 / 26476), not their children. d1score_A_att and d1score_A_ovr keep
+    running under their supervisors.
+  - Wrote skip markers (`runs/s2/failed/d1score_{A_att,A_ovr}`, not failures) so the restarted scheduler cannot launch
+    duplicates. A watcher removes each marker once its DONE_score exists.
+  - The restarted scheduler (02:27) reports live 11.425 h = ledger. It started d1score_B_res and h9score_B. Seed 41 stays
+    gated (no allow_s41).

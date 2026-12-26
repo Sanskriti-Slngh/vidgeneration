@@ -46,7 +46,9 @@ def free_gb():
 
 def live_total(running):
     now = time.time()
-    jobs = list(ledger._load()["jobs"]) + [dict(t0=t, t1=now) for (_, _, t) in running.values()]
+    # fix 02:30 2026-12-26: count only GPU jobs. CPU jobs run with CUDA_VISIBLE_DEVICES=-1, open no ledger Job and use no
+    # GPU-hours. Counting them made the live total grow during CPU-only scoring and would have hard-stopped scoring at 12.0.
+    jobs = list(ledger._load()["jobs"]) + [dict(t0=t, t1=now) for (_, j, t) in running.values() if j["kind"] == "gpu"]
     return ledger._union_h(jobs)
 
 
