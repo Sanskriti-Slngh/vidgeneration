@@ -76,12 +76,14 @@ def jobs():
     J += d1_full("A")[:1]
     J += [dict(name="h0_metrics", kind="cpu", args=["study2/h0_metrics.py"], done=f(RES2, "h0_metrics.json"), deps=[], wall_h=4.0, restarts=2000)]
     J += d1_full("B")[1:] + d1_full("A")[1:]
+    J += [gen_job("B_ref240"), gen_job("A_ref240"), tok_job("A_T"), tok_job("B_res"), tok_job("A_ovr")]
     for name in ("B_ref240", "A_ref240"):
-        J += [gen_job(name)] + eval_jobs(name)
-    J += [tok_job("A_T")]
+        J += eval_jobs(name)
+    # launch order only (amendment 19:27): the two longest tokenizers (B_res about 3.3 h packed, A_ovr about 2.8 h)
+    # go before the short generator / evaluation jobs, so the critical path starts early and the GPU stays packed.
+    # Every item still runs; budget priority (prereg section 2) governs only deferral if the cap binds.
     for name in ("B_fine", "B_flat"):
         J += [gen_job(name)] + eval_jobs(name)
-    J += [tok_job("A_ovr"), tok_job("B_res")]
     for name in ("A_att", "A_T", "A_ovr", "B_res"):
         J += [gen_job(name)] + eval_jobs(name)
     J += [dict(name=f"h6_S1{arm}", kind="gpu", args=["study2/eval2.py", "gen", "--name", f"S1{arm}", "--tok_arm", arm, "--gen", S1GEN[arm],

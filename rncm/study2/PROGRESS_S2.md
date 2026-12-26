@@ -106,3 +106,6 @@
     [0.21, 0.25], CF 0.95. Label **H-C influential but redundant**, mechanism MIXED. H-D awaits B_fine (H3b).
 - Analysis made resumable (per-part pickles under results/s2/analysis_parts; run under supervise.py). The plain run
   segfaulted repeatedly; the supervised run needed 35 attempts.
+- 19:27, launch order only: the B_res and A_ovr tokenizers, the two longest jobs, now launch before the short
+  evaluation / generator jobs. The original order would have started B_res after about 1.5 h of short jobs, lengthening
+  the critical path and leaving GPU slots idle. No item, schedule, criterion or budget priority changed.
