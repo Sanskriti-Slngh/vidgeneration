@@ -163,3 +163,10 @@
     generated, so it cannot take budget from a higher-priority item. B_ctxA kept running.
   - The interrupted attempt's open ledger entry was closed at its real end (0.032 h, counted) so the watchdog does not
     keep extending it. Its partial log was kept as `log_interrupted_0015.jsonl`.
+- **00:40, budget gate for seed 41, fixed before its decision point.**
+  - Measured: generators take about 1.35 h; evaluation, scoring and D1-core take about 0.3 h.
+  - The seed-41 run therefore needs about 1.6 union-h. It launches only if, when its other dependencies are met, the live
+    ledger plus 1.6 h is ≤ 11.8 h (the watchdog's launch stop). The marker `runs/s2/allow_s41` is created then.
+  - Otherwise it is not started, because it would be terminated at 12.0 h with nothing usable. The seed-noise rule
+    (prereg 1.1) is then reported as unmeasured, and decoder adaptation (item 9) does not run (it needs ≥ 1.0 h after
+    seed 41).

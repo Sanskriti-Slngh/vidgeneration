@@ -102,5 +102,5 @@ def jobs():
          [f(R2, "eval", n, "DONE_gen") for n in ("A_att", "A_T", "A_ovr", "B_res")]
     for j in J:
         if j["name"] == "gen_B_ref240_s41":
-            j["deps"] = j["deps"] + hi
+            j["deps"] = j["deps"] + hi + [f(R2, "allow_s41")]   # budget gate (00:40): see PROGRESS_S2.md
     return J
