@@ -671,3 +671,200 @@
 {"cmd": ["study2/audit/code_stability.py"], "attempt": 24, "code": 0, "s": 27.0, "time": "2026-12-25 23:32:01"}
 {"cmd": ["study2/train_gen2.py", "--arm", "A_T", "--name", "A_T", "--max_wall_h", "2.3"], "attempt": 1, "code": 0, "s": 5028.5, "time": "2026-12-26 00:07:17"}
 {"cmd": ["study2/train_gen2.py", "--arm", "A_ovr", "--name", "A_ovr", "--max_wall_h", "2.3"], "attempt": 1, "code": 0, "s": 4803.0, "time": "2026-12-26 00:13:32"}
+{"cmd": ["study2/train_gen2.py", "--arm", "B_res", "--name", "B_res", "--max_wall_h", "2.3"], "attempt": 1, "code": 0, "s": 4838.1, "time": "2026-12-26 00:38:39"}
+{"cmd": ["study2/d1_coarse.py", "gen", "--name", "A_att", "--tok_arm", "A_att", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_att\\gen.pt", "--core"], "attempt": 1, "code": 1, "s": 18.2, "time": "2026-12-26 00:39:18"}
+{"cmd": ["study2/eval2.py", "gen", "--name", "A_T", "--tok_arm", "A_T", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_T\\gen.pt"], "attempt": 1, "code": 0, "s": 525.9, "time": "2026-12-26 00:47:45"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 1, "code": 3221225477, "s": 4.1, "time": "2026-12-26 00:48:04"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 2, "code": 3221225477, "s": 3.8, "time": "2026-12-26 00:48:08"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 3, "code": 3221225477, "s": 3.8, "time": "2026-12-26 00:48:12"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 4, "code": 3221225477, "s": 3.4, "time": "2026-12-26 00:48:15"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 5, "code": 3221225477, "s": 3.4, "time": "2026-12-26 00:48:19"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 6, "code": 3221225477, "s": 3.5, "time": "2026-12-26 00:48:22"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 7, "code": 3221225477, "s": 3.6, "time": "2026-12-26 00:48:26"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 8, "code": 3221225477, "s": 4.0, "time": "2026-12-26 00:48:30"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 9, "code": 3221225477, "s": 3.7, "time": "2026-12-26 00:48:33"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 10, "code": 3221225477, "s": 3.7, "time": "2026-12-26 00:48:37"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 11, "code": 3221225477, "s": 4.0, "time": "2026-12-26 00:48:41"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 12, "code": 3221225477, "s": 4.0, "time": "2026-12-26 00:48:45"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 13, "code": 3221225477, "s": 4.4, "time": "2026-12-26 00:48:49"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 14, "code": 3221225477, "s": 4.0, "time": "2026-12-26 00:48:53"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 15, "code": 3221225477, "s": 3.8, "time": "2026-12-26 00:48:57"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 16, "code": 3221225477, "s": 4.4, "time": "2026-12-26 00:49:02"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 17, "code": 3221225477, "s": 3.8, "time": "2026-12-26 00:49:05"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 18, "code": 3221225477, "s": 3.4, "time": "2026-12-26 00:49:09"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 19, "code": 3221225477, "s": 3.5, "time": "2026-12-26 00:49:12"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 20, "code": 3221225477, "s": 3.4, "time": "2026-12-26 00:49:16"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 21, "code": 3221225477, "s": 3.9, "time": "2026-12-26 00:49:20"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 22, "code": 3221225477, "s": 3.6, "time": "2026-12-26 00:49:23"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 23, "code": 3221225477, "s": 3.8, "time": "2026-12-26 00:49:27"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 24, "code": 3221225477, "s": 3.8, "time": "2026-12-26 00:49:31"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 25, "code": 3221225477, "s": 4.1, "time": "2026-12-26 00:49:35"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 26, "code": 3221225477, "s": 3.9, "time": "2026-12-26 00:49:39"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 27, "code": 3221225477, "s": 3.2, "time": "2026-12-26 00:49:42"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 28, "code": 3221225477, "s": 3.4, "time": "2026-12-26 00:49:45"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 29, "code": 3221225477, "s": 3.3, "time": "2026-12-26 00:49:49"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 30, "code": 3221225477, "s": 3.4, "time": "2026-12-26 00:49:52"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 31, "code": 3221225477, "s": 3.2, "time": "2026-12-26 00:49:55"}
+{"cmd": ["study2/d1_coarse.py", "gen", "--name", "A_T", "--tok_arm", "A_T", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_T\\gen.pt", "--core"], "attempt": 1, "code": 0, "s": 770.0, "time": "2026-12-26 00:52:20"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 1, "code": 3221225477, "s": 8.8, "time": "2026-12-26 00:52:50"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 2, "code": 3221225477, "s": 4.8, "time": "2026-12-26 00:52:55"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 3, "code": 3221225477, "s": 4.5, "time": "2026-12-26 00:52:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 4, "code": 3221225477, "s": 5.8, "time": "2026-12-26 00:53:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 5, "code": 3221225477, "s": 4.9, "time": "2026-12-26 00:53:10"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 6, "code": 3221225477, "s": 4.4, "time": "2026-12-26 00:53:14"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 7, "code": 3221225477, "s": 6.5, "time": "2026-12-26 00:53:21"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 8, "code": 3221225477, "s": 4.8, "time": "2026-12-26 00:53:25"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 9, "code": 3221225477, "s": 4.3, "time": "2026-12-26 00:53:30"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 10, "code": 3221225477, "s": 5.8, "time": "2026-12-26 00:53:36"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 11, "code": 3221225477, "s": 4.6, "time": "2026-12-26 00:53:40"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 12, "code": 3221225477, "s": 4.7, "time": "2026-12-26 00:53:45"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 13, "code": 3221225477, "s": 4.1, "time": "2026-12-26 00:53:49"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 14, "code": 3221225477, "s": 4.4, "time": "2026-12-26 00:53:53"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 15, "code": 3221225477, "s": 4.4, "time": "2026-12-26 00:53:58"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 16, "code": 3221225477, "s": 4.9, "time": "2026-12-26 00:54:03"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 17, "code": 3221225477, "s": 4.7, "time": "2026-12-26 00:54:07"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 18, "code": 3221225477, "s": 4.5, "time": "2026-12-26 00:54:12"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_T"], "attempt": 32, "code": 0, "s": 447.0, "time": "2026-12-26 00:57:22"}
+{"cmd": ["study2/eval2.py", "gen", "--name", "A_ovr", "--tok_arm", "A_ovr", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt"], "attempt": 1, "code": 0, "s": 500.5, "time": "2026-12-26 01:01:02"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 1, "code": 3221225477, "s": 63.7, "time": "2026-12-26 01:02:15"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 2, "code": 3221225477, "s": 15.9, "time": "2026-12-26 01:02:31"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 3, "code": 3221225477, "s": 21.4, "time": "2026-12-26 01:02:53"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 4, "code": 3221225477, "s": 8.0, "time": "2026-12-26 01:03:01"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 5, "code": 3221225477, "s": 5.5, "time": "2026-12-26 01:03:06"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 6, "code": 3221225477, "s": 4.9, "time": "2026-12-26 01:03:11"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 7, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:03:15"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 8, "code": 3221225477, "s": 5.2, "time": "2026-12-26 01:03:21"}
+{"cmd": ["study2/d1_coarse.py", "gen", "--name", "A_att", "--tok_arm", "A_att", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_att\\gen.pt", "--core"], "attempt": 1, "code": 0, "s": 769.3, "time": "2026-12-26 01:05:30"}
+{"cmd": ["study2/eval2.py", "gen", "--name", "B_res", "--tok_arm", "B_res", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_res\\gen.pt"], "attempt": 1, "code": 0, "s": 518.5, "time": "2026-12-26 01:14:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 19, "code": 3221225477, "s": 1424.7, "time": "2026-12-26 01:17:56"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 9, "code": 3221225477, "s": 879.0, "time": "2026-12-26 01:17:59"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 20, "code": 3221225477, "s": 5.3, "time": "2026-12-26 01:18:02"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 10, "code": 3221225477, "s": 4.8, "time": "2026-12-26 01:18:04"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 21, "code": 3221225477, "s": 5.4, "time": "2026-12-26 01:18:07"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 11, "code": 3221225477, "s": 5.2, "time": "2026-12-26 01:18:10"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 22, "code": 3221225477, "s": 4.7, "time": "2026-12-26 01:18:12"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 12, "code": 3221225477, "s": 4.7, "time": "2026-12-26 01:18:14"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 23, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:18:16"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 13, "code": 3221225477, "s": 4.6, "time": "2026-12-26 01:18:19"}
+{"cmd": ["study2/d1_coarse.py", "gen", "--name", "A_ovr", "--tok_arm", "A_ovr", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt", "--core"], "attempt": 1, "code": 0, "s": 750.6, "time": "2026-12-26 01:18:21"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 14, "code": 3221225477, "s": 15.6, "time": "2026-12-26 01:18:34"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 24, "code": 3221225477, "s": 18.3, "time": "2026-12-26 01:18:35"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 15, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:18:39"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 25, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:18:39"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 16, "code": 3221225477, "s": 6.0, "time": "2026-12-26 01:18:45"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 26, "code": 3221225477, "s": 6.1, "time": "2026-12-26 01:18:45"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 17, "code": 3221225477, "s": 4.8, "time": "2026-12-26 01:18:49"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 27, "code": 3221225477, "s": 4.8, "time": "2026-12-26 01:18:50"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 18, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:18:54"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 28, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:18:54"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 19, "code": 3221225477, "s": 3.8, "time": "2026-12-26 01:18:57"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 29, "code": 3221225477, "s": 4.1, "time": "2026-12-26 01:18:58"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 20, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:19:02"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 30, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:19:02"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 21, "code": 3221225477, "s": 4.1, "time": "2026-12-26 01:19:06"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 31, "code": 3221225477, "s": 4.0, "time": "2026-12-26 01:19:06"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 22, "code": 3221225477, "s": 4.5, "time": "2026-12-26 01:19:10"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 32, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:19:11"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 23, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:19:15"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 33, "code": 3221225477, "s": 4.6, "time": "2026-12-26 01:19:15"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 24, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:19:19"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 34, "code": 3221225477, "s": 4.5, "time": "2026-12-26 01:19:20"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 35, "code": 3221225477, "s": 4.8, "time": "2026-12-26 01:19:25"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 36, "code": 3221225477, "s": 5.3, "time": "2026-12-26 01:19:30"}
+{"cmd": ["study2/eval2.py", "gen", "--name", "S1B", "--tok_arm", "B", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_B\\gen.pt", "--natural_only"], "attempt": 1, "code": 0, "s": 67.7, "time": "2026-12-26 01:19:34"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 37, "code": 3221225477, "s": 51.0, "time": "2026-12-26 01:20:21"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 38, "code": 3221225477, "s": 17.3, "time": "2026-12-26 01:20:38"}
+{"cmd": ["study2/eval2.py", "score", "--name", "A_ovr"], "attempt": 25, "code": 0, "s": 85.2, "time": "2026-12-26 01:20:44"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 1, "code": 3221225477, "s": 24.7, "time": "2026-12-26 01:21:22"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 39, "code": 3221225477, "s": 43.7, "time": "2026-12-26 01:21:22"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 2, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:21:26"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 40, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:21:26"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 41, "code": 3221225477, "s": 4.0, "time": "2026-12-26 01:21:30"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 3, "code": 3221225477, "s": 4.0, "time": "2026-12-26 01:21:30"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 42, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:21:34"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 4, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:21:34"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 43, "code": 3221225477, "s": 3.3, "time": "2026-12-26 01:21:37"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 5, "code": 3221225477, "s": 3.4, "time": "2026-12-26 01:21:37"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 44, "code": 3221225477, "s": 3.4, "time": "2026-12-26 01:21:40"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 6, "code": 3221225477, "s": 3.5, "time": "2026-12-26 01:21:40"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 45, "code": 3221225477, "s": 3.4, "time": "2026-12-26 01:21:44"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 7, "code": 3221225477, "s": 3.5, "time": "2026-12-26 01:21:44"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 46, "code": 3221225477, "s": 3.3, "time": "2026-12-26 01:21:47"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 8, "code": 3221225477, "s": 3.3, "time": "2026-12-26 01:21:47"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 47, "code": 3221225477, "s": 3.6, "time": "2026-12-26 01:21:51"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 9, "code": 3221225477, "s": 3.5, "time": "2026-12-26 01:21:51"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 48, "code": 3221225477, "s": 3.4, "time": "2026-12-26 01:21:54"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 10, "code": 3221225477, "s": 3.5, "time": "2026-12-26 01:21:54"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 49, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:21:58"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 11, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:21:58"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 50, "code": 3221225477, "s": 3.6, "time": "2026-12-26 01:22:02"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 12, "code": 3221225477, "s": 3.5, "time": "2026-12-26 01:22:02"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 51, "code": 3221225477, "s": 3.5, "time": "2026-12-26 01:22:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 13, "code": 3221225477, "s": 3.4, "time": "2026-12-26 01:22:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 52, "code": 3221225477, "s": 3.6, "time": "2026-12-26 01:22:09"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 53, "code": 3221225477, "s": 3.7, "time": "2026-12-26 01:22:12"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 54, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:22:17"}
+{"cmd": ["study2/train_gen2.py", "--arm", "B", "--name", "B_ctxA", "--max_wall_h", "2.3", "--ctx_arm", "A"], "attempt": 1, "code": 0, "s": 4532.9, "time": "2026-12-26 01:23:06"}
+{"cmd": ["study2/eval2.py", "gen", "--name", "S1A", "--tok_arm", "A", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_A\\gen.pt", "--natural_only"], "attempt": 1, "code": 0, "s": 71.2, "time": "2026-12-26 01:24:40"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 14, "code": 3221225477, "s": 368.9, "time": "2026-12-26 01:28:14"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 55, "code": 3221225477, "s": 357.7, "time": "2026-12-26 01:28:14"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 15, "code": 3221225477, "s": 8.1, "time": "2026-12-26 01:28:22"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 56, "code": 3221225477, "s": 7.8, "time": "2026-12-26 01:28:22"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 16, "code": 3221225477, "s": 3.8, "time": "2026-12-26 01:28:26"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 57, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:28:26"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 17, "code": 3221225477, "s": 4.1, "time": "2026-12-26 01:28:30"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 58, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:28:30"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 18, "code": 3221225477, "s": 3.8, "time": "2026-12-26 01:28:34"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 59, "code": 3221225477, "s": 3.8, "time": "2026-12-26 01:28:34"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 19, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:28:38"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 60, "code": 3221225477, "s": 3.6, "time": "2026-12-26 01:28:38"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 20, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:28:42"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 61, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:28:42"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 1, "code": 3221225477, "s": 4.5, "time": "2026-12-26 01:28:43"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 21, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:28:46"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 2, "code": 3221225477, "s": 4.0, "time": "2026-12-26 01:28:47"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 62, "code": 3221225477, "s": 6.1, "time": "2026-12-26 01:28:48"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 22, "code": 3221225477, "s": 4.1, "time": "2026-12-26 01:28:50"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 3, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:28:52"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 63, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:28:52"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 23, "code": 3221225477, "s": 3.7, "time": "2026-12-26 01:28:54"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 4, "code": 3221225477, "s": 3.8, "time": "2026-12-26 01:28:55"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 64, "code": 3221225477, "s": 3.9, "time": "2026-12-26 01:28:56"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 24, "code": 3221225477, "s": 4.5, "time": "2026-12-26 01:28:59"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 5, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:29:00"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 65, "code": 3221225477, "s": 4.1, "time": "2026-12-26 01:29:00"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 25, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:29:03"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 6, "code": 3221225477, "s": 4.6, "time": "2026-12-26 01:29:04"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 66, "code": 3221225477, "s": 4.9, "time": "2026-12-26 01:29:05"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 26, "code": 3221225477, "s": 5.5, "time": "2026-12-26 01:29:09"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 7, "code": 3221225477, "s": 5.0, "time": "2026-12-26 01:29:09"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 67, "code": 3221225477, "s": 4.7, "time": "2026-12-26 01:29:10"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 27, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:29:13"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 8, "code": 3221225477, "s": 4.7, "time": "2026-12-26 01:29:14"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 68, "code": 3221225477, "s": 5.2, "time": "2026-12-26 01:29:15"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 28, "code": 3221225477, "s": 4.6, "time": "2026-12-26 01:29:18"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 9, "code": 3221225477, "s": 4.9, "time": "2026-12-26 01:29:19"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 69, "code": 3221225477, "s": 5.0, "time": "2026-12-26 01:29:20"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 29, "code": 3221225477, "s": 5.0, "time": "2026-12-26 01:29:23"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 10, "code": 3221225477, "s": 4.8, "time": "2026-12-26 01:29:24"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_T"], "attempt": 70, "code": 3221225477, "s": 5.3, "time": "2026-12-26 01:29:26"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 30, "code": 3221225477, "s": 4.7, "time": "2026-12-26 01:29:27"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 11, "code": 3221225477, "s": 4.9, "time": "2026-12-26 01:29:29"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 31, "code": 3221225477, "s": 5.2, "time": "2026-12-26 01:29:32"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 12, "code": 3221225477, "s": 4.6, "time": "2026-12-26 01:29:33"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 32, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:29:37"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 13, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:29:37"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 33, "code": 3221225477, "s": 4.9, "time": "2026-12-26 01:29:42"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 14, "code": 3221225477, "s": 5.4, "time": "2026-12-26 01:29:43"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 34, "code": 3221225477, "s": 4.5, "time": "2026-12-26 01:29:46"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 15, "code": 3221225477, "s": 5.1, "time": "2026-12-26 01:29:48"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 35, "code": 3221225477, "s": 4.2, "time": "2026-12-26 01:29:50"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 16, "code": 3221225477, "s": 5.2, "time": "2026-12-26 01:29:53"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 36, "code": 3221225477, "s": 5.8, "time": "2026-12-26 01:29:56"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 17, "code": 3221225477, "s": 5.1, "time": "2026-12-26 01:29:58"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 37, "code": 3221225477, "s": 5.0, "time": "2026-12-26 01:30:01"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 18, "code": 3221225477, "s": 4.4, "time": "2026-12-26 01:30:03"}
+{"cmd": ["study2/d1_coarse.py", "score", "--name", "A_att"], "attempt": 38, "code": 3221225477, "s": 4.8, "time": "2026-12-26 01:30:06"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 19, "code": 3221225477, "s": 4.3, "time": "2026-12-26 01:30:07"}
+{"cmd": ["study2/d1_coarse.py", "gen", "--name", "B_res", "--tok_arm", "B_res", "--gen", "i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_res\\gen.pt", "--core"], "attempt": 1, "code": 0, "s": 706.5, "time": "2026-12-26 01:30:12"}
+{"cmd": ["study2/s2_analyze.py"], "attempt": 20, "code": 0, "s": 15.8, "time": "2026-12-26 01:30:23"}

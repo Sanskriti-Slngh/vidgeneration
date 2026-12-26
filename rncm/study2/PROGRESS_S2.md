@@ -170,3 +170,16 @@
   - Otherwise it is not started, because it would be terminated at 12.0 h with nothing usable. The seed-noise rule
     (prereg 1.1) is then reported as unmeasured, and decoder adaptation (item 9) does not run (it needs ≥ 1.0 h after
     seed 41).
+
+### 01:30 analysis (A_T, A_ovr, H6 done; B_res scoring, H9, B_ctxA evaluation pending)
+- **H2 (temporal resolution) is rejected.** A_T closure is −0.23 [−0.29, −0.17].
+  - A_T is worse than A_ref240: IDN, DET and COV are harmful; ILL is inconclusive.
+  - fwd2 ILL 0.95, DET 6.8 px, COV 0.22.
+- **A_ovr (A's grids, override composition instead of residual)** is the strongest arm measured so far.
+  - fwd2: ILL 0.437, IDN 0.474, DET 2.03 px, COV 0.76, FVD 219.
+  - B_ref240: ILL 0.507, IDN 0.783, DET 1.98, COV 0.70, FVD 344.
+  - A_ref240: ILL 0.867, IDN 0.769, DET 3.79, COV 0.39, FVD 394.
+  - Preregistered H1 (composition vs aggregation main effects) awaits B_res's scoring.
+- **H6 (natural-error compounding, Study 1 generators) is supported.**
+  - Ratio of full-sample error to the worst single level: A 1.53 [1.48, 1.58] (≥ 1.3), B 1.06 [1.05, 1.07] (≤ 1.15).
+- **Status:** ledger 10.55 h. The seed-41 budget gate will not open: 10.55 + 1.6 > 11.8.

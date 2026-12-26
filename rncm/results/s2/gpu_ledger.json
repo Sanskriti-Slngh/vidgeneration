@@ -605,9 +605,9 @@
    "label": "S2 generator B_res",
    "start": "2026-12-25 23:18:05",
    "t0": 1798269485.004278,
-   "t1": 1798272936.0890698,
-   "hours": 0.9586,
-   "done": false
+   "t1": 1798274317.073761,
+   "hours": 1.3422,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm A_T --name A_T --max_wall_h 2.3",
@@ -621,9 +621,9 @@
    "label": "S2 generator B_ctxA",
    "start": "2026-12-26 00:07:36",
    "t0": 1798272456.9354148,
-   "t1": 1798272950.4415348,
-   "hours": 0.1371,
-   "done": false
+   "t1": 1798276984.8051615,
+   "hours": 1.2577,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm A_ovr --name A_ovr --max_wall_h 2.3",
@@ -640,7 +640,183 @@
    "t1": 1798272935.0,
    "hours": 0.0323,
    "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm B_res --name B_res --max_wall_h 2.3",
+   "start": "2026-12-25 23:18:00",
+   "t0": 1798269480.9329875,
+   "t1": 1798274319.0104918,
+   "hours": 1.3439,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen A_T",
+   "start": "2026-12-26 00:39:16",
+   "t0": 1798274356.7284377,
+   "t1": 1798274864.330136,
+   "hours": 0.141,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study2/d1_coarse.py gen --name A_att --tok_arm A_att --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_att\\gen.pt --core",
+   "start": "2026-12-26 00:38:59",
+   "t0": 1798274339.9075992,
+   "t1": 1798274358.079839,
+   "hours": 0.005,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen A_T core",
+   "start": "2026-12-26 00:39:39",
+   "t0": 1798274379.3058746,
+   "t1": 1798275138.6300504,
+   "hours": 0.2109,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name A_T --tok_arm A_T --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_T\\gen.pt",
+   "start": "2026-12-26 00:38:59",
+   "t0": 1798274339.943599,
+   "t1": 1798274865.820815,
+   "hours": 0.1461,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name A_T --tok_arm A_T --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_T\\gen.pt --core",
+   "start": "2026-12-26 00:39:30",
+   "t0": 1798274370.3480494,
+   "t1": 1798275140.3743045,
+   "hours": 0.2139,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen A_att core",
+   "start": "2026-12-26 00:52:46",
+   "t0": 1798275166.8009803,
+   "t1": 1798275929.2071512,
+   "hours": 0.2118,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen A_ovr",
+   "start": "2026-12-26 00:52:47",
+   "t0": 1798275167.089979,
+   "t1": 1798275659.9505436,
+   "hours": 0.1369,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name A_ovr --tok_arm A_ovr --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt",
+   "start": "2026-12-26 00:52:41",
+   "t0": 1798275161.5700114,
+   "t1": 1798275662.0399067,
+   "hours": 0.139,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name A_att --tok_arm A_att --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_att\\gen.pt --core",
+   "start": "2026-12-26 00:52:41",
+   "t0": 1798275161.493013,
+   "t1": 1798275930.8012347,
+   "hours": 0.2137,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen A_ovr core",
+   "start": "2026-12-26 01:05:57",
+   "t0": 1798275957.0358062,
+   "t1": 1798276699.8319352,
+   "hours": 0.2063,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen B_res",
+   "start": "2026-12-26 01:05:57",
+   "t0": 1798275957.151806,
+   "t1": 1798276467.4656239,
+   "hours": 0.1418,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name B_res --tok_arm B_res --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_res\\gen.pt",
+   "start": "2026-12-26 01:05:50",
+   "t0": 1798275950.8360288,
+   "t1": 1798276469.353527,
+   "hours": 0.144,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name A_ovr --tok_arm A_ovr --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt --core",
+   "start": "2026-12-26 01:05:50",
+   "t0": 1798275950.770026,
+   "t1": 1798276701.3560514,
+   "hours": 0.2085,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen B_res core",
+   "start": "2026-12-26 01:18:31",
+   "t0": 1798276711.7661579,
+   "t1": 1798277411.12338,
+   "hours": 0.1943,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen S1B",
+   "start": "2026-12-26 01:18:31",
+   "t0": 1798276711.845191,
+   "t1": 1798276772.5488033,
+   "hours": 0.0169,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name S1B --tok_arm B --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_B\\gen.pt --natural_only",
+   "start": "2026-12-26 01:18:26",
+   "t0": 1798276706.5185797,
+   "t1": 1798276774.1977184,
+   "hours": 0.0188,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm B --name B_ctxA --max_wall_h 2.3 --ctx_arm A",
+   "start": "2026-12-26 00:07:33",
+   "t0": 1798272453.788029,
+   "t1": 1798276986.7074146,
+   "hours": 1.2591,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen S1A",
+   "start": "2026-12-26 01:23:35",
+   "t0": 1798277015.6871717,
+   "t1": 1798277079.7268946,
+   "hours": 0.0178,
+   "done": true
+  },
+  {
+   "label": "S2 H9 + CI_fine gen B",
+   "start": "2026-12-26 01:23:36",
+   "t0": 1798277016.5676894,
+   "t1": 1798277372.3902469,
+   "hours": 0.0988,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name S1A --tok_arm A --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s1\\gen_A\\gen.pt --natural_only",
+   "start": "2026-12-26 01:23:29",
+   "t0": 1798277009.6835363,
+   "t1": 1798277080.8778963,
+   "hours": 0.0198,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name B_res --tok_arm B_res --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_res\\gen.pt --core",
+   "start": "2026-12-26 01:18:26",
+   "t0": 1798276706.4440901,
+   "t1": 1798277412.9854252,
+   "hours": 0.1963,
+   "done": true
   }
  ],
- "total_h": 9.4225
+ "total_h": 10.6621
 }
