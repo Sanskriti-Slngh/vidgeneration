@@ -123,12 +123,12 @@ def gen_stage(a):
         fut = torch.from_numpy(S.simulate(st, U, 11, g)["frames"][:, 1:])
         futc, _ = C.encode(tok, torch.cat([ev.frames[:N_COV].repeat_interleave(K, 0)[:, :5], fut], 1))
         save("recon_truth", true, C.decode(tok, true), C.decode(tok, futc))
-        simp = os.path.join(C.RUNS2, "eval", "sim_truth.pt")
+        simp = os.path.join(shared_dir(a), "sim_truth.pt")
         if not os.path.exists(simp):
             r = dict(item="sim_truth", det=E.detect(truth[:, None])[:, 0], frames_u8=C.u8(truth), i3d=i3d(truth),
                      cov_det=E.detect(fut.float()[:, None])[:, 0].view(N_COV, K, 10, 2, 2))
             torch.save(r, simp)
-            np.save(os.path.join(C.RUNS2, "eval", "dev2_i3d_real.npy"), r["i3d"])
+            np.save(os.path.join(shared_dir(a), "dev2_i3d_real.npy"), r["i3d"])
         if a.fine_only:     # cost of the null plan: true G3 + null G0-G2 vs all true codes
             c = torch.where((Mo.GROUP_OF.to(dev) < 3)[None], plan[None], true)
             save("recon_nullplan", None, C.decode(tok, c))
@@ -183,6 +183,13 @@ def natural_errors(tok, gen, ctx_tok, E, n=512):
     return out
 
 
+def shared_dir(a):
+    """cache shared by all full-size evaluations (simulator truth, real I3D features); smoke runs use their own copy."""
+    d = os.path.join(C.RUNS2, "eval", "_smoke_shared" if a.limit else "")
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
 def score_stage(a):
     import evalmetrics as E
     sys.path.insert(0, os.path.join(os.path.dirname(C.RNCM), "ncm_mac", "src"))
@@ -192,12 +199,12 @@ def score_stage(a):
     if a.limit:
         N_COV = 32
     ev = C.dev2()
-    real = np.load(os.path.join(C.RUNS2, "eval", "dev2_i3d_real.npy"))
+    real = np.load(os.path.join(shared_dir(a), "dev2_i3d_real.npy"))
     fp = os.path.join(d, "fvd.json")
     fvd = json.load(open(fp)) if os.path.exists(fp) else {}
     items = [os.path.join(d, f) for f in sorted(os.listdir(d)) if f.endswith(".pt") and f not in ("level_ce.pt", "natural_errors.pt")]
-    if not os.path.exists(os.path.join(C.RUNS2, "eval", "sim_truth.npz")):
-        items.append(os.path.join(C.RUNS2, "eval", "sim_truth.pt"))
+    if not os.path.exists(os.path.join(shared_dir(a), "sim_truth.npz")):
+        items.append(os.path.join(shared_dir(a), "sim_truth.pt"))
     for p in items:
         q = p.replace(".pt", ".npz")
         if os.path.exists(q):

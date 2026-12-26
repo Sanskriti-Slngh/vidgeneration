@@ -63,3 +63,6 @@
     to freezes**. An ILL improvement or equivalence therefore cannot exclude such faults.
   - The report pairs ILL with DET (determined contexts) and jerk wherever single-frame errors matter (D1 repair curves, H9).
   - IDN detects swaps but not near-complete glyph morphs. IDN equivalence does not exclude identity drift by morphing.
+- Bug found by the eval2 smoke job (16:04): with `--limit`, eval2 wrote its 256-context `sim_truth.pt` / `dev2_i3d_real.npy`
+  to the cache shared with the full evaluations, which would then have reused them. Fixed: smoke runs use
+  `runs/s2/eval/_smoke_shared/`, and the stray files were moved there. No full evaluation had run yet.
