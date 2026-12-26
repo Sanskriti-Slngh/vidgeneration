@@ -81,3 +81,28 @@
 - B_ref240 sanity check: dev2 fwd2 ILL 0.507, IDN 0.783. This is consistent with Study 1 B's 240k checkpoint of its 480k
   schedule (ILL 0.476, IDN 0.737, Study 1 pool). The gap to Study 1's final B (ILL 0.360) is the shorter schedule fixed by
   the prereg.
+
+### D1 results (Study 1 A and B: complete; B_ref240 core: complete). Preregistered rules, applied by s2_analyze.py
+- Holm family {U, M, Rnd} × {A, B}. Values are px improvements on det2, with MES = 10% of DET_gen.
+  - A: DET_gen 2.59 px.
+    - U = +0.66 [Holm CI 0.54, 0.79]: supported.
+    - M = −0.18 [−0.25, −0.11]: equivalent. Masking the coarse prefix slightly *reduces* the error.
+    - Rnd = +1.29 [1.11, 1.47]: supported.
+  - B: DET_gen 1.70 px.
+    - U = +0.21 [0.14, 0.30]: supported.
+    - M = −0.09 [−0.14, −0.04]: equivalent.
+    - Rnd = +0.63 [0.53, 0.74]: supported.
+- Plan following (dev2, 2,002 free contexts; altvalid prefix at k = 1):
+  - A: PFR C3 = 0.64 [0.61, 0.66], C3g 0.42, C1 0.06.
+  - B: PFR C3 = 0.81 [0.79, 0.83], C3g 0.79, C1 0.015.
+  - The 1,646 "far" contexts, where the alternative future is > ε from the recorded one, give the same picture.
+- Context following (det2, other-context prefix):
+  - A: CF = 0.49 [0.44, 0.54].
+  - B: CF = 0.84 [0.81, 0.88].
+- Labels:
+  - A: H "mixed" (U supported but M equivalent: no H-A, H-B or H-C). Mechanism **USE-NO-COMPENSATE**.
+  - B: H "mixed". Mechanism **USE-AND-COMPENSATE**.
+  - B_ref240 (240k-schedule generator, its own family): U inconclusive, M equivalent, Rnd inconclusive, PFR 0.23
+    [0.21, 0.25], CF 0.95. Label **H-C influential but redundant**, mechanism MIXED. H-D awaits B_fine (H3b).
+- Analysis made resumable (per-part pickles under results/s2/analysis_parts; run under supervise.py). The plain run
+  segfaulted repeatedly; the supervised run needed 35 attempts.

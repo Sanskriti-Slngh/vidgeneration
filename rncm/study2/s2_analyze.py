@@ -2,7 +2,7 @@
 choices in PROGRESS_S2.md). Reads runs/s2/{d1,eval,h9} and results/s2/h0_metrics.json; writes results/s2/analysis.json.
 Missing inputs are reported as "incomplete", never imputed. CPU only.
 usage: CUDA_VISIBLE_DEVICES=-1 venv python rncm/study2/s2_analyze.py"""
-import json, os, sys
+import functools, json, os, pickle, sys
 import numpy as np
 import torch
 
@@ -16,11 +16,27 @@ D1, EV, H9 = (os.path.join(C.RUNS2, k) for k in ("d1", "eval", "h9"))
 rng = np.random.default_rng(0)
 
 
+PARTS = os.path.join(C.RES2, "analysis_parts")
+
+
+def part(key, fn):
+    """resumable: a finished part is pickled (native CPU crashes are frequent); only parts whose inputs are final."""
+    os.makedirs(PARTS, exist_ok=True)
+    p = os.path.join(PARTS, key + ".pkl")
+    if os.path.exists(p):
+        return pickle.load(open(p, "rb"))
+    r = fn()
+    pickle.dump(r, open(p + ".tmp", "wb")); os.replace(p + ".tmp", p)
+    print("part", key, flush=True)
+    return r
+
+
 def load(path):
     return dict(np.load(path)) if os.path.exists(path) else None
 
 
 # ------------------------------------------------------------------------------------------------------------ stats
+@functools.lru_cache(maxsize=None)
 def boot_idx(n):
     return np.random.default_rng(12345 + n).integers(0, n, size=(NB, n))
 
@@ -485,7 +501,8 @@ def main():
     res = dict(D1={}, D1_rules={})
     d1_tests = []
     for name, core in (("A", False), ("B", False)):
-        r = d1_arm(name, core)
+        r = part(f"d1_{name}", lambda: d1_arm(name, core)) if os.path.exists(os.path.join(D1, name, "DONE_score")) else d1_arm(name, core)
+        r = dict(r); r["_tests"] = [dict(t) for t in r.get("_tests", [])]
         res["D1"][name] = r
         if r["status"] == "complete":
             d1_tests += r.pop("_tests")
@@ -497,14 +514,14 @@ def main():
             if res["D1"][name]["status"] == "complete":
                 res["D1_rules"][name] = d1_rules(res["D1"][name])
     for name in ("A_ref240", "B_ref240", "B_flat", "A_att", "A_T", "A_ovr", "B_res", "B_ctxA", "B_ref240_s41"):
-        r = d1_arm(name, True)
+        r = part(f"d1_{name}", lambda: d1_arm(name, True)) if os.path.exists(os.path.join(D1, name, "DONE_score")) else d1_arm(name, True)
+        r = dict(r)
         if r["status"] == "complete":
+            r["_tests"] = [dict(t) for t in r["_tests"]]
             r["tests"] = classify(r.pop("_tests"))   # per-arm family (core screens; not in the prereg Holm family)
             res["D1_rules"][name] = d1_rules(r)
         res["D1"][name] = r
-    if "B_ref240" in res["D1_rules"]:
-        h3b = None
-    res["mask_freqs"] = mask_freqs()
+    res["mask_freqs"] = part("mask_freqs", mask_freqs)
     res["screens"] = screens()
     sc = res["screens"]
     # H-D (B only): M equivalent for B_ref240 and B_ref240 better than B_fine

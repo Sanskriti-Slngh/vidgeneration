@@ -1,20 +1,16 @@
 {
  "running": [
-  "d1core_B_ref240",
-  "d1score_A",
   "gen_A_ref240",
+  "gen_B_fine",
   "tok_A_T"
  ],
- "live_h": 3.572,
- "ledger_h": 3.572,
+ "live_h": 4.089,
+ "ledger_h": 4.081,
  "pending": [
-  "d1score_B_ref240",
   "eval_A_ref240",
   "score_A_ref240",
   "d1core_A_ref240",
   "d1score_A_ref240",
-  "tok_A_T",
-  "gen_B_fine",
   "eval_B_fine",
   "score_B_fine",
   "gen_B_flat",
