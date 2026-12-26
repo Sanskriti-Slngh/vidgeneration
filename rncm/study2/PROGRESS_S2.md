@@ -234,3 +234,18 @@
   - `torch.load(..., mmap=True)` for `ci_gen.pt`.
 - Same computation, batching and order as before; scoring code and criteria unchanged. After the fix, 37 of 227 batches
   finished in about 3 minutes.
+
+## 04:45–05:30 2026-12-26: Study 2 complete
+- h9score_B (04:35) and h9score_A (04:44) are done, so every authorized item is complete.
+- Stopped my own scheduler at 04:44, since only the gated seed-41 jobs were left. Logged in sched.log.
+- Final `s2_analyze.py` (analysis.json), `audit/posthoc_s2.py` (posthoc.json; completeness now covers H9: 703 items) and
+  `make_figs_s2.py A B` (arms_fwd2.png, h9_{A,B}_det2.png).
+- **Results added to REPORT_S2.md:**
+  - H9 not supported: 7 of 8 cells equivalent; B full ILL +0.037 inconclusive (estimate < MES).
+  - CI_fine (c) ≤ 0 with the CI including 0 in both arms, so the upward-revision precondition fails.
+  - H1 supported by rule, but its B half is B_res, a near-chance generator (CE ≈ 6.3 nats at G1–G2).
+  - H4 inconclusive.
+  - D1-core for A_T, A_att, A_ovr, B_res, B_ctxA.
+- **Post hoc observation:** every residual-sum tokenizer (A, A_att, A_T, B_res) gives a poor or near-chance 240k generator,
+  and every non-residual one (B, A_ovr, B_flat) a usable one. Single seed.
+- Final ledger: 11.425 union GPU-hours of 12.0. No further study is started.

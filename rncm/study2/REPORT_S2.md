@@ -20,7 +20,7 @@
   error in px on det2 contexts, whose future is unique. COV is coverage of simulator futures divided by the tokenizer
   ceiling.
 
-PENDING-MARKERS: H1, H4, H9, CI_fine and D1 on the new arms are filled in when their scoring finishes.
+Figures: `results/s2/figs/` (§11).
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 0. What was run
@@ -28,13 +28,13 @@ PENDING-MARKERS: H1, H4, H9, CI_fine and D1 on the new arms are filled in when t
 | item (prereg priority) | status |
 |---|---|
 | 1 S2-0 tests, resume checks, profiling, smoke runs; H0 metric validity | done |
-| 2 D1 full on Study 1 A and B; D1-core on every 240k generator | done (D1-core on A_T, A_att, A_ovr, B_res, B_ctxA: PENDING-MARKER) |
+| 2 D1 full on Study 1 A and B; D1-core on every 240k generator | done |
 | 3 B_flat tokenizer + generator; B_fine generator; references A_ref240, B_ref240 | done |
 | 4 A_att (parameter-matched residual) tokenizer + generator | done; the **generator failed** (§3.4) |
 | 5 A_T tokenizer + generator | done |
-| 6 A_ovr and B_res tokenizers + generators | done |
-| 7 H9 pair and CI_fine on Study 1 A and B; H6 | H6 done; H9 / CI_fine PENDING-MARKER |
-| 8 B_ctxA (context-encoder control) | PENDING-MARKER |
+| 6 A_ovr and B_res tokenizers + generators | done; the **B_res generator failed** (§3.4) |
+| 7 H9 pair and CI_fine on Study 1 A and B; H6 | done |
+| 8 B_ctxA (context-encoder control) | done |
 | §1.1 B_ref240 seed 41 | **not run**: the budget gate (fixed at 00:40 before its decision point) showed it could not finish under the cap |
 | 9 decoder adaptation | **not run**: requires ≥ 1.0 h left after seed 41 |
 
@@ -178,7 +178,8 @@ samples use dev2 (n = 2,048; IDN on the determinable subset). DET uses det2 (n =
 **What the data show:**
 1. **Masking the coarse prefix leaves deterministic position accuracy unchanged or slightly better, but makes stochastic
    generation narrower.**
-   - Coverage falls 0.12–0.23 and spread 0.17–0.34 in every hierarchical arm.
+   - Coverage falls 0.09–0.23 and spread 0.12–0.34 in every hierarchical arm whose generator works (not in the three
+     near-chance ones).
    - For B, samples move less (motion −0.067) and lose identity more often (+0.14).
    - Masking is not a pure gain in determinism: legality also worsens slightly (+0.03 to +0.12).
 2. **B keeps precision when masked** (−0.01 [−0.03, 0.01]): its samples are still near *some* valid future, just fewer
@@ -243,7 +244,7 @@ The per-level CEs are not comparable across tokenizers in absolute terms, becaus
 | screen | question | verdict | key numbers |
 |---|---|---|---|
 | REF gate | B_ref240 better than A_ref240? | **supported** | ILL +0.36 [0.34, 0.38] |
-| H1 | composition vs aggregation main effects | **supported** by rule; **half of it rests on the failed B_res generator** | composition main effect ILL +0.43 Holm CI [0.41, 0.45]; IDN +0.25, DET +3.04, COV +0.42, all supported; aggregation main effect ILL −0.07 [−0.09, −0.06] |
+| H1 | composition vs aggregation main effects | **supported** by rule; its B half rests on the near-chance B_res generator (composition effect or run failure; §3.4) | composition main effect ILL +0.43 Holm CI [0.41, 0.45]; IDN +0.25, DET +3.04, COV +0.42, all supported; aggregation main effect ILL −0.07 [−0.09, −0.06] |
 | H2 | does B's temporal resolution explain B's gain? | **rejected** | A_T closure −0.23 [−0.29, −0.17]; A_T is worse than A on IDN, DET, COV |
 | H3 | removing the hierarchy (B_flat) hurts? | **supported** | ILL +0.27, IDN +0.15, DET +0.89, COV +0.24 (B_ref240 better on all) |
 | H3b | B_ref240 better than the fine-only generator? | **supported** | ILL +0.24, DET +0.88, COV +0.17; IDN −0.06 inconclusive |
@@ -266,13 +267,13 @@ Most of H3b's gap is therefore the decoder's need for the true coarse codes. Tru
 20.9 dB (ILL 0.114), against 26.3 dB with the true codes. H3b and H-D measure "the coarse codes the decoder needs are
 generated". They do not show that the coarse codes help generate the fine level.
 
-### 3.4 A_att and B_res: failed generators, not tests of capacity or composition
-- **What failed.** The tokenizer is fine: reconstruction 24.6 dB, ILL 0.026. But the 240k generator cannot model its
+### 3.4 A_att and B_res: near-chance generators
+- **A_att.** The tokenizer is fine: reconstruction 24.6 dB, ILL 0.026. But the 240k generator cannot model its
   codes: CE 5.4–5.7 nats at every level, and samples at ILL 0.97, DET 9.6 px.
 - **Audit (post hoc).** Same encode path as every arm. Its codes are less stable under 1/255 pixel noise (finest level:
-  0.88 unchanged vs A 0.97), but B_flat and B_res are as unstable without failing this way.
+  0.88 unchanged vs A 0.97), but B_flat is as unstable (0.85) without failing this way.
 - **Conclusion.** H5's rule output ("capacity does not explain B") is **not evidence about capacity**. Capacity is not
-  ruled out.
+  ruled out. A_att is itself a residual-sum tokenizer, so its failure may belong to the composition pattern below.
 - **B_res fails the same way.**
   - Its tokenizer is the best of the B family on reconstruction: 27.37 dB, +1.07 over B; ILL 0.019.
   - Its 240k generator stays near chance: CE 5.5 / 6.3 / 6.3 / 5.9 nats against ln 1024 = 6.93. Samples reach ILL 0.94,
@@ -280,10 +281,16 @@ generated". They do not show that the coarse codes help generate the fine level.
   - B_res also has the least stable codes (0.84 unchanged under 1/255 noise).
   - Code stability alone does not predict failure: B_flat (0.85) trains to a usable generator.
 - **Consequences:**
-  - **H1** compares ½[(A_ovr − A_ref240) + (B_ref240 − B_res)]. Its B half is a working generator against a failed one.
-    The rule result is reported as computed (supported), but only the A half is an interpretable contrast: A_ovr vs
-    A_ref240, ILL 0.437 vs 0.867.
-  - The negative aggregation main effect has the same cause.
+  - **H1** compares ½[(A_ovr − A_ref240) + (B_ref240 − B_res)]. Its B half compares a working generator against a
+    near-chance one, and that has two readings that cannot be separated here:
+    - **(i) The failure is the composition effect.** Across all seven tokenizers, every residual-sum tokenizer gives a
+      poor or near-chance 240k generator (A_ref240 ILL 0.87; A_att 0.97; A_T 0.95; B_res 0.94). Every non-residual one
+      gives a usable generator (B_ref240 0.51; A_ovr 0.44; B_flat 0.77).
+    - **(ii) An optimisation failure specific to this run.** Single seed; and B_res also drops cross-level attention and
+      the [DROP] embedding.
+  - The rule result stands as computed (supported), but its **magnitude is not interpretable** without seeds. The A half
+    alone (A_ovr vs A_ref240, ILL 0.437 vs 0.867) is the cleaner contrast, though it is itself a bundle.
+  - The negative aggregation main effect comes from the same B_res result.
   - What a 240k generator *can learn* from these codes is a property of the tokenizer as much as reconstruction is.
     Whether a longer schedule, another seed or a larger generator would rescue A_att / B_res was not tested.
 
@@ -369,7 +376,74 @@ generated". They do not show that the coarse codes help generate the fine level.
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 5. Controlled upward feedback (H9) and CI_fine
-PENDING-MARKER
+
+### 5.1 H9: feedback vs blind revision, frozen Study 1 generators
+- **Gates.** All 12 call-identity gates pass: (block, fine set, noise) hashes match in both arms, both variants and all
+  three pools.
+- **Family.** Holm over 2 arms × 2 variants × 2 metrics. MES = 10% of the blind value. Differences are blind − feedback at
+  R = 8, so positive means feedback is better.
+
+| arm | variant | ILL (dev2, n = 2,048) | DET px (det2, n = 512) |
+|---|---|---|---|
+| B | full | +0.037, Holm CI [0.011, 0.063], MES 0.038: **inconclusive** (CI excludes 0, estimate < MES) | +0.03 [−0.01, 0.07]: equivalent |
+| B | eighth | +0.006 [−0.013, 0.026]: equivalent | +0.004 [−0.013, 0.022]: equivalent |
+| A | full | +0.006 [−0.019, 0.030]: equivalent | +0.009 [−0.031, 0.049]: equivalent |
+| A | eighth | +0.007 [−0.013, 0.028]: equivalent | −0.006 [−0.031, 0.021]: equivalent |
+
+**Verdict by rule: H9 not supported**, because no cell is supported. It is also **not formally "rejected"**: one cell is
+inconclusive, and rejection needs every cell equivalent and CI_fine (c) ≤ 0.
+
+**Trajectory over rounds** (draft R0 → R4 → R8):
+
+| arm | pool, metric | draft | feedback full R4 / R8 | blind full R4 / R8 |
+|---|---|---|---|---|
+| B | dev2 ILL | 0.365 | 0.363 / 0.347 | 0.365 / 0.384 |
+| B | det2 DET | 1.80 | 1.80 / 1.78 | 1.81 / 1.80 |
+| B | COV / ceiling | 0.848 | 0.850 / 0.847 | 0.842 / 0.840 |
+| A | dev2 ILL | 0.668 | 0.708 / 0.717 | 0.724 / 0.723 |
+| A | det2 DET | 2.62 | 2.65 / 2.62 | 2.67 / 2.63 |
+| A | COV / ceiling | 0.615 | 0.590 / 0.588 | 0.578 / 0.578 |
+
+- **Revision changes codes but not outcomes.**
+  - Each round resamples the 2-position coarse block to a different code 97–98% of the time in B, and 93–94% in A.
+  - Per-round position error stays flat: B 1.80 → 1.77 (feedback) / 1.80 (blind); A 2.61 → 2.61 / 2.62.
+  - The share of contexts improving or worsening by > 0.5 px per round is equal within each arm: about 6% each in B full,
+    about 15% each in A full.
+- **Revising A's full fine set makes legality worse** (ILL +0.05 against the draft in both modes). Revision with these
+  frozen generators is not neutral for A.
+- **Headroom (best-of-N, dev2 COV pool, ILL):**
+  - B: 0.43 (N = 1), 0.19 (N = 2), 0.08 (N = 4), 0.03 (N = 16).
+  - A: 0.63, 0.50, 0.31, 0.09.
+  - Most samples have a legal alternative within 16 draws, so the flat curve between 4 and 16 passes is **not** absence of
+    headroom.
+- **Training frequency of the pass-1 masks:**
+  - feedback: G0 0.66%, G1 0.15%;
+  - blind: G0 0.0%, G1 0.50%.
+  - The blind G0 pattern never occurs in training, so blind revision of G0 is out of distribution for these checkpoints.
+
+### 5.2 CI_fine: does the fine level carry information about the coarse level?
+det2, 128 contexts, every coarse token in G0 ∪ G1. CI_fine is in nats, averaged per context: log-probability with the
+fine level visible minus with it hidden.
+
+| case | B exact | B consequence class | A exact | A consequence class |
+|---|---|---|---|---|
+| (a) oracle code set (128 contexts) | **−0.067** [−0.086, −0.047] | **−0.013** [−0.017, −0.010] | +0.006 [−0.016, 0.028] | +0.001 [−0.005, 0.007] |
+| (b) drafts (128) | −0.040 [−0.066, −0.011] | −0.003 [−0.009, 0.002] | −0.024 [−0.052, 0.003] | +0.002 [−0.005, 0.009] |
+| (c) draft tokens outside their class (B: 24 contexts; A: 61) | −0.168 [−0.360, 0.004] | **−0.022 [−0.096, 0.040]** | −0.099 [−0.210, 0.007] | **−0.021 [−0.062, 0.017]** |
+
+- **Precondition for an upward-revision design: CI_fine (c) > 0 with the CI excluding 0. Not met for either arm.**
+- **Showing the fine level does not make the correct coarse code more likely.**
+  - In B, it makes the exact oracle code slightly *less* likely: (a) −0.067.
+  - The fine level does not point toward better coarse choices for tokens that are wrong in the draft.
+- **Supporting numbers:**
+  - Draft tokens outside their consequence class: B 3.0%, A 10.5%.
+  - Mean class size: 22 of 23 candidates (B), 20 of 23 (A). Most substitutions are downstream-equivalent.
+  - Covered probability mass: about 0.60 (B), 0.66 (A).
+- **PSNR ≥ 35 dB rule vs consequence class:**
+  - They agree on 96.7% of candidates in B and 86.5% in A.
+  - PSNR-equivalent but consequence-non-equivalent codes move tracked positions by 0.90 px (B) and 1.09 px (A) on
+    average.
+  - The ARCHITECTURE.md latent-equivalence assumption is roughly right for B and visibly wrong for A.
 
 Reporting constraints, fixed in the prereg:
 - A negative result on frozen Study 1 checkpoints does **not** establish that explicitly trained bidirectional generation
@@ -389,7 +463,8 @@ Reporting constraints, fixed in the prereg:
   here is not needed for compression; it makes the codes more generatable.
 
 ---------------------------------------------------------------------------------------------------------------------
-## 7. Compute
+## 7. Compute and audits
+### 7.1 Compute
 - **Budget.** `results/s2/gpu_ledger.json`, the union of the wall intervals of every GPU-holding process. **Final: 11.425
   union GPU-hours of the 12.0 cap**, from 2026-12-25 14:33 to 2026-12-26 02:16. Up to three jobs shared the TITAN RTX, so
   the per-job intervals sum to 32.0 job-hours.
@@ -414,12 +489,47 @@ Reporting constraints, fixed in the prereg:
 - **CPU (not budgeted).** Scoring, analysis and audits ran on CPU (`CUDA_VISIBLE_DEVICES=-1`).
   - This VM's native CPU code crashes often: 1,440 supervised attempts, of which 1,367 ended in an access violation
     (0xC0000005).
-  - Every CPU job is resumable from chunk caches. The completeness audit (§5 statistics) found no stale, missing or
-    duplicated chunk.
+  - Every CPU job is resumable from chunk caches. The completeness audit (§7.2) found no stale, missing or duplicated
+    chunk.
 - **Scheduler bookkeeping fix (02:30).**
   - The scheduler's live total had counted CPU-only jobs, and would have hard-stopped CPU scoring at 12.0 h while the GPU
     was idle.
   - The fix counts GPU jobs only. The cap, the stop-launch threshold and the ledger are unchanged (PROGRESS_S2.md).
+
+### 7.2 Statistical and numerical audit (requested by the reviewer)
+**Holm.**
+- `classify` now applies the true step-down procedure. p-values are sorted; adjusted p_(k) = max over j ≤ k of
+  min(1, (m − j + 1) p_(j)), with monotone enforcement. A family stops rejecting at the first non-rejection.
+- The earlier code used the per-rank interval rule only. Holm rejection is now *also* required for supported / harmful,
+  and the interval-only class is kept as `class_interval_only`.
+- **No class changed in any family** after the re-run.
+- Bootstrap: 10,000 context resamples, with the same index sets reused across the arms of a comparison (paired).
+
+**Coverage and caches** (`posthoc.json` → completeness, spot_rescore):
+- 24 result directories, 703 scored items (H9 included). Every array has the expected length for its pool.
+- The only length mismatches are leftover partial chunk files in `runs/s2/eval/chunks`. They are never read once their
+  item is final.
+- No chunk cache is older than the item it belongs to.
+- Re-scoring 9 random items from raw samples (contexts 256–511; ILL, IDN, DET) gave **identical** values.
+- Every item has exactly one value per context. Combined with the staleness check and the identical re-scores, this
+  shows that no crash / resume path dropped or duplicated a batch. Chunks are written atomically.
+- The two analysis-code fixes during the run (scheduler live total, CI_fine batching) changed bookkeeping / caching only.
+
+**Contexts per metric and missingness:**
+
+| readout | pool | contexts | missing (by construction) |
+|---|---|---|---|
+| ILL (fwd2, D1 dev2) | dev2 | 2,048 | 0% |
+| DET (fwd2) | dev2 | 2,006 | 2.05% (42 contexts with an undeterminable future), the same for every arm |
+| DET (D1, H6, H9) | det2 | 512 in every D1 family test (all arms) | 0% in the paired D1 tests |
+| IDN | dev2 / det2 | determinable subset: per arm and condition, 0.7%–11.1% missing | paired comparisons use the intersection: H1 1,724; H2 1,811; H5 1,838; H4 1,897; REF and H3 similar |
+| COV / ceiling, spread, precision | dev2 contexts 0–255 × 16 | 249 | 2.7% (7 contexts with zero ceiling), the same for every arm |
+| PF / PFR | dev2 free contexts | 2,002 (far subset 1,646) | the same for every arm |
+| CI_fine | det2 | 128; case (c): B 24, A 61 | case (c) is conditional on draft errors |
+
+- IDN missingness differs between arms because an undeterminable identity depends on the sample: failed generators
+  produce fewer determinable digits.
+- That is the reason IDN comparisons are paired on the intersection, and IDN carries the H0 restriction (§1).
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 8. Interpretation: five roles of a hierarchy
@@ -429,13 +539,140 @@ Not established unless stated.
 |---|---|---|---|
 | **Compression** | No support. B_flat reconstructs best (+3 dB over B), and B's decoder barely uses G0–G2 once G3 is fixed. | Whether rate-matched hierarchical tokenizers lose any reconstruction | — (not the bottleneck) |
 | **Intermediate computational plan** | Supplied plans are followed (B PFR 0.81). Correct plans help a little (U +0.21 px). Masking plans does not hurt deterministic DET (M equivalent; H-A not met for any arm). | Whether the model's own plans add accuracy beyond the context | A generator whose coarse codes are replaced by a matched non-hierarchical latent (§2.4) |
-| **Coordinating uncertainty** (POST HOC) | Masking coarse codes narrows coverage and spread in every hierarchical arm while DET is unchanged. A random shared prefix restores spread but not precision. | Off-distribution masks; shared randomness (not hierarchy) may be enough; decoding mismatch | Shared random latent vs hierarchical codes at matched masks, plus training-time masked-prefix exposure |
-| **Protection against accumulated errors** | H6 supported (A 1.53 vs B 1.06). B's decoding ignores coarse errors. A_ovr (non-residual) is the best generator. Residual composition is the candidate cause of A's compounding. | H1 (PENDING-MARKER); A_ovr's bundled changes | Ablate A_ovr's changes one at a time (nested dropout, per-level loss, fusion) at fixed composition |
-| **Explicit bidirectional revision** | PENDING-MARKER (H9 / CI_fine) | Untrained; frozen checkpoints only | Train with feedback masks at matched compute (M2), conditional on CI_fine (c) > 0 |
+| **Coordinating uncertainty** (POST HOC) | Masking coarse codes narrows coverage and spread in every working hierarchical arm (Study 1 A, B; A_ref240, B_ref240, A_ovr, B_ctxA) while DET is unchanged. A random shared prefix restores spread but not precision. | Off-distribution masks; shared randomness (not hierarchy) may be enough; decoding mismatch | Shared random latent vs hierarchical codes at matched masks, plus training-time masked-prefix exposure |
+| **Protection against accumulated errors** | H6 supported (A 1.53 vs B 1.06). B's decoding ignores coarse errors. A_ovr (non-residual bundle) is the best generator. H1 composition is supported by rule. Every residual-sum tokenizer gives a poor or near-chance generator (§3.4). | Which element of the A_ovr bundle matters; whether B_res would train with another seed or schedule | Ablate A_ovr's changes one at a time (nested dropout, per-level loss, fusion) at fixed composition |
+| **Explicit bidirectional revision** | With frozen checkpoints, feedback revision is not better than blind revision (7 of 8 cells equivalent; B full ILL +0.037 inconclusive). Fine levels carry no usable upward information (CI_fine (c) ≤ 0, CI includes 0). Revision changes codes, not outcomes. Large best-of-N headroom. | Untrained for revision (the feedback masks are 0.15–0.66% of training; blind G0 never occurs); only 2 checkpoints | Train with feedback masks at matched compute (M2), conditional on CI_fine (c) > 0 |
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 9. Answers to the ten questions
-PENDING-MARKER
+**Notation:**
+- **[O]** observed, under a preregistered rule.
+- **[P]** post hoc observation.
+- **[H]** hypothesis, not tested.
+- "Conditional on §3.5" means the result compares a new tokenizer arm, so its eligibility as evidence depends on how the
+  ambiguous tokenizer gate is read.
+
+**1. Is B hierarchical in a way that benefits generation?**
+- **Yes for the tokenizer, narrowly for the generator.**
+  - [O] Removing the hierarchy from B's tokenizer (B_flat) makes the 240k generator worse on every metric (H3; conditional
+    on §3.5), although B_flat reconstructs 3 dB better.
+  - [O] Coarse codes matter during generation: oracle coarse codes help (U = +0.21 px) and random ones hurt (Rnd = +0.63).
+- **But the benefit is not that the coarse level is needed for accuracy:**
+  - [O] Masking the coarse codes is equivalent on DET (M).
+  - [O] B's decoder barely reads G0–G2 once G3 is fixed (C1 ≈ 0; H6 substitution).
+
+**2. Are coarse levels used as plans?**
+- [O] **Supplied plans are followed**: PFR 0.81 for Study 1 B, 0.64 for A.
+- [O] **Plans are not necessary for deterministic accuracy**: M equivalent for every working arm except A_ovr (inconclusive).
+- [O] H-A ("coarse levels are plans the model needs") is met by no arm.
+- [P] The model's own plans shape *which* future is sampled. Masking them narrows coverage (B −0.21) and spread (−0.34)
+  while precision holds (§2.4).
+- [O] The 240k references follow plans much less (PFR 0.23–0.31), and B_ctxA ignores its coarse level (H-B). Plan use
+  depends on training length, seed or recipe.
+
+**3. Is the gain explained by parameters, temporal resolution, aggregation, composition, context encoding or something
+else?**
+- **Temporal resolution: no.** [O] H2 rejected: A at 4-frame latent (A_T) is worse, closure −0.23. Conditional on §3.5.
+- **Parameters: not ruled out.** [O] H5's rule output is uninterpretable because A_att's generator failed (§3.4). A_att is
+  residual, like A, so capacity and composition are confounded in that arm.
+- **Context encoder: partly.** [O] H4 inconclusive: B_ctxA is worse than B_ref240 by 0.09 ILL, about half the H4
+  threshold.
+- **Composition vs aggregation: bundled.**
+  - [O] H1 is supported by rule, but its B half compares against a near-chance generator (B_res), so its magnitude is not
+    interpretable (§3.4).
+  - [P] The clean observation: A's tokenizer with the override bundle (A_ovr) generates as well as or better than
+    B_ref240 (ILL 0.44 vs 0.51; COV 0.76 vs 0.70; FVD 219 vs 344), at +0.3% parameters and +3.5% training FLOPs over A.
+  - Composition alone is not isolated (§3.6).
+- **What tracks the gain is how learnable the codes are, and that tracks residual composition.**
+  - [P] Three tokenizers that reconstruct well (A_att 24.6 dB, B_res 27.4 dB, A_T 23.5 dB) give generators near chance.
+    Reconstruction does not predict generatability.
+  - [P] Across all seven tokenizers:
+    - every one whose levels are a **residual sum** (A, A_att, A_T, B_res) gives a poor or near-chance generator;
+    - every **non-residual** one (B, A_ovr, B_flat) gives a usable one.
+  - [H] Residual codes may be hard to model because each level's code depends on the exact quantisation error left by
+    the coarser levels.
+  - Status: single seed, 7 tokenizers, bundled changes. It is consistent with a composition effect in the broad sense, but
+    is not proof of one.
+
+**4. Can fine levels compensate for wrong coarse decisions while keeping useful coarse information?**
+- [O] Study 1 B: **USE-AND-COMPENSATE** (CF 0.84 with U and PFR > 0). Study 1 A: USE-NO-COMPENSATE (CF 0.49).
+- [O] Among 240k arms only B_ref240 (CF 0.95) and B_ctxA (0.96) compensate, and both barely use the coarse level
+  (H-C / H-B). A_ovr sits in between (CF 0.70, PFR 0.65).
+- Compensation and use trade off in every arm except Study 1 B.
+
+**5. Does controlled upward feedback help?**
+- [O] **Not with frozen checkpoints.** H9 is not supported: 7 of 8 cells are equivalent, and B full ILL +0.037 is
+  inconclusive.
+- [O] CI_fine (c) is ≤ 0 with a CI that includes 0 in both arms, so the precondition for an upward-revision design fails.
+- [O] Fine levels carry no usable information about which coarse code is right. In B, seeing them makes the oracle code
+  slightly less likely.
+- See the two reporting constraints in §5.
+
+**6. Does removing the hierarchy hurt?**
+- [O] **Yes**, in the tokenizer (B_flat; H3, conditional on §3.5) and in generation order (B_fine; H3b).
+- [O] H3b's gap is mostly the decoder's need for true coarse codes: under the shared null plan, B_ref240 ≈ B_fine (§3.3).
+  The order of generation itself was not shown to matter.
+
+**7. Which findings survive alternative explanations?**
+
+| finding | status |
+|---|---|
+| (i) B's hierarchical tokenizer is more generatable than its flat version | **survives**, with the §3.5 caveat |
+| (ii) supplied coarse codes steer generation (PFR, U, Rnd) | **survives** |
+| (iii) coarse codes are not needed for deterministic accuracy (M) | **survives** |
+| (iv) A compounds errors across levels, B does not (H6) | **survives** |
+| (v) frozen generators gain nothing from feedback revision, and fine levels carry no upward information | **survives** |
+| A_ovr's gain over A | survives as an observation, **not** as "composition alone" |
+| "coarse codes coordinate uncertainty" | **post hoc**; confounded by mask shift, shared randomness and decoding mismatch (§2.4) |
+| H5 (capacity) | does not survive (failed generator) |
+| H1's B half | magnitude not interpretable: composition effect vs run-specific failure, single seed |
+
+**8. Which mechanism has the strongest potential?**
+- [H] **Non-residual (override-style) hierarchical codes, sampled coarse-first.**
+  - They are the only codes here that a 240k generator learns well (A_ovr, B; §9.3).
+  - The best generators (A_ovr, Study 1 B) are also those whose own coarse draws carry precision and spread together,
+    while their decoders tolerate coarse errors (§2.4, H6).
+- Explicit revision has large best-of-N headroom (B ILL 0.43 → 0.03 at N = 16). But nothing in the frozen models can
+  find the better sample: the fine level does not point to better coarse codes. A trained selector or verifier would
+  have to.
+
+**9. What is the next experiment?**
+- One controlled ablation of the A_ovr bundle at matched compute: residual → override, keeping or removing nested dropout
+  and per-level losses. Three or four 240k generators of ≈ 1.3 GPU-h each, with two seeds for the reference and a second
+  seed of B_res.
+- Plus the shared-random-latent control of §2.4.
+- This addresses the largest unexplained effect (A_ovr) and the post hoc coordination hypothesis at the same time.
+- Upward revision should wait until a model shows CI_fine (c) > 0.
+
+**10. What evidence is still missing?** See §10.
 
 ## 10. Missing evidence
-PENDING-MARKER
+1. **Seed noise.** B_ref240 seed 41 was not run (budget gate). Every 240k comparison is single-seed. The preregistered
+   seed-noise rule is unmeasured, so a between-arm gap smaller than a typical seed gap cannot be excluded. The large gaps
+   (H3, H2, A_ovr vs A_ref240) are 3–10× their CIs; the small ones (H4) are not safe.
+2. **Decoder adaptation** (item 9): not run.
+3. **Why A_att and B_res fail to train**, and whether a longer schedule, another seed or a larger generator would fix
+   them. H5 and half of H1 depend on this.
+4. **Isolation of composition** from the other A_ovr changes (§3.6).
+5. **A resolution of the tokenizer gate** (§3.5): which pool, and whether "within 1.5 dB" is two-sided. This needs the
+   prereg author's reading, not a post hoc choice.
+6. **Controls for the post hoc coordination hypothesis:**
+   - masked-prefix exposure in training;
+   - a shared random latent;
+   - consistent decoding of masked samples.
+7. **Trained bidirectional revision.** Only frozen checkpoints were tested. Feedback masks are 0.15–0.66% of training,
+   and the blind G0 pattern is 0%.
+8. **Confirmation.** Every result here is exploratory on dev2 / det2 / mcal2. Study 1's final pool and Study 2's
+   confirm2 were not opened.
+9. **H0 gaps.** ILL misses single-frame jumps and freezes; IDN misses gradual morphs. No metric here detects them.
+
+---------------------------------------------------------------------------------------------------------------------
+## 11. Visual examples (`results/s2/figs/`)
+- `arms_fwd2.png`: one fwd2 sample per 240k arm on four dev2 contexts (same context and noise across arms), plus the
+  simulator future and the B_ref240 null-plan decode.
+  - A_att, A_T and B_res visibly lose digit shape within a few frames.
+  - A_ovr and B_ref240 keep shape and plausible motion.
+- `d1_A_det2.png`, `d1_B_det2.png`: the D1 conditions (gen, oracle, masked, random, other) on det2, Study 1 generators.
+- `d1_A_altvalid.png`, `d1_B_altvalid.png`: plan following. C1 vs C3 vs C3g under an alternative valid coarse plan.
+- `h9_A_det2.png`, `h9_B_det2.png`: draft vs feedback / blind revision at R = 8 (both variants). The revised futures are
+  visually near-identical to the draft and to each other.

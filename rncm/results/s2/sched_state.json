@@ -1,21 +1,8 @@
 {
- "running": [
-  "d1score_A_T",
-  "d1score_A_att",
-  "h9_A",
-  "h9_B"
- ],
- "live_h": 11.086,
- "ledger_h": 11.075,
+ "running": [],
+ "live_h": 11.425,
+ "ledger_h": 11.425,
  "pending": [
-  "d1score_A_ovr",
-  "score_B_res",
-  "d1score_B_res",
-  "h9score_B",
-  "h9score_A",
-  "score_B_ctxA",
-  "d1core_B_ctxA",
-  "d1score_B_ctxA",
   "gen_B_ref240_s41",
   "eval_B_ref240_s41",
   "score_B_ref240_s41",
