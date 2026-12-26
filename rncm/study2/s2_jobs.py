@@ -84,8 +84,9 @@ def jobs():
     # Every item still runs; budget priority (prereg section 2) governs only deferral if the cap binds.
     for name in ("B_fine", "B_flat"):
         J += [gen_job(name)] + eval_jobs(name)
+    J += [gen_job(n) for n in ("A_att", "A_T", "A_ovr", "B_res")]     # launch order only: generators before evaluations
     for name in ("A_att", "A_T", "A_ovr", "B_res"):
-        J += [gen_job(name)] + eval_jobs(name)
+        J += eval_jobs(name)
     J += [dict(name=f"h6_S1{arm}", kind="gpu", args=["study2/eval2.py", "gen", "--name", f"S1{arm}", "--tok_arm", arm, "--gen", S1GEN[arm],
                "--natural_only"], done=f(R2, "eval", f"S1{arm}", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4) for arm in "BA"]
     J += [dict(name=f"h9_{arm}", kind="gpu", args=["study2/h9_ci.py", "gen", "--arm", arm], done=f(R2, "h9", arm, "DONE_gen"),
