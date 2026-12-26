@@ -89,7 +89,14 @@ D1-core on the 240k generators (each its own family; MES as above):
 | A_ref240 | 3.52 | +1.01 supported | −0.10 equivalent | +1.52 supported | 0.31 | 0.40 | mixed | USE-NO-COMPENSATE |
 | B_ref240 | 2.05 | +0.16 inconclusive | −0.06 equivalent | +0.20 inconclusive | 0.23 | 0.95 | **H-C** influential but redundant | MIXED |
 | B_flat | 2.91 | equivalent | equivalent | supported | 0.08 | 0.88 | **H-B** fine ignores coarse | IGNORE |
-| A_T, A_att, A_ovr, B_res, B_ctxA | PENDING-MARKER | | | | | | | |
+| A_ovr | 2.21 | +0.39 [0.31, 0.49] supported | −0.17 [−0.23, −0.11] inconclusive | +0.49 supported | 0.65 | 0.70 | mixed | MIXED |
+| B_ctxA | 2.41 | +0.15 equivalent | −0.02 equivalent | +0.16 equivalent | 0.14 | 0.96 | **H-B** fine ignores coarse | IGNORE |
+| A_T † | 7.04 | +4.57 supported | −0.04 equivalent | +4.22 supported | 0.60 | 0.08 | mixed | USE-NO-COMPENSATE |
+| A_att † | 9.80 | +7.20 supported | −0.03 equivalent | +3.63 supported | 0.81 | 0.00 | mixed | USE-NO-COMPENSATE |
+| B_res † | 6.00 | +4.06 supported | −0.01 equivalent | +3.52 supported | 0.78 | 0.18 | mixed | USE-NO-COMPENSATE |
+
+† These generators are near failure (DET_gen 6–10 px against ≈ 2 px for working arms; §3.4). Their large U and Rnd mean that
+the oracle coarse codes rescue a generator whose own samples are poor. That is not evidence of useful planning.
 
 **Labels for the Study 1 checkpoints:**
 - A: H "mixed" (U and Rnd supported, M equivalent, so neither H-A, H-B nor H-C); mechanism **USE-NO-COMPENSATE**.
@@ -162,6 +169,10 @@ samples use dev2 (n = 2,048; IDN on the determinable subset). DET uses det2 (n =
 | B_ref240 | masked | −0.06 [−0.10, −0.03] | **−0.14** [−0.16, −0.12] | **−0.17** [−0.19, −0.16] | −0.02 [−0.04, −0.01] | +0.03 [0.01, 0.05] | +0.04 [0.01, 0.06] | −0.01 [−0.03, 0.01] | −0.019 | −0.017 |
 | B_ref240 | random | +0.20 | −0.04 | −0.01 | −0.04 | +0.06 | +0.07 | +0.07 | +0.004 | +0.005 |
 | A_ref240 | masked | −0.10 | −0.12 [−0.14, −0.10] | −0.19 | −0.05 | +0.03 | +0.04 | −0.03 | −0.004 | −0.016 |
+| A_ovr | masked | −0.17 [−0.23, −0.11] | **−0.18** [−0.20, −0.15] | **−0.29** [−0.31, −0.28] | +0.01 [−0.01, 0.03] | +0.04 [0.02, 0.07] | | | | |
+| A_ovr | random | +0.49 | −0.15 | −0.01 | −0.11 | +0.14 | | | | |
+| B_ctxA | masked | −0.02 | −0.09 [−0.10, −0.07] | −0.12 [−0.13, −0.11] | −0.01 [−0.03, 0.00] | +0.02 | | | | |
+| A_T, A_att, B_res (failed generators) | masked | ≈ 0 | −0.01 to +0.00 | −0.02 to −0.00 | ≈ 0 | ≈ 0 | | | | |
 | B_flat (control: first groups carry no designed meaning) | masked | −0.01 [−0.06, 0.04] | −0.06 [−0.08, −0.04] | −0.10 [−0.11, −0.09] | −0.01 [−0.02, 0.01] | +0.03 | +0.02 | −0.01 | −0.006 | −0.010 |
 
 **What the data show:**
@@ -174,7 +185,9 @@ samples use dev2 (n = 2,048; IDN on the determinable subset). DET uses det2 (n =
    distinct ones. A loses precision as well (−0.11).
 3. **A random coarse prefix keeps the spread but costs precision, legality and DET** (B: spread −0.00, precision −0.13,
    ILL +0.19, DET +0.63). The model's *own* coarse draw gives both spread and precision.
-4. **B_flat, where masking is equally far from the training masks, shows a much smaller effect** (spread −0.10, COV −0.06)
+4. **The pattern holds in the best new generator too.** A_ovr, masked: COV −0.18, spread −0.29, precision kept (+0.01).
+   In the three failed generators masking changes nothing: their samples are not coordinated by anything.
+5. **B_flat, where masking is equally far from the training masks, shows a much smaller effect** (spread −0.10, COV −0.06)
    than B (spread −0.34, COV −0.21).
 
 **Interpretation, as a hypothesis.** The sampled coarse codes may act as a shared latent choice that selects one future
@@ -220,8 +233,8 @@ matched masks. Add a masked-prefix condition that appears in training at its D1 
 | A_att | A + latent transformers | 7.42M | 0.971 | 0.986 | 9.55 | 0.081 | 617 | 0.65 | 5.41 / 5.48 / 5.51 / 5.68 |
 | B_flat | B, no hierarchy | 7.42M | 0.772 | 0.936 | 2.87 | 0.459 | 504 | 0.78 | 5.25 / 4.80 / 5.18 / 5.90 |
 | B_fine | B tokenizer, fine-only generator | 7.42M | 0.749 | 0.715 | 2.86 | 0.526 | 611 | 0.66 | — / — / — / 5.02 |
-| B_res | B, residual composition | 7.42M | PENDING-MARKER | | | | | | |
-| B_ctxA | B, A's context encoder | — | PENDING-MARKER | | | | | | |
+| B_res | B, residual composition | 7.42M | 0.941 | 0.971 | 6.30 | 0.230 | 463 | 0.70 | 5.51 / 6.26 / 6.28 / 5.94 |
+| B_ctxA | B_ref240 recipe with A's context encoder | 7.42M (B) | 0.599 | 0.816 | 2.26 | 0.602 | 397 | 0.71 | 5.58 / 4.94 / 5.07 / 4.93 |
 
 The per-level CEs are not comparable across tokenizers in absolute terms, because the codebooks differ.
 
@@ -230,11 +243,11 @@ The per-level CEs are not comparable across tokenizers in absolute terms, becaus
 | screen | question | verdict | key numbers |
 |---|---|---|---|
 | REF gate | B_ref240 better than A_ref240? | **supported** | ILL +0.36 [0.34, 0.38] |
-| H1 | composition vs aggregation main effects | PENDING-MARKER | |
+| H1 | composition vs aggregation main effects | **supported** by rule; **half of it rests on the failed B_res generator** | composition main effect ILL +0.43 Holm CI [0.41, 0.45]; IDN +0.25, DET +3.04, COV +0.42, all supported; aggregation main effect ILL −0.07 [−0.09, −0.06] |
 | H2 | does B's temporal resolution explain B's gain? | **rejected** | A_T closure −0.23 [−0.29, −0.17]; A_T is worse than A on IDN, DET, COV |
 | H3 | removing the hierarchy (B_flat) hurts? | **supported** | ILL +0.27, IDN +0.15, DET +0.89, COV +0.24 (B_ref240 better on all) |
 | H3b | B_ref240 better than the fine-only generator? | **supported** | ILL +0.24, DET +0.88, COV +0.17; IDN −0.06 inconclusive |
-| H4 | context encoder | PENDING-MARKER | |
+| H4 | does the context encoder explain B's gain? | **inconclusive** (neither equivalent nor ≥ half the gap) | B_ctxA worse than B_ref240: ILL −0.09 [−0.12, −0.06] (half-gap 0.18), DET −0.28, COV −0.09 harmful; IDN equivalent |
 | H5 | capacity (A_att) | "supported" by rule; **not interpretable** | A_att's generator failed (§3.4) |
 | H6 | natural-error compounding (Study 1 generators) | **supported** | full ÷ worst-level: A 1.53 [1.48, 1.58], B 1.06 [1.05, 1.07] |
 | seed-noise rule | | **unmeasured** | seed 41 not run (budget) |
@@ -253,13 +266,26 @@ Most of H3b's gap is therefore the decoder's need for the true coarse codes. Tru
 20.9 dB (ILL 0.114), against 26.3 dB with the true codes. H3b and H-D measure "the coarse codes the decoder needs are
 generated". They do not show that the coarse codes help generate the fine level.
 
-### 3.4 A_att: a failed generator, not a capacity test
+### 3.4 A_att and B_res: failed generators, not tests of capacity or composition
 - **What failed.** The tokenizer is fine: reconstruction 24.6 dB, ILL 0.026. But the 240k generator cannot model its
   codes: CE 5.4–5.7 nats at every level, and samples at ILL 0.97, DET 9.6 px.
 - **Audit (post hoc).** Same encode path as every arm. Its codes are less stable under 1/255 pixel noise (finest level:
   0.88 unchanged vs A 0.97), but B_flat and B_res are as unstable without failing this way.
 - **Conclusion.** H5's rule output ("capacity does not explain B") is **not evidence about capacity**. Capacity is not
   ruled out.
+- **B_res fails the same way.**
+  - Its tokenizer is the best of the B family on reconstruction: 27.37 dB, +1.07 over B; ILL 0.019.
+  - Its 240k generator stays near chance: CE 5.5 / 6.3 / 6.3 / 5.9 nats against ln 1024 = 6.93. Samples reach ILL 0.94,
+    DET 6.3 px, COV 0.23.
+  - B_res also has the least stable codes (0.84 unchanged under 1/255 noise).
+  - Code stability alone does not predict failure: B_flat (0.85) trains to a usable generator.
+- **Consequences:**
+  - **H1** compares ½[(A_ovr − A_ref240) + (B_ref240 − B_res)]. Its B half is a working generator against a failed one.
+    The rule result is reported as computed (supported), but only the A half is an interpretable contrast: A_ovr vs
+    A_ref240, ILL 0.437 vs 0.867.
+  - The negative aggregation main effect has the same cause.
+  - What a 240k generator *can learn* from these codes is a property of the tokenizer as much as reconstruction is.
+    Whether a longer schedule, another seed or a larger generator would rescue A_att / B_res was not tested.
 
 ### 3.5 The tokenizer technical gate (prereg §4.2), audited at the reviewer's request
 - **The gate, verbatim:** "Gate for every tokenizer arm: reconstruction (all levels) within 1.5 dB of its parent and usage
@@ -274,7 +300,7 @@ generated". They do not show that the coarse codes help generate the fine level.
 | A (parent) | — | 545 / 883 / 1023 / 1024 | 909 / 1001 / 1024 / 1024 | 21.99 | — |
 | B (parent) | — | 630 / 992 / 1024 / 1024 | 1020 / 1024 / 1024 / 1024 | 26.30 | — |
 | B_flat | B | 620 / 973 / 1024 / 1024 | 1018 / 1024 / 1024 / 1024 | 29.31 | +3.02 |
-| B_res | B | 652 / 989 / 1024 / 1024 | 1022 / 1024 / 1024 / 1024 | PENDING-MARKER | |
+| B_res | B | 652 / 989 / 1024 / 1024 | 1022 / 1024 / 1024 / 1024 | 27.37 | +1.07 |
 | A_att | A | 622 / 958 / 1023 / 1024 | 1011 / 1022 / 1024 / 1024 | 24.59 | +2.60 |
 | A_T | A | 634 / 913 / 1024 / 1024 | 1005 / 1016 / 1024 / 1024 | 23.52 | +1.53 |
 | A_ovr | A | 539 / 934 / 1024 / 1024 | 946 / 1021 / 1024 / 1024 | 23.53 | +1.54 |
