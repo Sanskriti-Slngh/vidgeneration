@@ -54,9 +54,12 @@ class _Lock:
             try:
                 self.fd = os.open(PATH + ".lock", os.O_CREAT | os.O_EXCL | os.O_WRONLY)
                 return self
-            except FileExistsError:
-                if time.time() - os.path.getmtime(PATH + ".lock") > 30:  # stale lock of a killed process
-                    os.remove(PATH + ".lock")
+            except (FileExistsError, PermissionError):   # Windows: PermissionError while another process deletes it
+                try:
+                    if time.time() - os.path.getmtime(PATH + ".lock") > 30:  # stale lock of a killed process
+                        os.remove(PATH + ".lock")
+                except OSError:
+                    pass
                 time.sleep(0.05)
         raise RuntimeError("ledger lock timeout")
 
