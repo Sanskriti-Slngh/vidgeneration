@@ -364,7 +364,36 @@ Reporting constraints, fixed in the prereg:
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 7. Compute
-PENDING-MARKER (final ledger, per item, failed / interrupted attempts)
+- **Budget.** `results/s2/gpu_ledger.json`, the union of the wall intervals of every GPU-holding process. **Final: 11.425
+  union GPU-hours of the 12.0 cap**, from 2026-12-25 14:33 to 2026-12-26 02:16. Up to three jobs shared the TITAN RTX, so
+  the per-job intervals sum to 32.0 job-hours.
+
+| category | job-hours (own intervals) | items |
+|---|---|---|
+| tokenizers (5 arms, ≤ 3.8–4.3 h wall caps) | 13.67 | B_res 3.33 (with resume-test attempts), A_att 3.08, B_flat 2.76, A_T 2.44, A_ovr 2.05 |
+| generators, 240k each (9 arms) | 11.82 | 1.24–1.40 each |
+| fwd2 evaluation generation | 1.17 | 0.09–0.16 per arm; S1A / S1B natural-only 0.02 each |
+| D1 generation | 3.01 | Study 1 A, B full: 0.71 each; D1-core per 240k arm 0.17–0.21 |
+| H9 + CI_fine generation | 1.38 | 0.69 per Study 1 arm |
+| tests, smoke runs, profiling, resume checks | 0.93 | |
+| interrupted: B_ref240 seed 41 | 0.03 | stopped after 2 min by the priority guard; counted |
+
+- **Not run** (cost estimate vs remaining budget at its gate):
+  - B_ref240 seed 41 needs ≈ 1.6 h (generator + evaluation).
+  - Decoder adaptation needs ≥ 1.0 h after seed 41.
+  - Unused: 0.575 h.
+- **Ledger housekeeping.** Five entries from the S2-0 resume checks were killed on purpose and never closed (`done` false).
+  They count to their last tick, so up to 60 s each may be uncounted, < 0.1 h in all. The union of 11.425 h has no
+  allowance for this; adding 0.1 h stays under the cap.
+- **CPU (not budgeted).** Scoring, analysis and audits ran on CPU (`CUDA_VISIBLE_DEVICES=-1`).
+  - This VM's native CPU code crashes often: 1,440 supervised attempts, of which 1,367 ended in an access violation
+    (0xC0000005).
+  - Every CPU job is resumable from chunk caches. The completeness audit (§5 statistics) found no stale, missing or
+    duplicated chunk.
+- **Scheduler bookkeeping fix (02:30).**
+  - The scheduler's live total had counted CPU-only jobs, and would have hard-stopped CPU scoring at 12.0 h while the GPU
+    was idle.
+  - The fix counts GPU jobs only. The cap, the stop-launch threshold and the ledger are unchanged (PROGRESS_S2.md).
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 8. Interpretation: five roles of a hierarchy
