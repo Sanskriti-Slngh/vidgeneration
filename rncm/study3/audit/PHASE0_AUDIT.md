@@ -125,8 +125,10 @@ Paired differences against the draft (D1 "gen"), bootstrap over contexts. dev2 h
     coordinates the parallel draws". That is Study 3's Phase 3 question.
 - The "decisive next experiment" in REPORT_S2 §2.4 asked for "a masked-prefix condition that appears in training at its
   D1 frequency". The corrected specification is: train the generator on the H/H/v/H pattern (dependents given a visible
-  G2 with G0/G1 hidden) at a stated rate, *and* separately control the all-hidden parallel draw (Study 3 Phase 3,
-  controls C-mask and C-indep).
+  G2 with G0/G1 hidden) at a stated rate, *and* separately control the all-hidden parallel draw.
+  - In Phase 3 this is arm G-MASK (MECHANISM.md §3.3), which makes pass 2 in distribution.
+  - What remains of the masked − gen gap in G-MASK is then the effect of drawing G2 with no shared earlier draw.
+  - G-FLAT and G-NOISE separate that from coarse-first order and from shared randomness as such.
 - Preregistered verdicts are unaffected.
   - M (D1-core) is defined as the DET difference of exactly this condition. Its measured values and classes stand.
   - Only the §2.4 sentence attributing a possible effect to a "70× rarer" family is superseded.
