@@ -127,3 +127,32 @@
     ILL 0.114, against 26.3 dB and 0.021 with the true coarse codes.
   - So H3b / H-D measure "generating coarse codes the decoder needs", not necessarily "the coarse plan helps generate the
     fine level".
+
+### 23:30 B_flat, A_att results, and an A_att failure audit
+- **H3:** B_ref240 vs B_flat is supported on every metric (ILL +0.27, IDN +0.15, DET +0.89 px, COV +0.24).
+- **D1 on B_flat:** H-B / IGNORE.
+  - U equivalent, M equivalent, Rnd supported; PFR 0.08, CF 0.88.
+  - B_flat's fine levels ignore its (meaningless) first groups, as designed.
+- **B_flat generator:** ILL 0.77, IDN 0.94, DET 2.87, COV 0.46, FVD 504. Recon of the truth is the best of any arm
+  (29.3 dB, ILL 0.020).
+- **H5 (rule):** "supported (capacity does not explain B)", with closure −0.29 [−0.35, −0.24].
+  - But A_att is far *worse* than A_ref240: ILL 0.97 vs 0.87, DET 9.55 vs 3.79 px, COV 0.08 vs 0.39.
+  - The A_att generator failed, so H5 says little about capacity. Reported as such.
+- **A_att audit (not preregistered; a diagnostic to rule out a bug):**
+  - A_att's tokenizer reconstructs well (ILL 0.026, PSNR 24.6 dB).
+  - Its generator's validation CE at 240k is 5.41 / 5.48 / 5.51 / 5.68 nats per level, against 4.60 / 4.06 / 3.93 / 4.25
+    for A_ref240, so its codes are much harder to predict.
+  - Same encode path as every arm (C.encode in train and eval), so no pipeline bug was found.
+  - Code stability under 1/255 pixel noise (`study2/audit/code_stability.py` → `results/s2/code_stability.json`;
+    finest level shown):
+
+    | arm | A | A_ovr | A_T | B | A_att | B_flat | B_res |
+    |---|---|---|---|---|---|---|---|
+    | codes unchanged | 0.97 | 0.99 | 0.93 | 0.95 | 0.88 | 0.85 | 0.84 |
+
+  - Marginal entropy is similar for all arms.
+  - Unstable codes coincide with weaker generators for A_att and B_flat, but instability alone does not predict the
+    size of A_att's failure. Observation only.
+- **Process (the user saw Windows "instruction referenced memory" dialogs).**
+  - These are the 0xC0000005 crashes of our CPU jobs: 570 so far today.
+  - tools/supervise.py now sets SetErrorMode(NOGPFAULTERRORBOX), so supervised jobs no longer raise a dialog per crash.

@@ -429,9 +429,9 @@
    "label": "S2 tokenizer B_res",
    "start": "2026-12-25 19:33:54",
    "t0": 1798256034.8827639,
-   "t1": 1798262786.5731354,
-   "hours": 1.8755,
-   "done": false
+   "t1": 1798267980.3690605,
+   "hours": 3.3182,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm B --name B_fine --max_wall_h 2.3 --fine_only",
@@ -445,9 +445,9 @@
    "label": "S2 tokenizer A_ovr",
    "start": "2026-12-25 19:44:27",
    "t0": 1798256667.0176995,
-   "t1": 1798262752.4256408,
-   "hours": 1.6904,
-   "done": false
+   "t1": 1798263999.0426044,
+   "hours": 2.0367,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study2/train_tok2.py --arm A_T --max_wall_h 3.8",
@@ -493,10 +493,122 @@
    "label": "S2 generator B_flat",
    "start": "2026-12-25 21:08:59",
    "t0": 1798261739.751997,
-   "t1": 1798262777.3116543,
-   "hours": 0.2882,
+   "t1": 1798266236.4643226,
+   "hours": 1.2491,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_tok2.py --arm A_ovr --max_wall_h 3.8",
+   "start": "2026-12-25 19:44:22",
+   "t0": 1798256662.3258178,
+   "t1": 1798264000.0732791,
+   "hours": 2.0383,
+   "done": true
+  },
+  {
+   "label": "S2 generator A_att",
+   "start": "2026-12-25 21:47:00",
+   "t0": 1798264020.4420795,
+   "t1": 1798268979.2376778,
+   "hours": 1.3774,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm B_flat --name B_flat --max_wall_h 2.3",
+   "start": "2026-12-25 21:08:55",
+   "t0": 1798261735.6856277,
+   "t1": 1798266237.6407964,
+   "hours": 1.2505,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen B_flat",
+   "start": "2026-12-25 22:24:01",
+   "t0": 1798266241.817856,
+   "t1": 1798266639.326098,
+   "hours": 0.1104,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name B_flat --tok_arm B_flat --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_flat\\gen.pt",
+   "start": "2026-12-25 22:23:58",
+   "t0": 1798266238.5537999,
+   "t1": 1798266640.5871394,
+   "hours": 0.1117,
+   "done": true
+  },
+  {
+   "label": "S2 D1 gen B_flat core",
+   "start": "2026-12-25 22:31:01",
+   "t0": 1798266661.820917,
+   "t1": 1798267379.1580749,
+   "hours": 0.1993,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/d1_coarse.py gen --name B_flat --tok_arm B_flat --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_flat\\gen.pt --core",
+   "start": "2026-12-25 22:30:58",
+   "t0": 1798266658.8865614,
+   "t1": 1798267380.5268824,
+   "hours": 0.2005,
+   "done": true
+  },
+  {
+   "label": "S2 generator A_T",
+   "start": "2026-12-25 22:43:33",
+   "t0": 1798267413.2280273,
+   "t1": 1798270318.4887612,
+   "hours": 0.807,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_tok2.py --arm B_res --max_wall_h 4.3",
+   "start": "2026-12-25 19:33:51",
+   "t0": 1798256031.2206564,
+   "t1": 1798267982.0265672,
+   "hours": 3.3197,
+   "done": true
+  },
+  {
+   "label": "S2 generator A_ovr",
+   "start": "2026-12-25 22:53:33",
+   "t0": 1798268013.48909,
+   "t1": 1798270316.176483,
+   "hours": 0.6396,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm A_att --name A_att --max_wall_h 2.3",
+   "start": "2026-12-25 21:46:57",
+   "t0": 1798264017.1926515,
+   "t1": 1798268980.3659945,
+   "hours": 1.3787,
+   "done": true
+  },
+  {
+   "label": "S2 eval gen A_att",
+   "start": "2026-12-25 23:10:03",
+   "t0": 1798269003.7135582,
+   "t1": 1798269449.6459787,
+   "hours": 0.1239,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name A_att --tok_arm A_att --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_att\\gen.pt",
+   "start": "2026-12-25 23:10:00",
+   "t0": 1798269000.5016277,
+   "t1": 1798269450.6945515,
+   "hours": 0.1251,
+   "done": true
+  },
+  {
+   "label": "S2 generator B_res",
+   "start": "2026-12-25 23:18:05",
+   "t0": 1798269485.004278,
+   "t1": 1798270342.5115356,
+   "hours": 0.2382,
    "done": false
   }
  ],
- "total_h": 6.5992
+ "total_h": 8.6981
 }
