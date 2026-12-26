@@ -1,0 +1,94 @@
+"""Study 3 job list (12 h tier: S3-0 smokes, S3-1, S3-2), in launch-priority order (review 2: independent replication
+and the two-seed G-HIER / G-LAT / G-NOISE comparisons first). Fields as study2/s2_jobs.py."""
+import os
+
+RNCM = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+R3 = os.path.join(RNCM, "runs", "s3")
+f = os.path.join
+S2GEN = dict(A_ovr=f(RNCM, "runs", "s2", "gen_A_ovr", "gen.pt"), A_ref240=f(RNCM, "runs", "s2", "gen_A_ref240", "gen.pt"))
+SMOKE_OK = f(R3, "smoke", "SMOKES_PASSED")          # all parts + G7 + analysis smoke: required by every evaluation
+SMOKE_PART = {p: f(R3, "smoke", f"DONE_{p}") for p in ("resume", "arms", "readout")}
+TRAIN_OK = [SMOKE_PART["resume"], SMOKE_PART["arms"]]   # training needs resume equivalence and the arm smokes only
+
+
+def tok_done(name):
+    return {"A": f(RNCM, "runs", "s1", "tok_A", "tok.pt"), "A_ovr": f(RNCM, "runs", "s2", "tok_A_ovr", "tok.pt")}.get(name, f(R3, f"tok_{name}", "tok.pt"))
+
+
+def tok_job(name, arm, seed):
+    return dict(name=f"tok_{name}", kind="gpu", args=["study3/train_tok3.py", "--arm", arm, "--seed", str(seed), "--out", f(R3, f"tok_{name}"),
+                                                       "--label", f"S3 {name}", "--max_wall_h", "3.8"],
+                done=tok_done(name), deps=[SMOKE_PART["resume"]], wall_h=4.0, mem_gb=4.0)
+
+
+# generator name -> (arm, tokenizer, seed, extra args)
+GENS = dict(
+    GNOISE_s40=("noise", "A_ovr", 40, []), GNOISE_s41=("noise", "A_ovr", 41, []),
+    GHIER_s41=("hier", "A_ovr", 41, []),                    # = S3-1's A_ovr generator-seed replicate
+    GLAT_s40=("lat", "A_ovr", 40, []), GLAT_s41=("lat", "A_ovr", 41, []),
+    Aref_s41=("hier", "A", 41, []),                         # S3-1: A tokenizer seed 0, generator seed 41
+    A_s1=("hier", "A_s1", 41, []), A_ovr_s1=("hier", "A_ovr_s1", 41, []),   # S3-1: tokenizer seed 1 + generator seed 41
+    GNAIVE_s40=("naive", "A_ovr", 40, []), GMASK_s40=("mask", "A_ovr", 40, []), GFLAT_s40=("flat", "A_ovr", 40, []),
+    GNOISE_EC_s40=("noise", "A_ovr", 40, ["--videos", "102857"]),   # equal-compute G-NOISE (lowest priority)
+)
+WALL = dict(noise=3.4, lat=2.0, naive=2.0)
+
+
+def gen_path(name):
+    if name == "GHIER_s40":
+        return S2GEN["A_ovr"]
+    if name == "Aref_s40":
+        return S2GEN["A_ref240"]
+    return f(R3, f"gen_{name}", "gen.pt")
+
+
+def gen_job(name):
+    arm, tok, seed, extra = GENS[name]
+    w = WALL.get(arm, 1.9)
+    return dict(name=f"gen_{name}", kind="gpu", args=["study3/train_gen3.py", "--arm", arm, "--tok", tok, "--name", name, "--seed", str(seed),
+                                                       "--max_wall_h", str(w - 0.2)] + extra,
+                done=gen_path(name), deps=[tok_done(tok)] + TRAIN_OK, wall_h=w, mem_gb=7.2)
+
+
+EVAL = dict(  # name -> (arm, tokenizer, parts)
+    GHIER_s40=("hier", "A_ovr", "std,p3"), GHIER_s41=("hier", "A_ovr", "std,p3"),
+    GLAT_s40=("lat", "A_ovr", "std,p3"), GLAT_s41=("lat", "A_ovr", "std,p3"),
+    GNOISE_s40=("noise", "A_ovr", "std,p3"), GNOISE_s41=("noise", "A_ovr", "std,p3"),
+    GNAIVE_s40=("naive", "A_ovr", "std,p3"), GMASK_s40=("mask", "A_ovr", "std,p3"), GFLAT_s40=("flat", "A_ovr", "std,p3"),
+    Aref_s40=("hier", "A", "std"), Aref_s41=("hier", "A", "std"), A_s1=("hier", "A_s1", "std"), A_ovr_s1=("hier", "A_ovr_s1", "std"),
+    GNOISE_EC_s40=("noise", "A_ovr", "std,p3"),
+)
+
+
+def eval_jobs(name):
+    arm, tok, parts = EVAL[name]
+    g = gen_path(name)
+    d = f(R3, "eval", name)
+    wall = 1.2 if "p3" in parts else 0.6
+    return [dict(name=f"eval_{name}", kind="gpu", args=["study3/eval3.py", "gen", "--name", name, "--arm", arm, "--tok", tok, "--gen", g, "--parts", parts],
+                 done=f(d, "DONE_gen"), deps=[g, SMOKE_OK], wall_h=wall, mem_gb=8.4),
+            dict(name=f"score_{name}", kind="cpu", args=["study3/eval3.py", "score", "--name", name], done=f(d, "DONE_score"),
+                 deps=[f(d, "DONE_gen")], wall_h=6.0, restarts=3000)]
+
+
+def jobs():
+    J = []
+    J += [dict(name="smoke_resume", kind="gpu", args=["study3/smoke3.py", "resume"], done=SMOKE_PART["resume"], deps=[], wall_h=1.0, mem_gb=7.2),
+          dict(name="smoke_arms", kind="gpu", args=["study3/smoke3.py", "arms"], done=SMOKE_PART["arms"], deps=[], wall_h=1.0, mem_gb=8.4),
+          dict(name="smoke_readout", kind="gpu", args=["study3/smoke3.py", "readout"], done=SMOKE_PART["readout"], deps=[], wall_h=1.0, mem_gb=8.4),
+          dict(name="smoke_final", kind="cpu", args=["study3/smoke3.py", "final"], done=SMOKE_OK, deps=list(SMOKE_PART.values()), wall_h=0.5)]
+    # S3-1 tokenizers (critical path) and the long G-NOISE runs first
+    J += [tok_job("A_s1", "A", 1), tok_job("A_ovr_s1", "A_ovr", 1), gen_job("GNOISE_s40")]
+    J += [gen_job("GHIER_s41"), gen_job("GNOISE_s41"), gen_job("GLAT_s40"), gen_job("GLAT_s41")]
+    # evaluations of frozen / finished generators are cheap and unblock analysis: high priority once their deps exist
+    for n in ("GHIER_s40", "GHIER_s41", "GLAT_s40", "GLAT_s41", "GNOISE_s40", "GNOISE_s41"):
+        J += eval_jobs(n)
+    J += [gen_job("Aref_s41"), gen_job("A_s1"), gen_job("A_ovr_s1")]
+    for n in ("Aref_s40", "Aref_s41", "A_s1", "A_ovr_s1"):
+        J += eval_jobs(n)
+    J += [gen_job("GNAIVE_s40"), gen_job("GMASK_s40"), gen_job("GFLAT_s40")]
+    for n in ("GNAIVE_s40", "GMASK_s40", "GFLAT_s40"):
+        J += eval_jobs(n)
+    # lowest priority: equal-compute G-NOISE, only while the live total is below LOW_PRIORITY_H (s3_sched.py)
+    J += [dict(gen_job("GNOISE_EC_s40"), low_priority=True)] + [dict(j, low_priority=True) for j in eval_jobs("GNOISE_EC_s40")]
+    return J

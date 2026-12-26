@@ -1,0 +1,12 @@
+{
+ "params_M": {
+  "lat": 15.105,
+  "noise": 12.97,
+  "naive": 12.97,
+  "hier": 12.635
+ },
+ "tests": {
+  "shared_initialization": "PASS",
+  "min_of_k_uses_identical_masks_inputs_targets": "PASS"
+ }
+}

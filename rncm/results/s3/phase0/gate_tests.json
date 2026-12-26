@@ -8,10 +8,11 @@
   "recon_gate_is_one_sided_and_checks_prefixes": "PASS",
   "chance_gate_calibrated_on_study2": "PASS",
   "mask_exposure_gate_matches_phase0": "PASS",
-  "latent_usage_gate": "PASS",
-  "readout_gate": "PASS",
-  "variance_decomposition_recovers_known_components": "PASS",
-  "entropy_decomposition_extremes": "PASS"
+  "pathway_gate_is_technical_only": "PASS",
+  "readout_gate_with_degradations": "PASS",
+  "every_gate_rejects_invalid_inputs": "PASS",
+  "constant_outputs_are_undefined_not_perfect": "PASS",
+  "variance_decomposition_recovers_known_components": "PASS"
  },
  "all_passed": true,
  "occupancy_table": [

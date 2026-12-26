@@ -1,0 +1,19 @@
+PASS signatures_of_hand_built_contexts (0.0s)
+  overall chi2 22.6 (df 35) p 0.947; 21 tests, min p 0.1247; acceptance 0.203
+PASS selection_procedure_leaves_the_law_uniform (5.9s)
+PASS dev3ev_pool_structure (13.6s)
+PASS signatures_of_hand_built_contexts (0.0s)
+PASS signatures_of_hand_built_contexts (0.0s)
+  overall chi2 22.6 (df 35) p 0.947; 21 tests, min p 0.1247; acceptance 0.203
+PASS selection_procedure_leaves_the_law_uniform (5.9s)
+PASS dev3ev_pool_structure (0.4s)
+  calibrated tol 12.034 px, tau 0.356
+  true-frame accuracy 0.8818
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\tests\test_simevents.py", line 149, in <module>
+    def readout_calibrated_and_accurate_on_true_frames():
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\tests\test_simevents.py", line 31, in test
+    f()
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\tests\test_simevents.py", line 164, in readout_calibrated_and_accurate_on_true_frames
+    assert acc >= 0.98, R["readout_true"]
+AssertionError: {'calibration': {'tol_ev': 12.034454636210489, 'tau_present': 0.3561250324547291, 'err_quantiles': {'0.5': 1.2729538868142216, '0.9': 3.071769378403193, '0.99': 9.596975303247344, '0.995': 12.034454636210489, '1.0': 15.60780624498973}, 'own_cos_quantiles': {'0.0': 0.231700137257576, '0.005': 0.3561250324547291, '0.01': 0.4226843622326851, '0.5': 0.8035782277584076}, 'n': 1024, 'source': 'mcal3 primary contexts 0..1023, true simulator frames', 'rule': 'tol = max(1.5, q99.5 per-video max error); tau = q0.5 own cosine', 'frozen': '2026-12-26, before any Study 3 training'}, 'acc_heldout': 0.8818359375, 'invalid_rate': 0.0, 'reasons': [1024, 0, 0, 0]}

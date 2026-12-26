@@ -1,0 +1,42 @@
+PASS special_functions_exact (0.0s)
+  mixture   0.0    u36 inv=0.0: kappa true 0.000 est -0.000 (sd 0.001) P(sup) 0.00 | MI true 0.000 perm 0.005 plugin_mm 0.344 chaoshen -0.026 shrink 0.047 eb -0.030
+  mixture   0.2    u36 inv=0.0: kappa true 0.040 est 0.040 (sd 0.001) P(sup) 0.00 | MI true 0.081 perm 0.047 plugin_mm 0.387 chaoshen 0.108 shrink 0.092 eb 0.056
+  mixture   0.4    u36 inv=0.0: kappa true 0.160 est 0.160 (sd 0.002) P(sup) 0.00 | MI true 0.232 perm 0.155 plugin_mm 0.483 chaoshen 0.310 shrink 0.232 eb 0.272
+  mixture   0.55   u36 inv=0.0: kappa true 0.303 est 0.303 (sd 0.003) P(sup) 0.00 | MI true 0.375 perm 0.268 plugin_mm 0.579 chaoshen 0.456 shrink 0.388 eb 0.437
+  mixture   0.65   u36 inv=0.0: kappa true 0.423 est 0.424 (sd 0.003) P(sup) 0.00 | MI true 0.483 perm 0.348 plugin_mm 0.653 chaoshen 0.554 shrink 0.506 eb 0.549
+  mixture   0.707  u36 inv=0.0: kappa true 0.500 est 0.499 (sd 0.003) P(sup) 0.00 | MI true 0.551 perm 0.401 plugin_mm 0.696 chaoshen 0.609 shrink 0.574 eb 0.612
+  mixture   0.75   u36 inv=0.0: kappa true 0.563 est 0.562 (sd 0.003) P(sup) 1.00 | MI true 0.604 perm 0.450 plugin_mm 0.733 chaoshen 0.654 shrink 0.631 eb 0.663
+  mixture   0.8    u36 inv=0.0: kappa true 0.640 est 0.640 (sd 0.004) P(sup) 1.00 | MI true 0.670 perm 0.504 plugin_mm 0.779 chaoshen 0.711 shrink 0.698 eb 0.725
+  mixture   0.9    u36 inv=0.0: kappa true 0.810 est 0.810 (sd 0.003) P(sup) 1.00 | MI true 0.815 perm 0.640 plugin_mm 0.879 chaoshen 0.838 shrink 0.840 eb 0.854
+  mixture   1.0    u36 inv=0.0: kappa true 1.000 est 1.000 (sd 0.000) P(sup) 1.00 | MI true 1.000 perm 0.801 plugin_mm 1.000 chaoshen 1.000 shrink 1.000 eb 0.992
+  subset    1      u36 inv=0.0: kappa true 1.000 est 1.000 (sd 0.000) P(sup) 1.00 | MI true 1.000 perm 0.802 plugin_mm 1.000 chaoshen 1.000 shrink 1.000 eb 0.992
+  subset    2      u36 inv=0.0: kappa true 0.486 est 0.486 (sd 0.002) P(sup) 0.00 | MI true 0.807 perm 0.502 plugin_mm 0.771 chaoshen 0.779 shrink 0.621 eb 0.737
+  subset    3      u36 inv=0.0: kappa true 0.314 est 0.314 (sd 0.001) P(sup) 0.00 | MI true 0.693 perm 0.366 plugin_mm 0.664 chaoshen 0.662 shrink 0.447 eb 0.604
+  subset    6      u36 inv=0.0: kappa true 0.143 est 0.143 (sd 0.001) P(sup) 0.00 | MI true 0.500 perm 0.194 plugin_mm 0.519 chaoshen 0.459 shrink 0.222 eb 0.369
+  subset    12     u36 inv=0.0: kappa true 0.057 est 0.057 (sd 0.001) P(sup) 0.00 | MI true 0.307 perm 0.084 plugin_mm 0.423 chaoshen 0.245 shrink 0.107 eb 0.157
+  subset    36     u36 inv=0.0: kappa true 0.000 est -0.000 (sd 0.001) P(sup) 0.00 | MI true 0.000 perm 0.005 plugin_mm 0.344 chaoshen -0.025 shrink 0.048 eb -0.030
+  dirichlet 0.1    u36 inv=0.0: kappa true 0.909 est 0.910 (sd 0.003) P(sup) 1.00 | MI true 0.958 perm 0.734 plugin_mm 0.950 chaoshen 0.945 shrink 0.928 eb 0.943
+  dirichlet 0.5    u36 inv=0.0: kappa true 0.667 est 0.667 (sd 0.004) P(sup) 1.00 | MI true 0.835 perm 0.561 plugin_mm 0.821 chaoshen 0.802 shrink 0.734 eb 0.790
+  dirichlet 1.0    u36 inv=0.0: kappa true 0.500 est 0.500 (sd 0.004) P(sup) 0.10 | MI true 0.733 perm 0.447 plugin_mm 0.729 chaoshen 0.699 shrink 0.587 eb 0.673
+  dirichlet 2.0    u36 inv=0.0: kappa true 0.333 est 0.333 (sd 0.002) P(sup) 0.00 | MI true 0.606 perm 0.323 plugin_mm 0.632 chaoshen 0.584 shrink 0.431 eb 0.539
+  dirichlet 5.0    u36 inv=0.0: kappa true 0.167 est 0.167 (sd 0.002) P(sup) 0.00 | MI true 0.421 perm 0.189 plugin_mm 0.517 chaoshen 0.418 shrink 0.249 eb 0.353
+  dirichlet 20.0   u36 inv=0.0: kappa true 0.048 est 0.048 (sd 0.001) P(sup) 0.00 | MI true 0.181 perm 0.065 plugin_mm 0.404 chaoshen 0.176 shrink 0.098 eb 0.105
+  dirichlet 0.5    nu24 inv=0.0: kappa true 0.667 est 0.668 (sd 0.005) P(sup) 1.00 | MI true 0.812 perm 0.588 plugin_mm 0.806 chaoshen 0.786 shrink 0.723 eb 0.775
+  dirichlet 1.0    nu24 inv=0.0: kappa true 0.500 est 0.500 (sd 0.003) P(sup) 0.00 | MI true 0.699 perm 0.469 plugin_mm 0.704 chaoshen 0.671 shrink 0.575 eb 0.648
+  dirichlet 3.0    nu24 inv=0.0: kappa true 0.250 est 0.250 (sd 0.003) P(sup) 0.00 | MI true 0.474 perm 0.273 plugin_mm 0.533 chaoshen 0.462 shrink 0.340 eb 0.417
+  mixture   0.5    nu24 inv=0.0: kappa true 0.250 est 0.250 (sd 0.003) P(sup) 0.00 | MI true 0.306 perm 0.235 plugin_mm 0.496 chaoshen 0.354 shrink 0.332 eb 0.345
+  mixture   0.75   nu24 inv=0.0: kappa true 0.562 est 0.563 (sd 0.004) P(sup) 1.00 | MI true 0.587 perm 0.470 plugin_mm 0.711 chaoshen 0.626 shrink 0.622 eb 0.642
+  mixture   0.5    u36 inv=0.3: kappa true 0.250 est 0.250 (sd 0.004) P(sup) 0.00 | MI true 0.324 perm 0.183 plugin_mm 0.590 chaoshen 0.441 shrink 0.326 eb 0.385
+  mixture   0.75   u36 inv=0.3: kappa true 0.563 est 0.562 (sd 0.004) P(sup) 1.00 | MI true 0.604 perm 0.386 plugin_mm 0.759 chaoshen 0.683 shrink 0.620 eb 0.674
+PASS calibration_grid (877.7s)
+  kappa      max|bias| mid 0.002 all 0.002 adequate=True
+  perm       max|bias| mid 0.327 all 0.327 adequate=False
+  plugin_mm  max|bias| mid 0.266 all 0.344 adequate=False
+  chaoshen   max|bias| mid 0.116 all 0.116 adequate=False
+  shrink     max|bias| mid 0.278 all 0.278 adequate=False
+  eb         max|bias| mid 0.150 all 0.150 adequate=False
+PASS adequacy_decisions (0.0s)
+PASS reviewer_example_reproduced (0.0s)
+PASS early_vs_late_equal_marginal_scores (11.0s)
+PASS edge_cases_rejected_or_undefined (0.0s)
+all estimator tests passed; I:\tiyavideoproj\vidgeneration\rncm\results\s3\review2\estimator_calibration.json

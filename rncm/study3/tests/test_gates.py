@@ -96,7 +96,6 @@ def chance_gate_calibrated_on_study2():
 
 @test
 def mask_exposure_gate_matches_phase0():
-    import torch
     import models as Mo
     gid = Mo.GROUP_OF
     masked_g3 = ((gid <= 1) | (gid == 3)).numpy()          # H/H/v/H: D1 masked pass 2
@@ -106,47 +105,110 @@ def mask_exposure_gate_matches_phase0():
     assert G.mask_exposure_gate(normal_g3)["pass"]
     assert G.mask_exposure_gate(all_hidden)["pass"]
     assert G.mask_exposure_gate(masked_g3, trained=[masked_g3])["pass"]
+    r = G.mask_exposure_gate(masked_g3, ood_diagnostic=True)          # H3-4 on G-HIER: declared OOD, labelled
+    assert r["pass"] and r["statistic"]["ood"] and "OOD" in r["reason"]
 
 
 @test
-def latent_usage_gate():
-    assert G.latent_usage_gate(0.3, 0.5, naive_kl=0.001)["pass"]
-    assert not G.latent_usage_gate(0.01, 0.5)["pass"]                     # ignored latent
-    assert not G.latent_usage_gate(0.3, 0.5, naive_kl=0.05)["pass"]       # estimator fails its negative control
+def pathway_gate_is_technical_only():
+    assert G.pathway_gate(0.3, posterior_gain=0.4, naive_kl=0.001)["pass"]
+    assert not G.pathway_gate(0.01)["pass"]                                # S never reaches the realization
+    assert not G.pathway_gate(0.3, posterior_gain=0.01)["pass"]            # latent carries no information
+    assert not G.pathway_gate(0.3, naive_kl=0.05)["pass"]                  # estimator fails its negative control
+    import inspect
+    assert "share" not in inspect.signature(G.pathway_gate).parameters      # no event-coordination quantity (review 2)
+    assert not hasattr(G, "latent_usage_gate")
 
 
 @test
-def readout_gate():
-    assert G.readout_gate(0.93, 0.97)["pass"] and not G.readout_gate(0.85, 0.99)["pass"]
+def readout_gate_with_degradations():
+    assert G.readout_gate(0.93, 0.97, 500, 500)["pass"]
+    assert not G.readout_gate(0.85, 0.99, 500, 500)["pass"]
+    deg = dict(blur=dict(kind="legal", acc=0.9, n=300), missing=dict(kind="invalid", false_valid=0.02, n=300))
+    assert G.readout_gate(0.93, 0.97, 500, 500, degraded=deg)["pass"]
+    deg["teleport"] = dict(kind="invalid", false_valid=0.3, n=300)
+    assert not G.readout_gate(0.93, 0.97, 500, 500, degraded=deg)["pass"]
+
+
+INVALID_CALLS = [
+    ("recon NaN", G.recon_gate, (float("nan"),), {}),
+    ("recon inf", G.recon_gate, (float("inf"),), {}),
+    ("recon negative", G.recon_gate, (-3.0,), {}),
+    ("recon parent NaN", G.recon_gate, (23.0,), dict(psnr_parent=float("nan"))),
+    ("recon prefix NaN", G.recon_gate, (23.0,), dict(psnr_prefix={0: float("nan")}, psnr_mean_video=13.5)),
+    ("recon prefix empty", G.recon_gate, (23.0,), dict(psnr_prefix={}, psnr_mean_video=13.5)),
+    ("recon prefix bad level", G.recon_gate, (23.0,), dict(psnr_prefix={7: 15.0}, psnr_mean_video=13.5)),
+    ("recon mean-video missing", G.recon_gate, (23.0,), dict(psnr_prefix={0: 15.0})),
+    ("recon string", G.recon_gate, ("23",), {}),
+    ("recon bool", G.recon_gate, (True,), {}),
+    ("pathway NaN share-free", G.pathway_gate, (float("nan"),), {}),
+    ("pathway NaN posterior", G.pathway_gate, (0.06,), dict(posterior_gain=float("nan"))),
+    ("pathway NaN naive", G.pathway_gate, (0.06,), dict(naive_kl=float("nan"))),
+    ("pathway negative KL", G.pathway_gate, (-0.1,), {}),
+    ("naive NaN", G.naive_control_gate, (float("nan"),), {}),
+    ("readout NaN", G.readout_gate, (float("nan"), 0.97, 500, 500), {}),
+    ("readout > 1", G.readout_gate, (1.7, 0.97, 500, 500), {}),
+    ("readout too few items", G.readout_gate, (0.95, 0.97, 10, 500), {}),
+    ("readout empty degraded", G.readout_gate, (0.95, 0.97, 500, 500), dict(degraded={})),
+    ("readout degraded NaN", G.readout_gate, (0.95, 0.97, 500, 500), dict(degraded=dict(x=dict(kind="invalid", false_valid=float("nan"), n=9)))),
+    ("readout degraded kind", G.readout_gate, (0.95, 0.97, 500, 500), dict(degraded=dict(x=dict(kind="?", acc=0.9, n=9)))),
+    ("chance NaN", G.chance_gate, ([float("nan")] * 4, [6.5] * 4), {}),
+    ("chance mismatched", G.chance_gate, ([1.0, 2.0, 3.0, 4.0], [6.5, 6.5]), {}),
+    ("chance empty", G.chance_gate, ([], []), {}),
+    ("chance unigram > log V", G.chance_gate, ([4.0] * 4, [7.5] * 4), {}),
+    ("usage empty", G.usage_gate, (np.array([], int),), {}),
+    ("usage float codes", G.usage_gate, (np.zeros(9000),), {}),
+    ("usage out of range", G.usage_gate, (np.full(9000, 1024),), {}),
+    ("usage negative", G.usage_gate, (np.full(9000, -1),), {}),
+    ("unigram empty", G.unigram_entropy, (np.array([], int),), {}),
+    ("mask wrong shape", G.mask_exposure_gate, (np.ones(339, bool),), {}),
+    ("mask not bool", G.mask_exposure_gate, (np.ones(340),), {}),
+    ("mask exposure NaN", G.mask_exposure_gate, (np.ones(340, bool),), dict(exposure_fn=lambda m: float("nan"))),
+    ("variance NaN", G.variance_components, (np.full((16, 8, 2), np.nan),), {}),
+    ("variance one prefix", G.variance_components, (np.zeros((1, 8, 2)),), {}),
+    ("variance one completion", G.variance_components, (np.zeros((16, 1, 2)),), {}),
+    ("variance share empty", G.variance_share, ([],), {}),
+]
+
+
+@test
+def every_gate_rejects_invalid_inputs():
+    """review 2: recon_gate(NaN) and latent_usage_gate(0.06, NaN, naive_kl=0.001) passed in 10b1c0a."""
+    for name, fn, args, kw in INVALID_CALLS:
+        try:
+            fn(*args, **kw)
+        except G.GateInputError:
+            pass
+        else:
+            raise AssertionError(f"{name}: accepted")
+        if fn in (G.recon_gate, G.pathway_gate, G.readout_gate, G.chance_gate, G.usage_gate, G.mask_exposure_gate, G.naive_control_gate):
+            r = G.decide(fn, *args, **kw)
+            assert r["pass"] is False and r["reason"].startswith("invalid input"), (name, r)
+    assert not G.decide(G.recon_gate, float("nan"))["pass"]                 # the reviewer's two reproductions
+    assert not G.decide(G.pathway_gate, 0.06, posterior_gain=float("nan"), naive_kl=0.001)["pass"]
+
+
+@test
+def constant_outputs_are_undefined_not_perfect():
+    c = [G.variance_components(np.zeros((16, 8, 3))) for _ in range(4)]
+    v = G.variance_share(c)
+    assert np.isnan(v["share_between"]) and "undefined" in v["reason"]
+    assert np.isnan(G.variance_decomposition(np.ones((16, 8, 3)))["share_between"])
+    import estimators as Es
+    k = Es.kappa_pooled([Es.agreement_components(np.full((16, 8), 5), 36) for _ in range(4)])
+    assert np.isnan(k["kappa"]) and "undefined" in k["reason"]
 
 
 @test
 def variance_decomposition_recovers_known_components():
-    P, F, d = 64, 32, 3
-    sb, sw = 4.0, 1.0
-    shares = []
-    for _ in range(50):
-        mu = rng.normal(0, np.sqrt(sb), (P, 1, d))
-        Y = mu + rng.normal(0, np.sqrt(sw), (P, F, d))
-        shares.append(G.variance_decomposition(Y)["share_between"])
-    assert abs(np.mean(shares) - sb / (sb + sw)) < 0.02, np.mean(shares)
-    Y = rng.normal(0, 1, (P, F, d))                                       # no between-prefix effect
-    assert G.variance_decomposition(Y)["share_between"] < 0.05
-
-
-@test
-def entropy_decomposition_extremes():
-    P, F, K = 16, 8, 36
-    E = np.repeat(rng.integers(0, K, (P, 1)), F, 1)                       # prefix decides the event
-    r = G.entropy_decomposition(E, K)
-    assert r["share_between"] > 0.6 and r["p_perm"] < 0.01, r
-    sh = [G.entropy_decomposition(rng.integers(0, K, (P, F)), K, n_perm=100, seed=i)["share_between"] for i in range(30)]
-    assert np.mean(sh) < 0.05, np.mean(sh)                                # prefix irrelevant: corrected share ~ 0
-    raw = G.entropy_decomposition(rng.integers(0, K, (P, F)), K)
-    assert raw["I_obs"] / raw["H"] > 0.25                                 # the uncorrected plug-in bias the null removes
-    half = np.stack([np.where(rng.random(F) < 0.5, rng.integers(0, 6), rng.integers(0, K, F)) for _ in range(P)])
-    r = G.entropy_decomposition(half, K)                                  # partly decided
-    assert 0.05 < r["share_between"] < 0.8, r
+    P, F, d = 16, 8, 3
+    for sb, sw in ((4.0, 1.0), (1.0, 1.0), (0.25, 1.0), (0.0, 1.0)):
+        comps = []
+        for _ in range(512):
+            mu = rng.normal(0, np.sqrt(sb), (P, 1, d))
+            comps.append(G.variance_components(mu + rng.normal(0, np.sqrt(sw), (P, F, d))))
+        s = G.variance_share(comps)["share_between"]
+        assert abs(s - sb / (sb + sw)) < 0.02, (sb, sw, s)                   # pooled, unfloored: unbiased up to ratio
 
 
 def main():

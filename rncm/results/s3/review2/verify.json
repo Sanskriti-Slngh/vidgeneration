@@ -1,0 +1,80 @@
+{
+ "1_nested_calibration": {
+  "expected_distinct_16": 13.06222976772543,
+  "expected_distinct_128": 35.02210532916605,
+  "reviewer_numbers": {
+   "e16": 13.06,
+   "e128": 35.02
+  },
+  "mc": {
+   "early": {
+    "pooled_tv": 0.636,
+    "pooled_distinct": 13.104
+   },
+   "late": {
+    "pooled_tv": 0.21010677083333332,
+    "pooled_distinct": 35.0475
+   }
+  },
+  "null_tv_128": 0.21203081597222223,
+  "excess_tv_early": 0.4239691840277778,
+  "excess_tv_late": -0.0019240451388889135,
+  "holds": true,
+  "verdict": "correct: pooling 16 x 8 nested samples and scoring against 128 independent draws penalizes a calibrated model whose prefix selects the event (excess TV and coverage both look bad although the marginal is exact)"
+ },
+ "2_entropy_estimator": {
+  "true_share": 0.6040976460479737,
+  "estimated_mean": 0.4498755357243826,
+  "estimated_sd_over_contexts": 0.04233857595412355,
+  "reviewer": {
+   "true": 0.604,
+   "est": 0.448
+  },
+  "holds": true,
+  "verdict": "correct: the permutation-corrected plug-in estimator underestimates an intermediate share by about 0.15 at P = 16, F = 8, 36 classes"
+ },
+ "3_gate_inputs": {
+  "results": {
+   "recon_gate_nan": true,
+   "latent_usage_gate_nan": true,
+   "readout_gate_nan": false,
+   "chance_gate_nan": true,
+   "recon_gate_inf": true,
+   "readout_gate_out_of_range": true,
+   "usage_gate_empty": false,
+   "chance_gate_mismatched": true,
+   "entropy_decomposition_constant": "nan",
+   "variance_decomposition_constant": "nan"
+  },
+  "holds": true,
+  "verdict": "correct: NaN comparisons are False, so NaN statistics pass; also NaN readout / chance inputs pass, an out-of-range accuracy passes, and mismatched lengths are silently truncated"
+ },
+ "4_G6_overlap": {
+  "gate": {
+   "kl": 0.05,
+   "share": 0.2
+  },
+  "holds": true,
+  "verdict": "correct: G6's between-S event share >= 0.2 is the quantity H3-1 / H3-3 compare (MECHANISM.md 3.4.3), so a latent baseline that coordinates weakly would be excluded as a 'technical failure' and retried until it coordinates; the retry rule also replaced the original arm. The swap-KL part is a pathway check, but it too is computed on prior samples, where weak use is a result, not a defect."
+ },
+ "6_factorial_rank": {
+  "n_runs": 16,
+  "n_params_saturated": 16,
+  "rank_saturated": 16,
+  "n_params_with_psnr": 17,
+  "rank_with_psnr": 16,
+  "residual_df_saturated": 0,
+  "psnr_in_column_space": true,
+  "main_plus_f1_interactions_rank": 10,
+  "holds": true,
+  "verdict": "correct: the 16-run resolution V fraction with intercept, 5 mains and 10 two-factor interactions is saturated (rank 16, 0 residual df); a PSNR covariate adds a 17th column to a rank-16 design, so the PSNR-adjusted effects are not identified"
+ },
+ "5_ambiguities": {
+  "holds": true,
+  "verdict": "see REVIEW2_RESPONSE.md: each sub-point verified against MECHANISM.md / PREREG_DRAFT.md text; the readout and event law are checked by simevents tests"
+ },
+ "7_objective": {
+  "holds": true,
+  "verdict": "agreed; wording added to README.md, ROADMAP.md, PREREG_DRAFT.md"
+ }
+}

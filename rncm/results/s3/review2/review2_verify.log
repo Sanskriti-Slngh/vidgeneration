@@ -1,0 +1,7 @@
+1_nested_calibration HOLDS {'expected_distinct_16': 13.06222976772543, 'expected_distinct_128': 35.02210532916605, 'reviewer_numbers': {'e16': 13.06, 'e128': 35.02}, 'mc': {'early': {'pooled_tv': 0.636, 'pooled_distinct': 13.104}, 'late': {'pooled_tv': 0.21010677083333332, 'pooled_distinct': 35.0475}}, 'null_tv_128': 0.21203081597222223, 'excess_tv_early': np.float64(0.4239691840277778), 'excess_tv_late': np.float64(-0.0019240451388889135), 'holds': True}
+2_entropy_estimator HOLDS {'true_share': 0.6040976460479737, 'estimated_mean': 0.4498755357243826, 'estimated_sd_over_contexts': 0.04233857595412355, 'reviewer': {'true': 0.604, 'est': 0.448}, 'holds': True}
+3_gate_inputs HOLDS {'results': {'recon_gate_nan': True, 'latent_usage_gate_nan': True, 'readout_gate_nan': False, 'chance_gate_nan': True, 'recon_gate_inf': True, 'readout_gate_out_of_range': True, 'usage_gate_empty': False, 'chance_gate_mismatched': True, 'entropy_decomposition_constant': 'nan', 'variance_decomposition_constant': 'nan'}, 'holds': True}
+4_G6_overlap HOLDS {'gate': {'kl': 0.05, 'share': 0.2}, 'holds': True}
+6_factorial_rank HOLDS {'n_runs': 16, 'n_params_saturated': 16, 'rank_saturated': 16, 'n_params_with_psnr': 17, 'rank_with_psnr': 16, 'residual_df_saturated': 0, 'psnr_in_column_space': True, 'main_plus_f1_interactions_rank': 10, 'holds': True}
+5_ambiguities HOLDS {'holds': True}
+7_objective HOLDS {'holds': True}
