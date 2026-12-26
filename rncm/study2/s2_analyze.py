@@ -58,26 +58,39 @@ def paired(a, b, den=None):
 
 
 def classify(tests, alpha=0.05):
-    """tests: list of dict(name, est, s, mes) with est = improvement. Holm step-down CIs; classes per prereg."""
+    """tests: list of dict(name, est, s, mes) with est = improvement. Holm step-down (audit 2026-12-26):
+    adjusted p(i) = max_{j<=i} min(1, (m-j+1) p(j)) over ascending p, so rejection stops at the first non-rejection.
+    supported / harmful need a Holm rejection, the matching sign, |est| >= MES and the rank-level CI (alpha/(m-rank+1))
+    excluding 0; equivalent: that CI inside +-MES; inconclusive otherwise. `class_interval_only` keeps the earlier
+    rule (each rank-level CI read on its own, no stopping) for the audit comparison."""
     for t in tests:
         t["p"] = float(min(1.0, 2 * min((t["s"] <= 0).mean(), (t["s"] >= 0).mean())))
     order = sorted(range(len(tests)), key=lambda i: tests[i]["p"])
     m = len(tests)
+    run = 0.0
     for rank, i in enumerate(order):
         t = tests[i]
+        run = max(run, min(1.0, (m - rank) * t["p"]))
+        t["p_holm"] = float(run)
+        t["holm_reject"] = bool(run <= alpha)
         a = alpha / (m - rank)
         lo, hi = np.quantile(t["s"], [a / 2, 1 - a / 2])
         t["ci_holm"] = [float(lo), float(hi)]
         t["ci95"] = [float(np.quantile(t["s"], 0.025)), float(np.quantile(t["s"], 0.975))]
         mes = t["mes"]
         if lo > 0 and t["est"] >= mes:
-            t["class"] = "supported"
+            old = "supported"
         elif hi < 0 and t["est"] <= -mes:
-            t["class"] = "harmful"
+            old = "harmful"
         elif -mes < lo and hi < mes:
-            t["class"] = "equivalent"
+            old = "equivalent"
         else:
+            old = "inconclusive"
+        t["class_interval_only"] = old
+        if old in ("supported", "harmful") and not t["holm_reject"]:
             t["class"] = "inconclusive"
+        else:
+            t["class"] = old
     for t in tests:
         t.pop("s", None)
     return tests

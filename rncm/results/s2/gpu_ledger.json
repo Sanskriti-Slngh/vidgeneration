@@ -797,8 +797,8 @@
    "label": "S2 H9 + CI_fine gen B",
    "start": "2026-12-26 01:23:36",
    "t0": 1798277016.5676894,
-   "t1": 1798277372.3902469,
-   "hours": 0.0988,
+   "t1": 1798278899.903592,
+   "hours": 0.5231,
    "done": false
   },
   {
@@ -816,7 +816,31 @@
    "t1": 1798277412.9854252,
    "hours": 0.1963,
    "done": true
+  },
+  {
+   "label": "S2 eval gen B_ctxA",
+   "start": "2026-12-26 01:30:40",
+   "t0": 1798277440.429781,
+   "t1": 1798278012.5593417,
+   "hours": 0.1589,
+   "done": true
+  },
+  {
+   "label": "S2 H9 + CI_fine gen A",
+   "start": "2026-12-26 01:30:40",
+   "t0": 1798277440.7109094,
+   "t1": 1798278834.1035564,
+   "hours": 0.3871,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/eval2.py gen --name B_ctxA --tok_arm B --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_B_ctxA\\gen.pt --ctx_arm A",
+   "start": "2026-12-26 01:30:34",
+   "t0": 1798277434.7829907,
+   "t1": 1798278014.3232164,
+   "hours": 0.161,
+   "done": true
   }
  ],
- "total_h": 10.6621
+ "total_h": 11.0751
 }

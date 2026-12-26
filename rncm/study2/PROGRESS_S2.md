@@ -183,3 +183,20 @@
 - **H6 (natural-error compounding, Study 1 generators) is supported.**
   - Ratio of full-sample error to the worst single level: A 1.53 [1.48, 1.58] (≥ 1.3), B 1.06 [1.05, 1.07] (≤ 1.15).
 - **Status:** ledger 10.55 h. The seed-41 budget gate will not open: 10.55 + 1.6 > 11.8.
+
+### 02:00 reviewer audit (post hoc, CPU only, saved measurements; no preregistered verdict revised)
+- **Holm.** The earlier classify() read each rank-level CI (α/(m − rank + 1)) on its own and did not stop at the first
+  non-rejection.
+  - Now: step-down adjusted p-values, p_holm(i) = max_{j≤i} min(1, (m − j + 1) p(j)). Supported / harmful require a Holm
+    rejection.
+  - The old rule is kept as `class_interval_only`. Re-run over every family: **no class changed**.
+- **Completeness.**
+  - Every scored array has the expected context count (det2 512, dev2 2,048, COV 256).
+  - 625 cached chunks were checked: none is older than the item it scores.
+  - Spot re-scoring of three items (d1/B det2 masked, d1/B_ref240 dev2 other, eval/A_ovr fwd2; one 256-context chunk
+    each, ILL / IDN / DET) reproduced the stored values exactly.
+  - Missingness: ILL 0 everywhere; DET 2.05% on dev2 for every arm; IDN 0.7–13.9% (undeterminable identities), varying by
+    arm and condition. Reported per metric.
+- **Tokenizer gate (prereg 4.2) was not enforced in code.** See `results/s2/posthoc.json` → `tokenizer_gate`, and
+  REPORT_S2.md.
+- **Post hoc coarse-information analysis:** `study2/audit/posthoc_s2.py` → `results/s2/posthoc.json`.

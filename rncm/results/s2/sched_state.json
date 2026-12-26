@@ -2,20 +2,17 @@
  "running": [
   "d1score_A_T",
   "d1score_A_att",
-  "eval_B_ctxA",
   "h9_A",
   "h9_B"
  ],
- "live_h": 10.668,
- "ledger_h": 10.662,
+ "live_h": 11.086,
+ "ledger_h": 11.075,
  "pending": [
   "d1score_A_ovr",
   "score_B_res",
   "d1score_B_res",
-  "h9_A",
   "h9score_B",
   "h9score_A",
-  "eval_B_ctxA",
   "score_B_ctxA",
   "d1core_B_ctxA",
   "d1score_B_ctxA",
