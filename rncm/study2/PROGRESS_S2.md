@@ -109,3 +109,21 @@
 - 19:27, launch order only: the B_res and A_ovr tokenizers, the two longest jobs, now launch before the short
   evaluation / generator jobs. The original order would have started B_res after about 1.5 h of short jobs, lengthening
   the critical path and leaving GPU slots idle. No item, schedule, criterion or budget priority changed.
+
+### 21:30 interim analysis (references, B_fine, D1 on A_ref240)
+- **REF gate:** B_ref240 better than A_ref240 on ILL by 0.36 [0.34, 0.38]: supported (ILL 0.507 vs 0.867).
+- **D1 on A_ref240:**
+  - DET_gen 3.52. U +1.01 supported. M −0.10 equivalent. Rnd +1.52 supported.
+  - PFR C3 0.31, CF 0.40.
+  - Labels: mixed / USE-NO-COMPENSATE.
+- **H3b:** B_ref240 vs B_fine is **supported**.
+  - ILL +0.24 [0.21, 0.27]; DET +0.88 px; COV +0.17.
+  - IDN −0.06 (inconclusive; B_fine slightly better).
+- **H-D (rule):** M equivalent for B_ref240, and B_ref240 better than B_fine, so **supported**.
+- **Caveat from the preregistered null-plan control.** B_ref240 decoded with the same null coarse plan as B_fine
+  (B_ref240-null) vs B_fine: ILL +0.03, DET +0.14, COV +0.02. All are inconclusive or equivalent, so B_ref240's advantage
+  over B_fine **mostly disappears**.
+  - B_fine's handicap is largely the decoder: the true fine codes decoded with the null coarse plan give PSNR 20.9 dB and
+    ILL 0.114, against 26.3 dB and 0.021 with the true coarse codes.
+  - So H3b / H-D measure "generating coarse codes the decoder needs", not necessarily "the coarse plan helps generate the
+    fine level".
