@@ -496,13 +496,28 @@ def _boxes(ev, t_star):
     return [np.unique(np.clip(b, 0, LIM - 1), axis=0) for b in out]
 
 
+def _render_dev(glyphs, pos):
+    """metrics._render on any device (same arithmetic: additive scatter of the two glyphs at integer top-left
+    positions clamped to [0, 32], clipped at 1). metrics._render builds its index on the CPU (GPU fix, S3-0 smoke)."""
+    N, T = pos.shape[:2]
+    dv = pos.device
+    p = pos.round().long().clamp(0, 64 - 32)
+    out = torch.zeros(N, T, 64 * 64, device=dv)
+    ar = torch.arange(32, device=dv)
+    g = glyphs.to(dv).float()
+    for d in range(2):
+        idx = ((p[:, :, d, 1, None] + ar)[..., :, None] * 64 + (p[:, :, d, 0, None] + ar)[..., None, :]).reshape(N, T, -1)
+        out.scatter_add_(2, idx, g[:, None, d].reshape(N, 1, -1).expand(-1, T, -1))
+    return out.view(N, T, 64, 64).clamp(0, 1)
+
+
 def _render_pair(gl_t, gl_o, pt, po):
     """gl_t, gl_o (N, 32, 32); pt, po (N, C, 2) integer positions -> (N, C, 64, 64) clip(target + other)."""
     import metrics as M
     N, Cn = pt.shape[:2]
     g = torch.stack([gl_t, gl_o], 1)                                   # N, 2, 32, 32
     pos = torch.stack([pt, po], 2).float()                             # N, C, 2, 2
-    return M._render(g, pos)                                           # treats C as T
+    return _render_dev(g, pos)                                         # treats C as T
 
 
 def _residuals(frame, gl_t, gl_o, pt, po, with_target=True):
@@ -560,7 +575,7 @@ def _place(gl, pos):
     g2 = torch.stack([gl, torch.zeros_like(gl)], 1)
     p2 = torch.stack([pos, pos], 2).float()
     # M._render clips at 1; glyphs are <= 1 and the second slot is empty, so one placement is never clipped
-    return M._render(g2, p2)
+    return _render_dev(g2, p2)
 
 
 def _blend_ratio(fr, gt, go, pt, po, ev, t_star, nf, weights=(0.5, 0.65, 0.8), amps=(0.5, 0.65, 0.8, 1.0), min_sep=3.0):
