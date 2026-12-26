@@ -77,7 +77,8 @@ def toy_data(B, gen):
 
 @test
 def toy_two_mode_pathway():
-    """two equiprobable futures given one context; 400 steps on CPU, tiny AOGenS."""
+    """two equiprobable futures given one context; tiny AOGenS on CPU, 400 steps (G-LAT: 1,000 with a 400-step
+    continuous warm-up)."""
     g0 = torch.Generator().manual_seed(1)
     A, Bm = toy_data(0, g0)
     ctx1 = torch.randn(1, 64, 5, 8, 8, generator=g0)
@@ -89,17 +90,20 @@ def toy_two_mode_pathway():
             res[kind] = json.load(open(rp)); print("  ", kind, res[kind], "(cached)", flush=True); continue
         torch.manual_seed(2)
         g = LG.AOGenS(kind, **SMALL).train()
+        n_steps = 1000 if kind == "lat" else 400
+        if kind == "lat":
+            g.post.vq.WARM = 400                                        # continuous warm-up, then quantization
         opt = torch.optim.AdamW(g.parameters(), lr=2e-3)
         ck, step0 = os.path.join(ck_dir, f"{kind}.pt"), 0
         if os.path.exists(ck):
             c = torch.load(ck, weights_only=False)
             g.load_state_dict(c["g"]); opt.load_state_dict(c["opt"]); torch.set_rng_state(c["rng"]); step0 = c["step"]
-        for step in range(step0, 400):
+        for step in range(step0, n_steps):
             m = torch.rand(16) < 0.5
             codes = torch.where(m[:, None], A[None], Bm[None])
             loss, _ = LG.step_loss(g, ctx1.expand(16, -1, -1, -1, -1), codes, K=4)
             opt.zero_grad(); loss.backward(); opt.step()
-            if (step + 1) % 50 == 0:
+            if (step + 1) % 10 == 0:
                 torch.save(dict(g=g.state_dict(), opt=opt.state_dict(), rng=torch.get_rng_state(), step=step + 1), ck + ".tmp")
                 os.replace(ck + ".tmp", ck)
         g.eval()

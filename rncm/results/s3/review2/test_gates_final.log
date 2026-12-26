@@ -1,0 +1,29 @@
+PASS expected_distinct_matches_closed_form_and_mc
+PASS usage_gate_refuses_too_few_draws
+PASS usage_gate_passes_healthy_nonuniform_codebooks
+PASS usage_gate_fails_collapse
+PASS study2_level0_usage_would_pass_on_2048_video_protocol
+PASS recon_gate_is_one_sided_and_checks_prefixes
+PASS chance_gate_calibrated_on_study2
+PASS mask_exposure_gate_matches_phase0
+PASS pathway_gate_is_technical_only
+PASS readout_gate_with_degradations
+PASS every_gate_rejects_invalid_inputs
+PASS constant_outputs_are_undefined_not_perfect
+PASS variance_decomposition_recovers_known_components
+  uniform                              n=  1024 E[distinct]=  647.5 sd= 10.0 ppl= 1024.0
+  uniform                              n=  8192 E[distinct]= 1023.7 sd=  0.6 ppl= 1024.0
+  uniform                              n= 32768 E[distinct]= 1024.0 sd=  0.0 ppl= 1024.0
+  zipf 0.5                             n=  1024 E[distinct]=  577.6 sd= 10.9 ppl=  805.1
+  zipf 0.5                             n=  8192 E[distinct]= 1018.9 sd=  2.2 ppl=  805.1
+  zipf 0.5                             n= 32768 E[distinct]= 1024.0 sd=  0.0 ppl=  805.1
+  zipf 1.0                             n=  1024 E[distinct]=  341.1 sd= 11.2 ppl=  182.4
+  zipf 1.0                             n=  8192 E[distinct]=  885.7 sd= 10.0 ppl=  182.4
+  zipf 1.0                             n= 32768 E[distinct]= 1021.6 sd=  1.5 ppl=  182.4
+  zipf 1.5                             n=  1024 E[distinct]=  120.3 sd=  7.5 ppl=   18.6
+  zipf 1.5                             n=  8192 E[distinct]=  384.5 sd= 12.0 ppl=   18.6
+  zipf 1.5                             n= 32768 E[distinct]=  702.9 sd= 12.6 ppl=   18.6
+  half collapsed (512 live, uniform)   n=  1024 E[distinct]=  442.8 sd=  0.0 ppl=  512.0
+  half collapsed (512 live, uniform)   n=  8192 E[distinct]=  512.0 sd=  0.0 ppl=  512.0
+  half collapsed (512 live, uniform)   n= 32768 E[distinct]=  512.0 sd=  0.0 ppl=  512.0
+ALL PASS

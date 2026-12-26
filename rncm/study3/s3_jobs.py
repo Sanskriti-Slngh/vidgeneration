@@ -31,7 +31,7 @@ GENS = dict(
     GNAIVE_s40=("naive", "A_ovr", 40, []), GMASK_s40=("mask", "A_ovr", 40, []), GFLAT_s40=("flat", "A_ovr", 40, []),
     GNOISE_EC_s40=("noise", "A_ovr", 40, ["--videos", "102857"]),   # equal-compute G-NOISE (lowest priority)
 )
-WALL = dict(noise=3.4, lat=2.0, naive=2.0)
+WALL = dict(noise=3.8, lat=2.1, naive=2.1)       # job wall limits (h); training exits cleanly at wall - 0.2
 
 
 def gen_path(name):

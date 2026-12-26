@@ -36,6 +36,24 @@ for p in (RNCM, os.path.join(RNCM, "tools"), S3):
 import simcoupled as S  # noqa: E402
 import s3splits  # noqa: E402
 
+
+def _pin_study3_gates():
+    """models.py / simcoupled.py / evalmetrics.py put ncm_bidir/ first on sys.path, and ncm_bidir has its own gates.py:
+    a later `import gates` would load THAT module. Pin study3/gates.py under the name 'gates' for every Study 3 script."""
+    import importlib.util
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gates.py")
+    m = sys.modules.get("gates")
+    if m is not None and os.path.abspath(getattr(m, "__file__", "")) == os.path.abspath(here):
+        return m
+    spec = importlib.util.spec_from_file_location("gates", here)
+    m = importlib.util.module_from_spec(spec)
+    sys.modules["gates"] = m
+    spec.loader.exec_module(m)
+    return m
+
+
+_pin_study3_gates()
+
 T_LO, T_HI = 6, 11
 W = 3
 BAND = (12, 19)

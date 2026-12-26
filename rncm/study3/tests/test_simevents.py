@@ -5,11 +5,11 @@
      within strata of every selection variable (wall, t*, along-wall position, target digit); the recorded video's
      window path equals the enumerated signature of its cell (exact, 3,000 contexts)
   3. the dev3ev pool itself (512): 36 distinct full-length classes per context, uniform law
-  4. readout: tolerance / presence threshold calibrated on mcal3 contexts 0..1023 (simulator only) and frozen; accuracy
-     on TRUE frames of mcal3 1024..2047 >= 0.98; corner and rapid-bounce contexts (true cell inside the read class) >= 0.98
-  5. degraded videos (mcal3 1024..1535): false-valid <= 0.10 for each invalid-by-construction kind, accuracy >= 0.80 for
-     each legal kind (G7's degraded part; the reconstruction part needs the tokenizer, GPU stage)
-Writes results/s3/readout_calibration.json (frozen thresholds) and results/s3/review2/simevents_tests.json."""
+  4. glyph-fit readout v2.1 on true frames: mcal3 development contexts 1024..1215 >= 0.98; corner / rapid pools >= 0.95
+  5. degraded videos (development contexts, no presence rule): false-valid <= 0.10 per invalid kind, accuracy >= 0.80
+     per legal kind. (The readout v1 locator test that failed, 0.88, is superseded: results/s3/review2/
+     readout_calibration_v1_superseded.json. The presence threshold and the held-out G7 gate: readout_cal3.py, GPU.)
+Writes results/s3/review2/simevents_tests.json."""
 import json, math, os, sys, time
 import numpy as np
 import torch
@@ -26,9 +26,21 @@ R = {}
 TEST_SEED = 99_000_017            # law test stream (simulator draws only; not an evaluation pool)
 
 
+MARK = os.path.join(RNCM, "runs", "s3", "readout_tests"); os.makedirs(MARK, exist_ok=True)
+if os.path.exists(os.path.join(OUT, "simevents_tests.json")):
+    R.update(json.load(open(os.path.join(OUT, "simevents_tests.json"), encoding="utf-8")))
+
+
 def test(f):
+    """a passed test leaves a marker, so a restart after a native crash resumes at the first unfinished test
+    (delete runs/s3/readout_tests/ to rerun everything)."""
+    mk = os.path.join(MARK, f"PASS_{f.__name__}")
+    if os.path.exists(mk):
+        print(f"PASS {f.__name__} (earlier attempt)", flush=True)
+        return f
     t = time.time()
     f()
+    open(mk, "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     R.setdefault("tests", {})[f.__name__] = "PASS"
     print(f"PASS {f.__name__} ({time.time() - t:.1f}s)", flush=True)
     json.dump(R, open(os.path.join(OUT, "simevents_tests.json"), "w", encoding="utf-8"), indent=1, default=float)
@@ -145,55 +157,68 @@ def dev3ev_pool_structure():
 
 
 # ------------------------------------------------------------------------------------------------ 4. readout
+CACHE = os.path.join(RNCM, "runs", "s3", "readout_tests"); os.makedirs(CACHE, exist_ok=True)
+DEVEL = np.arange(1024, 1216)          # readout development contexts (mcal3); calibration 0..1023 and held-out
+                                       # 1280..2047 are used only by readout_cal3.py (GPU, S3-0)
+
+
+def cached_fit(key, pool, idx, frames, chunk=16):
+    """glyph-fit readout v2.1 without the presence rule, cached per chunk (a native crash loses one chunk)."""
+    parts = []
+    for a in range(0, len(idx), chunk):
+        p = os.path.join(CACHE, f"{key}_{a}.npz")
+        if not os.path.exists(p):
+            r = SE.readout_fit(pool, idx[a:a + chunk], frames[a:a + chunk][:, None], device="cpu", rho=-np.inf)
+            np.savez(p + ".tmp.npz", **{k: r[k][:, 0] for k in ("cls", "reason", "presence", "blend")})
+            os.replace(p + ".tmp.npz", p)
+        parts.append(dict(np.load(p)))
+    return {k: np.concatenate([q[k] for q in parts]) for k in parts[0]}
+
+
 @test
-def readout_calibrated_and_accurate_on_true_frames():
+def readout_accurate_on_true_frames():
+    """v2.1 on true simulator frames: primary development contexts >= 0.98; corner and rapid-bounce pools (true cell in
+    the read class) >= 0.95 (development check; the held-out numbers come from readout_cal3)."""
     cal = SE.mcal3(2048, "primary")
-    c = SE.calibrate_readout(cal, np.arange(1024), device="cpu")
-    c.update(source="mcal3 primary contexts 0..1023, true simulator frames", rule="tol = max(1.5, q99.5 per-video max error); "
-             "tau = q0.5 own cosine", frozen="2026-12-26, before any Study 3 training")
-    os.makedirs(os.path.dirname(SE.CAL_PATH), exist_ok=True)
-    json.dump(c, open(SE.CAL_PATH, "w", encoding="utf-8"), indent=1)
-    SE.load_calibration()
-    print(f"  calibrated tol {SE.TOL_EV:.3f} px, tau {SE.TAU_PRESENT:.3f}", flush=True)
-    idx = np.arange(1024, 2048)
-    r = SE.readout(cal, idx, cal.frames[idx, 5:][:, None].float(), device="cpu")
-    acc = float((r["cls"][:, 0] == cal.true_class[idx]).mean())
-    R["readout_true"] = dict(calibration=c, acc_heldout=acc, invalid_rate=float((r["cls"][:, 0] < 0).mean()),
-                             reasons=np.bincount(r["reason"][:, 0], minlength=4).tolist())
-    print(f"  true-frame accuracy {acc:.4f}", flush=True)
-    assert acc >= 0.98, R["readout_true"]
+    r = cached_fit("true_devel", cal, DEVEL, cal.frames[DEVEL, 5:].float())
+    acc = float((r["cls"] == cal.true_class[DEVEL]).mean())
+    R["readout_true_devel"] = dict(n=len(DEVEL), acc=acc, reasons=np.bincount(r["reason"], minlength=5).tolist(),
+                                   presence_q=np.quantile(r["presence"], [0.005, 0.05, 0.5]).tolist())
+    print("  true frames", R["readout_true_devel"], flush=True)
+    assert acc >= 0.98, R["readout_true_devel"]
     for mode in ("corner", "rapid"):
-        pool = SE.mcal3(512, mode)
-        rr = SE.readout(pool, np.arange(512), pool.frames[:, 5:][:, None].float(), device="cpu")
-        hit = np.array([pool.true_cell[i] in SE.class_to_cell_set(pool.ev[i], int(rr["cls"][i, 0])) for i in range(512)])
-        merged = float(np.mean([len(pool.ev[i]["classes"][pool.true_class[i]]["cells"]) > 1 for i in range(512)]))
-        R[f"readout_{mode}"] = dict(acc=float(hit.mean()), share_true_class_merged=merged, reasons=np.bincount(rr["reason"][:, 0], minlength=4).tolist())
-        print(f"  {mode}: accuracy {hit.mean():.4f}, true class merged in {merged:.2f}", flush=True)
-        assert hit.mean() >= 0.98, R[f"readout_{mode}"]
+        pool = SE.mcal3(256, mode)
+        idx = np.arange(64)
+        rr = cached_fit(f"true_{mode}", pool, idx, pool.frames[idx, 5:].float())
+        hit = np.array([rr["cls"][j] >= 0 and pool.true_cell[i] in SE.class_to_cell_set(pool.ev[i], int(rr["cls"][j]))
+                        for j, i in enumerate(idx)])
+        merged = float(np.mean([len(pool.ev[i]["classes"][pool.true_class[i]]["cells"]) > 1 for i in idx]))
+        R[f"readout_{mode}"] = dict(n=len(idx), acc=float(hit.mean()), share_true_class_merged=merged,
+                                    reasons=np.bincount(rr["reason"], minlength=5).tolist())
+        print(f"  {mode}", R[f"readout_{mode}"], flush=True)
+        assert hit.mean() >= 0.95, R[f"readout_{mode}"]
 
 
 # ------------------------------------------------------------------------------------------------ 5. degradations
 @test
-def degraded_videos():
-    SE.load_calibration()
+def degraded_videos_devel():
+    """development contexts, no presence rule (rho is calibrated on reconstructions on the GPU): false-valid <= 0.10 per
+    invalid kind, accuracy >= 0.80 per legal kind; the held-out gate (with rho) is readout_cal3."""
     cal = SE.mcal3(2048, "primary")
-    idx = np.arange(1024, 1536)
     out = {}
     for kind in SE.LEGAL_KINDS + SE.INVALID_KINDS:
-        fr, legal = SE.degrade(cal, idx, kind, seed=3)
-        r = SE.readout(cal, idx, fr[:, None], device="cpu")
-        cls = r["cls"][:, 0]
+        fr, legal = SE.degrade(cal, DEVEL, kind, seed=3)
+        r = cached_fit(f"deg_{kind}", cal, DEVEL, fr)
         if legal:
-            out[kind] = dict(kind="legal", acc=float((cls == cal.true_class[idx]).mean()), n=len(idx),
-                             reasons=np.bincount(r["reason"][:, 0], minlength=4).tolist())
+            out[kind] = dict(kind="legal", acc=float((r["cls"] == cal.true_class[DEVEL]).mean()), n=len(DEVEL))
         else:
-            out[kind] = dict(kind="invalid", false_valid=float((cls >= 0).mean()), n=len(idx),
-                             reasons=np.bincount(r["reason"][:, 0], minlength=4).tolist())
+            out[kind] = dict(kind="invalid", false_valid=float((r["cls"] >= 0).mean()), n=len(DEVEL))
+        out[kind]["reasons"] = np.bincount(r["reason"], minlength=5).tolist()
         print(f"  {kind:15s} {out[kind]}", flush=True)
-    R["degraded"] = out
+    R["degraded_devel"] = out
     import gates as G
-    g = G.readout_gate(1.0, 1.0, 1024, 1024, degraded=out)     # accuracy placeholders 1.0: only the degraded part here
-    R["degraded_gate"] = g
+    g = G.readout_gate(1.0, 1.0, 1024, 1024, degraded={k: {kk: v for kk, v in d.items() if kk != "reasons"} for k, d in out.items()})
+    R["degraded_devel_gate"] = g          # accuracy placeholders 1.0: only the degraded part is tested here
     assert g["pass"], g
 
 

@@ -7,7 +7,9 @@
  "tests": {
   "signatures_of_hand_built_contexts": "PASS",
   "selection_procedure_leaves_the_law_uniform": "PASS",
-  "dev3ev_pool_structure": "PASS"
+  "dev3ev_pool_structure": "PASS",
+  "readout_accurate_on_true_frames": "PASS",
+  "degraded_videos_devel": "PASS"
  },
  "law": {
   "overall": {
@@ -173,5 +175,201 @@
    112,
    130
   ]
+ },
+ "readout_true_devel": {
+  "n": 192,
+  "acc": 0.9947916666666666,
+  "reasons": [
+   191,
+   0,
+   1,
+   0,
+   0
+  ],
+  "presence_q": [
+   0.7810677736997604,
+   0.8885173767805099,
+   1.0
+  ]
+ },
+ "readout_corner": {
+  "n": 64,
+  "acc": 0.96875,
+  "share_true_class_merged": 0.453125,
+  "reasons": [
+   63,
+   0,
+   1,
+   0,
+   0
+  ]
+ },
+ "readout_rapid": {
+  "n": 64,
+  "acc": 0.96875,
+  "share_true_class_merged": 0.15625,
+  "reasons": [
+   64,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "degraded_devel": {
+  "blur": {
+   "kind": "legal",
+   "acc": 0.9791666666666666,
+   "n": 192,
+   "reasons": [
+    188,
+    0,
+    4,
+    0,
+    0
+   ]
+  },
+  "contrast_noise": {
+   "kind": "legal",
+   "acc": 0.953125,
+   "n": 192,
+   "reasons": [
+    183,
+    3,
+    6,
+    0,
+    0
+   ]
+  },
+  "missing_target": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 192,
+   "reasons": [
+    0,
+    192,
+    0,
+    0,
+    0
+   ]
+  },
+  "teleport": {
+   "kind": "invalid",
+   "false_valid": 0.005208333333333333,
+   "n": 192,
+   "reasons": [
+    1,
+    0,
+    191,
+    0,
+    0
+   ]
+  },
+  "early_bounce": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 192,
+   "reasons": [
+    0,
+    192,
+    0,
+    0,
+    0
+   ]
+  },
+  "frozen": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 192,
+   "reasons": [
+    0,
+    0,
+    192,
+    0,
+    0
+   ]
+  },
+  "rebounce": {
+   "kind": "invalid",
+   "false_valid": 0.010416666666666666,
+   "n": 192,
+   "reasons": [
+    2,
+    0,
+    190,
+    0,
+    0
+   ]
+  },
+  "blend": {
+   "kind": "invalid",
+   "false_valid": 0.010416666666666666,
+   "n": 192,
+   "reasons": [
+    2,
+    0,
+    141,
+    0,
+    49
+   ]
+  }
+ },
+ "degraded_devel_gate": {
+  "pass": true,
+  "statistic": {
+   "event_acc": 1.0,
+   "id_acc": 1.0,
+   "n_event": 1024,
+   "n_id": 1024,
+   "degraded": {
+    "blur": {
+     "kind": "legal",
+     "acc": 0.9791666666666666,
+     "n": 192
+    },
+    "contrast_noise": {
+     "kind": "legal",
+     "acc": 0.953125,
+     "n": 192
+    },
+    "missing_target": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 192
+    },
+    "teleport": {
+     "kind": "invalid",
+     "false_valid": 0.005208333333333333,
+     "n": 192
+    },
+    "early_bounce": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 192
+    },
+    "frozen": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 192
+    },
+    "rebounce": {
+     "kind": "invalid",
+     "false_valid": 0.010416666666666666,
+     "n": 192
+    },
+    "blend": {
+     "kind": "invalid",
+     "false_valid": 0.010416666666666666,
+     "n": 192
+    }
+   }
+  },
+  "threshold": {
+   "event": 0.9,
+   "id": 0.95,
+   "false_valid": 0.1,
+   "legal_acc": 0.8
+  },
+  "reason": "pass"
  }
 }

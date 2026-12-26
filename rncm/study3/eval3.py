@@ -196,7 +196,7 @@ def pathway(a, d, tok, gen):
             ce_x = F.cross_entropy(lx.float().reshape(-1, Mo.VOCAB), c.reshape(-1), reduction="none").view(c.shape).mean(1)
             gains.append((ce_x - ce_o).cpu())
         out["posterior_gain"] = float(torch.cat(gains).mean())
-        out["latent_live_codes"] = int((gen.post.vq.cs > 0.01).sum())
+        out["latent_live_codes"] = int((gen.post.vq.cs > 0.1).sum())          # EMA count > 0.1 per step (restarts start at 0.05)
     torch.save(out, p); tick()
     print(a.name, "pathway", out, flush=True)
 

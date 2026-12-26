@@ -1,0 +1,12 @@
+PASS change_rates_hand_built (0.0s)
+I:\tiyavideoproj\vidgeneration\rncm\study3\s3_analyze.py:208: RuntimeWarning: invalid value encountered in divide
+  s = (Aw - Ab) / (1 - Ab)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\numpy\lib\_nanfunctions_impl.py:1601: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+I:\tiyavideoproj\vidgeneration\rncm\study3\s3_analyze.py:303: RuntimeWarning: Mean of empty slice
+  mi_share_descriptive=float(np.nanmean([ES.mi_share(E[i], int(max(E[i].max(), 0) + 1), "chaoshen")
+PASS h3_1_rules (24.1s)
+PASS confirmatory_directions (8.4s)
+PASS h3_0_readings (0.8s)
+PASS invalid_outcomes_never_count (7.8s)
+all analysis tests passed

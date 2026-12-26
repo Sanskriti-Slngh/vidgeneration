@@ -1,12 +1,38 @@
 {
  "params_M": {
-  "lat": 15.105,
+  "lat": 15.043,
   "noise": 12.97,
   "naive": 12.97,
   "hier": 12.635
  },
  "tests": {
   "shared_initialization": "PASS",
-  "min_of_k_uses_identical_masks_inputs_targets": "PASS"
+  "min_of_k_uses_identical_masks_inputs_targets": "PASS",
+  "toy_two_mode_pathway": "PASS",
+  "keyed_sampler_properties": "PASS",
+  "mask_families": "PASS"
+ },
+ "toy": {
+  "noise": {
+   "swap_kl": 1.2203549146652222,
+   "modeA_mass_sd": 0.3617657423019409,
+   "modeA_mass_mean": 0.5719332695007324
+  },
+  "naive": {
+   "swap_kl": 0.00890535581856966,
+   "modeA_mass_sd": 0.03804938122630119,
+   "modeA_mass_mean": 0.6076330542564392
+  },
+  "lat": {
+   "posterior_gain": 5.892212390899658
+  }
+ },
+ "sampler_passes": 8,
+ "gmask_kind_shares": {
+  "0": 0.4371500015258789,
+  "1": 0.3080500066280365,
+  "2": 0.13279999792575836,
+  "3": 0.07244999706745148,
+  "4": 0.049550000578165054
  }
 }

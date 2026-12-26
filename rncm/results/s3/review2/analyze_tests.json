@@ -1,0 +1,75 @@
+{
+ "change_rates_hand_built": "PASS",
+ "h3_1_cases": {
+  "coarse": {
+   "verdict": "supported (both seeds)",
+   "kappa": 1.0,
+   "valid": 1.0,
+   "criteria": {
+    "valid_rate": true,
+    "kappa": true,
+    "r_only": true,
+    "s_only": true
+   }
+  },
+  "fine": {
+   "verdict": "not supported",
+   "kappa": 0.0013530015601897314,
+   "valid": 1.0,
+   "criteria": {
+    "valid_rate": true,
+    "kappa": false,
+    "r_only": false,
+    "s_only": false
+   }
+  },
+  "mix": {
+   "verdict": "not supported",
+   "kappa": 0.24905427761877055,
+   "valid": 1.0,
+   "criteria": {
+    "valid_rate": true,
+    "kappa": false,
+    "r_only": false,
+    "s_only": false
+   }
+  },
+  "invalid": {
+   "verdict": "not supported",
+   "kappa": 1.0,
+   "valid": 0.40576171875,
+   "criteria": {
+    "valid_rate": false,
+    "kappa": true,
+    "r_only": true,
+    "s_only": true
+   }
+  },
+  "const": {
+   "verdict": "not supported",
+   "kappa": NaN,
+   "valid": 1.0,
+   "criteria": {
+    "valid_rate": true,
+    "kappa": false,
+    "r_only": true,
+    "s_only": false
+   }
+  }
+ },
+ "h3_1_rules": "PASS",
+ "confirmatory_verdicts": {
+  "H3-2 (G-HIER vs G-NOISE, equal steps)": "G-HIER better on precision",
+  "H3-3 (G-HIER vs G-LAT)": "equivalent on every primary metric"
+ },
+ "confirmatory_directions": "PASS",
+ "h3_0_replicated": "replicated: A_ovr better than A on ILL and COV / ceiling at tokenizer seed 1",
+ "h3_0_luck": "not replicated, with evidence that seed 0 overstated the effect (seed-1 CI below half the seed-0 estimate on ILL)",
+ "h3_0_weak": "not replicated (failure to replicate; NOT evidence of seed luck: the seed-1 interval does not exclude half the seed-0 effect)",
+ "h3_0_readings": "PASS",
+ "invalid": {
+  "cov_x": 0.9952771774471177,
+  "cov_y": 0.5461249187162911
+ },
+ "invalid_outcomes_never_count": "PASS"
+}
