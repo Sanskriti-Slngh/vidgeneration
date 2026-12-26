@@ -156,3 +156,10 @@
 - **Process (the user saw Windows "instruction referenced memory" dialogs).**
   - These are the 0xC0000005 crashes of our CPU jobs: 570 so far today.
   - tools/supervise.py now sets SetErrorMode(NOGPFAULTERRORBOX), so supervised jobs no longer raise a dialog per crash.
+- **00:15, priority guard.**
+  - The scheduler's free-memory check skips the 8.4 GB H9 / H6 / evaluation jobs while 7.2 GB generators still fit. That
+    let B_ctxA (item 8) and B_ref240 seed 41 (section 1.1, last) start ahead of H9 (item 7), with the ledger at 9.4 h.
+  - Seed 41 was stopped after 2 minutes (my own job), and now depends on H9, H6 and every arm's evaluation having been
+    generated, so it cannot take budget from a higher-priority item. B_ctxA kept running.
+  - The interrupted attempt's open ledger entry was closed at its real end (0.032 h, counted) so the watchdog does not
+    keep extending it. Its partial log was kept as `log_interrupted_0015.jsonl`.

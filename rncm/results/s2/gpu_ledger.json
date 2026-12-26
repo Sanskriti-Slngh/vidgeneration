@@ -557,9 +557,9 @@
    "label": "S2 generator A_T",
    "start": "2026-12-25 22:43:33",
    "t0": 1798267413.2280273,
-   "t1": 1798270318.4887612,
-   "hours": 0.807,
-   "done": false
+   "t1": 1798272436.8248549,
+   "hours": 1.3954,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study2/train_tok2.py --arm B_res --max_wall_h 4.3",
@@ -573,9 +573,9 @@
    "label": "S2 generator A_ovr",
    "start": "2026-12-25 22:53:33",
    "t0": 1798268013.48909,
-   "t1": 1798270316.176483,
-   "hours": 0.6396,
-   "done": false
+   "t1": 1798272811.5806847,
+   "hours": 1.3328,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm A_att --name A_att --max_wall_h 2.3",
@@ -605,10 +605,42 @@
    "label": "S2 generator B_res",
    "start": "2026-12-25 23:18:05",
    "t0": 1798269485.004278,
-   "t1": 1798270342.5115356,
-   "hours": 0.2382,
+   "t1": 1798272936.0890698,
+   "hours": 0.9586,
    "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm A_T --name A_T --max_wall_h 2.3",
+   "start": "2026-12-25 22:43:29",
+   "t0": 1798267409.466918,
+   "t1": 1798272437.9667096,
+   "hours": 1.3968,
+   "done": true
+  },
+  {
+   "label": "S2 generator B_ctxA",
+   "start": "2026-12-26 00:07:36",
+   "t0": 1798272456.9354148,
+   "t1": 1798272950.4415348,
+   "hours": 0.1371,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study2/train_gen2.py --arm A_ovr --name A_ovr --max_wall_h 2.3",
+   "start": "2026-12-25 22:53:29",
+   "t0": 1798268009.8925035,
+   "t1": 1798272812.8589902,
+   "hours": 1.3342,
+   "done": true
+  },
+  {
+   "label": "S2 generator B_ref240_s41 (interrupted at 00:15:35 by the priority guard; restarts later)",
+   "start": "2026-12-26 00:13:38",
+   "t0": 1798272818.5933459,
+   "t1": 1798272935.0,
+   "hours": 0.0323,
+   "done": true
   }
  ],
- "total_h": 8.6981
+ "total_h": 9.4225
 }

@@ -95,4 +95,12 @@ def jobs():
                deps=[f(R2, "h9", arm, "DONE_gen")], wall_h=4.0, restarts=2000) for arm in "BA"]
     for name in ("B_ctxA", "B_ref240_s41"):
         J += [gen_job(name)] + eval_jobs(name)
+    # priority guard (00:15): the memory check let lower-priority generators (7.2 GB) start ahead of the 8.4 GB H9 / H6 /
+    # evaluation jobs. Seed 41 (prereg section 1.1, last in the priority list) now waits until H9, H6 and every arm's
+    # evaluation have been generated, so it cannot take budget from a higher-priority item.
+    hi = [f(R2, "h9", a, "DONE_gen") for a in "BA"] + [f(R2, "eval", f"S1{a}", "DONE_gen") for a in "BA"] + \
+         [f(R2, "eval", n, "DONE_gen") for n in ("A_att", "A_T", "A_ovr", "B_res")]
+    for j in J:
+        if j["name"] == "gen_B_ref240_s41":
+            j["deps"] = j["deps"] + hi
     return J
