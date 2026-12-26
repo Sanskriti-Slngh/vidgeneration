@@ -6,6 +6,9 @@ attempts included; the ledger counts the union of intervals, so this never doubl
 usage: python rncm/tools/supervise.py MAX_RESTARTS LOGFILE script.py [args...]"""
 import json, os, subprocess, sys, time
 
+if os.name == "nt":   # no "instruction referenced memory" dialog per crash: children inherit this error mode
+    import ctypes
+    ctypes.windll.kernel32.SetErrorMode(0x0001 | 0x0002 | 0x8000)   # FAILCRITICALERRORS | NOGPFAULTERRORBOX | NOOPENFILEERRORBOX
 CRASH = {3221225477, -1073741819, 139, -11, 3221226505}   # access violation / segfault / heap corruption
 n, logfile, cmd = int(sys.argv[1]), sys.argv[2], [sys.executable, "-u"] + sys.argv[3:]
 log = os.environ.get("RNCM_CRASH_LOG") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "cpu_crash_log.jsonl")  # Study 2 sets its own
