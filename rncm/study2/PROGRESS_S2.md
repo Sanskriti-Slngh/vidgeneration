@@ -66,3 +66,7 @@
 - Bug found by the eval2 smoke job (16:04): with `--limit`, eval2 wrote its 256-context `sim_truth.pt` / `dev2_i3d_real.npy`
   to the cache shared with the full evaluations, which would then have reused them. Fixed: smoke runs use
   `runs/s2/eval/_smoke_shared/`, and the stray files were moved there. No full evaluation had run yet.
+- 17:04: d1score_B hit the supervisor's restart cap (81 native CPU crashes, exit 0xC0000005, in about 1 h). The crashes
+  of the two parallel CPU jobs occur at the same moments, so the cause looks system-wide. Scoring resumes per chunk, so
+  the CPU-job restart caps were raised to 2,000 (the wall limits still bound the jobs) and the job was requeued.
+  No result is affected.

@@ -42,13 +42,13 @@ def eval_jobs(name):
                 + (["--fine_only"] if "--fine_only" in extra else []) + (["--ctx_arm", "A"] if "--ctx_arm" in extra else []),
                 done=f(ev, "DONE_gen"), deps=[g], wall_h=1.5, mem_gb=8.4),
            dict(name=f"score_{name}", kind="cpu", args=["study2/eval2.py", "score", "--name", name], done=f(ev, "DONE_score"),
-                deps=[f(ev, "DONE_gen")], wall_h=3.0, restarts=40)]
+                deps=[f(ev, "DONE_gen")], wall_h=3.0, restarts=2000)]
     if "--fine_only" not in extra:   # D1-core is undefined for a generator without coarse levels
         out += [dict(name=f"d1core_{name}", kind="gpu", args=["study2/d1_coarse.py", "gen", "--name", name, "--tok_arm", arm, "--gen", g, "--core"]
                      + (["--ctx_arm", "A"] if "--ctx_arm" in extra else []),
                      done=f(R2, "d1", name, "DONE_gen"), deps=[g], wall_h=1.5, mem_gb=8.4),
                 dict(name=f"d1score_{name}", kind="cpu", args=["study2/d1_coarse.py", "score", "--name", name],
-                     done=f(R2, "d1", name, "DONE_score"), deps=[f(R2, "d1", name, "DONE_gen")], wall_h=3.0, restarts=40)]
+                     done=f(R2, "d1", name, "DONE_score"), deps=[f(R2, "d1", name, "DONE_gen")], wall_h=3.0, restarts=2000)]
     return out
 
 
@@ -56,7 +56,7 @@ def d1_full(arm):
     return [dict(name=f"d1_{arm}", kind="gpu", args=["study2/d1_coarse.py", "gen", "--name", arm, "--tok_arm", arm, "--gen", S1GEN[arm]],
                  done=f(R2, "d1", arm, "DONE_gen"), deps=[], wall_h=1.5, mem_gb=8.4),
             dict(name=f"d1score_{arm}", kind="cpu", args=["study2/d1_coarse.py", "score", "--name", arm],
-                 done=f(R2, "d1", arm, "DONE_score"), deps=[f(R2, "d1", arm, "DONE_gen")], wall_h=6.0, restarts=80)]
+                 done=f(R2, "d1", arm, "DONE_score"), deps=[f(R2, "d1", arm, "DONE_gen")], wall_h=6.0, restarts=2000)]
 
 
 def jobs():
@@ -68,13 +68,13 @@ def jobs():
           dict(name="smoke_eval2_fine", kind="gpu", args=["study2/eval2.py", "gen", "--name", "S1B_fine", "--tok_arm", "B", "--gen",
                S1GEN["B"], "--limit", "256", "--fine_only"], done=f(R2, "eval", "S1B_fine_smoke", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4),
           dict(name="smoke_score2", kind="cpu", args=["study2/eval2.py", "score", "--name", "S1B", "--limit", "256"],
-               done=f(R2, "eval", "S1B_smoke", "DONE_score"), deps=[f(R2, "eval", "S1B_smoke", "DONE_gen")], wall_h=1.0, restarts=40)]
+               done=f(R2, "eval", "S1B_smoke", "DONE_score"), deps=[f(R2, "eval", "S1B_smoke", "DONE_gen")], wall_h=1.0, restarts=2000)]
     J += [dict(name="smoke_h9", kind="gpu", args=["study2/h9_ci.py", "gen", "--arm", "B", "--limit", "64"],
                done=f(R2, "h9", "B_smoke", "DONE_gen"), deps=[], wall_h=0.5, mem_gb=8.4),
           dict(name="smoke_h9score", kind="cpu", args=["study2/h9_ci.py", "score", "--arm", "B", "--limit", "64"],
-               done=f(R2, "h9", "B_smoke", "DONE_score"), deps=[f(R2, "h9", "B_smoke", "DONE_gen")], wall_h=1.0, restarts=40)]
+               done=f(R2, "h9", "B_smoke", "DONE_score"), deps=[f(R2, "h9", "B_smoke", "DONE_gen")], wall_h=1.0, restarts=2000)]
     J += d1_full("A")[:1]
-    J += [dict(name="h0_metrics", kind="cpu", args=["study2/h0_metrics.py"], done=f(RES2, "h0_metrics.json"), deps=[], wall_h=4.0, restarts=80)]
+    J += [dict(name="h0_metrics", kind="cpu", args=["study2/h0_metrics.py"], done=f(RES2, "h0_metrics.json"), deps=[], wall_h=4.0, restarts=2000)]
     J += d1_full("B")[1:] + d1_full("A")[1:]
     for name in ("B_ref240", "A_ref240"):
         J += [gen_job(name)] + eval_jobs(name)
@@ -89,7 +89,7 @@ def jobs():
     J += [dict(name=f"h9_{arm}", kind="gpu", args=["study2/h9_ci.py", "gen", "--arm", arm], done=f(R2, "h9", arm, "DONE_gen"),
                deps=[], wall_h=1.5, mem_gb=8.4) for arm in "BA"]
     J += [dict(name=f"h9score_{arm}", kind="cpu", args=["study2/h9_ci.py", "score", "--arm", arm], done=f(R2, "h9", arm, "DONE_score"),
-               deps=[f(R2, "h9", arm, "DONE_gen")], wall_h=4.0, restarts=60) for arm in "BA"]
+               deps=[f(R2, "h9", arm, "DONE_gen")], wall_h=4.0, restarts=2000) for arm in "BA"]
     for name in ("B_ctxA", "B_ref240_s41"):
         J += [gen_job(name)] + eval_jobs(name)
     return J
