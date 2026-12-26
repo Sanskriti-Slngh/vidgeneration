@@ -200,3 +200,8 @@
 - **Tokenizer gate (prereg 4.2) was not enforced in code.** See `results/s2/posthoc.json` → `tokenizer_gate`, and
   REPORT_S2.md.
 - **Post hoc coarse-information analysis:** `study2/audit/posthoc_s2.py` → `results/s2/posthoc.json`.
+
+## 02:20 2026-12-26: H9 generation done; duplicate-launch guard for the manual scoring runs
+- h9_B finished (0.70 h wall), h9_A finished (0.69 h wall). d1core_B_ctxA started at 02:05 (live 11.26 h). This is the last GPU job; seed 41 stays gated (no allow_s41).
+- score_B_res and score_B_ctxA were started manually at about 01:55 to use spare CPU. The scheduler still listed them as pending and would have started duplicates writing the same files when a CPU slot freed. `runs/s2/failed/score_{B_res,B_ctxA}` now hold **skip markers (not failures)**, so the scheduler passes over them. A watcher removes each marker once its DONE_score exists.
+- CPU is at 100% (16 cores), so H9 scoring is not started by hand. It runs in the scheduler's order after d1score_A_ovr / d1score_B_res.
