@@ -222,3 +222,15 @@
     duplicates. A watcher removes each marker once its DONE_score exists.
   - The restarted scheduler (02:27) reports live 11.425 h = ledger. It started d1score_B_res and h9score_B. Seed 41 stays
     gated (no allow_s41).
+
+## 04:20 2026-12-26: CI_fine scoring made resumable
+- d1score_B_ctxA finished at 04:13 (manual run; its skip marker was removed).
+- **h9score_B stalled.** No progress from 03:26 to 04:14 in the final CI_fine stage.
+  - The IDN pass over 57,880 position-equivalent candidates (226 batches of 256) was **not cached**, so it could only
+    finish within one crash-free process.
+  - This VM's native CPU crashes hit every 8–80 s, and every restart also reloaded the 2.4 GB `ci_gen.pt`.
+- **Fix** (`study2/h9_ci.py`):
+  - one cached `.npy` per batch, written atomically;
+  - `torch.load(..., mmap=True)` for `ci_gen.pt`.
+- Same computation, batching and order as before; scoring code and criteria unchanged. After the fix, 37 of 227 batches
+  finished in about 3 minutes.

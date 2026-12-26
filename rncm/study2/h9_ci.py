@@ -243,17 +243,24 @@ def score_stage(a):
         print("scored", a.arm, f, flush=True)
     p = os.path.join(d, "ci_scored.npz")
     if not os.path.exists(p):
-        r = torch.load(os.path.join(d, "ci_gen.pt"), weights_only=False)
+        r = torch.load(os.path.join(d, "ci_gen.pt"), weights_only=False, mmap=True)   # 2.4 GB: mmap so a restart is cheap
         ev = evs["det2"]
         trip = r["trip"]
         cidx = trip[r["frames_idx"], 0].numpy()
         ref = C.score_chunked(os.path.join(d, "chunks", "ci_ref"), r["ref_det"], ev, frames=r["ref_frames_u8"])
         # IDN of the position-equivalent candidates (their detections were stored by the GPU stage)
         dets = r["det_eq"]
+        # fix 04:20 2026-12-26: one cached file per 256-candidate batch (57,880 candidates; the uncached loop could not
+        # finish between this VM's native CPU crashes). Same computation and order as before.
         idn = []
+        os.makedirs(os.path.join(d, "chunks"), exist_ok=True)
         for i in range(0, len(cidx), 256):
-            idx = cidx[i:i + 256]
-            idn.append(E.score(dets[i:i + 256][:, None], ev, idx, frames=r["frames_u8"][i:i + 256].float() / 255)["idn"])
+            q = os.path.join(d, "chunks", f"ci_idn.{i // 256:04d}.npy")
+            if not os.path.exists(q):
+                idx = cidx[i:i + 256]
+                v = np.asarray(E.score(dets[i:i + 256][:, None], ev, idx, frames=r["frames_u8"][i:i + 256].float() / 255)["idn"])
+                np.save(q + ".tmp.npy", v); os.replace(q + ".tmp.npy", q)
+            idn.append(np.load(q))
         idn = np.concatenate(idn) if idn else np.zeros(0)
         np.savez(p, idn_cand=idn, idn_ref=ref["idn"], cand_ctx=cidx)
     open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
