@@ -170,3 +170,18 @@ SHUF tests whether any ORACLE gain needs the latent of this context.
 **Estimated total:** about 0.5–0.7 union GPU-hours. The ledger was at 9.13 h when this was written, and the approved exploratory S3-2 arms are expected to end at about 10.4–10.9 h.
 
 **Constraints:** nothing is trained; confirm2, confirm3 and the Study 1 final pool stay sealed; no prior result is modified. All outputs go to `runs/s3/followup/` and `results/s3/followup/`.
+
+## Addendum A1 (2026-12-27 03:55; written after the reproduction job, before any Phase 2 or Phase 3 outcome)
+
+**Reproduction result (`runs/s3/followup/f1/GLAT_s4x_repro/repro.json`):**
+- dev2 validation contexts 0–255: C1 equals `s3sampler.sample` and equals the stored codes on 100% of rows and tokens, at both seeds.
+- 8 generator calls per batch in all four conditions. Latency medians are 4.21–4.31 s per batch of 256 for every condition (shared GPU).
+- dev3t nested contexts 0–1: only 79% (s40) / 74% (s41) of detection rows equal the stored ones.
+
+**Diagnosis:** the check encoded 2 context videos, whereas the existing evaluation encoded the 256 dev3t contexts in one call. A different batch shape can flip near-tied fp16 tokenizer codes, so the check's contexts were not exactly the stored ones. The dev2 contexts are encoded identically (the same 2,048 videos in the same 256-video chunks), which is why that check is exact.
+
+**Consequences:**
+- Phase 2 dev2 metrics (the branch rule) are unaffected.
+- The Phase 3 trajectory stage (`p3`) as first written would encode only 64 contexts, so C2–C4 could see slightly different contexts from the stored C1.
+- **Change:** `stage_p3` now encodes the same 256 contexts in one call and slices to 64. It also records, in the same job, C1 on contexts 0–1 against the stored nested detections (`p3_context_check.json`).
+- If that check is not exact, the trajectory contrasts against C1 are reported as rerun-affected, and C2–C4 are compared among themselves (the order / schedule contrasts that do not involve C1 are unaffected). No size, metric, threshold or rule changes.

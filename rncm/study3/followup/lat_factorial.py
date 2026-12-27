@@ -104,7 +104,38 @@ def stage_p3(seed, cond):
     E3.masked_family = lambda *a, **k: None
     a = ns(name, seed)
     tok, gen = C.load_tok(a.tok), E3.load_gen(a.arm, a.gen)
+    # context encoding fix (2026-12-27 03:55, after the repro job and before any p3 output; PROTOCOL_F1.md addendum A1):
+    # the existing evaluation encoded the dev3t contexts as ONE chunk of E3's N_P3 = 256 videos. Encoding only the first
+    # N_P3F (another batch shape) can flip near-tied fp16 tokenizer codes, so C2-C4 would see slightly different contexts
+    # from the stored C1 (repro: 74-79% of nested rows equal with a 2-video encode). Encode the same 256 and slice.
+    import simevents as SE
+    pool = SE.p3_pool(a.pool)
+    enc = C.encode
+
+    def enc_as_reference(tok_, x):
+        assert x.shape[0] == N_P3F and torch.equal(x, pool.frames[:N_P3F])
+        cs, xs = enc(tok_, pool.frames[:256])
+        return cs[:N_P3F], xs[:N_P3F]
+    C.encode = enc_as_reference
+    # in-job check of the fix: condition 1 on contexts 0..1 vs the stored nested detections (expected: all rows equal)
+    import evalmetrics as EM
+    _, pctx = enc_as_reference(tok, pool.frames[:N_P3F])
+    slots = [(p, 1000 + 10 * p + f) for p in range(E3.P_S) for f in range(E3.F_R)]
+    sl = torch.tensor(slots, device=E3.dev)
+    k = len(slots)
+    cc = torch.cat([pctx[i:i + 1].expand(k, -1, -1, -1, -1) for i in range(2)])
+    base = torch.cat([torch.full((k,), 10 ** 6 * i, device=E3.dev, dtype=torch.long) for i in range(2)])
+    codes = L.sample_variant(gen, cc, base + sl[:, 0].repeat(2), E3.SEED_P3, E3.SEED_P3 + 1, base + sl[:, 1].repeat(2), cond=1)[0]
+    det = EM.detect(C.decode(tok, codes)[:, None])[:, 0].half().cpu().view(2, k, 10, 2, 2)
+    sdet = torch.load(os.path.join(REF_EVAL(seed), "nested.pt"), weights_only=False)["det"][:2]
+    chk = dict(c1_nested_ctx01_det_equal_rows=float((det == sdet).flatten(2).all(-1).float().mean()),
+               c1_nested_ctx01_det_max_abs_diff=float((det.float() - sdet.float()).abs().max()),
+               encoding="pool.frames[:256] in one call, sliced to N_P3F (as the existing evaluation)")
+    json.dump(chk, open(os.path.join(d, "p3_context_check.json"), "w", encoding="utf-8"), indent=1)
+    print(chk, flush=True)
+    log["calls"].clear(); log["once"].clear(); log["S"].clear(); log["ids"].clear(); log["s_seed"].clear()
     E3.p3_stage(a, d, tok, gen)
+    C.encode = enc
     open(os.path.join(d, "DONE_p3"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     j.close()
 

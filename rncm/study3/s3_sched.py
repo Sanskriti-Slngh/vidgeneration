@@ -129,8 +129,15 @@ def main():
             running[j["name"]] = (proc, j, time.time())
             n[j["kind"]] += 1
             log(f"start {j['name']} (live {live:.3f} h)")
-        json.dump(dict(running=sorted(running), live_h=round(live, 3), ledger_h=round(ledger.total(), 3),
-                       pending=[j["name"] for j in pending]), open(os.path.join(C.RES3, "sched_state.json"), "w"), indent=1)
+        # fix 2026-12-27 02:10: a status-file write that fails (Windows sharing violation while another process, e.g.
+        # git, holds sched_state.json) crashed the scheduler at 02:06 with 3 jobs running. The status file is
+        # informational only: a failed write is logged and skipped; every guard above is unchanged.
+        try:
+            with open(os.path.join(C.RES3, "sched_state.json"), "w") as fh:
+                json.dump(dict(running=sorted(running), live_h=round(live, 3), ledger_h=round(ledger.total(), 3),
+                               pending=[j["name"] for j in pending]), fh, indent=1)
+        except OSError as e:
+            log(f"status file not written ({e.__class__.__name__}); continuing")
         if not running and not [j for j in pending if all(os.path.exists(d) for d in j["deps"]) and os.path.exists(os.path.join(C.RNCM, j["args"][0]))]:
             if not pending or stopped_launch:
                 log("no runnable jobs left; scheduler exits"); return
