@@ -255,7 +255,7 @@ def masked_family(a, d, tok, gen):
 
 @torch.no_grad()
 def p3_stage(a, d, tok, gen):
-    pool = SE.dev3ev(512)
+    pool = SE.p3_pool(a.pool)
     n = 8 if a.limit else N_P3
     _, ctx = C.encode(tok, pool.frames[:n])
     nested = [(p, 1000 + 10 * p + f) for p in range(P_S) for f in range(F_R)]        # S slot p; R slot unique per (p, f)
@@ -294,7 +294,7 @@ def score_stage(a):
         os.makedirs(os.path.dirname(cache), exist_ok=True)
         np.savez(q, **{f"cov_{k}": v for k, v in C.score_chunked(cache, r["cov_det"], ev, cov=True, chunk=32).items()})
         print("scored", a.name, "cov", X, flush=True)
-    pool = SE.dev3ev(512)
+    pool = SE.p3_pool(a.pool)
     for item in ("nested", "coupled"):
         p = os.path.join(d, f"{item}.pt"); q = os.path.join(d, f"{item}_tracked.npz")
         if not os.path.exists(p) or os.path.exists(q):
@@ -329,7 +329,12 @@ def main():
     # evaluation (GHIER_s41) writes DONE_gen_std / DONE_score_std, so the later std,p3 job (DONE_gen / DONE_score) is not
     # skipped. Default "" keeps every existing marker unchanged.
     ap.add_argument("--marker", default="")
+    # amendment S3-A: Phase 3 items on another event pool (dev3t); outputs go to runs/s3/eval/<name>__<pool>, so the
+    # dev3ev outputs are never touched. Default dev3ev = the preregistered behaviour.
+    ap.add_argument("--pool", default="dev3ev", choices=("dev3ev", "dev3t"))
     a = ap.parse_args()
+    if a.pool != "dev3ev":
+        a.name = f"{a.name}__{a.pool}"
     if a.stage == "score":
         score_stage(a)
         assert not torch.cuda.is_initialized(), "CUDA was initialized in the CPU score stage"

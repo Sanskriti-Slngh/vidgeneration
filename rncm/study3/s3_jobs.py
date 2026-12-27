@@ -90,9 +90,40 @@ def s31_jobs():
     return J
 
 
+# Amendment S3-A (PROPOSED; study3/AMENDMENT_S3A.md). Active only when runs/s3/S3A_APPROVED exists (created on the
+# user's approval) and HOLD_S3_2 has been removed. Phase 3 items on the fresh pool dev3t (outputs <name>__dev3t);
+# standard dev2 metrics for the new arms in the same evaluation. Priority: the two-seed G-HIER / G-LAT / G-NOISE
+# comparison; single-seed exploratory arms last, only if the projected budget allows.
+S3A = f(R3, "S3A_APPROVED")
+
+
+def eval3t(name, parts="std,p3"):
+    arm, tok, _ = EVAL[name]
+    g = gen_path(name)
+    d = f(R3, "eval", f"{name}__dev3t")
+    return [dict(name=f"evalT_{name}", kind="gpu", args=["study3/eval3.py", "gen", "--name", name, "--arm", arm, "--tok", tok, "--gen", g,
+                                                          "--parts", parts, "--pool", "dev3t"],
+                 done=f(d, "DONE_gen"), deps=[g, SMOKE_OK, S3A], wall_h=1.2, mem_gb=8.4),
+            dict(name=f"scoreT_{name}", kind="cpu", args=["study3/eval3.py", "score", "--name", name, "--pool", "dev3t"],
+                 done=f(d, "DONE_score"), deps=[f(d, "DONE_gen")], wall_h=6.0, restarts=3000)]
+
+
+def s3a_jobs():
+    J = s31_jobs()
+    J += [gen_job("GNOISE_s41"), gen_job("GNOISE_s40"), gen_job("GLAT_s40"), gen_job("GLAT_s41")]
+    J += eval3t("GHIER_s41", "p3") + eval3t("GHIER_s40", "p3")        # their dev2 std metrics exist already
+    for n in ("GLAT_s40", "GNOISE_s40", "GLAT_s41", "GNOISE_s41"):
+        J += eval3t(n)
+    for n in ("GNAIVE_s40", "GMASK_s40", "GFLAT_s40"):
+        J += [dict(gen_job(n), low_priority=True)] + [dict(j, low_priority=True) for j in eval3t(n)]
+    return J
+
+
 def jobs():
     if os.path.exists(HOLD):
         return s31_jobs()
+    if os.path.exists(S3A):
+        return s3a_jobs()
     J = []
     J += [dict(name="smoke_resume", kind="gpu", args=["study3/smoke3.py", "resume"], done=SMOKE_PART["resume"], deps=[], wall_h=1.0, mem_gb=7.2),
           dict(name="smoke_arms", kind="gpu", args=["study3/smoke3.py", "arms"], done=SMOKE_PART["arms"], deps=[], wall_h=1.0, mem_gb=8.4),

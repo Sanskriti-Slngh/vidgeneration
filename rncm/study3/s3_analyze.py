@@ -41,7 +41,8 @@ def rho():
 def std_arrays(name):
     d = edir(name)
     p = os.path.join(d, "fwd2.npz")
-    if not ready(name) or not os.path.exists(p):
+    # std-only evaluations (S3-1 hold: GHIER_s41) mark DONE_score_std; Phase 3 readiness is unaffected
+    if not (ready(name) or os.path.exists(os.path.join(d, "DONE_score_std"))) or not os.path.exists(p):
         return None
     z = dict(np.load(p))
     out = dict(ill=z["val_ill"].astype(float), idn=z["val_idn"].astype(float), det=z["val_det_px"].astype(float),

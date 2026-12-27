@@ -313,5 +313,9 @@ S3-2 priority under S3-A (the scheduler's projected-union rule stops launches th
 - Generator imprecision explains the failure for well-separated digits.
 - Overlap ambiguity is a second, measurement-side contributor that the original audit had not separated.
 
-**Proposal (added to S3-A):** report every S3-A statistic also on the subset of contexts where the two digits' true
-centres are at least 20 px apart in frames t*−1..t*+3. This subset is fixed by the context alone, before sampling.
+**Proposal (added to S3-A):** report every S3-A statistic also on the subset of **separated contexts**: the two
+digits' true centres are at least 16 px (half a glyph) apart in each of frames t*−2..t*.
+- The rule uses the context alone; the pre-contact path is the same for every outcome.
+- On calibration contexts (mcal3 1024–1279) 42% pass, which predicts about 108 of 256 dev3t contexts.
+- A first version (all 36 outcome paths ≥ 20 px apart in t*−1..t*+3) selected no context and was replaced before any
+  S3-A output.

@@ -235,6 +235,15 @@ def dev3ev(n=512):
     return build_pool("dev3ev", s3splits.seed("dev3ev"), n, "primary")
 
 
+def dev3t(n=512):
+    """fresh event contexts of amendment S3-A (same selection rules as dev3ev); built only after S3-A is approved."""
+    return build_pool("dev3t", s3splits.seed("dev3t"), n, "primary")
+
+
+def p3_pool(name="dev3ev"):
+    return dict(dev3ev=dev3ev, dev3t=dev3t)[name](512)
+
+
 def mcal3(n=2048, mode="primary"):
     return build_pool(f"mcal3{mode}", s3splits.seed("mcal3") + {"primary": 0, "corner": 1, "rapid": 2}[mode], n, mode)
 
