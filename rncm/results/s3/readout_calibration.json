@@ -1,0 +1,256 @@
+{
+ "rule": "rho_present = 0.005 quantile of presence on A_ovr-seed-0 reconstructions of mcal3 0..1023",
+ "readout": "glyph-fit v2.1 (simevents.py)",
+ "tol_fit": 1.5,
+ "delta_blend": 0.25,
+ "rho_present": 0.6600058078765869,
+ "cal_n": 1024,
+ "cal_acc_raw": 0.939453125,
+ "cal_reasons": [
+  962,
+  30,
+  23,
+  0,
+  9
+ ],
+ "held_recon": {
+  "n": 768,
+  "acc": 0.9518229166666666,
+  "reasons": [
+   732,
+   19,
+   10,
+   6,
+   1
+  ]
+ },
+ "held_true": {
+  "n": 768,
+  "acc": 0.9921875,
+  "reasons": [
+   762,
+   0,
+   1,
+   5,
+   0
+  ]
+ },
+ "identity_recon": {
+  "acc": 0.9810546636581421,
+  "acc_apart16": 0.9987849593162537,
+  "n_items": 15360,
+  "n_videos": 768
+ },
+ "devel_recon": {
+  "n": 256,
+  "acc": 0.921875,
+  "reasons": [
+   237,
+   8,
+   7,
+   3,
+   1
+  ]
+ },
+ "corner_true": {
+  "n": 256,
+  "acc": 0.96875,
+  "reasons": [
+   254,
+   0,
+   1,
+   1,
+   0
+  ]
+ },
+ "corner_recon": {
+  "n": 256,
+  "acc": 0.66796875,
+  "reasons": [
+   238,
+   12,
+   5,
+   0,
+   1
+  ]
+ },
+ "rapid_true": {
+  "n": 256,
+  "acc": 0.9453125,
+  "reasons": [
+   254,
+   0,
+   0,
+   2,
+   0
+  ]
+ },
+ "rapid_recon": {
+  "n": 256,
+  "acc": 0.640625,
+  "reasons": [
+   242,
+   7,
+   4,
+   2,
+   1
+  ]
+ },
+ "degraded": {
+  "blur": {
+   "kind": "legal",
+   "acc": 0.986328125,
+   "n": 512,
+   "reasons": [
+    505,
+    0,
+    2,
+    4,
+    1
+   ]
+  },
+  "contrast_noise": {
+   "kind": "legal",
+   "acc": 0.896484375,
+   "n": 512,
+   "reasons": [
+    459,
+    4,
+    28,
+    21,
+    0
+   ]
+  },
+  "missing_target": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 512,
+   "reasons": [
+    0,
+    511,
+    1,
+    0,
+    0
+   ]
+  },
+  "teleport": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 512,
+   "reasons": [
+    0,
+    0,
+    512,
+    0,
+    0
+   ]
+  },
+  "early_bounce": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 512,
+   "reasons": [
+    0,
+    510,
+    2,
+    0,
+    0
+   ]
+  },
+  "frozen": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 512,
+   "reasons": [
+    0,
+    0,
+    512,
+    0,
+    0
+   ]
+  },
+  "rebounce": {
+   "kind": "invalid",
+   "false_valid": 0.005859375,
+   "n": 512,
+   "reasons": [
+    3,
+    0,
+    509,
+    0,
+    0
+   ]
+  },
+  "blend": {
+   "kind": "invalid",
+   "false_valid": 0.0,
+   "n": 512,
+   "reasons": [
+    0,
+    0,
+    350,
+    0,
+    162
+   ]
+  }
+ },
+ "G7": {
+  "pass": true,
+  "statistic": {
+   "event_acc": 0.9518229166666666,
+   "id_acc": 0.9810546636581421,
+   "n_event": 768,
+   "n_id": 768,
+   "degraded": {
+    "blur": {
+     "kind": "legal",
+     "acc": 0.986328125,
+     "n": 512
+    },
+    "contrast_noise": {
+     "kind": "legal",
+     "acc": 0.896484375,
+     "n": 512
+    },
+    "missing_target": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 512
+    },
+    "teleport": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 512
+    },
+    "early_bounce": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 512
+    },
+    "frozen": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 512
+    },
+    "rebounce": {
+     "kind": "invalid",
+     "false_valid": 0.005859375,
+     "n": 512
+    },
+    "blend": {
+     "kind": "invalid",
+     "false_valid": 0.0,
+     "n": 512
+    }
+   }
+  },
+  "threshold": {
+   "event": 0.9,
+   "id": 0.95,
+   "false_valid": 0.1,
+   "legal_acc": 0.8
+  },
+  "reason": "pass"
+ },
+ "sec": 2190.9
+}

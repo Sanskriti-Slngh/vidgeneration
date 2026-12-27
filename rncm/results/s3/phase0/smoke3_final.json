@@ -1,0 +1,10 @@
+{
+ "analyze_smoke": {
+  "rc": 0,
+  "sec": 9.4
+ },
+ "passed": true,
+ "sec_parts": {
+  "final": 9.5
+ }
+}

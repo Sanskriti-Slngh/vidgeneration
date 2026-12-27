@@ -1,0 +1,430 @@
+{
+ "cap_h": 12.0,
+ "jobs": [
+  {
+   "label": "S3 readout calibration G7",
+   "start": "2026-12-26 15:40:35",
+   "t0": 1798328435.2771683,
+   "t1": 1798328435.2771683,
+   "hours": 0.0,
+   "done": false
+  },
+  {
+   "label": "S3 generator smoke_hier",
+   "start": "2026-12-26 15:40:35",
+   "t0": 1798328435.2791739,
+   "t1": 1798328494.3407094,
+   "hours": 0.0164,
+   "done": true
+  },
+  {
+   "label": "S2 tokenizer A_ovr",
+   "start": "2026-12-26 15:40:39",
+   "t0": 1798328439.2388089,
+   "t1": 1798328465.2916143,
+   "hours": 0.0072,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/smoke3.py readout",
+   "start": "2026-12-26 15:40:26",
+   "t0": 1798328426.4300995,
+   "t1": 1798328458.1728938,
+   "hours": 0.0088,
+   "done": true
+  },
+  {
+   "label": "S2 tokenizer A_ovr",
+   "start": "2026-12-26 15:41:10",
+   "t0": 1798328470.0804038,
+   "t1": 1798328481.877597,
+   "hours": 0.0033,
+   "done": false
+  },
+  {
+   "label": "S2 tokenizer A_ovr",
+   "start": "2026-12-26 15:41:26",
+   "t0": 1798328486.3952026,
+   "t1": 1798328501.9580555,
+   "hours": 0.0043,
+   "done": true
+  },
+  {
+   "label": "S3 eval smoke_hier smoke",
+   "start": "2026-12-26 15:41:40",
+   "t0": 1798328500.0722585,
+   "t1": 1798328514.3470001,
+   "hours": 0.004,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_hier",
+   "start": "2026-12-26 15:41:47",
+   "t0": 1798328507.8367069,
+   "t1": 1798328545.3107958,
+   "hours": 0.0104,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/smoke3.py arms",
+   "start": "2026-12-26 15:40:26",
+   "t0": 1798328426.3970637,
+   "t1": 1798328521.7288404,
+   "hours": 0.0265,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_hier",
+   "start": "2026-12-26 15:42:30",
+   "t0": 1798328550.8942225,
+   "t1": 1798328570.3228486,
+   "hours": 0.0054,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_hier",
+   "start": "2026-12-26 15:42:54",
+   "t0": 1798328574.7597704,
+   "t1": 1798328601.4678247,
+   "hours": 0.0074,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_mask",
+   "start": "2026-12-26 15:43:27",
+   "t0": 1798328607.2635534,
+   "t1": 1798328642.7603087,
+   "hours": 0.0099,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_mask",
+   "start": "2026-12-26 15:44:07",
+   "t0": 1798328647.980111,
+   "t1": 1798328668.336182,
+   "hours": 0.0057,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_mask",
+   "start": "2026-12-26 15:44:33",
+   "t0": 1798328673.1935666,
+   "t1": 1798328701.2736006,
+   "hours": 0.0078,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_flat",
+   "start": "2026-12-26 15:45:06",
+   "t0": 1798328706.852921,
+   "t1": 1798328742.574288,
+   "hours": 0.0099,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_flat",
+   "start": "2026-12-26 15:45:48",
+   "t0": 1798328748.1680498,
+   "t1": 1798328771.558448,
+   "hours": 0.0065,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_flat",
+   "start": "2026-12-26 15:46:16",
+   "t0": 1798328776.5952072,
+   "t1": 1798328806.5268693,
+   "hours": 0.0083,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_lat",
+   "start": "2026-12-26 15:46:52",
+   "t0": 1798328812.4442255,
+   "t1": 1798328851.7882943,
+   "hours": 0.0109,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_lat",
+   "start": "2026-12-26 15:47:37",
+   "t0": 1798328857.428062,
+   "t1": 1798328881.520283,
+   "hours": 0.0067,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_lat",
+   "start": "2026-12-26 15:48:06",
+   "t0": 1798328886.6452262,
+   "t1": 1798328917.7064083,
+   "hours": 0.0086,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_noise",
+   "start": "2026-12-26 15:48:43",
+   "t0": 1798328923.672956,
+   "t1": 1798328969.0557978,
+   "hours": 0.0126,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_noise",
+   "start": "2026-12-26 15:49:34",
+   "t0": 1798328974.9684255,
+   "t1": 1798329014.890134,
+   "hours": 0.0111,
+   "done": false
+  },
+  {
+   "label": "S3 eval smoke_hier smoke",
+   "start": "2026-12-26 15:49:35",
+   "t0": 1798328975.87546,
+   "t1": 1798329054.5168364,
+   "hours": 0.0218,
+   "done": true
+  },
+  {
+   "label": "S3 readout calibration G7",
+   "start": "2026-12-26 15:49:36",
+   "t0": 1798328976.0737407,
+   "t1": 1798329444.7828252,
+   "hours": 0.1302,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_noise",
+   "start": "2026-12-26 15:50:20",
+   "t0": 1798329020.7745078,
+   "t1": 1798329066.0758424,
+   "hours": 0.0126,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_naive",
+   "start": "2026-12-26 15:51:12",
+   "t0": 1798329072.5019557,
+   "t1": 1798329112.2153547,
+   "hours": 0.011,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_hier --limit 64",
+   "start": "2026-12-26 15:50:56",
+   "t0": 1798329056.226338,
+   "t1": 1798329110.7560687,
+   "hours": 0.0151,
+   "done": true
+  },
+  {
+   "label": "S3 generator smoke_mask",
+   "start": "2026-12-26 15:51:55",
+   "t0": 1798329115.943753,
+   "t1": 1798329185.5523794,
+   "hours": 0.0193,
+   "done": true
+  },
+  {
+   "label": "S3 generator repro_naive",
+   "start": "2026-12-26 15:51:59",
+   "t0": 1798329119.3231096,
+   "t1": 1798329148.1052914,
+   "hours": 0.008,
+   "done": false
+  },
+  {
+   "label": "S3 generator repro_naive",
+   "start": "2026-12-26 15:52:33",
+   "t0": 1798329153.4288998,
+   "t1": 1798329192.4329247,
+   "hours": 0.0108,
+   "done": true
+  },
+  {
+   "label": "S3 eval smoke_mask smoke",
+   "start": "2026-12-26 15:53:13",
+   "t0": 1798329193.1247191,
+   "t1": 1798329276.3239796,
+   "hours": 0.0231,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/smoke3.py resume",
+   "start": "2026-12-26 15:40:26",
+   "t0": 1798328426.3030636,
+   "t1": 1798329196.2096348,
+   "hours": 0.2139,
+   "done": true
+  },
+  {
+   "label": "S2 tokenizer A S3 A_s1",
+   "start": "2026-12-26 15:53:39",
+   "t0": 1798329219.4691408,
+   "t1": 1798332600.380956,
+   "hours": 0.9391,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 3221225477): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_mask --limit 64",
+   "start": "2026-12-26 15:54:37",
+   "t0": 1798329277.9699829,
+   "t1": 1798329317.6235504,
+   "hours": 0.011,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 2 (exit 0): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_mask --limit 64",
+   "start": "2026-12-26 15:55:17",
+   "t0": 1798329317.6265497,
+   "t1": 1798329331.3202271,
+   "hours": 0.0038,
+   "done": true
+  },
+  {
+   "label": "S3 generator smoke_flat",
+   "start": "2026-12-26 15:55:36",
+   "t0": 1798329336.1532247,
+   "t1": 1798329401.5339491,
+   "hours": 0.0182,
+   "done": true
+  },
+  {
+   "label": "S3 eval smoke_flat smoke",
+   "start": "2026-12-26 15:56:47",
+   "t0": 1798329407.631274,
+   "t1": 1798329470.3838592,
+   "hours": 0.0174,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 3221225477): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_flat --limit 64",
+   "start": "2026-12-26 15:57:51",
+   "t0": 1798329471.8260434,
+   "t1": 1798329497.649122,
+   "hours": 0.0072,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 2 (exit 0): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_flat --limit 64",
+   "start": "2026-12-26 15:58:17",
+   "t0": 1798329497.6521218,
+   "t1": 1798329519.480482,
+   "hours": 0.0061,
+   "done": true
+  },
+  {
+   "label": "S3 generator smoke_lat",
+   "start": "2026-12-26 15:58:44",
+   "t0": 1798329524.4000854,
+   "t1": 1798329598.795757,
+   "hours": 0.0207,
+   "done": true
+  },
+  {
+   "label": "S2 tokenizer A_ovr S3 A_ovr_s1",
+   "start": "2026-12-26 15:59:03",
+   "t0": 1798329543.022124,
+   "t1": 1798332617.7279446,
+   "hours": 0.8541,
+   "done": false
+  },
+  {
+   "label": "S3 eval smoke_lat smoke",
+   "start": "2026-12-26 16:00:06",
+   "t0": 1798329606.9249434,
+   "t1": 1798329718.504435,
+   "hours": 0.031,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_lat --limit 64",
+   "start": "2026-12-26 16:01:59",
+   "t0": 1798329719.7608092,
+   "t1": 1798329735.5989897,
+   "hours": 0.0044,
+   "done": true
+  },
+  {
+   "label": "S3 generator smoke_noise",
+   "start": "2026-12-26 16:02:20",
+   "t0": 1798329740.1576753,
+   "t1": 1798329843.2540329,
+   "hours": 0.0286,
+   "done": true
+  },
+  {
+   "label": "S3 eval smoke_noise smoke",
+   "start": "2026-12-26 16:04:10",
+   "t0": 1798329850.3657472,
+   "t1": 1798329959.3216398,
+   "hours": 0.0303,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_noise --limit 64",
+   "start": "2026-12-26 16:06:00",
+   "t0": 1798329960.914389,
+   "t1": 1798329980.7296233,
+   "hours": 0.0055,
+   "done": true
+  },
+  {
+   "label": "S3 generator smoke_naive",
+   "start": "2026-12-26 16:06:25",
+   "t0": 1798329985.6924334,
+   "t1": 1798330061.6957245,
+   "hours": 0.0211,
+   "done": true
+  },
+  {
+   "label": "S3 eval smoke_naive smoke",
+   "start": "2026-12-26 16:07:48",
+   "t0": 1798330068.5664084,
+   "t1": 1798330163.640593,
+   "hours": 0.0264,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_naive --limit 64",
+   "start": "2026-12-26 16:09:25",
+   "t0": 1798330165.129653,
+   "t1": 1798330185.4230664,
+   "hours": 0.0056,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/smoke3.py arms",
+   "start": "2026-12-26 15:49:26",
+   "t0": 1798328966.898122,
+   "t1": 1798330186.1440675,
+   "hours": 0.3387,
+   "done": true
+  },
+  {
+   "label": "S3 readout calibration G7",
+   "start": "2026-12-26 16:10:08",
+   "t0": 1798330208.0422964,
+   "t1": 1798332398.9823155,
+   "hours": 0.6086,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/smoke3.py readout",
+   "start": "2026-12-26 16:09:58",
+   "t0": 1798330198.383869,
+   "t1": 1798332401.9682212,
+   "hours": 0.6121,
+   "done": true
+  },
+  {
+   "label": "S3 generator GNOISE_s40",
+   "start": "2026-12-26 16:47:05",
+   "t0": 1798332425.752654,
+   "t1": 1798332620.6760712,
+   "hours": 0.0541,
+   "done": false
+  }
+ ],
+ "total_h": 1.1651
+}

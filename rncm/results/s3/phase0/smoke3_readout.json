@@ -1,0 +1,10 @@
+{
+ "incident_attempt1": "stopped: GPU readout used the unvalidated detection anchor; see incidents/readout_cal3_attempt1_wrong_anchor.log",
+ "readout_cal3": {
+  "rc": 0,
+  "sec": 2198.4
+ },
+ "sec_parts": {
+  "readout": 2198.4
+ }
+}

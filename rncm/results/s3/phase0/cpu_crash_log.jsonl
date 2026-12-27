@@ -173,3 +173,5 @@
 {"cmd": ["rncm/study3/tests/test_latent_gen.py"], "attempt": 15, "code": 0, "s": 70.4, "time": "2026-12-26 15:38:35"}
 {"cmd": ["rncm/study3/tests/test_gates.py"], "attempt": 1, "code": 0, "s": 5.3, "time": "2026-12-26 15:39:08"}
 {"cmd": ["rncm/study3/tests/test_analyze.py"], "attempt": 1, "code": 0, "s": 45.8, "time": "2026-12-26 15:39:54"}
+{"cmd": ["C:/Users/Manish/AppData/Local/Temp/claude/s/691380343623/scratchpad/eq_check.py"], "attempt": 1, "code": 3221225477, "s": 17.5, "time": "2026-12-26 15:59:47"}
+{"cmd": ["C:/Users/Manish/AppData/Local/Temp/claude/s/691380343623/scratchpad/eq_check.py"], "attempt": 2, "code": 0, "s": 36.6, "time": "2026-12-26 16:00:24"}

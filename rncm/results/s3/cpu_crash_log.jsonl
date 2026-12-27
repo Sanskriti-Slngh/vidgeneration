@@ -1,0 +1,15 @@
+{"cmd": ["study3/smoke3.py", "readout"], "attempt": 1, "code": 1, "s": 31.7, "time": "2026-12-26 15:40:58"}
+{"cmd": ["study3/smoke3.py", "arms"], "attempt": 1, "code": 1, "s": 95.3, "time": "2026-12-26 15:42:01"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_hier", "--limit", "64"], "attempt": 1, "code": 0, "s": 54.5, "time": "2026-12-26 15:51:50"}
+{"cmd": ["study3/smoke3.py", "resume"], "attempt": 1, "code": 0, "s": 769.9, "time": "2026-12-26 15:53:16"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_mask", "--limit", "64"], "attempt": 1, "code": 3221225477, "s": 39.7, "time": "2026-12-26 15:55:17"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_mask", "--limit", "64"], "attempt": 2, "code": 0, "s": 13.7, "time": "2026-12-26 15:55:31"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_flat", "--limit", "64"], "attempt": 1, "code": 3221225477, "s": 25.8, "time": "2026-12-26 15:58:17"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_flat", "--limit", "64"], "attempt": 2, "code": 0, "s": 21.8, "time": "2026-12-26 15:58:39"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_lat", "--limit", "64"], "attempt": 1, "code": 0, "s": 15.8, "time": "2026-12-26 16:02:15"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_noise", "--limit", "64"], "attempt": 1, "code": 0, "s": 19.8, "time": "2026-12-26 16:06:20"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py", "score", "--name", "smoke_naive", "--limit", "64"], "attempt": 1, "code": 0, "s": 20.3, "time": "2026-12-26 16:09:45"}
+{"cmd": ["study3/smoke3.py", "arms"], "attempt": 1, "code": 0, "s": 1219.2, "time": "2026-12-26 16:09:46"}
+{"cmd": ["study3/smoke3.py", "readout"], "attempt": 1, "code": 0, "s": 2203.6, "time": "2026-12-26 16:46:41"}
+{"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\s3_analyze.py", "--smoke"], "attempt": 1, "code": 0, "s": 9.1, "time": "2026-12-26 16:47:14"}
+{"cmd": ["study3/smoke3.py", "final"], "attempt": 1, "code": 0, "s": 14.6, "time": "2026-12-26 16:47:15"}

@@ -1,0 +1,1589 @@
+{
+ "readout": {
+  "rho": 0.6600058078765869,
+  "G7": true
+ },
+ "smoke_hier": {
+  "p3": {
+   "n_ctx": 8,
+   "valid_rate": 0.0,
+   "invalid_reasons": {
+    "valid": 0.0,
+    "pre_bounce": 0.999,
+    "no_class": 0.001,
+    "absent": 0.0,
+    "blend": 0.0
+   },
+   "kappa": {
+    "n_ctx": 0,
+    "valid_rate": 0.0,
+    "A_w": NaN,
+    "A_b": NaN,
+    "kappa": NaN,
+    "reason": "no context with valid pairs",
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "r_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "coupled_pair_valid": {
+    "r": 0.0,
+    "s": 0.0
+   },
+   "columns": {
+    "valid": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "coverage": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "excess_tv": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "cond_cov": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "excess_ent": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "l2": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    }
+   },
+   "mi_share_descriptive": NaN,
+   "compensation": {
+    "validity_kappa": {
+     "n_ctx": 8,
+     "valid_rate": 1.0,
+     "A_w": 1.0,
+     "A_b": 1.0,
+     "kappa": NaN,
+     "reason": "no between-sample diversity: undefined",
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n_ctx_defined": 8
+    },
+    "prefix_validity": {
+     "all_invalid": 1.0,
+     "mixed": 0.0,
+     "all_valid": 0.0,
+     "rescue_given_invalid_sibling": 0.0
+    }
+   },
+   "variance_shares": {
+    "traj": {
+     "between": 35.11241467363129,
+     "within": 1604.0980796898173,
+     "share_between": 0.021420320815641453,
+     "reason": "ok",
+     "ci95": [
+      0.017103209267319612,
+      0.02509476771853652
+     ]
+    },
+    "app": {
+     "between": 0.03705321050060934,
+     "within": 0.39039107064033157,
+     "share_between": 0.0866854748920873,
+     "reason": "ok",
+     "ci95": [
+      0.06373567592851787,
+      0.11115138570406606
+     ]
+    }
+   },
+   "sharpness": 0.016123592853546143
+  },
+  "gates": {
+   "G6": {
+    "pass": false,
+    "statistic": {
+     "kl_swap": 5.278179173728859e-07,
+     "posterior_gain": null,
+     "naive_kl": null
+    },
+    "threshold": {
+     "kl": 0.05,
+     "posterior_gain": 0.05,
+     "naive": 0.01
+    },
+    "reason": "swap KL 0.0000 < 0.05: S does not reach the realization (arm kept in every comparison, labelled)"
+   },
+   "kl_swap": 5.278179173728859e-07
+  },
+  "tok": {
+   "tokenizer": "A_ovr",
+   "psnr_upto": {
+    "0": 15.363479614257812,
+    "1": 16.288515090942383,
+    "2": 20.53111457824707,
+    "3": 23.582725524902344
+   },
+   "psnr_mean_video": 14.034271240234375,
+   "G1": {
+    "G0": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 256
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 256 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G1": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 1024
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 1024 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G2": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 4096
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 4096 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 16384,
+      "live": 1021,
+      "perplexity": 827.7473304793548
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": false,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.582725524902344,
+     "parent": null,
+     "prefix": {
+      "0": 15.363479614257812,
+      "1": 16.288515090942383,
+      "2": 20.53111457824707
+     },
+     "mean_video": 14.034271240234375
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "unavailable",
+   "G3_flag": {
+    "pass": false,
+    "statistic": {
+     "ce": [
+      6.861248016357422,
+      6.729260444641113,
+      6.757602691650391,
+      6.729001045227051
+     ],
+     "unigram": [
+      5.30751883555043,
+      6.1683857955514,
+      6.593047638260662,
+      6.687580021702163
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "near-chance levels [0, 1, 2, 3]: FLAG (diagnostic; the run is kept in every analysis)"
+   }
+  }
+ },
+ "smoke_mask": {
+  "p3": {
+   "n_ctx": 8,
+   "valid_rate": 0.0,
+   "invalid_reasons": {
+    "valid": 0.0,
+    "pre_bounce": 0.9971,
+    "no_class": 0.0029,
+    "absent": 0.0,
+    "blend": 0.0
+   },
+   "kappa": {
+    "n_ctx": 0,
+    "valid_rate": 0.0,
+    "A_w": NaN,
+    "A_b": NaN,
+    "kappa": NaN,
+    "reason": "no context with valid pairs",
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "r_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "coupled_pair_valid": {
+    "r": 0.0,
+    "s": 0.0
+   },
+   "columns": {
+    "valid": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "coverage": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "excess_tv": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "cond_cov": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "excess_ent": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "l2": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    }
+   },
+   "mi_share_descriptive": NaN,
+   "compensation": {
+    "validity_kappa": {
+     "n_ctx": 8,
+     "valid_rate": 1.0,
+     "A_w": 1.0,
+     "A_b": 1.0,
+     "kappa": NaN,
+     "reason": "no between-sample diversity: undefined",
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n_ctx_defined": 8
+    },
+    "prefix_validity": {
+     "all_invalid": 1.0,
+     "mixed": 0.0,
+     "all_valid": 0.0,
+     "rescue_given_invalid_sibling": 0.0
+    }
+   },
+   "variance_shares": {
+    "traj": {
+     "between": 50.44604949751752,
+     "within": 1593.2570921603829,
+     "share_between": 0.030690486754582552,
+     "reason": "ok",
+     "ci95": [
+      0.024596085150811423,
+      0.036997989246059904
+     ]
+    },
+    "app": {
+     "between": 0.0332286456885923,
+     "within": 0.3819842848449344,
+     "share_between": 0.08002796455759517,
+     "reason": "ok",
+     "ci95": [
+      0.05390755533317531,
+      0.10832399331691353
+     ]
+    }
+   },
+   "sharpness": 0.015928160399198532
+  },
+  "gates": {
+   "G6": {
+    "pass": false,
+    "statistic": {
+     "kl_swap": 2.725879824083677e-07,
+     "posterior_gain": null,
+     "naive_kl": null
+    },
+    "threshold": {
+     "kl": 0.05,
+     "posterior_gain": 0.05,
+     "naive": 0.01
+    },
+    "reason": "swap KL 0.0000 < 0.05: S does not reach the realization (arm kept in every comparison, labelled)"
+   },
+   "kl_swap": 2.725879824083677e-07
+  },
+  "tok": {
+   "tokenizer": "A_ovr",
+   "psnr_upto": {
+    "0": 15.363479614257812,
+    "1": 16.288515090942383,
+    "2": 20.53111457824707,
+    "3": 23.582725524902344
+   },
+   "psnr_mean_video": 14.034271240234375,
+   "G1": {
+    "G0": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 256
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 256 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G1": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 1024
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 1024 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G2": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 4096
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 4096 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 16384,
+      "live": 1021,
+      "perplexity": 827.7473304793548
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": false,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.582725524902344,
+     "parent": null,
+     "prefix": {
+      "0": 15.363479614257812,
+      "1": 16.288515090942383,
+      "2": 20.53111457824707
+     },
+     "mean_video": 14.034271240234375
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "unavailable",
+   "G3_flag": {
+    "pass": false,
+    "statistic": {
+     "ce": [
+      6.803066253662109,
+      6.731627464294434,
+      6.75261116027832,
+      6.716873645782471
+     ],
+     "unigram": [
+      5.30751883555043,
+      6.1683857955514,
+      6.593047638260662,
+      6.687580021702163
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "near-chance levels [0, 1, 2, 3]: FLAG (diagnostic; the run is kept in every analysis)"
+   }
+  }
+ },
+ "smoke_flat": {
+  "p3": {
+   "n_ctx": 8,
+   "valid_rate": 0.0,
+   "invalid_reasons": {
+    "valid": 0.0,
+    "pre_bounce": 0.998,
+    "no_class": 0.002,
+    "absent": 0.0,
+    "blend": 0.0
+   },
+   "kappa": {
+    "n_ctx": 0,
+    "valid_rate": 0.0,
+    "A_w": NaN,
+    "A_b": NaN,
+    "kappa": NaN,
+    "reason": "no context with valid pairs",
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "r_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "coupled_pair_valid": {
+    "r": 0.0,
+    "s": 0.0
+   },
+   "columns": {
+    "valid": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "coverage": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "excess_tv": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "cond_cov": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "excess_ent": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "l2": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    }
+   },
+   "mi_share_descriptive": NaN,
+   "compensation": {
+    "validity_kappa": {
+     "n_ctx": 8,
+     "valid_rate": 1.0,
+     "A_w": 1.0,
+     "A_b": 1.0,
+     "kappa": NaN,
+     "reason": "no between-sample diversity: undefined",
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n_ctx_defined": 8
+    },
+    "prefix_validity": {
+     "all_invalid": 1.0,
+     "mixed": 0.0,
+     "all_valid": 0.0,
+     "rescue_given_invalid_sibling": 0.0
+    }
+   },
+   "variance_shares": {
+    "traj": {
+     "between": 34.75797309900872,
+     "within": 1604.2648371244275,
+     "share_between": 0.021206521887435124,
+     "reason": "ok",
+     "ci95": [
+      0.013067648937409531,
+      0.029582296754213026
+     ]
+    },
+    "app": {
+     "between": 0.004421685257945358,
+     "within": 0.4287814477952801,
+     "share_between": 0.010206955861055807,
+     "reason": "ok",
+     "ci95": [
+      -0.0007262812572217484,
+      0.020073667123446895
+     ]
+    }
+   },
+   "sharpness": 0.016246583312749863
+  },
+  "gates": {
+   "G6": {
+    "pass": false,
+    "statistic": {
+     "kl_swap": 0.01781543716788292,
+     "posterior_gain": null,
+     "naive_kl": null
+    },
+    "threshold": {
+     "kl": 0.05,
+     "posterior_gain": 0.05,
+     "naive": 0.01
+    },
+    "reason": "swap KL 0.0178 < 0.05: S does not reach the realization (arm kept in every comparison, labelled)"
+   },
+   "kl_swap": 0.01781543716788292
+  },
+  "tok": {
+   "tokenizer": "A_ovr",
+   "psnr_upto": {
+    "0": 15.363479614257812,
+    "1": 16.288515090942383,
+    "2": 20.53111457824707,
+    "3": 23.582725524902344
+   },
+   "psnr_mean_video": 14.034271240234375,
+   "G1": {
+    "G0": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 256
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 256 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G1": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 1024
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 1024 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G2": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 4096
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 4096 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 16384,
+      "live": 1021,
+      "perplexity": 827.7473304793548
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": false,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.582725524902344,
+     "parent": null,
+     "prefix": {
+      "0": 15.363479614257812,
+      "1": 16.288515090942383,
+      "2": 20.53111457824707
+     },
+     "mean_video": 14.034271240234375
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "unavailable",
+   "G3_flag": {
+    "pass": false,
+    "statistic": {
+     "ce": [
+      6.731889724731445,
+      6.715550422668457,
+      6.754980087280273,
+      6.731301307678223
+     ],
+     "unigram": [
+      5.30751883555043,
+      6.1683857955514,
+      6.593047638260662,
+      6.687580021702163
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "near-chance levels [0, 1, 2, 3]: FLAG (diagnostic; the run is kept in every analysis)"
+   }
+  }
+ },
+ "smoke_lat": {
+  "p3": {
+   "n_ctx": 8,
+   "valid_rate": 0.0,
+   "invalid_reasons": {
+    "valid": 0.0,
+    "pre_bounce": 0.998,
+    "no_class": 0.002,
+    "absent": 0.0,
+    "blend": 0.0
+   },
+   "kappa": {
+    "n_ctx": 0,
+    "valid_rate": 0.0,
+    "A_w": NaN,
+    "A_b": NaN,
+    "kappa": NaN,
+    "reason": "no context with valid pairs",
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "r_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "coupled_pair_valid": {
+    "r": 0.0,
+    "s": 0.0
+   },
+   "columns": {
+    "valid": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "coverage": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "excess_tv": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "cond_cov": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "excess_ent": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "l2": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    }
+   },
+   "mi_share_descriptive": NaN,
+   "compensation": {
+    "validity_kappa": {
+     "n_ctx": 8,
+     "valid_rate": 1.0,
+     "A_w": 1.0,
+     "A_b": 1.0,
+     "kappa": NaN,
+     "reason": "no between-sample diversity: undefined",
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n_ctx_defined": 8
+    },
+    "prefix_validity": {
+     "all_invalid": 1.0,
+     "mixed": 0.0,
+     "all_valid": 0.0,
+     "rescue_given_invalid_sibling": 0.0
+    }
+   },
+   "variance_shares": {
+    "traj": {
+     "between": 1.7466985851293542,
+     "within": 1609.6084408503632,
+     "share_between": 0.0010839935544818982,
+     "reason": "ok",
+     "ci95": [
+      -0.006884637415204593,
+      0.008366509850870497
+     ]
+    },
+    "app": {
+     "between": 0.0011551355880799088,
+     "within": 0.4203676302505869,
+     "share_between": 0.0027403871906696124,
+     "reason": "ok",
+     "ci95": [
+      -0.006593913385455943,
+      0.00948919113676256
+     ]
+    }
+   },
+   "sharpness": 0.01605900749564171
+  },
+  "gates": {
+   "G6": {
+    "pass": false,
+    "statistic": {
+     "kl_swap": 1.3261660569696687e-07,
+     "posterior_gain": 3.0174851417541504e-06,
+     "naive_kl": null
+    },
+    "threshold": {
+     "kl": 0.05,
+     "posterior_gain": 0.05,
+     "naive": 0.01
+    },
+    "reason": "swap KL 0.0000 < 0.05: S does not reach the realization; posterior-latent CE gain 0.0000 < 0.05: latent carries no information (arm kept in every comparison, labelled)"
+   },
+   "kl_swap": 1.3261660569696687e-07,
+   "posterior_gain": 3.0174851417541504e-06,
+   "latent_live_codes": 1024
+  },
+  "tok": {
+   "tokenizer": "A_ovr",
+   "psnr_upto": {
+    "0": 15.363479614257812,
+    "1": 16.288515090942383,
+    "2": 20.53111457824707,
+    "3": 23.582725524902344
+   },
+   "psnr_mean_video": 14.034271240234375,
+   "G1": {
+    "G0": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 256
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 256 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G1": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 1024
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 1024 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G2": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 4096
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 4096 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 16384,
+      "live": 1021,
+      "perplexity": 827.7473304793548
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": false,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.582725524902344,
+     "parent": null,
+     "prefix": {
+      "0": 15.363479614257812,
+      "1": 16.288515090942383,
+      "2": 20.53111457824707
+     },
+     "mean_video": 14.034271240234375
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "unavailable"
+  }
+ },
+ "smoke_noise": {
+  "p3": {
+   "n_ctx": 8,
+   "valid_rate": 0.0,
+   "invalid_reasons": {
+    "valid": 0.0,
+    "pre_bounce": 0.998,
+    "no_class": 0.002,
+    "absent": 0.0,
+    "blend": 0.0
+   },
+   "kappa": {
+    "n_ctx": 0,
+    "valid_rate": 0.0,
+    "A_w": NaN,
+    "A_b": NaN,
+    "kappa": NaN,
+    "reason": "no context with valid pairs",
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "r_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "coupled_pair_valid": {
+    "r": 0.0,
+    "s": 0.0
+   },
+   "columns": {
+    "valid": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "coverage": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "excess_tv": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "cond_cov": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "excess_ent": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "l2": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    }
+   },
+   "mi_share_descriptive": NaN,
+   "compensation": {
+    "validity_kappa": {
+     "n_ctx": 8,
+     "valid_rate": 1.0,
+     "A_w": 1.0,
+     "A_b": 1.0,
+     "kappa": NaN,
+     "reason": "no between-sample diversity: undefined",
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n_ctx_defined": 8
+    },
+    "prefix_validity": {
+     "all_invalid": 1.0,
+     "mixed": 0.0,
+     "all_valid": 0.0,
+     "rescue_given_invalid_sibling": 0.0
+    }
+   },
+   "variance_shares": {
+    "traj": {
+     "between": 6.8951522160902625,
+     "within": 2536.4730584722342,
+     "share_between": 0.0027110318463185452,
+     "reason": "ok",
+     "ci95": [
+      -0.0037579474966340527,
+      0.009299093752278813
+     ]
+    },
+    "app": {
+     "between": -0.0017037104628288187,
+     "within": 0.5822422112012817,
+     "share_between": -0.0029347071049752524,
+     "reason": "ok",
+     "ci95": [
+      -0.00949285387304059,
+      0.00339444941160471
+     ]
+    }
+   },
+   "sharpness": 0.028125321492552757
+  },
+  "gates": {
+   "G6": {
+    "pass": false,
+    "statistic": {
+     "kl_swap": 5.708110961677448e-07,
+     "posterior_gain": null,
+     "naive_kl": null
+    },
+    "threshold": {
+     "kl": 0.05,
+     "posterior_gain": 0.05,
+     "naive": 0.01
+    },
+    "reason": "swap KL 0.0000 < 0.05: S does not reach the realization (arm kept in every comparison, labelled)"
+   },
+   "kl_swap": 5.708110961677448e-07
+  },
+  "tok": {
+   "tokenizer": "A_ovr",
+   "psnr_upto": {
+    "0": 15.363479614257812,
+    "1": 16.288515090942383,
+    "2": 20.53111457824707,
+    "3": 23.582725524902344
+   },
+   "psnr_mean_video": 14.034271240234375,
+   "G1": {
+    "G0": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 256
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 256 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G1": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 1024
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 1024 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G2": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 4096
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 4096 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 16384,
+      "live": 1021,
+      "perplexity": 827.7473304793548
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": false,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.582725524902344,
+     "parent": null,
+     "prefix": {
+      "0": 15.363479614257812,
+      "1": 16.288515090942383,
+      "2": 20.53111457824707
+     },
+     "mean_video": 14.034271240234375
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "unavailable"
+  }
+ },
+ "smoke_naive": {
+  "p3": {
+   "n_ctx": 8,
+   "valid_rate": 0.0,
+   "invalid_reasons": {
+    "valid": 0.0,
+    "pre_bounce": 0.998,
+    "no_class": 0.002,
+    "absent": 0.0,
+    "blend": 0.0
+   },
+   "kappa": {
+    "n_ctx": 0,
+    "valid_rate": 0.0,
+    "A_w": NaN,
+    "A_b": NaN,
+    "kappa": NaN,
+    "reason": "no context with valid pairs",
+    "ci95": [
+     NaN,
+     NaN
+    ]
+   },
+   "r_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only_change": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "coupled_pair_valid": {
+    "r": 0.0,
+    "s": 0.0
+   },
+   "columns": {
+    "valid": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "coverage": {
+     "est": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "n": 8
+    },
+    "excess_tv": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "cond_cov": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "excess_ent": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    },
+    "l2": {
+     "est": NaN,
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n": 0
+    }
+   },
+   "mi_share_descriptive": NaN,
+   "compensation": {
+    "validity_kappa": {
+     "n_ctx": 8,
+     "valid_rate": 1.0,
+     "A_w": 1.0,
+     "A_b": 1.0,
+     "kappa": NaN,
+     "reason": "no between-sample diversity: undefined",
+     "ci95": [
+      NaN,
+      NaN
+     ],
+     "n_ctx_defined": 8
+    },
+    "prefix_validity": {
+     "all_invalid": 1.0,
+     "mixed": 0.0,
+     "all_valid": 0.0,
+     "rescue_given_invalid_sibling": 0.0
+    }
+   },
+   "variance_shares": {
+    "traj": {
+     "between": -5.888584369300278,
+     "within": 1621.6781830435732,
+     "share_between": -0.00364440046781571,
+     "reason": "ok",
+     "ci95": [
+      -0.012165139071953273,
+      0.005084868591021141
+     ]
+    },
+    "app": {
+     "between": -0.0003118246040530381,
+     "within": 0.4198296753612011,
+     "share_between": -0.0007432928145733379,
+     "reason": "ok",
+     "ci95": [
+      -0.006133697424795677,
+      0.00485259395597276
+     ]
+    }
+   },
+   "sharpness": 0.016101069748401642
+  },
+  "gates": {
+   "G6": {
+    "pass": true,
+    "statistic": {
+     "naive_kl": 2.789595896501851e-07
+    },
+    "threshold": {
+     "naive": 0.01
+    },
+    "reason": "pass"
+   },
+   "kl_swap": 2.789595896501851e-07
+  },
+  "tok": {
+   "tokenizer": "A_ovr",
+   "psnr_upto": {
+    "0": 15.363479614257812,
+    "1": 16.288515090942383,
+    "2": 20.53111457824707,
+    "3": 23.582725524902344
+   },
+   "psnr_mean_video": 14.034271240234375,
+   "G1": {
+    "G0": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 256
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 256 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G1": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 1024
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 1024 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G2": {
+     "pass": false,
+     "statistic": {
+      "n_draws": 4096
+     },
+     "threshold": {
+      "min_draws": 8192
+     },
+     "reason": "insufficient draws: 4096 < 8192; usage cannot be judged (protocol error, not a tokenizer failure)"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 16384,
+      "live": 1021,
+      "perplexity": 827.7473304793548
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": false,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.582725524902344,
+     "parent": null,
+     "prefix": {
+      "0": 15.363479614257812,
+      "1": 16.288515090942383,
+      "2": 20.53111457824707
+     },
+     "mean_video": 14.034271240234375
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "unavailable"
+  }
+ },
+ "H3-1 smoke (smoke_hier as both seeds)": {
+  "GHIER_s40": {
+   "criteria": {
+    "valid_rate": false,
+    "kappa": false,
+    "r_only": false,
+    "s_only": false
+   },
+   "all": false,
+   "kappa": NaN,
+   "kappa_ci95": [
+    NaN,
+    NaN
+   ],
+   "r_only": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "valid_rate": 0.0
+  },
+  "GHIER_s41": {
+   "criteria": {
+    "valid_rate": false,
+    "kappa": false,
+    "r_only": false,
+    "s_only": false
+   },
+   "all": false,
+   "kappa": NaN,
+   "kappa_ci95": [
+    NaN,
+    NaN
+   ],
+   "r_only": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "s_only": {
+    "est": NaN,
+    "ci95": [
+     NaN,
+     NaN
+    ],
+    "n": 0
+   },
+   "valid_rate": 0.0
+  },
+  "verdict": "not supported"
+ },
+ "compare smoke (hier vs noise)": [
+  {
+   "name": "smoke:precision",
+   "metric": "precision",
+   "est": 0.0,
+   "mes": 0.05,
+   "n": 64,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "holm_reject": false,
+   "ci_holm": [
+    0.0,
+    0.0
+   ],
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "class": "equivalent"
+  },
+  {
+   "name": "smoke:excess_tv",
+   "metric": "excess_tv",
+   "est": NaN,
+   "mes": 0.05,
+   "n": 0,
+   "p": 0.0,
+   "p_holm": 0.0,
+   "holm_reject": true,
+   "ci_holm": [
+    NaN,
+    NaN
+   ],
+   "ci95": [
+    NaN,
+    NaN
+   ],
+   "class": "inconclusive"
+  },
+  {
+   "name": "smoke:cov",
+   "metric": "cov",
+   "est": 0.0,
+   "mes": 0.05,
+   "n": 31,
+   "p": 1.0,
+   "p_holm": 1.0,
+   "holm_reject": false,
+   "ci_holm": [
+    0.0,
+    0.0
+   ],
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "class": "equivalent"
+  }
+ ]
+}
