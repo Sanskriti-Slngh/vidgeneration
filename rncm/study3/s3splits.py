@@ -11,7 +11,11 @@ confirm2 and Study 1's final pool remain sealed by tools/splits.py; this module 
 """
 import json, os, time
 
-SEEDS = dict(dev3ev=7_782_618, mcal3=5_100_594)
+SEEDS = dict(dev3ev=7_782_618, mcal3=5_100_594,
+             # PROPOSED amendment S3-A (2026-12-26 ~20:15): fresh event contexts for the prospective trajectory-coordination
+             # evaluation; drawn with secrets, no hit in the repository (git grep + grep -r, plain and underscored).
+             # Not built and not sampled until the user approves S3-A.
+             dev3t=6_005_567)
 _CONFIRM3 = 3_975_856
 LOG3 = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "s3", "confirm3_openings.jsonl")
 
