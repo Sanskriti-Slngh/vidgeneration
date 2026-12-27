@@ -129,7 +129,7 @@ def latent_block(S_val, S_cov, post):
     """protocol §2.1: S_val (2048, 20) plans, S_cov (256, 16, 20), post (2048, 20) true-future posterior plans."""
     h = len(post) // 2
     return dict(pooled=ent_live(S_val), posterior_pooled=ent_live(post),
-                tv_vs_posterior=tv_pos(S_val, post), tv_floor_posterior_halves=tv_pos(post[:h], post[h:]),
+                tv_full_2048_vs_2048_not_floor_matched=tv_pos(S_val, post), tv_floor_posterior_halves=tv_pos(post[:h], post[h:]),
                 tv_plan_half_vs_posterior_half=tv_pos(S_val[:h], post[h:]),
                 nn_hamming_to_posterior_set=float(nn_ham(S_val, post).mean()),
                 nn_hamming_posterior_loo=float(nn_ham(post, post, exclude_same=True).mean()),
