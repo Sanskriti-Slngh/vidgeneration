@@ -79,9 +79,12 @@ def jobs():
           dict(name="smoke_final", kind="cpu", args=["study3/smoke3.py", "final"], done=SMOKE_OK, deps=list(SMOKE_PART.values()), wall_h=0.5)]
     # S3-1 tokenizers (critical path) and the long G-NOISE runs first
     J += [tok_job("A_s1", "A", 1), tok_job("A_ovr_s1", "A_ovr", 1), gen_job("GNOISE_s40")]
+    # the frozen Study 2 generator (G-HIER s40) is evaluated first: it exercises the full Phase 3 pipeline on a trained
+    # model early (priority change 2026-12-26 16:50, after S3-0, before any Phase 3 output)
+    J += eval_jobs("GHIER_s40")
     J += [gen_job("GHIER_s41"), gen_job("GNOISE_s41"), gen_job("GLAT_s40"), gen_job("GLAT_s41")]
-    # evaluations of frozen / finished generators are cheap and unblock analysis: high priority once their deps exist
-    for n in ("GHIER_s40", "GHIER_s41", "GLAT_s40", "GLAT_s41", "GNOISE_s40", "GNOISE_s41"):
+    # evaluations of finished generators are cheap and unblock analysis: high priority once their deps exist
+    for n in ("GHIER_s41", "GLAT_s40", "GLAT_s41", "GNOISE_s40", "GNOISE_s41"):
         J += eval_jobs(n)
     J += [gen_job("Aref_s41"), gen_job("A_s1"), gen_job("A_ovr_s1")]
     for n in ("Aref_s40", "Aref_s41", "A_s1", "A_ovr_s1"):
