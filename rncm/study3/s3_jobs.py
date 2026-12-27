@@ -116,6 +116,60 @@ def s3a_jobs():
         J += eval3t(n)
     for n in ("GNAIVE_s40", "GMASK_s40", "GFLAT_s40"):
         J += [dict(gen_job(n), low_priority=True)] + [dict(j, low_priority=True) for j in eval3t(n)]
+    J += f1_jobs()
+    return J
+
+
+# Study 3 follow-up F1 (exploratory; study3/followup/PROTOCOL_F1.md): frozen G-LAT checkpoints, no training. Listed
+# after every approved S3-2 job (those keep priority), launched only once the protocol is committed (F1_OK), under the
+# same guards (MAX_GPU, projected budget, memory check, hard stop). Priority: reproduction -> std (C2..C4 x 2 seeds) ->
+# Phase 3 branch-B diagnostic (only if BRANCH_B) -> reduced dev3t trajectory items (only once Phase 3 is settled).
+FU = f(R3, "followup", "f1")
+F1_OK = f(R3, "followup", "F1_PROTOCOL_COMMITTED")
+F1_PY = "study3/followup/lat_factorial.py"
+
+
+def f1_jobs():
+    if not os.path.exists(F1_OK):
+        return []
+    J, std_scores, p3_scores = [], [], []
+    for s in (40, 41):
+        rp = f(FU, f"GLAT_s{s}_repro", "DONE")
+        J.append(dict(name=f"f1_repro_s{s}", kind="gpu", args=[F1_PY, "repro", "--seed", str(s)], done=rp, deps=[F1_OK],
+                      wall_h=0.25, mem_gb=8.4))
+    for s in (40, 41):
+        for c in (2, 3, 4):
+            d = f(FU, f"GLAT_s{s}_C{c}")
+            J.append(dict(name=f"f1_std_s{s}_C{c}", kind="gpu", args=[F1_PY, "std", "--seed", str(s), "--cond", str(c)],
+                          done=f(d, "DONE_gen"), deps=[f(FU, f"GLAT_s{s}_repro", "DONE")], wall_h=0.4, mem_gb=8.4))
+            J.append(dict(name=f"f1_scorestd_s{s}_C{c}", kind="cpu", args=[F1_PY, "score", "--dir", f"GLAT_s{s}_C{c}", "--marker", "_std"],
+                          done=f(d, "DONE_score_std"), deps=[f(d, "DONE_gen")], wall_h=2.0, restarts=50))
+            std_scores.append(f(d, "DONE_score_std"))
+    J.append(dict(name="f1_analyze_std", kind="cpu", args=["study3/followup/lat_factorial_analyze.py", "--mark", f(FU, "ANALYZED_std")],
+                  done=f(FU, "ANALYZED_std"), deps=std_scores, wall_h=1.0, restarts=3))
+    settled = os.path.exists(f(FU, "BRANCH_A"))
+    if os.path.exists(f(FU, "BRANCH_B")):
+        oracle_scores = []
+        for s in (40, 41):
+            J.append(dict(name=f"f1_oracle_s{s}", kind="gpu", args=[F1_PY, "oracle", "--seed", str(s)],
+                          done=f(FU, f"GLAT_s{s}_ORACLE", "DONE_oracle"), deps=[f(FU, "ANALYZED_std")], wall_h=0.4, mem_gb=8.4))
+            for t in ("ORACLE", "SHUF"):
+                d = f(FU, f"GLAT_s{s}_{t}")
+                J.append(dict(name=f"f1_score_s{s}_{t}", kind="cpu", args=[F1_PY, "score", "--dir", f"GLAT_s{s}_{t}"],
+                              done=f(d, "DONE_score"), deps=[f(FU, f"GLAT_s{s}_ORACLE", "DONE_oracle")], wall_h=2.0, restarts=50))
+                oracle_scores.append(f(d, "DONE_score"))
+        settled = all(os.path.exists(x) for x in oracle_scores)
+    if settled:
+        for s in (40, 41):
+            for c in (2, 3, 4):
+                d = f(FU, f"GLAT_s{s}_C{c}")
+                J.append(dict(name=f"f1_p3_s{s}_C{c}", kind="gpu", args=[F1_PY, "p3", "--seed", str(s), "--cond", str(c)],
+                              done=f(d, "DONE_p3"), deps=[f(d, "DONE_score_std")], wall_h=0.4, mem_gb=8.4))
+                J.append(dict(name=f"f1_scorep3_s{s}_C{c}", kind="cpu", args=[F1_PY, "score", "--dir", f"GLAT_s{s}_C{c}"],
+                              done=f(d, "DONE_score"), deps=[f(d, "DONE_p3")], wall_h=2.0, restarts=50))
+                p3_scores.append(f(d, "DONE_score"))
+        J.append(dict(name="f1_analyze_final", kind="cpu", args=["study3/followup/lat_factorial_analyze.py", "--mark", f(FU, "ANALYZED_final")],
+                      done=f(FU, "ANALYZED_final"), deps=p3_scores, wall_h=1.0, restarts=3))
     return J
 
 

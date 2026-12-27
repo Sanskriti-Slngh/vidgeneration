@@ -1,0 +1,93 @@
+{
+ "purpose": "Study 3 follow-up (exploratory, diagnostic): does G-NOISE's min-of-K training step deliver gradients to the generator?",
+ "noise_as_trained": {
+  "kind": "noise",
+  "K": 4,
+  "candidate_forwards_outside_autocast": false,
+  "loss": 7.087571620941162,
+  "n_params": 137,
+  "n_with_grad": 60,
+  "share_of_weights_with_grad": 0.1363,
+  "examples_without_grad": [
+   "s_mask",
+   "pos.proj.weight",
+   "pos.proj.bias",
+   "ctx_proj.weight",
+   "ctx_proj.bias",
+   "tf.blocks.0.attn.qkv.weight",
+   "tf.blocks.0.attn.qkv.bias",
+   "tf.blocks.0.attn.proj.weight",
+   "tf.blocks.0.attn.proj.bias",
+   "tf.blocks.0.mlp.0.weight",
+   "tf.blocks.0.mlp.0.bias",
+   "tf.blocks.0.mlp.2.weight"
+  ],
+  "examples_with_grad": [
+   "ctx_type",
+   "group_emb",
+   "index_emb",
+   "s_pos",
+   "s_type",
+   "emb.0.weight",
+   "emb.1.weight",
+   "emb.2.weight",
+   "emb.3.weight",
+   "tf.blocks.0.ln1.weight",
+   "tf.blocks.0.ln1.bias",
+   "tf.blocks.0.ln2.weight"
+  ]
+ },
+ "naive_as_trained": {
+  "kind": "naive",
+  "K": 1,
+  "candidate_forwards_outside_autocast": false,
+  "loss": 7.087616443634033,
+  "n_params": 137,
+  "n_with_grad": 136,
+  "share_of_weights_with_grad": 1.0,
+  "examples_without_grad": [
+   "s_mask"
+  ],
+  "examples_with_grad": [
+   "ctx_type",
+   "group_emb",
+   "index_emb",
+   "s_pos",
+   "s_type",
+   "pos.proj.weight",
+   "pos.proj.bias",
+   "ctx_proj.weight",
+   "ctx_proj.bias",
+   "emb.0.weight",
+   "emb.1.weight",
+   "emb.2.weight"
+  ]
+ },
+ "noise_candidates_outside_autocast": {
+  "kind": "noise",
+  "K": 4,
+  "candidate_forwards_outside_autocast": true,
+  "loss": 7.087587833404541,
+  "n_params": 137,
+  "n_with_grad": 136,
+  "share_of_weights_with_grad": 1.0,
+  "examples_without_grad": [
+   "s_mask"
+  ],
+  "examples_with_grad": [
+   "ctx_type",
+   "group_emb",
+   "index_emb",
+   "s_pos",
+   "s_type",
+   "pos.proj.weight",
+   "pos.proj.bias",
+   "ctx_proj.weight",
+   "ctx_proj.bias",
+   "emb.0.weight",
+   "emb.1.weight",
+   "emb.2.weight"
+  ]
+ },
+ "torch": "2.9.1+cu126"
+}

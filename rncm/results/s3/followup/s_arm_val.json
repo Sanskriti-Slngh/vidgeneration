@@ -1,0 +1,130 @@
+{
+ "doc": "Study 3 follow-up (exploratory diagnostic, Phase 1): validation cross-entropy of the shared-token arms (G-NOISE, G-LAT)\nunder the conditioning they are actually trained / sampled with, next to train_gen3.val_ce's logged diagnostic.\n\ntrain_gen3.val_ce scores the forward pattern (groups < g visible true codes, groups >= g hidden; CE at group g) with the\n20 shared tokens HIDDEN (s_mask embedding). Neither arm ever receives an R loss with S hidden in training (G-NOISE never\nhides S; G-LAT's R loss is only on posterior rows, where S is visible), so that number is an untrained condition.\nHere, on the same 512 dev2 videos and the same forward pattern, plus the all-hidden pattern (the state of realization\npass 1), with S:\n  G-NOISE  hidden (= val_ce, reproduced) | nu visible, one uniform draw (sampling condition) | nu visible, best of K = 4\n           draws per example (training objective's selection, here on validation targets: optimistic)\n  G-LAT    hidden (= val_ce) | S = prior sample (sampling condition, s3sampler.draw_S, 4 passes) | S = posterior latent of\n           the true future (training condition; ORACLE: it sees the future)\nReference: plug-in unigram entropy of each group's codes on these videos. Weights are evaluated as saved; nothing is\ntrained. GPU seconds, logged in the Study 3 ledger.",
+ "n_videos": 512,
+ "unigram_entropy_plugin": {
+  "G0": 6.3443,
+  "G1": 6.6306,
+  "G2": 6.7229,
+  "G3": 6.7326
+ },
+ "arms": {
+  "GNOISE_s40": {
+   "S_hidden_valce": {
+    "fwd_G0": 6.897,
+    "fwd_G1": 6.6204,
+    "fwd_G2": 6.3626,
+    "fwd_G3": 6.3577,
+    "all_hidden_all340": 6.3778
+   },
+   "nu_visible_one_draw": {
+    "fwd_G0": 6.8964,
+    "fwd_G1": 6.6201,
+    "fwd_G2": 6.3601,
+    "fwd_G3": 6.3555,
+    "all_hidden_all340": 6.3759
+   },
+   "nu_visible_best_of_4": {
+    "fwd_G0": 6.8931,
+    "fwd_G1": 6.6178,
+    "fwd_G2": 6.3573,
+    "fwd_G3": 6.3502,
+    "all_hidden_all340": 6.3716
+   }
+  },
+  "GNOISE_s41": {
+   "S_hidden_valce": {
+    "fwd_G0": 6.8796,
+    "fwd_G1": 6.6437,
+    "fwd_G2": 6.3467,
+    "fwd_G3": 6.3517,
+    "all_hidden_all340": 6.3711
+   },
+   "nu_visible_one_draw": {
+    "fwd_G0": 6.8798,
+    "fwd_G1": 6.6436,
+    "fwd_G2": 6.3458,
+    "fwd_G3": 6.3492,
+    "all_hidden_all340": 6.3694
+   },
+   "nu_visible_best_of_4": {
+    "fwd_G0": 6.8776,
+    "fwd_G1": 6.6415,
+    "fwd_G2": 6.3433,
+    "fwd_G3": 6.3444,
+    "all_hidden_all340": 6.3656
+   }
+  },
+  "GLAT_s40": {
+   "S_hidden_valce": {
+    "fwd_G0": 4.9858,
+    "fwd_G1": 4.7856,
+    "fwd_G2": 4.7269,
+    "fwd_G3": 4.9185,
+    "all_hidden_all340": 5.0842
+   },
+   "S_prior_sample": {
+    "fwd_G0": 5.0229,
+    "fwd_G1": 5.0931,
+    "fwd_G2": 5.0496,
+    "fwd_G3": 5.2313,
+    "all_hidden_all340": 5.2429
+   },
+   "S_posterior_ORACLE": {
+    "fwd_G0": 3.4742,
+    "fwd_G1": 3.2463,
+    "fwd_G2": 3.2109,
+    "fwd_G3": 3.4988,
+    "all_hidden_all340": 3.4277
+   }
+  },
+  "GLAT_s41": {
+   "S_hidden_valce": {
+    "fwd_G0": 5.0333,
+    "fwd_G1": 4.8497,
+    "fwd_G2": 5.0794,
+    "fwd_G3": 5.0339,
+    "all_hidden_all340": 5.1443
+   },
+   "S_prior_sample": {
+    "fwd_G0": 5.1468,
+    "fwd_G1": 5.1981,
+    "fwd_G2": 5.1727,
+    "fwd_G3": 5.41,
+    "all_hidden_all340": 5.3664
+   },
+   "S_posterior_ORACLE": {
+    "fwd_G0": 3.4882,
+    "fwd_G1": 3.2424,
+    "fwd_G2": 3.2593,
+    "fwd_G3": 3.4879,
+    "all_hidden_all340": 3.4245
+   }
+  }
+ },
+ "logged_val_ce_final": {
+  "GNOISE_s40": [
+   6.897,
+   6.6204,
+   6.3626,
+   6.3577
+  ],
+  "GNOISE_s41": [
+   6.8796,
+   6.6437,
+   6.3467,
+   6.3517
+  ],
+  "GLAT_s40": [
+   4.9858,
+   4.7856,
+   4.7269,
+   4.9185
+  ],
+  "GLAT_s41": [
+   5.0333,
+   4.8497,
+   5.0794,
+   5.0339
+  ]
+ }
+}

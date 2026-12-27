@@ -1,0 +1,75 @@
+{
+ "all_pass": true,
+ "tests": {
+  "C1 reproduces s3sampler.sample(lat) bit for bit": {
+   "pass_": true,
+   "detail": null
+  },
+  "identical sampled latent S in all four conditions": {
+   "pass_": true,
+   "detail": null
+  },
+  "8 generator calls per sample in every condition (4 S + 4 realization)": {
+   "pass_": true,
+   "detail": {
+    "1": 8,
+    "2": 8,
+    "3": 8,
+    "4": 8
+   }
+  },
+  "every visual token committed exactly once": {
+   "pass_": true,
+   "detail": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+   }
+  },
+  "conditions differ from the baseline (C2..C4 not identical to C1)": {
+   "pass_": true,
+   "detail": null
+  },
+  "both orders are permutations of the 340 positions": {
+   "pass_": true,
+   "detail": null
+  },
+  "c2f order is coarse-to-fine (group ids non-decreasing)": {
+   "pass_": true,
+   "detail": null
+  },
+  "c2f within-group order = the random permutation restricted to the group (coupled)": {
+   "pass_": true,
+   "detail": null
+  },
+  "C2 per-pass group commits = [4,16,6,0], [0,0,58,16], [0,0,0,110], [0,0,0,130]": {
+   "pass_": true,
+   "detail": null
+  },
+  "C4 pass j realizes exactly visual group j": {
+   "pass_": true,
+   "detail": null
+  },
+  "C4 rows independent of batch composition": {
+   "pass_": true,
+   "detail": null
+  },
+  "per-pass keyed Gumbel draws are reproducible across conditions": {
+   "pass_": true,
+   "detail": null
+  },
+  "s_override uses the given latent": {
+   "pass_": true,
+   "detail": null
+  },
+  "every sampler state of every condition has non-zero training probability": {
+   "pass_": true,
+   "detail": null
+  },
+  "C4 states after pass 1 are forward-pattern masks": {
+   "pass_": true,
+   "detail": null
+  }
+ }
+}
