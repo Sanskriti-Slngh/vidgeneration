@@ -19,9 +19,9 @@ No preregistered verdict, gate or amendment was changed. The sealed pools (confi
   - Coarse-to-fine order and group-aligned commitment change precision and coverage by at most 0.026, well below the 0.05 margin.
   - The posterior latent of the true future (ORACLE) raises precision to 0.53 / 0.53 (= G-HIER) and lowers DET to 2.2 px.
   - Another context's latent (SHUF) is as bad as the prior (0.15).
-  - Prior draws lie off the posterior's set (§7).
-- **The same quality is reached without a learned plan.** G-NAIVE (G-LAT's realization recipe, no usable latent) reaches precision 0.55. G-FLAT (no hierarchy) reaches 0.52 with COV / ceiling 0.74. Both are seed 40, exploratory, dev2 only.
-- **All working arms hit a common ceiling:** precision ≈ 0.53, against 0.97 for the tokenizer reconstructing the true future. Study 1 found that more passes do not move it.
+  - Prior draws are farther from the sampled posterior plans than posterior plans are from each other (§7). This shows that the context-pooled joint distributions differ; it does not show which combinations the posterior can produce (audit, §11).
+- **The same quality is reached without a learned plan or a coarse-first generation order.** G-NAIVE (G-LAT's realization recipe, no usable latent) reaches precision 0.55. G-FLAT (the same hierarchical A_ovr tokenizer, any-order generation, no coarse-first order) reaches 0.52 with COV / ceiling 0.74. G-FLAT tests the generation order while keeping the multiscale representation; it says nothing about whether a hierarchical *representation* is needed. Both are seed 40, exploratory, dev2 only.
+- **All working arms show a common observed plateau:** precision ≈ 0.53 at 240k training videos, against 0.97 for the tokenizer reconstructing the true future. It is an observation, not a proven architectural ceiling. Study 1 found that more passes do not move it, and that its generators were still improving at 480k videos.
 - **G-NOISE's failure is a training-implementation defect** (§4), not evidence about shared randomness.
 
 **2. Can the learned latent benefit from hierarchical realization?** Not measurably, in the tested form.
@@ -35,7 +35,7 @@ No preregistered verdict, gate or amendment was changed. The sealed pools (confi
 - **The representation is adequate as a plan:**
   - with the oracle latent, the generated video tracks the *true* future to 3.3 px (prior latent 7.2 / 7.4, G-HIER 6.7);
   - a fixed latent leaves only 0.24 of the simulator's spread to realization.
-- **For every arm, realization is the shared ceiling** (0.53 vs 0.97). Identity is also realized worse by G-LAT than by G-HIER, even with the oracle (IDN 0.58 vs 0.46).
+- **Every working arm plateaus at about the same precision** (0.53 vs 0.97 reconstructed). Its cause (training length, capacity, token prediction error, parallel sampling, or the realization mechanism) is untested here; follow-up F2 probes the sampling part. Identity is also realized worse by G-LAT than by G-HIER, even with the oracle (IDN 0.58 vs 0.46).
 
 **4. What should we build next?** A **predictable, self-ordered plan latent** (`ARCHITECTURE_NEXT.md`), which is G-LAT with:
 - **(a)** the prior's cross-entropy on posterior codes back-propagated into the posterior encoder, with a free-bits floor, so the posterior learns latents the prior can reach;
@@ -47,7 +47,7 @@ No preregistered verdict, gate or amendment was changed. The sealed pools (confi
 - **Out of scope:** cross-level revision stays a longer-term objective. The evidence so far is against it (Study 1 H-R; low recovery rates here).
 
 **5. Strongest potential research contribution:**
-- **Empirical, already in hand:** a decomposition separating coordination, selection and realization, with a causal latent-swap diagnostic. It shows that a learned plan coordinates as well as hand-designed coarse codes and fails only through prior holes.
+- **Empirical, already in hand:** a decomposition separating coordination, selection and realization, with a causal latent-swap diagnostic. It shows that a learned plan coordinates as well as hand-designed coarse codes, and that a perfect plan (the true future's posterior) closes its quality gap. Which part of the prior fails (marginals, dependencies or conditioning) is the subject of follow-up F2.
 - **Architectural, potential:** a plan whose hierarchy and predictability are learned. Its novelty over LARP / CRT / FlexTok-style precedents is modest, and it holds only if it matches G-HIER without designed scales and both ablations matter.
 
 **6. Compute and calendar:**
@@ -60,7 +60,7 @@ No preregistered verdict, gate or amendment was changed. The sealed pools (confi
 
 **7. What remains uncertain?**
 - Whether a learned plan can *exceed* G-HIER: the oracle ties it, so the upside shown so far is "learned, not designed", not quality.
-- Whether the common 0.53 ceiling is training length or capacity.
+- What causes the common 0.53 plateau (training length, capacity, token prediction error, parallel sampling or realization).
 - The trajectory-level (κ_T) effect of realization order.
 - The single-seed, dev2-only exploratory arms.
 - Measurement limits: 10–22% unmeasured, strict validity < 2%.
@@ -203,7 +203,7 @@ So G-NOISE sits at or above the unigram entropy under every conditioning. It lea
 | G-LAT (reference) | 0.174 | 0.383 | 3.36 | 0.74 | 0.73 |
 
 **Reading:**
-- **H3-6 (G-HIER − G-FLAT, one seed):** no detectable difference on precision or coverage. A random commitment order without coarse-scale structure is as good here, within ≈ 0.05.
+- **H3-6 (G-HIER − G-FLAT, one seed):** no detectable difference on precision or coverage. A random commitment order without a coarse-first order is as good here, within ≈ 0.05. G-FLAT keeps the hierarchical (multiscale) A_ovr tokenizer, so this concerns generation order only.
 - **G-NAIVE** is G-LAT's realization recipe (the same `r_masks` and the same 340-token sampler) with ν uniform noise that teacher forcing teaches it to ignore (its G6 was not measured). It is as precise as G-HIER but less diverse: COV −0.12, spread 0.63. Its gap to G-LAT (0.55 vs 0.17 precision) locates G-LAT's deficit in the latent pathway, not in the realization recipe. §7 confirms this directly.
 
 ---------------------------------------------------------------------------------------------------------------------
@@ -302,7 +302,8 @@ So G-NOISE sits at or above the unigram entropy under every conditioning. It lea
 | latent code entropy (nats; codebook 1,024) | prior 6.88, posterior 6.84 (both near uniform) |
 
 **Reading:**
-- The prior reproduces the per-position code frequencies approximately but not their **joint** structure. Its draws are combinations that the posterior never produces (a "prior hole").
+- Prior draws are farther from the 2,048 sampled posterior plans (17.6 Hamming) than posterior plans are from each other (12.1). That is a difference between the two *context-pooled joint* distributions, measured on a finite sample.
+- **Corrected (audit, §11):** the original reading, "combinations the posterior never produces", is withdrawn. A nearest-neighbour distance to 2,048 samples of a space of 1,024^20 plans cannot show that the posterior cannot produce a combination. Nor can this diagnostic separate marginal from dependency or conditioning mismatch: with one posterior plan per context, the within-context spread of valid plans is unknown. The pooled per-position TV (0.55 vs a floor of 0.47) shows a marginal difference above sampling noise but small next to the floor. Follow-up F2 Phase 3 measures the three components separately.
 - Realization conditioned on such a draw fails roughly as it does with another context's latent.
 - The posterior uses its 1,024-code book almost uniformly at every one of the 20 positions. It is a very high-rate code, harder to predict than a plan needs to be.
 
@@ -310,7 +311,7 @@ So G-NOISE sits at or above the unigram entropy under every conditioning. It lea
 - **Does:** G-LAT's realizer, given the right latent, reaches G-HIER's precision and position error. The representation is usable as a plan.
 - **Does not:** the oracle uses the true future, so "ORACLE ≈ G-HIER" is an upper bound for a perfect prior, not a G-LAT result.
 - **Identity:** stays worse than G-HIER even with the oracle (IDN 0.58 vs 0.46). That fits G-LAT's weaker fine-code realization (G3 CE 3.50 with the oracle latent and true coarse codes, vs G-HIER's 3.13; G-LAT trains only 18.75% of rows on forward-pattern masks).
-- **Shared ceiling:** every working arm sits near precision 0.53, against **0.97** for the tokenizer reconstructing the true future (A_ovr_s1; DET 1.05 px, IDN 0.01). That ceiling is common to all arms and is not explained by any coordination choice.
+- **Shared plateau:** every working arm sits near precision 0.53 at 240k training videos, against **0.97** for the tokenizer reconstructing the true future (A_ovr_s1; DET 1.05 px, IDN 0.01). The plateau is common to all arms and is not explained by any coordination choice. It is an observed level, not a demonstrated architectural ceiling: Study 1's generators improved from 240k to 480k videos (ILL 0.83 → 0.66 and 0.48 → 0.36).
 
 ---------------------------------------------------------------------------------------------------------------------
 ## 8. What is established and what is not
@@ -318,17 +319,17 @@ So G-NOISE sits at or above the unigram entropy under every conditioning. It lea
 **Established (two seeds unless stated):**
 1. Coarse visual codes coordinate the future (H3-T1).
 2. A learned latent can coordinate as much as coarse codes (seed 41), but coordination is not quality.
-3. G-LAT's quality deficit is in latent prediction (prior holes), not in realization order or schedule.
+3. G-LAT's quality deficit is in latent prediction (a perfect plan closes it), not in realization order or schedule.
 4. Given the right latent, G-LAT's realizer reaches G-HIER's precision.
-5. Quality near G-HIER's needs neither a coarse-scale order nor a learned latent (G-FLAT, G-NAIVE; one seed, exploratory). G-NAIVE loses diversity.
-6. Every working arm shares a realization ceiling far below reconstruction.
+5. Quality near G-HIER's needs neither a coarse-first generation order nor a learned latent (G-FLAT, G-NAIVE; one seed, exploratory). Both still use the hierarchical A_ovr tokenizer, so neither tests a non-hierarchical representation. G-NAIVE loses diversity.
+6. Every working arm plateaus at a similar precision far below reconstruction (observed at 240k videos; cause untested).
 7. G-NOISE's result is a training defect.
 
 **Not established:**
 - that any plan variable *improves* quality over an uncoordinated realizer;
 - the trajectory-level effect of order;
 - whether a learned plan can beat coarse codes;
-- the cause of the 0.53 ceiling;
+- the cause of the 0.53 plateau;
 - anything about shared randomness;
 - real video.
 
@@ -371,3 +372,33 @@ None were relaunched. What they completed is reported, labelled. The scheduler w
 - confirm2, confirm3 and the Study 1 final pool were never opened.
 - The remaining 0.47 h was not used; no launch fit the projection rule.
 
+---------------------------------------------------------------------------------------------------------------------
+## 11. Interpretation audit (2026-12-27, after the user's review of this report)
+
+No preregistered verdict, number or result changed. Only interpretive wording changed; each change is listed here.
+
+| # | original wording | correction | reason |
+|---|---|---|---|
+| A1 | "G-FLAT (no hierarchy)"; "needs neither a coarse-scale order …" | G-FLAT removes the **coarse-first generation order** (any-order masks and sampling) and keeps the hierarchical A_ovr tokenizer (4 / 16 / 64 / 256 multiscale codes) | G-FLAT tests generation order with the multiscale representation intact. It is not evidence that hierarchical representations are unnecessary |
+| A2 | "common ceiling", "realization is the shared ceiling" | "observed plateau (≈ 0.53 at 240k videos)" | No experiment shows that 0.53 is an architectural limit. Study 1's generators kept improving from 240k to 480k videos; capacity, training length, token prediction error, parallel sampling and realization are all untested causes (F2 §4 probes sampling) |
+| A3 | "prior draws are combinations the posterior never produces (prior holes)"; "fails only through prior holes" | prior draws are farther from the sampled posterior plans than posterior plans are from each other; a perfect plan closes the gap | See below |
+| A4 | G-NOISE | unchanged (§4) and preserved. Regression tests added: `study3/gradflow.py`, `study3/tests/test_grad_flow.py`, results `results/s3/f2/grad_flow_tests.json` | Required before any future training |
+
+**What the F1 prior-hole diagnostic establishes (A3), precisely.**
+
+The data are one prior draw per dev2 val context (2,048) and one posterior plan per context, the posterior of that context's *true* future.
+
+**It establishes:**
+- **A difference between the context-pooled joint distributions.** Prior draws are farther from the nearest of the 2,048 posterior plans (17.6 of 20 positions) than posterior plans are from the nearest other posterior plan (12.1, leave-one-out). The prior's query set even includes its own context's posterior, which favours the prior.
+- **A small pooled marginal difference.** Per-position TV between prior and posterior halves is 0.55 / 0.53, against 0.47 / 0.44 between two posterior halves. That is above the finite-sample floor, but the floor is large: 1,024 codes estimated from 1,024 samples.
+
+**It does not establish:**
+- **That any combination lies outside the posterior's support.** 2,048 samples of a 1,024^20 space give an empirical distance, not a support statement.
+- **Conditional mismatch for a given context.** The right target for the prior at context i is the *distribution* of posterior plans over that context's valid futures. One true-future plan per context says nothing about its spread, so "prior_i is far from posterior_i" cannot be read as conditional mismatch.
+- **Which component fails.** The nearest-neighbour distance mixes marginal mismatch (a too-broad per-position distribution also raises distances) with dependency mismatch (correct marginals, wrong combinations) and with conditioning on the observed frames.
+
+**Follow-up F2 Phase 3** (`study3/f2/PROTOCOL_F2.md` §3) separates the three:
+- 16 valid futures per context;
+- matched reference sets with a held-out half;
+- per-position recombination controls;
+- decoded quality of each plan set.

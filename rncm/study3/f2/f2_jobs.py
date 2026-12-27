@@ -328,9 +328,22 @@ def stage_probe(seed):
 
 # ------------------------------------------------------------------------------------------------ CPU scoring
 def stage_score(name):
-    E3.out_dir = lambda nm, smoke=False: F.rdir(nm)
-    a = argparse.Namespace(name=name, limit=0, pool="dev3t", marker="")
-    E3.score_stage(a)
+    """eval3.score_stage's fwd2 scoring (the same calls and keys) on runs/s3/f2/NAME/fwd2.pt; COV only when the item
+    has COV detections (the G-LAT probe items are val-only)."""
+    torch.set_num_threads(4)
+    d = F.rdir(name)
+    p, q = os.path.join(d, "fwd2.pt"), os.path.join(d, "fwd2.npz")
+    if os.path.exists(q):
+        return
+    ev = C.dev2()
+    r = torch.load(p, weights_only=False)
+    cache = os.path.join(d, "chunks", "fwd2"); os.makedirs(os.path.dirname(cache), exist_ok=True)
+    out = {f"val_{k}": v for k, v in C.score_chunked(cache + "_val", r["det"], ev, frames=r["frames_u8"]).items()}
+    if "cov_det" in r:
+        out.update({f"cov_{k}": v for k, v in C.score_chunked(cache + "_cov", r["cov_det"], ev, cov=True, chunk=32).items()})
+    np.savez(q, **out)
+    open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
+    print("scored", name, flush=True)
     assert not torch.cuda.is_initialized()
 
 

@@ -39,7 +39,7 @@ there. The conclusions are therefore claims about mechanism under known ground t
   is trained with a posterior encoder (VQ, warm-up, code restarts), and is sampled from its prior.
 - **G-NOISE:** trained shared randomness. A shared noise vector conditions all tokens and is trained with a min-of-K
   objective (K = 4) at equal steps. G-NOISE-naive (noise without the min-of-K objective) is the negative control.
-- **G-MASK, G-FLAT:** a trained masked-prefix pattern, and no hierarchy (exploratory, one seed).
+- **G-MASK, G-FLAT:** a trained masked-prefix pattern, and any-order generation without a coarse-first order; both keep the hierarchical A_ovr tokenizer (exploratory, one seed).
 
 ## 3. Keyed sampling and coupled designs
 **Keyed sampler.** All randomness is keyed per row:
@@ -154,7 +154,9 @@ Realistic contamination (timing errors, missing objects, teleports, identity swa
   the true future (ORACLE) or on another context's posterior (SHUF). With a fixed latent, the COV samples measure
   what realization alone varies.
 - **Prior-hole measure:** nearest-neighbour Hamming distance from prior draws to the posterior latent set, against
-  posterior-to-posterior distances; per-position code TV against a matched-halves floor.
+  posterior-to-posterior distances; per-position code TV against a matched-halves floor. It compares context-pooled
+  joint distributions on a finite sample; it makes no support claim and does not separate marginal, dependency and
+  conditioning mismatch (F2 Phase 3 does).
 
 ## 6. Measurement failure and amendment (to be reported in the paper, not hidden)
 - The preregistered event readout was valid on reconstructions but read only 1.7% of generated samples.
