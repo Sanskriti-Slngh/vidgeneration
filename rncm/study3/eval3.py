@@ -145,6 +145,17 @@ def features(frames10, pool, i, det):
                 ev_blend=evr["blend"], idcos=cos.cpu().half(), app=app.cpu().half(), sharp=lap(fr).cpu())
 
 
+def s_state_of(arm, st):
+    """(B, 20) int16 identity of the shared early variable S as drawn (amendment S3-A, review finding 4): hier / mask the
+    G0 u G1 codes (positions 0..19); flat the codes at its S positions (positions + values, (B, 40)); lat the 20 latent
+    ids; noise / naive the 20 nu ids."""
+    if arm in ("hier", "mask"):
+        return st["codes"][:, :20].short()
+    if arm == "flat":
+        return torch.cat([st["s_pos"], torch.gather(st["codes"], 1, st["s_pos"])], 1).short()
+    return st["s"].short()
+
+
 def p3_item(a, d, name, tok, gen, ctx_all, pool, n_ctx, slots, s_seed, r_seed):
     """slots: list of (s_slot, r_slot) per sample; every context gets the same slot list. Key ids per row:
     S id = 10^6 i + s_slot, R id = 10^6 i + r_slot, with fixed seeds, so rows sharing (i, s_slot) share S exactly and
@@ -163,12 +174,15 @@ def p3_item(a, d, name, tok, gen, ctx_all, pool, n_ctx, slots, s_seed, r_seed):
         c = torch.cat([ctx_all[i:i + 1].expand(k, -1, -1, -1, -1) for i in cs])
         base = torch.cat([torch.full((k,), 10 ** 6 * i, device=dev, dtype=torch.long) for i in cs])
         s_ids = base + sl[:, 0].repeat(len(cs)); r_ids = base + sl[:, 1].repeat(len(cs))
-        codes = torch.cat([SS.sample(gen, a.arm, c[j:j + BS], s_ids[j:j + BS], s_seed, r_seed, r_ids[j:j + BS])[0] for j in range(0, len(c), BS)])
+        outs = [SS.sample(gen, a.arm, c[j:j + BS], s_ids[j:j + BS], s_seed, r_seed, r_ids[j:j + BS]) for j in range(0, len(c), BS)]
+        codes = torch.cat([o[0] for o in outs])
+        s_state = torch.cat([s_state_of(a.arm, o[1]) for o in outs])     # the S actually drawn, per row (design check)
         fr = C.decode(tok, codes)
         det = E.detect(fr[:, None])[:, 0]
         for q, i in enumerate(cs):
             f = features(fr[q * k:(q + 1) * k], pool, i, det[q * k:(q + 1) * k])
             f["codes_S"] = codes[q * k:(q + 1) * k, :20].short().cpu() if a.arm in ("hier", "mask") else None
+            f["S_state"] = s_state[q * k:(q + 1) * k].cpu()
             for kk, v in f.items():
                 res.setdefault(kk, []).append(v)
         if i0 % 16 == 0:

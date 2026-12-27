@@ -1,0 +1,41 @@
+{
+ "h3_t1_rules": {
+  "coord_kappa": {
+   "est": 1.020833917138233,
+   "n_ctx": 96,
+   "ci95": [
+    0.9743504851924045,
+    1.062009413350104
+   ]
+  },
+  "collapsed_D": {
+   "kappa": false,
+   "diversity": false,
+   "s_over_r": false,
+   "all": false,
+   "undefined": []
+  }
+ },
+ "h3_t3_rules": {
+  "classes": {
+   "GHIER-GLAT": "supported",
+   "GHIER-GNOISE": "equivalent"
+  },
+  "verdicts": {
+   "GHIER-GLAT": "hierarchy coordinates more",
+   "GHIER-GNOISE": "the comparator coordinates as well"
+  }
+ },
+ "measured_only_and_missingness": {
+  "kappa_all": 0.9620454283653366,
+  "kappa_measured": 0.9609353223323212,
+  "missing": 0.20035807291666666
+ },
+ "empty_and_undefined": {
+  "json_bytes": 51621
+ },
+ "dev3t_directories_reach_dev2_and_g6": {
+  "ill": 0.46826171875
+ },
+ "unchanged_thresholds": "PASS"
+}

@@ -1,0 +1,68 @@
+{
+ "known_components": {
+  "sb2=3.0,sw2=1.5": {
+   "between": 5.996095084146298,
+   "within": 3.003545521754241,
+   "total": 8.99964060590054,
+   "share": 0.6662593926489695,
+   "true_share": 0.6666666666666666
+  },
+  "sb2=1.0,sw2=4.0": {
+   "between": 1.9854702053334201,
+   "within": 8.009454724677976,
+   "total": 9.994924930011397,
+   "share": 0.19864783570026837,
+   "true_share": 0.2
+  },
+  "sb2=0.25,sw2=0.25": {
+   "between": 0.49905415184805635,
+   "within": 0.5005909202923735,
+   "total": 0.9996450721404299,
+   "share": 0.49923134296004346,
+   "true_share": 0.5
+  },
+  "100% between: share": 1.0,
+  "0% between: share": -0.0008788335817364646
+ },
+ "superseded_total_bias": {
+  "share_v1_at_100pct_between": 1.0583333333333331,
+  "analytic": 1.0583333333333333
+ },
+ "masked_estimator": {
+  "between_dropped30": 5.975128145660602,
+  "within_dropped30": 3.0070587768288255,
+  "true": [
+   6.0,
+   3.0
+  ]
+ },
+ "coupled_masked": "PASS",
+ "separated_counterfactual_invariance": {
+  "mcal3 1024..1279": {
+   "n": 256,
+   "new_rule_pass": 0.2890625,
+   "new_rule_reasons": {
+    "separated": 0.2890625,
+    "other digit draws before t*": 0.3203125,
+    "centres closer than SEP_PX": 0.390625
+   },
+   "superseded_rule_pass_recorded": 0.421875,
+   "superseded_rule_decision_changes_with_future": 40,
+   "contexts_with_future_dependent_window": 82,
+   "new_rule_accepts_future_dependent": 0
+  },
+  "dev3ev 0..255": {
+   "n": 256,
+   "new_rule_pass": 0.2890625,
+   "new_rule_reasons": {
+    "separated": 0.2890625,
+    "other digit draws before t*": 0.375,
+    "centres closer than SEP_PX": 0.3359375
+   },
+   "superseded_rule_pass_recorded": 0.515625,
+   "superseded_rule_decision_changes_with_future": 55,
+   "contexts_with_future_dependent_window": 96,
+   "new_rule_accepts_future_dependent": 0
+  }
+ }
+}

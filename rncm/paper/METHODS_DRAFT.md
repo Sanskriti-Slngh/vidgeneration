@@ -86,6 +86,22 @@ For G-LAT and G-NOISE, "S" is the latent code or the shared noise, keyed identic
 - It is the fraction of the true future's variance that the coarse draw determines.
 - It is reported with the diversity D_T = generated variance / law variance, and with absolute variances, so a large
   share of negligible variation cannot pass.
+- **Estimator.** One-way random-effects decomposition per context, under y_sr = μ + a_s + e_sr:
+  - within = mean over S of the ddof-1 variance of its 8 completions;
+  - between = ddof-1 variance of the 16 S means − within / 8;
+  - total = between + within (each unbiased).
+  - Ratios are ratios of sums over contexts, with a context bootstrap.
+  - An earlier draft took the total from the flattened, dependent samples. That total is biased: the share reached
+    127/120 at full coordination. It was corrected before any prospective output, and the correction is tested on
+    synthetic data with known components.
+- **Robustness:**
+  - all samples (primary);
+  - excluding samples whose pre-contact deviation exceeds 6 px, using an unbalanced estimator, with missingness and
+    its dependence on S reported;
+  - a context-only *separated* subset, where neither digit has a stochastic draw before contact and the centres are
+    ≥ 16 px apart on the deterministic pre-contact path. A counterfactual test with 32 redrawn futures per context
+    verifies that the subset is independent of the future.
+- **Design check:** the stored S of all completions sharing an S key is identical, at the evaluation batch layout.
 
 **Validation of κ_T** on synthetic generators with known coordination (`results/s3/amend/readout_v3_validation.json`):
 
@@ -110,6 +126,12 @@ Realistic contamination (timing errors, missing objects, teleports, identity swa
 | κ_T (proposed) | 0.10 |
 
 - Holm adjustment within each family.
+- Families under the amendment:
+  - the original H3-2 / H3-3 family is unchanged: per seed, precision, excess TV and COV / ceiling against G-NOISE,
+    and COV / ceiling and excess TV against G-LAT;
+  - excess TV is read on the fresh pool, and labelled measurement-limited when the strict readout's valid rate is
+    below 0.5;
+  - κ_T comparisons form their own family of 2 per seed.
 - Two generator seeds, with the **min-over-seeds** rule: a claim must hold at both seeds.
 - Replication (H3-0) uses an independent tokenizer seed and generator seed.
 - **Pools:**

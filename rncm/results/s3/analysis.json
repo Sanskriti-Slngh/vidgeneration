@@ -823,6 +823,18 @@
   },
   "verdict": "replicated: A_ovr better than A on ILL and COV / ceiling at tokenizer seed 1"
  },
+ "arms_dev3t (event readout v2.1, amendment pool)": {
+  "GHIER_s40": "incomplete",
+  "GHIER_s41": "incomplete",
+  "GLAT_s40": "incomplete",
+  "GLAT_s41": "incomplete",
+  "GNOISE_s40": "incomplete",
+  "GNOISE_s41": "incomplete",
+  "GNAIVE_s40": "incomplete",
+  "GMASK_s40": "incomplete",
+  "GFLAT_s40": "incomplete",
+  "GNOISE_EC_s40": "incomplete"
+ },
  "H3-1 (coordination exists, G-HIER, absolute)": {
   "GHIER_s40": {
    "criteria": {
@@ -856,14 +868,31 @@
    "valid_rate": 0.01715087890625
   },
   "GHIER_s41": "incomplete",
-  "verdict": "incomplete"
+  "verdict": "incomplete",
+  "pools": {
+   "GHIER_s40": "dev3ev (as recorded)",
+   "GHIER_s41": "dev3t (amendment S3-A)"
+  }
  },
  "confirmatory H3-2 / H3-3": {
   "per_seed": {
    "40": "incomplete",
    "41": "incomplete"
   },
-  "verdicts": "incomplete"
+  "verdicts": "incomplete",
+  "amendment_S3A": "families and rules unchanged; excess-TV columns from dev3t for every arm. Excess TV is computed on v2.1-valid samples only; if either arm's v2.1 valid rate is below 0.5 its class is reported but labelled measurement-limited and is not interpreted as evidence about the future distribution",
+  "excess_tv_measurement_limited": {
+   "GHIER_s40": "incomplete",
+   "GHIER_s41": "incomplete",
+   "GLAT_s40": "incomplete",
+   "GLAT_s41": "incomplete",
+   "GNOISE_s40": "incomplete",
+   "GNOISE_s41": "incomplete",
+   "GNAIVE_s40": "incomplete",
+   "GMASK_s40": "incomplete",
+   "GFLAT_s40": "incomplete",
+   "GNOISE_EC_s40": "incomplete"
+  }
  },
  "exploratory": {
   "H3-6 G-HIER - G-FLAT (seed 40, exploratory)": "incomplete",

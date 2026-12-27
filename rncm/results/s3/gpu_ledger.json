@@ -632,7 +632,23 @@
    "t1": 1798348391.659534,
    "hours": 0.0327,
    "done": true
+  },
+  {
+   "label": "S3-A shared-S precheck (smoke generators, calibration contexts)",
+   "start": "2026-12-26 21:46:09",
+   "t0": 1798350369.0959425,
+   "t1": 1798350467.4953966,
+   "hours": 0.0273,
+   "done": true
+  },
+  {
+   "label": "S3 eval smokeR2_lat smoke",
+   "start": "2026-12-26 21:51:04",
+   "t0": 1798350664.3840292,
+   "t1": 1798350698.5848773,
+   "hours": 0.0095,
+   "done": true
   }
  ],
- "total_h": 4.9138
+ "total_h": 4.9506
 }

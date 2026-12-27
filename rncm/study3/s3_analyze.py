@@ -27,8 +27,27 @@ def edir(name):
     return os.path.join(EV, name + ("_smoke" if SMOKE else ""))
 
 
-def ready(name, what="score"):
-    return os.path.exists(os.path.join(edir(name), "DONE_score" if what == "score" else "DONE_gen"))
+def ready(name, what="score", d=None):
+    return os.path.exists(os.path.join(d or edir(name), "DONE_score" if what == "score" else "DONE_gen"))
+
+
+def dirs(name):
+    """amendment S3-A (review finding 4): an arm evaluated under the amendment writes ALL its outputs (dev2 std, G6
+    pathway, masked family and the dev3t Phase 3 items) to <name>__dev3t; arms evaluated before it use <name>. dev2 and
+    pathway files are pool-independent and are looked up in <name> first, then <name>__dev3t."""
+    return [edir(name)] if SMOKE else [edir(name), os.path.join(EV, name + "__dev3t")]
+
+
+def find(name, fname):
+    for d in dirs(name):
+        if os.path.exists(os.path.join(d, fname)):
+            return os.path.join(d, fname)
+    return None
+
+
+def p3_dir(name, pool_tag):
+    """Phase 3 items are pool-specific: dev3ev outputs in <name>, dev3t outputs in <name>__dev3t (never mixed)."""
+    return edir(name) if (SMOKE or pool_tag == "dev3ev") else os.path.join(EV, name + "__dev3t")
 
 
 def rho():
@@ -39,21 +58,23 @@ def rho():
 
 
 def std_arrays(name):
-    d = edir(name)
-    p = os.path.join(d, "fwd2.npz")
+    p = find(name, "fwd2.npz")
+    if p is None:
+        return None
+    d = os.path.dirname(p)
     # std-only evaluations (S3-1 hold: GHIER_s41) mark DONE_score_std; Phase 3 readiness is unaffected
-    if not (ready(name) or os.path.exists(os.path.join(d, "DONE_score_std"))) or not os.path.exists(p):
+    if not (ready(name, d=d) or os.path.exists(os.path.join(d, "DONE_score_std"))):
         return None
     z = dict(np.load(p))
     out = dict(ill=z["val_ill"].astype(float), idn=z["val_idn"].astype(float), det=z["val_det_px"].astype(float),
                cov=z["cov_cov"].astype(float), ceil=z["cov_cov_ceiling_ctx"].astype(float))
     out["precision"] = 1 - out["ill"]
     for k in ("level_ce", "tokgates", "pathway"):
-        q = os.path.join(d, f"{k}.pt")
-        out[k] = torch.load(q, weights_only=False) if os.path.exists(q) else None
+        q = find(name, f"{k}.pt")
+        out[k] = torch.load(q, weights_only=False) if q is not None else None
     for X in ("gen", "masked", "masked_reenc", "masked_up"):
-        q = os.path.join(d, f"cov_{X}.npz")
-        if os.path.exists(q):
+        q = find(name, f"cov_{X}.npz")
+        if q is not None:
             out[f"cov_{X}"] = dict(np.load(q))["cov_cov"].astype(float)
     return out
 
@@ -66,9 +87,9 @@ def events(r, rh):
     return np.where(reason == 0, cls, -1), reason
 
 
-def p3_arrays(name, rh):
-    d = edir(name)
-    if not ready(name) or not os.path.exists(os.path.join(d, "nested.pt")):
+def p3_arrays(name, rh, pool_tag="dev3ev"):
+    d = p3_dir(name, pool_tag)
+    if not ready(name, d=d) or not os.path.exists(os.path.join(d, "nested.pt")):
         return None
     n = torch.load(os.path.join(d, "nested.pt"), weights_only=False)
     c = torch.load(os.path.join(d, "coupled.pt"), weights_only=False)
@@ -80,8 +101,8 @@ def p3_arrays(name, rh):
     out["traj"] = np.load(tr)["tracked"][:, :, 1:].reshape(k, P_S, F_R, -1) if os.path.exists(tr) else None    # frames 5..14
     out["app"] = n["app"].float().numpy().reshape(k, P_S, F_R, -1)
     out["sharp"] = n["sharp"].float().numpy().reshape(k, P_S, F_R)
-    pw = os.path.join(d, "pathway.pt")
-    out["pathway"] = torch.load(pw, weights_only=False) if os.path.exists(pw) else None
+    pw = find(name, "pathway.pt")
+    out["pathway"] = torch.load(pw, weights_only=False) if pw is not None else None
     return out
 
 
@@ -170,10 +191,10 @@ def tok_gates(name, parent=None):
 
 
 def pathway_gates(name, arm):
-    p = p3_arrays(name, RHO)
-    if p is None or p["pathway"] is None:
+    q = find(name, "pathway.pt")                    # G6 uses dev2 only: independent of the Phase 3 pool
+    if q is None:
         return "incomplete"
-    pw = p["pathway"]
+    pw = torch.load(q, weights_only=False)
     if arm == "naive":
         return dict(G6=G.decide(G.naive_control_gate, pw["kl_swap"]), **{k: v for k, v in pw.items()})
     return dict(G6=G.decide(G.pathway_gate, pw["kl_swap"], posterior_gain=pw.get("posterior_gain") if arm == "lat" else None),
@@ -286,8 +307,8 @@ def var_shares(p):
     return out
 
 
-def p3_summary(name, pool):
-    p = p3_arrays(name, RHO)
+def p3_summary(name, pool, pool_tag="dev3ev"):
+    p = p3_arrays(name, RHO, pool_tag)
     if p is None:
         return None, "incomplete"
     E = p["E"]
@@ -521,9 +542,30 @@ def main():
                            G3=_g3(n)) for n in P3_ARMS}
     out["arms_std_only"] = {n: _std_summary(n) for n in ("Aref_s40", "Aref_s41", "A_s1", "A_ovr_s1")}
     out["H3-0 (family R)"] = h3_0()
-    out["H3-1 (coordination exists, G-HIER, absolute)"] = h3_1(S3)
-    out["confirmatory H3-2 / H3-3"] = confirmatory(S3, P3)
-    out["exploratory"] = exploratory(S3, P3)
+    # amendment S3-A (study3/AMENDMENT_S3A.md §4.4): every Phase 3 output generated after the amendment is on the fresh
+    # pool dev3t; its event-based (readout v2.1) summaries are computed against dev3t, never dev3ev. The dev3ev outputs
+    # (G-HIER s40 only) stay as recorded above.
+    has_t = any(os.path.exists(os.path.join(p3_dir(n, "dev3t"), "DONE_score")) for n in P3_ARMS)
+    poolT = SE.dev3t(512) if has_t else None
+    S3T, P3T = {}, {}
+    for n in P3_ARMS:
+        r, s = p3_summary(n, poolT, "dev3t") if poolT is not None else (None, "incomplete")
+        P3T[n], S3T[n] = r, s
+    out["arms_dev3t (event readout v2.1, amendment pool)"] = {n: S3T[n] for n in P3_ARMS}
+    # H3-1 (original criteria, NOT revised): seed 40 as recorded on dev3ev; seed 41 under the amendment on dev3t
+    out["H3-1 (coordination exists, G-HIER, absolute)"] = dict(
+        h3_1({"GHIER_s40": S3["GHIER_s40"], "GHIER_s41": S3T["GHIER_s41"]}),
+        pools=dict(GHIER_s40="dev3ev (as recorded)", GHIER_s41="dev3t (amendment S3-A)"))
+    # H3-2 / H3-3 (original Holm families, unchanged membership): precision and COV / ceiling on dev2; excess TV with the
+    # v2.1 readout on the amendment pool dev3t for every arm (paired contexts). See AMENDMENT_S3A.md §4.4.
+    conf = confirmatory(S3, P3T)
+    conf["amendment_S3A"] = ("families and rules unchanged; excess-TV columns from dev3t for every arm. Excess TV is computed on "
+                             "v2.1-valid samples only; if either arm's v2.1 valid rate is below 0.5 its class is reported but labelled "
+                             "measurement-limited and is not interpreted as evidence about the future distribution")
+    conf["excess_tv_measurement_limited"] = {n: (S3T[n]["valid_rate"] < VALID_FLOOR) if isinstance(S3T[n], dict) else "incomplete"
+                                             for n in P3_ARMS}
+    out["confirmatory H3-2 / H3-3"] = conf
+    out["exploratory"] = exploratory(S3, P3T)
     p = os.path.join(C.RES3, "analysis.json")
     json.dump(out, open(p + ".tmp", "w", encoding="utf-8"), indent=1, default=lambda o: o.tolist() if hasattr(o, "tolist") else str(o))
     os.replace(p + ".tmp", p)

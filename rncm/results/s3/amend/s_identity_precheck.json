@@ -1,0 +1,76 @@
+{
+ "hier": {
+  "nested": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  },
+  "coupled": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  }
+ },
+ "mask": {
+  "nested": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  },
+  "coupled": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  }
+ },
+ "flat": {
+  "nested": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  },
+  "coupled": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  }
+ },
+ "lat": {
+  "nested": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  },
+  "coupled": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  }
+ },
+ "noise": {
+  "nested": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  },
+  "coupled": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  }
+ },
+ "naive": {
+  "nested": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  },
+  "coupled": {
+   "contexts": 8,
+   "groups_identical_at_actual_layout": true,
+   "rows_identical_to_one_context_layout": 1.0
+  }
+ },
+ "status": "pass",
+ "time": "2026-12-26 21:47:47"
+}

@@ -90,8 +90,8 @@ def s31_jobs():
     return J
 
 
-# Amendment S3-A (PROPOSED; study3/AMENDMENT_S3A.md). Active only when runs/s3/S3A_APPROVED exists (created on the
-# user's approval) and HOLD_S3_2 has been removed. Phase 3 items on the fresh pool dev3t (outputs <name>__dev3t);
+# Amendment S3-A (APPROVED 2026-12-26, revision 2; study3/AMENDMENT_S3A.md). Active only when runs/s3/S3A_APPROVED
+# exists (created on the user's approval) and HOLD_S3_2 has been removed. Phase 3 items on the fresh pool dev3t (outputs <name>__dev3t);
 # standard dev2 metrics for the new arms in the same evaluation. Priority: the two-seed G-HIER / G-LAT / G-NOISE
 # comparison; single-seed exploratory arms last, only if the projected budget allows.
 S3A = f(R3, "S3A_APPROVED")

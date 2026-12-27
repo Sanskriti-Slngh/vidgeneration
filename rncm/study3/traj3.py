@@ -130,18 +130,100 @@ def law(pool, i):
     return features(cp, pool.ev[i])
 
 
+# ------------------------------------------------------------------------------------------- separated contexts
+SEP_PX = 16.0     # half a glyph (unchanged)
+SEP_REASONS = ("separated", "other digit draws before t*", "centres closer than SEP_PX")
+
+
+def separated_context_only(state4, target, t_star, sep_px=SEP_PX):
+    """REVISION 2 (review finding 3). A function of the context (state4 = the state before frame 4's wall check,
+    the target digit and its context-known contact frame t*) ONLY; it never reads a recorded future.
+    A context is separated iff
+      (a) the other digit has no stochastic wall draw before t* (its first future draw time t_o is none or >= t*), so
+          both digits' positions in frames t*-2..t* are the same for every possible future, and
+      (b) on that deterministic path the two centres are >= sep_px apart in each of frames t*-2..t*.
+    (The superseded rule read pool.pos, the RECORDED positions of both digits, so a recorded early bounce of the other
+    digit could change the decision for identical observed prefixes.) -> (ok (n,) bool, reason (n,) int: SEP_REASONS)."""
+    state4 = np.asarray(state4); n = len(state4)
+    fd = SE.first_draws(state4)
+    U = np.full((n, 2, S.KMAX, 2), 0.5)                          # any U: frames <= t* do not depend on it under (a)
+    pos = S.simulate(state4, U, 11, t0=4)["pos"].astype(float)   # (n, 11, 2, 2) frames 4..14
+    ok = np.zeros(n, bool); reason = np.zeros(n, int)
+    for i in range(n):
+        d, t = int(target[i]), int(t_star[i])
+        t_o = int(fd["t"][i, 1 - d])
+        if 0 <= t_o < t:
+            reason[i] = 1; continue
+        fr = np.arange(t - 2, t + 1) - 4
+        if np.linalg.norm(pos[i, fr, 0] - pos[i, fr, 1], axis=-1).min() >= sep_px:
+            ok[i] = True
+        else:
+            reason[i] = 2
+    return ok, reason
+
+
+def separated_recorded_v1(pos, t_star, sep_px=SEP_PX):
+    """SUPERSEDED rule (reads recorded positions pos (n, 11, 2, 2)); kept only for the counterfactual test."""
+    ok = np.zeros(len(pos), bool)
+    for i in range(len(pos)):
+        fr = np.arange(int(t_star[i]) - 2, int(t_star[i]) + 1) - 4
+        ok[i] = np.linalg.norm(pos[i, fr, 0] - pos[i, fr, 1], axis=-1).min() >= sep_px
+    return ok
+
+
 # ------------------------------------------------------------------------------------------- coordination statistics
 def nested_stats(x, n_s=16, n_r=8):
-    """x (n_ctx, n_s * n_r, D) feature per sample, rows ordered (s slot major) -> per-context dict of absolute variances:
-    between-S (bias-corrected: Var of S-means minus within / n_r), within-S, total (all summed over D)."""
+    """x (n_ctx, n_s * n_r, D) feature per sample, rows ordered (s slot major) -> per-context dict of absolute variances
+    (summed over D) under the one-way random-effects model y_sr = mu + a_s + e_sr:
+      within  = mean over S of the ddof-1 variance of its n_r completions            (unbiased for sigma_w^2)
+      between = ddof-1 variance of the S means  -  within / n_r                       (unbiased for sigma_b^2)
+      total   = between + within                                                      (unbiased for sigma_b^2 + sigma_w^2)
+    REVISION 2 (2026-12-26, review finding 2): total was the ddof-1 variance of the n_s * n_r flattened, dependent
+    samples, whose expectation is sigma_w^2 + sigma_b^2 * n_r (n_s - 1) / (n_s n_r - 1) = sigma_w^2 + (120/127) sigma_b^2;
+    with no within variation the between share was therefore 127/120 = 1.0583. That estimator is kept, for the record,
+    as nested_total_flattened_v1."""
     n = x.shape[0]
     y = x.reshape(n, n_s, n_r, -1)
     m = y.mean(2)
     within = y.var(2, ddof=1).mean(1).sum(-1)                 # n
     between_raw = m.var(1, ddof=1).sum(-1)
     between = between_raw - within / n_r
-    total = y.reshape(n, n_s * n_r, -1).var(1, ddof=1).sum(-1)
+    total = between + within
     return dict(between=between, within=within, total=total)
+
+
+def nested_total_flattened_v1(x, n_s=16, n_r=8):
+    """SUPERSEDED (biased; see nested_stats). Kept only to reproduce and test the original estimate."""
+    n = x.shape[0]
+    return x.reshape(n, n_s * n_r, -1).var(1, ddof=1).sum(-1)
+
+
+def nested_stats_masked(x, keep, n_s=16, n_r=8, min_per_s=2, min_s=2):
+    """unbalanced version for excluded samples. keep (n_ctx, n_s * n_r) bool. Per context, over the S groups with at
+    least min_per_s kept completions (n_g each):
+      within  = sum_g (n_g - 1) s_g^2 / sum_g (n_g - 1)                               (pooled, unbiased for sigma_w^2)
+      between = ddof-1 variance of the group means  -  within * mean_g(1 / n_g)       (unbiased for sigma_b^2: the group
+                means are independent with variances sigma_b^2 + sigma_w^2 / n_g)
+      total   = between + within.
+    Contexts with fewer than min_s such groups are undefined: NaN in the arrays and defined[i] = False (callers must
+    drop them and report the count; NaN never reaches the output). With keep all True this equals nested_stats."""
+    n = x.shape[0]
+    y = x.reshape(n, n_s, n_r, -1).astype(float)
+    k = keep.reshape(n, n_s, n_r)
+    between = np.full(n, np.nan); within = np.full(n, np.nan)
+    n_groups = np.zeros(n, int)
+    for i in range(n):
+        g = [y[i, s][k[i, s]] for s in range(n_s) if k[i, s].sum() >= min_per_s]
+        n_groups[i] = len(g)
+        if len(g) < min_s:
+            continue
+        ng = np.array([len(z) for z in g], float)
+        ss = np.array([((z - z.mean(0)) ** 2).sum() for z in g])
+        w = ss.sum() / (ng - 1).sum()
+        means = np.stack([z.mean(0) for z in g])
+        between[i] = means.var(0, ddof=1).sum() - w * np.mean(1 / ng)
+        within[i] = w
+    return dict(between=between, within=within, total=between + within, defined=np.isfinite(between), n_groups=n_groups)
 
 
 def coupled_stats(x):
@@ -152,6 +234,21 @@ def coupled_stats(x):
     dS = 0.5 * (((y[:, :, 0] - y[:, :, 2]) ** 2).sum(-1) + ((y[:, :, 1] - y[:, :, 3]) ** 2).sum(-1))
     dR = 0.5 * (((y[:, :, 0] - y[:, :, 1]) ** 2).sum(-1) + ((y[:, :, 2] - y[:, :, 3]) ** 2).sum(-1))
     return dict(dS=dS.mean(1), dR=dR.mean(1))
+
+
+def coupled_stats_masked(x, keep):
+    """as coupled_stats over the changes whose two members are both kept; per context NaN (defined False) if none."""
+    n = x.shape[0]
+    y = x.reshape(n, -1, 4, x.shape[-1]); k = keep.reshape(n, -1, 4)
+
+    def chg(a, b):
+        d = ((y[:, :, a] - y[:, :, b]) ** 2).sum(-1); ok = k[:, :, a] & k[:, :, b]
+        return (d * ok).sum(1), ok.sum(1)
+    s1, n1 = chg(0, 2); s2, n2 = chg(1, 3); r1, m1 = chg(0, 1); r2, m2 = chg(2, 3)
+    nS, nR = n1 + n2, m1 + m2
+    with np.errstate(invalid="ignore", divide="ignore"):
+        dS = np.where(nS > 0, (s1 + s2) / np.maximum(nS, 1), np.nan); dR = np.where(nR > 0, (r1 + r2) / np.maximum(nR, 1), np.nan)
+    return dict(dS=dS, dR=dR, defined=(nS > 0) & (nR > 0))
 
 
 def coupled_flags(b):
