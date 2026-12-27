@@ -1,17 +1,20 @@
 {
- "running": [
-  "gen_GFLAT_s40",
-  "gen_GMASK_s40",
-  "gen_GNAIVE_s40"
- ],
- "live_h": 9.155,
- "ledger_h": 9.148,
+ "running": [],
+ "live_h": 11.526,
+ "ledger_h": 11.526,
  "pending": [
-  "evalT_GNAIVE_s40",
   "scoreT_GNAIVE_s40",
-  "evalT_GMASK_s40",
   "scoreT_GMASK_s40",
-  "evalT_GFLAT_s40",
-  "scoreT_GFLAT_s40"
+  "scoreT_GFLAT_s40",
+  "f1_scorep3_s40_C2",
+  "f1_scorep3_s40_C3",
+  "f1_scorep3_s40_C4",
+  "f1_p3_s41_C2",
+  "f1_scorep3_s41_C2",
+  "f1_p3_s41_C3",
+  "f1_scorep3_s41_C3",
+  "f1_p3_s41_C4",
+  "f1_scorep3_s41_C4",
+  "f1_analyze_final"
  ]
 }

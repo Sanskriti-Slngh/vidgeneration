@@ -46,7 +46,9 @@ there. The conclusions are therefore claims about mechanism under known ground t
 - S id = 10⁶·context + s_slot; R id = 10⁶·context + r_slot.
 - Rows sharing an S key share the coarse draw exactly. Each R draw is its own stream.
 - Draws are independent of batch composition (tested on CPU). Under GPU fp16 at different batch sizes, rare token
-  flips occur; this was observed in the visual audit.
+  flips occur; this was observed in the visual audit. The same applies to the tokenizer: re-encoding contexts with a
+  different batch shape changed 21–26% of generated rows in F1's reproduction check, so every rerun encodes its
+  contexts exactly as the reference evaluation did (verified 100% equal).
 
 **Two designs per context (256 contexts):**
 - **Nested:** 16 S draws × 8 R draws. Gives a variance decomposition into between-S and within-S parts.
@@ -143,6 +145,17 @@ Realistic contamination (timing errors, missing objects, teleports, identity swa
   Amendments are separate documents, committed before the outcomes they govern, and label any analysis of
   already-seen outputs as exploratory.
 
+**Follow-up diagnostics (F1, frozen G-LAT, prospective protocol `study3/followup/PROTOCOL_F1.md`):**
+- **Realization order × commitment schedule (2 × 2):** random vs coarse-to-fine order (positions randomized within a
+  scale) × cosine counts (26, 74, 110, 130) vs group-aligned counts (4, 16, 64, 256). Held fixed: weights, contexts, the
+  S draw per row, 8 generator calls, temperature and keyed draws. Every partial state's training-mask support was
+  audited before outcomes. Paired bootstrap over contexts; margin 0.05; each seed separately.
+- **Latent swap:** the realization (same keys) is conditioned on the prior draw (PRIOR), on the posterior latent of
+  the true future (ORACLE) or on another context's posterior (SHUF). With a fixed latent, the COV samples measure
+  what realization alone varies.
+- **Prior-hole measure:** nearest-neighbour Hamming distance from prior draws to the posterior latent set, against
+  posterior-to-posterior distances; per-position code TV against a matched-halves floor.
+
 ## 6. Measurement failure and amendment (to be reported in the paper, not hidden)
 - The preregistered event readout was valid on reconstructions but read only 1.7% of generated samples.
 - An audit decomposed the gap:
@@ -156,4 +169,6 @@ Realistic contamination (timing errors, missing objects, teleports, identity swa
 ## 7. Compute
 - Single TITAN RTX (24 GB).
 - Per study: 12 union GPU-hours, with a hard cap enforced by a scheduler and an interval ledger.
-- Study 3 used 3.05 h up to the amendment; with S3-1 complete the ledger stands at 4.91 union h (7.09 h left).
+- Study 3 used 3.05 h up to the amendment and 11.53 union h in total, including the exploratory arms and the F1
+  follow-up (0.70 h). Jobs exceeding 1.1× their wall limit were terminated and not relaunched; four such terminations
+  (GPU contention) are reported with whatever they completed.

@@ -1,0 +1,83 @@
+{
+ "note": "F1 Phase 3 supplement (CPU, no new generation): do G-LAT's prior latent draws lie where its posterior latents lie?\nInputs: S_c1.pt (the prior S of every dev2 val row, from the repro job) and the ORACLE fwd2.pt latent (posterior of the\ntrue future, same 2,048 val contexts). Measures, per seed:\n  - marginal code usage: entropy and live codes, prior vs posterior; per-position total variation between them, with\n    the finite-sample floor from matched halves (posterior half vs posterior half);\n  - nearest-neighbour Hamming distance (20 positions) from each prior draw to the posterior set of OTHER contexts,\n    against posterior-to-posterior (leave-one-out) and SHUF; a \"prior hole\" shows as prior draws farther from every\n    posterior than posteriors are from each other;\n  - same-context agreement: Hamming(prior_i, posterior_i) vs Hamming(posterior_{i+1}, posterior_i).\nWrites results/s3/followup/prior_hole.json.",
+ "results": {
+  "s40": {
+   "n": 2048,
+   "n_positions": 20,
+   "codebook_upper": 1024,
+   "entropy_live": {
+    "prior": [
+     6.875583774115288,
+     1024
+    ],
+    "posterior": [
+     6.839512617853887,
+     1024
+    ]
+   },
+   "per_position_TV_prior_vs_posterior": {
+    "mean": 0.43896484375,
+    "min": 0.42236328125,
+    "max": 0.46044921875
+   },
+   "per_position_TV_matched_halves": {
+    "posterior_half_vs_posterior_half": 0.467138671875,
+    "prior_half_vs_posterior_half": 0.549853515625,
+    "prior_half_vs_prior_half": 0.511181640625
+   },
+   "nn_hamming_to_posterior_set": {
+    "posterior_loo": {
+     "mean": 12.1865234375,
+     "median": 13.0
+    },
+    "prior": {
+     "mean": 17.70849609375,
+     "median": 18.0
+    }
+   },
+   "same_context_hamming": {
+    "prior_vs_own_posterior": 19.95751953125,
+    "other_posterior_vs_own_posterior": 19.96484375
+   }
+  },
+  "s41": {
+   "n": 2048,
+   "n_positions": 20,
+   "codebook_upper": 1024,
+   "entropy_live": {
+    "prior": [
+     6.882391577729091,
+     1024
+    ],
+    "posterior": [
+     6.835016174027637,
+     1024
+    ]
+   },
+   "per_position_TV_prior_vs_posterior": {
+    "mean": 0.4294189453125,
+    "min": 0.40869140625,
+    "max": 0.44775390625
+   },
+   "per_position_TV_matched_halves": {
+    "posterior_half_vs_posterior_half": 0.436328125,
+    "prior_half_vs_posterior_half": 0.529345703125,
+    "prior_half_vs_prior_half": 0.498095703125
+   },
+   "nn_hamming_to_posterior_set": {
+    "posterior_loo": {
+     "mean": 11.92724609375,
+     "median": 12.0
+    },
+    "prior": {
+     "mean": 17.43896484375,
+     "median": 18.0
+    }
+   },
+   "same_context_hamming": {
+    "prior_vs_own_posterior": 19.95068359375,
+    "other_posterior_vs_own_posterior": 19.9697265625
+   }
+  }
+ }
+}

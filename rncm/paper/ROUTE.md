@@ -1,19 +1,25 @@
-# Shortest defensible route to the architecture experiment and the ICML submission (proposal, 2026-12-26)
+# Shortest defensible route to the architecture experiment and the ICML submission (proposal, 2026-12-26; updated 2026-12-27 after Study 3)
 
 Deadlines: internal abstract January 12; official abstract January 14; full paper January 22.
 
 | step | dates | GPU (union h) | needs approval? |
 |---|---|---|---|
 | 1. S3-1 replication: A_ovr vs A at tokenizer seed 1 | Dec 26 (**done 21:14; replicated**) | 1.86 used (ledger 4.91 of 12) | no (approved) |
-| 2. Review of amendment S3-A | Dec 27 | — | **yes** |
-| 3. S3-2 under S3-A: G-HIER / G-LAT / G-NOISE at 2 seeds on fresh dev3t contexts; dev2 standard metrics | Dec 27–28 | about 5–5.9 (the rest of the 12 h cap) | approved tier; the S3-A rules need approval |
-| 4. Study 3 final report (the six questions) | Dec 28 | — | — |
-| 5. Architecture experiment, minimal version (below) | Dec 29 – Jan 2 | about 16–20 | **yes: a new tier** |
+| 2. Review of amendment S3-A | Dec 26 (**approved**) | — | done |
+| 3. S3-2 under S3-A: G-HIER / G-LAT / G-NOISE at 2 seeds on fresh dev3t contexts; dev2 standard metrics; exploratory arms; follow-up F1 | Dec 26–27 (**done**; ledger 11.53 of 12) | used | done |
+| 4. Study 3 final report | Dec 27 (**done**: `study3/REPORT_S3.md`) | — | — |
+| 5. Architecture experiment: **PPL** (`study3/ARCHITECTURE_NEXT.md`), replacing DRP below | Dec 29 – Jan 6 | about 14–18 | **yes: a new tier** |
 | 6. One confirm3 opening for the final claims (the architecture, plus the best Study 3 claims) | Jan 3 | about 2 | **yes** |
 | 7. Writing, figures, internal review | Jan 3–11 | — | — |
 | 8. Abstract (Jan 12 internal, Jan 14 official); paper (Jan 22) | | | |
 
-## Minimal architecture experiment (scaled down from ARCHITECTURE.md §6)
+## Update 2026-12-27: the architecture experiment is now PPL
+Study 3 and F1 showed that a learned plan latent coordinates as well as coarse codes and that its quality gap is prior
+holes, while realization order has no effect. DRP's motivation (a decision / realization factorization over *visual*
+coarse codes) is therefore superseded by the Predictable Plan Latent (`study3/ARCHITECTURE_NEXT.md`): a training-free
+step 0, a two-stage-prior fallback, then PPL with two ablations at two seeds. The DRP plan below is kept for the record.
+
+## Minimal architecture experiment (scaled down from ARCHITECTURE.md §6; superseded, kept for the record)
 **Arms:**
 - **DRP** (gated fusion + decision / realization factorization loss + sequential decision sampling): 2 seeds.
 - **A_ovr baseline:** seeds already trained (Study 2 s40; S3-1 A_ovr_s1 / GHIER_s41). No new training.

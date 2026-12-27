@@ -805,17 +805,17 @@
    "label": "S3 generator GNAIVE_s40",
    "start": "2026-12-27 01:01:41",
    "t0": 1798362101.116093,
-   "t1": 1798365853.5991502,
-   "hours": 1.0424,
-   "done": false
+   "t1": 1798367117.9742525,
+   "hours": 1.3936,
+   "done": true
   },
   {
    "label": "S3 generator GMASK_s40",
    "start": "2026-12-27 01:01:41",
    "t0": 1798362101.1420891,
-   "t1": 1798365850.7476275,
-   "hours": 1.0416,
-   "done": false
+   "t1": 1798367063.7679148,
+   "hours": 1.3785,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GNOISE_s41 --arm noise --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GNOISE_s41\\gen.pt --parts std,p3 --pool dev3t",
@@ -829,9 +829,9 @@
    "label": "S3 generator GFLAT_s40",
    "start": "2026-12-27 01:02:13",
    "t0": 1798362133.1291656,
-   "t1": 1798365891.7600763,
-   "hours": 1.0441,
-   "done": false
+   "t1": 1798367061.8779314,
+   "hours": 1.3691,
+   "done": true
   },
   {
    "label": "S3 follow-up gnoise_grad_check",
@@ -856,7 +856,255 @@
    "t1": 1798365006.7251177,
    "hours": 0.0732,
    "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm flat --tok A_ovr --name GFLAT_s40 --seed 40 --max_wall_h 1.7",
+   "start": "2026-12-27 01:02:07",
+   "t0": 1798362127.9270163,
+   "t1": 1798367063.479213,
+   "hours": 1.371,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm mask --tok A_ovr --name GMASK_s40 --seed 40 --max_wall_h 1.7",
+   "start": "2026-12-27 01:01:37",
+   "t0": 1798362097.760587,
+   "t1": 1798367065.321719,
+   "hours": 1.3799,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm naive --tok A_ovr --name GNAIVE_s40 --seed 40 --max_wall_h 1.9000000000000001",
+   "start": "2026-12-27 01:01:37",
+   "t0": 1798362097.7365882,
+   "t1": 1798367119.2874115,
+   "hours": 1.3949,
+   "done": true
+  },
+  {
+   "label": "S3 eval GNAIVE_s40__dev3t",
+   "start": "2026-12-27 02:26:08",
+   "t0": 1798367168.673899,
+   "t1": 1798370505.8733306,
+   "hours": 0.927,
+   "done": false
+  },
+  {
+   "label": "S3 eval GMASK_s40__dev3t",
+   "start": "2026-12-27 02:26:08",
+   "t0": 1798367168.7058997,
+   "t1": 1798370818.1506474,
+   "hours": 1.0137,
+   "done": false
+  },
+  {
+   "label": "S3 eval GFLAT_s40__dev3t",
+   "start": "2026-12-27 02:26:08",
+   "t0": 1798367168.7328968,
+   "t1": 1798371081.9200642,
+   "hours": 1.087,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/eval3.py gen --name GMASK_s40 --arm mask --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GMASK_s40\\gen.pt --parts std,p3 --pool dev3t",
+   "start": "2026-12-27 02:26:04",
+   "t0": 1798367164.5049357,
+   "t1": 1798371938.334254,
+   "hours": 1.3261,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s41_repro",
+   "start": "2026-12-27 03:45:43",
+   "t0": 1798371943.7423089,
+   "t1": 1798372096.3611755,
+   "hours": 0.0424,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_repro",
+   "start": "2026-12-27 03:45:43",
+   "t0": 1798371943.7543097,
+   "t1": 1798372096.0531006,
+   "hours": 0.0423,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py repro --seed 40",
+   "start": "2026-12-27 03:45:39",
+   "t0": 1798371939.173347,
+   "t1": 1798372097.715827,
+   "hours": 0.044,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py repro --seed 41",
+   "start": "2026-12-27 03:45:39",
+   "t0": 1798371939.2183475,
+   "t1": 1798372097.9778275,
+   "hours": 0.0441,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_C3 std",
+   "start": "2026-12-27 03:48:46",
+   "t0": 1798372126.0267031,
+   "t1": 1798372405.1873407,
+   "hours": 0.0775,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_C2 std",
+   "start": "2026-12-27 03:48:46",
+   "t0": 1798372126.3307354,
+   "t1": 1798372407.3754177,
+   "hours": 0.0781,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_C4 std",
+   "start": "2026-12-27 03:48:46",
+   "t0": 1798372126.3407345,
+   "t1": 1798372405.8011367,
+   "hours": 0.0776,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py std --seed 40 --cond 3",
+   "start": "2026-12-27 03:48:39",
+   "t0": 1798372119.5518236,
+   "t1": 1798372406.940814,
+   "hours": 0.0798,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py std --seed 40 --cond 4",
+   "start": "2026-12-27 03:48:39",
+   "t0": 1798372119.6628249,
+   "t1": 1798372407.5359435,
+   "hours": 0.08,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py std --seed 40 --cond 2",
+   "start": "2026-12-27 03:48:39",
+   "t0": 1798372119.489824,
+   "t1": 1798372409.1662698,
+   "hours": 0.0805,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s41_C3 std",
+   "start": "2026-12-27 03:53:48",
+   "t0": 1798372428.5494454,
+   "t1": 1798372703.6983936,
+   "hours": 0.0764,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s41_C4 std",
+   "start": "2026-12-27 03:53:48",
+   "t0": 1798372428.8229637,
+   "t1": 1798372703.8756938,
+   "hours": 0.0764,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s41_C2 std",
+   "start": "2026-12-27 03:53:49",
+   "t0": 1798372429.516963,
+   "t1": 1798372704.838408,
+   "hours": 0.0765,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py std --seed 41 --cond 3",
+   "start": "2026-12-27 03:53:40",
+   "t0": 1798372420.4051244,
+   "t1": 1798372705.3378673,
+   "hours": 0.0791,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py std --seed 41 --cond 4",
+   "start": "2026-12-27 03:53:40",
+   "t0": 1798372420.522468,
+   "t1": 1798372705.5476887,
+   "hours": 0.0792,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py std --seed 41 --cond 2",
+   "start": "2026-12-27 03:53:40",
+   "t0": 1798372420.453185,
+   "t1": 1798372706.2605436,
+   "hours": 0.0794,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40 oracle",
+   "start": "2026-12-27 04:06:15",
+   "t0": 1798373175.2518356,
+   "t1": 1798373364.5598555,
+   "hours": 0.0526,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s41 oracle",
+   "start": "2026-12-27 04:06:15",
+   "t0": 1798373175.338995,
+   "t1": 1798373364.8518894,
+   "hours": 0.0526,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py oracle --seed 40",
+   "start": "2026-12-27 04:06:11",
+   "t0": 1798373171.039073,
+   "t1": 1798373366.4982955,
+   "hours": 0.0543,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/followup/lat_factorial.py oracle --seed 41",
+   "start": "2026-12-27 04:06:11",
+   "t0": 1798373171.1141274,
+   "t1": 1798373366.7288098,
+   "hours": 0.0543,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_C2 p3",
+   "start": "2026-12-27 04:14:15",
+   "t0": 1798373655.9518394,
+   "t1": 1798373849.5153694,
+   "hours": 0.0538,
+   "done": false
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_C3 p3",
+   "start": "2026-12-27 04:14:16",
+   "t0": 1798373656.0158405,
+   "t1": 1798375031.2465038,
+   "hours": 0.382,
+   "done": false
+  },
+  {
+   "label": "S3 follow-up F1 GLAT_s40_C4 p3",
+   "start": "2026-12-27 04:14:16",
+   "t0": 1798373656.0938404,
+   "t1": 1798375181.9857993,
+   "hours": 0.4239,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/followup/lat_factorial.py p3 --seed 40 --cond 2",
+   "start": "2026-12-27 04:14:11",
+   "t0": 1798373651.662987,
+   "t1": 1798375244.5126643,
+   "hours": 0.4425,
+   "done": true
   }
  ],
- "total_h": 9.1582
+ "total_h": 11.526
 }

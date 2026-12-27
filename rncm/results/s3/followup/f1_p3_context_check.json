@@ -1,0 +1,18 @@
+{
+ "GLAT_s40_C2": {
+  "c1_nested_ctx01_det_equal_rows": 1.0,
+  "c1_nested_ctx01_det_max_abs_diff": 0.0,
+  "encoding": "pool.frames[:256] in one call, sliced to N_P3F (as the existing evaluation)"
+ },
+ "GLAT_s40_C3": {
+  "c1_nested_ctx01_det_equal_rows": 1.0,
+  "c1_nested_ctx01_det_max_abs_diff": 0.0,
+  "encoding": "pool.frames[:256] in one call, sliced to N_P3F (as the existing evaluation)"
+ },
+ "GLAT_s40_C4": {
+  "c1_nested_ctx01_det_equal_rows": 1.0,
+  "c1_nested_ctx01_det_max_abs_diff": 0.0,
+  "encoding": "pool.frames[:256] in one call, sliced to N_P3F (as the existing evaluation)"
+ },
+ "note": "addendum A1 check, written by each f1_p3_s40 job before its (wall-limited) trajectory generation; s41 p3 jobs were not launched (budget)"
+}

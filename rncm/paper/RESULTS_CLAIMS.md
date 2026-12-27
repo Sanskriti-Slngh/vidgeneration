@@ -1,6 +1,6 @@
 # Results, limitations and supported claims (living table for the ICML draft)
 
-*Updated 2026-12-26 20:00.*
+*Updated 2026-12-27 05:00 (Study 3 final report and follow-up F1: `study3/REPORT_S3.md`).*
 
 **Status codes:**
 - **S**: supported by a preregistered rule.
@@ -17,15 +17,19 @@
 | 2 | A_ovr's advantage replicates with an independent tokenizer seed and generator seed (H3-0) | O (preregistered, supported) | `results/s3/analysis.json` (H3-0) | tok seed 1 / gen seed 41: ILL 0.436 vs 0.831 (diff 0.395, Holm CI [0.366, 0.424]); COV / ceiling 0.772 vs 0.461 (diff 0.311 [0.277, 0.345]); seed-luck rule not triggered. Also tok seed 0 / gen 40 and gen 41: ILL diff 0.406 / 0.419, COV diff 0.369 / 0.446. All tokenizer gates G1–G3 pass | dev2 only; confirm3 sealed; the 6-change bundle is still not isolated |
 | 3 | Masking coarse codes narrows coverage and spread, with precision unchanged, in every working hierarchical arm | X (Study 2 post hoc) | REPORT_S2 §2.4 | A_ovr masked: COV −0.18, spread −0.29, precision +0.01 | Off-distribution masks |
 | 4 | Coarse tokens determine **discrete events** (36-class bounce outcome; H3-1) | **N: validity floor** (not evidence against) | `results/s3/analysis.json`, STOP_REPORT_S3.md | valid-event rate 0.017 < 0.5 | Outcome classes are below generator precision |
-| 5 | Coarse tokens determine **continuous future motion** (κ_T) | X for G-HIER s40; P (S3-A H3-T1, dev3t) | `results/s3/amend/s3a_check_GHIER_s40.json` (revision 2) | κ_T 0.36 [0.34, 0.39] (constant velocity) / 0.40 (legal graph); measured-only 0.38; separated subset (74 contexts) 0.39; diversity D_T 0.56 of law (rev. 1: 0.54); S-only change 2.8× R-only | Seen before the design; one seed; under-dispersed futures |
+| 5 | Coarse tokens determine **continuous future motion** (κ_T) | **S** (S3-A H3-T1, both seeds; s41 prospective) | `results/s3/s3a_analysis.json` | κ_T 0.378 [0.358, 0.398] (s40) / 0.332 [0.313, 0.351] (s41); D_T 0.58 / 0.52; dS 0.56 / 0.53 vs dR 0.20 | dev3t; s40 exploratory status (amendment §4.5); under-dispersed futures |
 | 6 | The coarse draw does not act through errors in the deterministic part | X | same | coupled pre-contact change, S-only vs R-only: 7.86 vs 7.73 px² per frame | Locator weak under heavy digit overlap |
 | 7 | The coarse draw also changes appearance | X | same | appearance between-S share 0.41 (rev. 2; rev. 1 0.42); coupled share 0.60 | Appearance features are position-sensitive |
-| 8 | Hierarchy coordinates more than a learned non-hierarchical latent (G-LAT) | P (S3-A H3-T3) | — | — | Two seeds; dev3t |
-| 9 | Hierarchy coordinates more than trained shared randomness (G-NOISE) | P (S3-A H3-T3) | — | — | Equal steps (G-NOISE-EC probably not run) |
-| 10 | Hierarchy gives a more valid future (precision, COV; H3-2 / H3-3) | P | dev2 standard metrics | — | — |
-| 11 | Finer levels compensate for incorrect early decisions | P / X (descriptives only) | Phase 3 rescue rate, masked family | G-HIER s40: 90% of prefixes have all completions invalid under the strict readout (uninformative at a 1.7% valid rate). Continuous descriptive: P(sibling legal \| one illegal) 0.25 vs marginal 0.57, so early errors are partly shared within an S draw | Strict validity is rare; the masked pattern is OOD in G-HIER |
+| 8 | Hierarchy coordinates more than a learned non-hierarchical latent (G-LAT) | **inconclusive** (S3-A H3-T3; min over seeds) | `results/s3/s3a_analysis.json` | κ_T G-HIER − G-LAT: s40 +0.122 [0.098, 0.146]; s41 +0.000 [−0.021, 0.022] (equivalent) | G-LAT coordinates as much at s41 |
+| 9 | Hierarchy coordinates more than trained shared randomness (G-NOISE) | S as recorded, **but uninformative** | `s3a_analysis.json`; `results/s3/followup/gnoise_grad_check.json` | +0.38 / +0.33 | G-NOISE's training step gave gradient to only 13.6% of weights (autocast cache defect); not evidence about shared randomness |
+| 10 | Hierarchy gives a more valid future than G-LAT (precision, COV) | O (two seeds; H3-3 COV better, excess TV equivalent, measurement-limited) | `analysis.json`, REPORT_S3 §3 | precision 0.53 vs 0.17–0.19; COV / ceiling 0.76–0.78 vs 0.38–0.42 | Not a property of coordination: see 13–15 |
+| 11 | Finer levels compensate for incorrect early decisions | **N (descriptive)** | REPORT_S3 §3, F1 discordance | P(sibling legal \| one illegal) vs marginal: G-HIER 0.23 vs 0.55 (both seeds), G-LAT 0.16 vs 0.38; with the same S, 74–77% of G-LAT contexts are illegal under both C1 and any one alternative realization order | Descriptives only; strict validity rare |
 | 12a | The shared S is identical across completions at the evaluation batch layout | S | `results/s3/amend/s_identity_precheck.json`; stored G-HIER s40 codes | 4,096 / 4,096 nested and 8,192 / 8,192 coupled groups; all 6 arms in the GPU precheck | Checked again on every dev3t output |
 | 12 | The S3-0 technical gates hold (resume equivalence, readout G7, pathway G6) | S | `results/s3/resume_repro.json`, `readout_calibration.json` | G7 accuracy 0.952; G6 KL 1.21 | — |
+| 13 | Realization order and commitment schedule do not affect G-LAT's quality (2 × 2, frozen weights, 8 calls) | X (prospective follow-up protocol F1) | `results/s3/followup/f1_analysis.json` | all main effects and the interaction on precision / COV within ±0.03 at both seeds (margin 0.05); branch A not triggered | Trajectory (κ_T) contrasts not run (budget); model trained with 25% forward-pattern masks |
+| 14 | G-LAT's deficit is latent prediction (prior holes): with the posterior latent of the true future, precision equals G-HIER's | X (F1 branch B, prospective rule) | `f1_analysis.json`, `results/s3/followup/prior_hole.json` | ORACLE 0.532 / 0.525 vs PRIOR 0.174 / 0.185 vs SHUF 0.150 / 0.149 vs G-HIER 0.536 / 0.532; DET 2.2 vs 3.4 px; prior draws 17.6 vs 12.1 Hamming from the posterior set | The oracle uses the true future: an upper bound for a perfect prior |
+| 15 | Quality near G-HIER's needs neither a coarse-scale order nor a learned plan | O (one seed, exploratory, dev2 only) | `results/s3/followup/explore_arms_fwd2only.json` | G-FLAT − G-HIER: precision −0.017 [−0.042, 0.009], COV −0.024 [−0.050, 0.002]; G-NAIVE precision 0.546 but COV −0.12, spread 0.63 | Evaluations wall-limited; no κ_T, G6 or masked family |
+| 16 | All working arms share a realization ceiling far below reconstruction | O | REPORT_S3 §7 | precision ≈ 0.52–0.55 for G-HIER, G-MASK, G-FLAT, G-NAIVE and ORACLE G-LAT vs 0.97 for the tokenizer's reconstruction | Cause untested (training length?) |
 
 ## B. Limitations to state in the paper
 1. **Synthetic, low-resolution domain:** two digits in 64×64, and the event law is known by construction. These are
@@ -38,8 +42,8 @@
    - overlapping digits make position ill-defined.
 3. **Post hoc design:** G-HIER s40 informed the amended measurement. The prospective evidence is G-HIER s41 and the
    comparators on fresh contexts.
-4. **Seeds:** two generator seeds per arm; single-seed exploratory arms (G-MASK, G-FLAT, G-NAIVE) are probably not run
-   within the budget.
+4. **Seeds:** two generator seeds per arm; the exploratory arms (G-MASK, G-FLAT, G-NAIVE) have one seed and only dev2
+   standard metrics (their evaluations hit the wall limit after the dev2 item).
 5. **The A_ovr bundle is not isolated:** composition vs nested dropout vs per-level losses.
 6. **Equal-step G-NOISE:** equal compute is not tested if G-NOISE-EC does not fit.
 7. **Compute:** 12 GPU-hours per study, so effects are at small scale (5M-param tokenizers, a 240k-video generator).
@@ -50,5 +54,8 @@
 - "A strict discrete-event readout, though validated on reconstructions, cannot resolve generated futures. We report
   this failure and replace it with a continuous trajectory measure validated on synthetic generators of known
   coordination."
-- *Pending S3-A:* "the coarse draw of a hierarchical generator determines X% of the variance of future motion, compared
-  with Y% for a learned latent and Z% for trained shared randomness."
+- "The coarse draw of a hierarchical generator determines 33–38% of the between-sample variance of future motion
+  (κ_T, two seeds); a learned latent determines 26–33%."
+- "Coordinating a future is not sufficient for generating a lawful one: a learned plan latent that coordinates as much
+  as coarse codes is 0.35 less precise, and a latent-swap diagnostic attributes the whole gap to prior holes rather than
+  to realization order or the representation." (exploratory follow-up; two seeds)

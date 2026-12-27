@@ -300,3 +300,29 @@
 {"cmd": ["study3/eval3.py", "score", "--name", "GLAT_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 88.7, "time": "2026-12-27 01:03:06"}
 {"cmd": ["study3/eval3.py", "score", "--name", "GNOISE_s40", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 89.3, "time": "2026-12-27 01:03:06"}
 {"cmd": ["study3/eval3.py", "score", "--name", "GNOISE_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 77.0, "time": "2026-12-27 01:03:24"}
+{"cmd": ["study3/train_gen3.py", "--arm", "flat", "--tok", "A_ovr", "--name", "GFLAT_s40", "--seed", "40", "--max_wall_h", "1.7"], "attempt": 1, "code": 0, "s": 4935.5, "time": "2026-12-27 02:24:23"}
+{"cmd": ["study3/train_gen3.py", "--arm", "mask", "--tok", "A_ovr", "--name", "GMASK_s40", "--seed", "40", "--max_wall_h", "1.7"], "attempt": 1, "code": 0, "s": 4967.6, "time": "2026-12-27 02:24:25"}
+{"cmd": ["study3/train_gen3.py", "--arm", "naive", "--tok", "A_ovr", "--name", "GNAIVE_s40", "--seed", "40", "--max_wall_h", "1.9000000000000001"], "attempt": 1, "code": 0, "s": 5021.5, "time": "2026-12-27 02:25:19"}
+{"cmd": ["study3/eval3.py", "gen", "--name", "GMASK_s40", "--arm", "mask", "--tok", "A_ovr", "--gen", "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GMASK_s40\\gen.pt", "--parts", "std,p3", "--pool", "dev3t"], "attempt": 1, "code": 1, "s": 4773.8, "time": "2026-12-27 03:45:38"}
+{"cmd": ["study3/followup/lat_factorial.py", "repro", "--seed", "40"], "attempt": 1, "code": 0, "s": 158.5, "time": "2026-12-27 03:48:17"}
+{"cmd": ["study3/followup/lat_factorial.py", "repro", "--seed", "41"], "attempt": 1, "code": 0, "s": 158.8, "time": "2026-12-27 03:48:17"}
+{"cmd": ["study3/followup/lat_factorial.py", "std", "--seed", "40", "--cond", "3"], "attempt": 1, "code": 0, "s": 287.4, "time": "2026-12-27 03:53:26"}
+{"cmd": ["study3/followup/lat_factorial.py", "std", "--seed", "40", "--cond", "4"], "attempt": 1, "code": 0, "s": 287.9, "time": "2026-12-27 03:53:27"}
+{"cmd": ["study3/followup/lat_factorial.py", "std", "--seed", "40", "--cond", "2"], "attempt": 1, "code": 0, "s": 289.7, "time": "2026-12-27 03:53:29"}
+{"cmd": ["study3/followup/lat_factorial.py", "std", "--seed", "41", "--cond", "3"], "attempt": 1, "code": 0, "s": 284.9, "time": "2026-12-27 03:58:25"}
+{"cmd": ["study3/followup/lat_factorial.py", "std", "--seed", "41", "--cond", "4"], "attempt": 1, "code": 0, "s": 285.0, "time": "2026-12-27 03:58:25"}
+{"cmd": ["study3/followup/lat_factorial.py", "std", "--seed", "41", "--cond", "2"], "attempt": 1, "code": 0, "s": 285.8, "time": "2026-12-27 03:58:26"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s40_C4", "--marker", "_std"], "attempt": 1, "code": 0, "s": 498.0, "time": "2026-12-27 04:01:58"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s40_C2", "--marker", "_std"], "attempt": 1, "code": 0, "s": 506.3, "time": "2026-12-27 04:02:06"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s40_C3", "--marker", "_std"], "attempt": 1, "code": 0, "s": 511.5, "time": "2026-12-27 04:02:11"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s41_C3", "--marker", "_std"], "attempt": 1, "code": 0, "s": 194.3, "time": "2026-12-27 04:05:25"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s41_C2", "--marker", "_std"], "attempt": 1, "code": 0, "s": 200.0, "time": "2026-12-27 04:05:30"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s41_C4", "--marker", "_std"], "attempt": 1, "code": 0, "s": 178.7, "time": "2026-12-27 04:05:39"}
+{"cmd": ["study3/followup/lat_factorial_analyze.py", "--mark", "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\followup\\f1\\ANALYZED_std"], "attempt": 1, "code": 0, "s": 23.2, "time": "2026-12-27 04:06:04"}
+{"cmd": ["study3/followup/lat_factorial.py", "oracle", "--seed", "40"], "attempt": 1, "code": 0, "s": 195.5, "time": "2026-12-27 04:09:26"}
+{"cmd": ["study3/followup/lat_factorial.py", "oracle", "--seed", "41"], "attempt": 1, "code": 0, "s": 195.6, "time": "2026-12-27 04:09:26"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s40_SHUF"], "attempt": 1, "code": 0, "s": 177.7, "time": "2026-12-27 04:12:39"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s41_ORACLE"], "attempt": 1, "code": 0, "s": 181.5, "time": "2026-12-27 04:12:42"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s40_ORACLE"], "attempt": 1, "code": 0, "s": 186.7, "time": "2026-12-27 04:12:48"}
+{"cmd": ["study3/followup/lat_factorial.py", "score", "--dir", "GLAT_s41_SHUF"], "attempt": 1, "code": 0, "s": 82.2, "time": "2026-12-27 04:14:03"}
+{"cmd": ["study3/followup/lat_factorial.py", "p3", "--seed", "40", "--cond", "2"], "attempt": 1, "code": 1, "s": 1592.8, "time": "2026-12-27 04:40:44"}

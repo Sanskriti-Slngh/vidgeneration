@@ -173,6 +173,9 @@ def p3_summary(seed, pool, lawv, sets):
                             unmeasured_rate_nested=cv["missingness"]["unmeasured_rate_nested"],
                             pre_contact_abs_error_px=cv["supporting"]["pre_contact_abs_error_px"]["mean"],
                             design_check_shared_S=s["design_check_shared_S"])
+        q = os.path.join(d, "p3_context_check.json")              # addendum A1: C1 rerun on contexts 0..1 in this job
+        if os.path.exists(q):
+            out[f"C{c}"]["context_check_A1"] = json.load(open(q, encoding="utf-8"))
     if 1 in F and len(F) > 1:
         I = sets["all"][1]
         per = {c: dict(unmeasured=(F[c][("nested", "cv")]["pre_dev"] > SA.UNMEASURED_PX).mean(1).astype(float),
