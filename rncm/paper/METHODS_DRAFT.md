@@ -134,4 +134,4 @@ Realistic contamination (timing errors, missing objects, teleports, identity swa
 ## 7. Compute
 - Single TITAN RTX (24 GB).
 - Per study: 12 union GPU-hours, with a hard cap enforced by a scheduler and an interval ledger.
-- Study 3 used 3.05 h up to the amendment; S3-1 is expected to add about 3.0 h. [PENDING]
+- Study 3 used 3.05 h up to the amendment; with S3-1 complete the ledger stands at 4.91 union h (7.09 h left).

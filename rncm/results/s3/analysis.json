@@ -62,8 +62,214 @@
  },
  "notes": "PREREG.md; equal-step G-NOISE comparisons; exploratory labelled",
  "tokenizer gates": {
-  "A_s1": "incomplete",
-  "A_ovr_s1": "incomplete"
+  "A_s1": {
+   "tokenizer": "A_s1",
+   "psnr_upto": {
+    "0": 15.24134349822998,
+    "1": 15.914386749267578,
+    "2": 18.655508041381836,
+    "3": 21.988069534301758
+   },
+   "psnr_mean_video": 14.029711723327637,
+   "G1": {
+    "G0": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 8192,
+      "live": 911,
+      "perplexity": 692.9272175440786
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    },
+    "G1": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 32768,
+      "live": 996,
+      "perplexity": 732.2734015267057
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    },
+    "G2": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 131072,
+      "live": 1024,
+      "perplexity": 828.4662728715361
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 524288,
+      "live": 1024,
+      "perplexity": 791.4660266425743
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": true,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 21.988069534301758,
+     "parent": 21.99034881591797,
+     "prefix": null,
+     "mean_video": null
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "Aref_s40",
+   "G3_flag": {
+    "pass": true,
+    "statistic": {
+     "ce": [
+      4.5625152587890625,
+      3.922561287879944,
+      3.8993048667907715,
+      4.137460470199585
+     ],
+     "unigram": [
+      6.485382976297952,
+      6.580971448464027,
+      6.715673692070853,
+      6.672911346823164
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "pass"
+   }
+  },
+  "A_ovr_s1": {
+   "tokenizer": "A_ovr_s1",
+   "psnr_upto": {
+    "0": 15.427596092224121,
+    "1": 16.261783599853516,
+    "2": 20.512258529663086,
+    "3": 23.552194595336914
+   },
+   "psnr_mean_video": 14.029711723327637,
+   "G1": {
+    "G0": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 8192,
+      "live": 966,
+      "perplexity": 751.0056158413993
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    },
+    "G1": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 32768,
+      "live": 1022,
+      "perplexity": 820.3101653489008
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    },
+    "G2": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 131072,
+      "live": 1024,
+      "perplexity": 859.6332595985764
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    },
+    "G3": {
+     "pass": true,
+     "statistic": {
+      "n_draws": 524288,
+      "live": 1024,
+      "perplexity": 860.6169392619228
+     },
+     "threshold": {
+      "live": 512.0,
+      "perplexity": 128.0
+     },
+     "reason": "pass"
+    }
+   },
+   "G1_pass": true,
+   "G2": {
+    "pass": true,
+    "statistic": {
+     "full": 23.552194595336914,
+     "parent": 23.53180694580078,
+     "prefix": {
+      "0": 15.427596092224121,
+      "1": 16.261783599853516,
+      "2": 20.512258529663086
+     },
+     "mean_video": 14.029711723327637
+    },
+    "threshold": {
+     "floor": 20.0,
+     "parent_max_drop": 1.5,
+     "prefix_margin": 1.0
+    },
+    "reason": "pass"
+   },
+   "G2_parent": "GHIER_s40",
+   "G3_flag": {
+    "pass": true,
+    "statistic": {
+     "ce": [
+      4.324103355407715,
+      3.3585416078567505,
+      2.9501792788505554,
+      2.98369699716568
+     ],
+     "unigram": [
+      6.562514203773034,
+      6.694103295532317,
+      6.752603420665195,
+      6.7566738944689115
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "pass"
+   }
+  }
  },
  "arms": {
   "GHIER_s40": {
@@ -267,8 +473,46 @@
   "GHIER_s41": {
    "p3": "incomplete",
    "G6": "incomplete",
-   "std": "incomplete",
-   "G3": "n/a"
+   "std": {
+    "ill": 0.46826171875,
+    "precision": 0.53173828125,
+    "idn": 0.48643006263048016,
+    "det_px": 2.0032257960175173,
+    "cov_over_ceiling": 0.7761715339089938,
+    "level_ce": [
+     4.361742615699768,
+     3.3584370017051697,
+     3.0222527384757996,
+     3.1338982582092285
+    ],
+    "psnr_upto": {
+     "0": 15.42650318145752,
+     "1": 16.25579071044922,
+     "2": 20.49970054626465,
+     "3": 23.53180694580078
+    }
+   },
+   "G3": {
+    "pass": true,
+    "statistic": {
+     "ce": [
+      4.361742615699768,
+      3.3584370017051697,
+      3.0222527384757996,
+      3.1338982582092285
+     ],
+     "unigram": [
+      6.553610413708489,
+      6.684991142982401,
+      6.745542404474171,
+      6.744807195736136
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "pass"
+   }
   },
   "GLAT_s40": {
    "p3": "incomplete",
@@ -320,16 +564,264 @@
   }
  },
  "arms_std_only": {
-  "Aref_s40": "incomplete",
-  "Aref_s41": "incomplete",
-  "A_s1": "incomplete",
-  "A_ovr_s1": "incomplete"
+  "Aref_s40": {
+   "ill": 0.8701171875,
+   "precision": 0.1298828125,
+   "idn": 0.7662753468516542,
+   "det_px": 3.841477662235766,
+   "cov_over_ceiling": 0.3930338604831668,
+   "level_ce": [
+    4.602476358413696,
+    4.064582109451294,
+    3.9301066398620605,
+    4.25197434425354
+   ],
+   "psnr_upto": {
+    "0": 15.24742603302002,
+    "1": 15.898059844970703,
+    "2": 18.688678741455078,
+    "3": 21.99034881591797
+   }
+  },
+  "Aref_s41": {
+   "ill": 0.88720703125,
+   "precision": 0.11279296875,
+   "idn": 0.793233082706767,
+   "det_px": 4.201672563167773,
+   "cov_over_ceiling": 0.3303580091200155,
+   "level_ce": [
+    4.636953949928284,
+    4.094428062438965,
+    3.986073315143585,
+    4.34184205532074
+   ],
+   "psnr_upto": {
+    "0": 15.24742603302002,
+    "1": 15.898059844970703,
+    "2": 18.688678741455078,
+    "3": 21.99034881591797
+   }
+  },
+  "A_s1": {
+   "ill": 0.83056640625,
+   "precision": 0.16943359375,
+   "idn": 0.7761033369214209,
+   "det_px": 3.6046222581166925,
+   "cov_over_ceiling": 0.46094886970020377,
+   "level_ce": [
+    4.5625152587890625,
+    3.922561287879944,
+    3.8993048667907715,
+    4.137460470199585
+   ],
+   "psnr_upto": {
+    "0": 15.24134349822998,
+    "1": 15.914386749267578,
+    "2": 18.655508041381836,
+    "3": 21.988069534301758
+   }
+  },
+  "A_ovr_s1": {
+   "ill": 0.435546875,
+   "precision": 0.564453125,
+   "idn": 0.4787784679089027,
+   "det_px": 1.9789546991392954,
+   "cov_over_ceiling": 0.771999611914233,
+   "level_ce": [
+    4.324103355407715,
+    3.3585416078567505,
+    2.9501792788505554,
+    2.98369699716568
+   ],
+   "psnr_upto": {
+    "0": 15.427596092224121,
+    "1": 16.261783599853516,
+    "2": 20.512258529663086,
+    "3": 23.552194595336914
+   }
+  }
  },
  "H3-0 (family R)": {
-  "tok1_gen41": "incomplete",
-  "tok0_gen40": "incomplete",
-  "tok0_gen41": "incomplete",
-  "verdict": "incomplete"
+  "tok1_gen41": {
+   "tests": [
+    {
+     "name": "ILL",
+     "est": 0.39501953125,
+     "mes": 0.05,
+     "n": 2048,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "holm_reject": true,
+     "ci_holm": [
+      0.3662109375,
+      0.423828125
+     ],
+     "ci95": [
+      0.3701171875,
+      0.42041015625
+     ],
+     "class": "supported"
+    },
+    {
+     "name": "COV/ceiling",
+     "est": 0.3110507422140293,
+     "mes": 0.05,
+     "n": 249,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "holm_reject": true,
+     "ci_holm": [
+      0.2773658096954618,
+      0.3446575554703623
+     ],
+     "ci95": [
+      0.2773658096954618,
+      0.3446575554703623
+     ],
+     "class": "supported"
+    }
+   ],
+   "arms": {
+    "x": "A_ovr_s1",
+    "y": "A_s1"
+   },
+   "means": {
+    "A_ovr_s1": {
+     "ill": 0.435546875,
+     "cov_over_ceiling": 0.771999611914233,
+     "idn": 0.4787784679089027,
+     "det": 1.9789546991392954
+    },
+    "A_s1": {
+     "ill": 0.83056640625,
+     "cov_over_ceiling": 0.46094886970020377,
+     "idn": 0.7761033369214209,
+     "det": 3.6046222581166925
+    }
+   }
+  },
+  "tok0_gen40": {
+   "tests": [
+    {
+     "name": "ILL",
+     "est": 0.40576171875,
+     "mes": 0.05,
+     "n": 2048,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "holm_reject": true,
+     "ci_holm": [
+      0.37841796875,
+      0.43359375
+     ],
+     "ci95": [
+      0.38182373046875,
+      0.43017578125
+     ],
+     "class": "supported"
+    },
+    {
+     "name": "COV/ceiling",
+     "est": 0.36945765014068105,
+     "mes": 0.05,
+     "n": 249,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "holm_reject": true,
+     "ci_holm": [
+      0.333017653224361,
+      0.40487068838284423
+     ],
+     "ci95": [
+      0.333017653224361,
+      0.40487068838284423
+     ],
+     "class": "supported"
+    }
+   ],
+   "arms": {
+    "x": "GHIER_s40",
+    "y": "Aref_s40"
+   },
+   "means": {
+    "GHIER_s40": {
+     "ill": 0.46435546875,
+     "cov_over_ceiling": 0.7624915106238478,
+     "idn": 0.46053997923156803,
+     "det": 2.0497569498398964
+    },
+    "Aref_s40": {
+     "ill": 0.8701171875,
+     "cov_over_ceiling": 0.3930338604831668,
+     "idn": 0.7662753468516542,
+     "det": 3.841477662235766
+    }
+   }
+  },
+  "tok0_gen41": {
+   "tests": [
+    {
+     "name": "ILL",
+     "est": 0.4189453125,
+     "mes": 0.05,
+     "n": 2048,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "holm_reject": true,
+     "ci_holm": [
+      0.39208984375,
+      0.44580078125
+     ],
+     "ci95": [
+      0.3955078125,
+      0.44287109375
+     ],
+     "class": "supported"
+    },
+    {
+     "name": "COV/ceiling",
+     "est": 0.44581352478897834,
+     "mes": 0.05,
+     "n": 249,
+     "p": 0.0,
+     "p_holm": 0.0,
+     "holm_reject": true,
+     "ci_holm": [
+      0.40920916737482754,
+      0.48263899161735696
+     ],
+     "ci95": [
+      0.40920916737482754,
+      0.48263899161735696
+     ],
+     "class": "supported"
+    }
+   ],
+   "arms": {
+    "x": "GHIER_s41",
+    "y": "Aref_s41"
+   },
+   "means": {
+    "GHIER_s41": {
+     "ill": 0.46826171875,
+     "cov_over_ceiling": 0.7761715339089938,
+     "idn": 0.48643006263048016,
+     "det": 2.0032257960175173
+    },
+    "Aref_s41": {
+     "ill": 0.88720703125,
+     "cov_over_ceiling": 0.3303580091200155,
+     "idn": 0.793233082706767,
+     "det": 4.201672563167773
+    }
+   }
+  },
+  "seed_luck_rule": "seed-1 95% CI upper bound < 0.5 x seed-0 estimate (same protocol, generator seed 40)",
+  "seed_luck": {
+   "ILL": false,
+   "COV/ceiling": false
+  },
+  "verdict": "replicated: A_ovr better than A on ILL and COV / ceiling at tokenizer seed 1"
  },
  "H3-1 (coordination exists, G-HIER, absolute)": {
   "GHIER_s40": {

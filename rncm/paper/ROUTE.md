@@ -4,7 +4,7 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 
 | step | dates | GPU (union h) | needs approval? |
 |---|---|---|---|
-| 1. S3-1 replication: A_ovr vs A at tokenizer seed 1 | Dec 26 (tonight) | about 3.0 (in the 12 h tier) | no (approved) |
+| 1. S3-1 replication: A_ovr vs A at tokenizer seed 1 | Dec 26 (**done 21:14; replicated**) | 1.86 used (ledger 4.91 of 12) | no (approved) |
 | 2. Review of amendment S3-A | Dec 27 | — | **yes** |
 | 3. S3-2 under S3-A: G-HIER / G-LAT / G-NOISE at 2 seeds on fresh dev3t contexts; dev2 standard metrics | Dec 27–28 | about 5–5.9 (the rest of the 12 h cap) | approved tier; the S3-A rules need approval |
 | 4. Study 3 final report (the six questions) | Dec 28 | — | — |

@@ -472,7 +472,167 @@
    "t1": 1798339374.1447577,
    "hours": 0.0705,
    "done": false
+  },
+  {
+   "label": "S3 generator A_ovr_s1",
+   "start": "2026-12-26 19:21:12",
+   "t0": 1798341672.90194,
+   "t1": 1798346492.860726,
+   "hours": 1.3389,
+   "done": true
+  },
+  {
+   "label": "S3 generator A_s1",
+   "start": "2026-12-26 19:21:12",
+   "t0": 1798341672.90194,
+   "t1": 1798346551.9371305,
+   "hours": 1.3553,
+   "done": true
+  },
+  {
+   "label": "S3 generator GHIER_s41",
+   "start": "2026-12-26 19:21:13",
+   "t0": 1798341672.90194,
+   "t1": 1798344572.4544744,
+   "hours": 0.8054,
+   "done": true
+  },
+  {
+   "label": "S3-A readout v3 validation (calibration data)",
+   "start": "2026-12-26 19:45:13",
+   "t0": 1798343113.1128073,
+   "t1": 1798343150.9505503,
+   "hours": 0.0105,
+   "done": true
+  },
+  {
+   "label": "S3-A visual readout check GHIER_s40",
+   "start": "2026-12-26 19:53:30",
+   "t0": 1798343610.0414367,
+   "t1": 1798343617.0947714,
+   "hours": 0.002,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm hier --tok A_ovr --name GHIER_s41 --seed 41 --max_wall_h 1.7",
+   "start": "2026-12-26 19:21:09",
+   "t0": 1798341669.6797383,
+   "t1": 1798344573.7697573,
+   "hours": 0.8067,
+   "done": true
+  },
+  {
+   "label": "S3 generator Aref_s41",
+   "start": "2026-12-26 20:09:45",
+   "t0": 1798344585.3763607,
+   "t1": 1798348253.6879086,
+   "hours": 1.019,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm hier --tok A_ovr_s1 --name A_ovr_s1 --seed 41 --max_wall_h 1.7",
+   "start": "2026-12-26 19:21:09",
+   "t0": 1798341669.7697363,
+   "t1": 1798346494.2851777,
+   "hours": 1.3401,
+   "done": true
+  },
+  {
+   "label": "S3 eval GHIER_s41",
+   "start": "2026-12-26 20:41:46",
+   "t0": 1798346506.573925,
+   "t1": 1798346742.3721943,
+   "hours": 0.0655,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm hier --tok A_s1 --name A_s1 --seed 41 --max_wall_h 1.7",
+   "start": "2026-12-26 19:21:09",
+   "t0": 1798341669.730737,
+   "t1": 1798346553.32268,
+   "hours": 1.3566,
+   "done": true
+  },
+  {
+   "label": "S3 eval Aref_s40",
+   "start": "2026-12-26 20:42:46",
+   "t0": 1798346566.4869003,
+   "t1": 1798346794.7764735,
+   "hours": 0.0634,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GHIER_s41 --arm hier --tok A_ovr --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GHIER_s41\\gen.pt --parts std --marker _std",
+   "start": "2026-12-26 20:41:42",
+   "t0": 1798346502.464971,
+   "t1": 1798346743.40588,
+   "hours": 0.0669,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name Aref_s40 --arm hier --tok A --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ref240\\gen.pt --parts std",
+   "start": "2026-12-26 20:42:42",
+   "t0": 1798346562.5796454,
+   "t1": 1798346795.8350875,
+   "hours": 0.0648,
+   "done": true
+  },
+  {
+   "label": "S3 eval A_ovr_s1",
+   "start": "2026-12-26 20:46:46",
+   "t0": 1798346806.1072564,
+   "t1": 1798347127.8579879,
+   "hours": 0.0894,
+   "done": true
+  },
+  {
+   "label": "S3 eval A_s1",
+   "start": "2026-12-26 20:46:46",
+   "t0": 1798346806.1102564,
+   "t1": 1798347127.1599743,
+   "hours": 0.0892,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name A_s1 --arm hier --tok A_s1 --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_A_s1\\gen.pt --parts std",
+   "start": "2026-12-26 20:46:42",
+   "t0": 1798346802.9968781,
+   "t1": 1798347128.5345016,
+   "hours": 0.0904,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name A_ovr_s1 --arm hier --tok A_ovr_s1 --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_A_ovr_s1\\gen.pt --parts std",
+   "start": "2026-12-26 20:46:43",
+   "t0": 1798346803.052882,
+   "t1": 1798347129.1725185,
+   "hours": 0.0906,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm hier --tok A --name Aref_s41 --seed 41 --max_wall_h 1.7",
+   "start": "2026-12-26 20:09:41",
+   "t0": 1798344581.4753637,
+   "t1": 1798348254.791656,
+   "hours": 1.0204,
+   "done": true
+  },
+  {
+   "label": "S3 eval Aref_s41",
+   "start": "2026-12-26 21:11:17",
+   "t0": 1798348277.1861928,
+   "t1": 1798348390.6123133,
+   "hours": 0.0315,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name Aref_s41 --arm hier --tok A --gen i:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_Aref_s41\\gen.pt --parts std",
+   "start": "2026-12-26 21:11:13",
+   "t0": 1798348273.8984075,
+   "t1": 1798348391.659534,
+   "hours": 0.0327,
+   "done": true
   }
  ],
- "total_h": 3.0519
+ "total_h": 4.9138
 }

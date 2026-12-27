@@ -13,8 +13,8 @@
 
 | # | claim | status | evidence (file) | key numbers | limitation |
 |---|---|---|---|---|---|
-| 1 | Override composition (A_ovr) gives a much better generator than residual composition (A), at about +0.3% params | O (Study 2, seed 0) | `study2/REPORT_S2.md` §3.1, 3.6 | ILL 0.437 vs 0.867; COV / ceiling 0.76 vs 0.39; FVD 219 vs 394 | Bundle of 6 changes; one seed. **Replication: S3-1 [P].** |
-| 2 | A_ovr's advantage replicates with an independent tokenizer seed and generator seed (H3-0) | P | `results/s3/analysis.json` (after S3-1) | — | dev2 only; confirm3 sealed |
+| 1 | Override composition (A_ovr) gives a much better generator than residual composition (A), at about +0.3% params | O (Study 2, seed 0) | `study2/REPORT_S2.md` §3.1, 3.6 | ILL 0.437 vs 0.867; COV / ceiling 0.76 vs 0.39; FVD 219 vs 394 | Bundle of 6 changes. **Replicated in S3-1 (row 2).** |
+| 2 | A_ovr's advantage replicates with an independent tokenizer seed and generator seed (H3-0) | O (preregistered, supported) | `results/s3/analysis.json` (H3-0) | tok seed 1 / gen seed 41: ILL 0.436 vs 0.831 (diff 0.395, Holm CI [0.366, 0.424]); COV / ceiling 0.772 vs 0.461 (diff 0.311 [0.277, 0.345]); seed-luck rule not triggered. Also tok seed 0 / gen 40 and gen 41: ILL diff 0.406 / 0.419, COV diff 0.369 / 0.446. All tokenizer gates G1–G3 pass | dev2 only; confirm3 sealed; the 6-change bundle is still not isolated |
 | 3 | Masking coarse codes narrows coverage and spread, with precision unchanged, in every working hierarchical arm | X (Study 2 post hoc) | REPORT_S2 §2.4 | A_ovr masked: COV −0.18, spread −0.29, precision +0.01 | Off-distribution masks |
 | 4 | Coarse tokens determine **discrete events** (36-class bounce outcome; H3-1) | **N: validity floor** (not evidence against) | `results/s3/analysis.json`, STOP_REPORT_S3.md | valid-event rate 0.017 < 0.5 | Outcome classes are below generator precision |
 | 5 | Coarse tokens determine **continuous future motion** (κ_T) | X for G-HIER s40; P (S3-A) | `results/s3/amend/audit_GHIER_s40.json` | κ_T 0.36 [0.34, 0.39] (constant velocity) / 0.40 (legal graph); diversity 0.54 of law; S-only change 2.8× R-only | Seen before the design; one seed; under-dispersed futures |
@@ -45,7 +45,7 @@
 
 ## C. Claims we can currently make (draft wording)
 - "In a controlled environment with known future laws, replacing residual with override composition in a multiscale
-  discrete tokenizer markedly improves coarse-to-fine generation (Study 2, seed 0; replication pending)."
+  discrete tokenizer markedly improves coarse-to-fine generation (Study 2, replicated at an independent tokenizer seed and generator seed in Study 3)."
 - "A strict discrete-event readout, though validated on reconstructions, cannot resolve generated futures. We report
   this failure and replace it with a continuous trajectory measure validated on synthetic generators of known
   coordination."
