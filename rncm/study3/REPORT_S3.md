@@ -8,6 +8,13 @@ Date: 2026-12-27. Status: Study 3 complete within the approved tier.
 
 No preregistered verdict, gate or amendment was changed. The sealed pools (confirm2, confirm3, the Study 1 final pool) were never opened.
 
+> **Update 2026-12-27 (evening):** the training-free follow-up F2 (`f2/REPORT_F2.md`) and the interpretation audit (§11) supersede parts of the reading below.
+> - Sequential plan sampling does not help.
+> - G-LAT's prior barely conditions on the observed frames, while valid posterior plans of alternative futures work.
+> - The 0.53 plateau is an observed level, not parallel realization.
+>
+> The next-architecture proposal is now revision 2 (`ARCHITECTURE_NEXT.md`; revision 1 kept as `ARCHITECTURE_NEXT_r1.md`).
+
 ## Morning summary (seven questions)
 
 **1. What have we actually established?**

@@ -8,10 +8,17 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 | 2. Review of amendment S3-A | Dec 26 (**approved**) | — | done |
 | 3. S3-2 under S3-A: G-HIER / G-LAT / G-NOISE at 2 seeds on fresh dev3t contexts; dev2 standard metrics; exploratory arms; follow-up F1 | Dec 26–27 (**done**; ledger 11.53 of 12) | used | done |
 | 4. Study 3 final report | Dec 27 (**done**: `study3/REPORT_S3.md`) | — | — |
-| 5. Architecture experiment: **PPL** (`study3/ARCHITECTURE_NEXT.md`), replacing DRP below | Dec 29 – Jan 6 | about 14–18 | **yes: a new tier** |
+| 4b. Follow-up F2 (training-free; 1 GPU-h separately authorized): plan sampling, conditional plan diagnostic, realization probe, audit, grad-flow tests | Dec 27 (**done**: `study3/f2/REPORT_F2.md`; 0.60 h) | used | done |
+| 5. Architecture experiment: **PPL-2** (`study3/ARCHITECTURE_NEXT.md` revision 2: dedicated-prior Stage I + 2 × 2 {rate, nested dropout} with a G-LAT-40% baseline and G-FLAT s41) | Dec 28 – Jan 6 | about 13–15 | **yes: a new tier** |
 | 6. One confirm3 opening for the final claims (the architecture, plus the best Study 3 claims) | Jan 3 | about 2 | **yes** |
 | 7. Writing, figures, internal review | Jan 3–11 | — | — |
 | 8. Abstract (Jan 12 internal, Jan 14 official); paper (Jan 22) | | | |
+
+## Update 2026-12-27 (evening): PPL revised to PPL-2 after F2
+F2 rejected dependency-aware plan sampling (no gain at 3x calls) and found that G-LAT's prior barely conditions on the
+observed frames while valid posterior plans work. Revision 2 replaces the CE predictability term with a KL-balanced
+rate on a categorical posterior, adds the G-LAT-40% recipe baseline, a full 2 x 2, G-FLAT as the no-plan baseline and a
+dedicated-prior Stage I. Revision 1 is kept as `study3/ARCHITECTURE_NEXT_r1.md`.
 
 ## Update 2026-12-27: the architecture experiment is now PPL
 Study 3 and F1 showed that a learned plan latent coordinates as well as coarse codes and that its quality gap is prior
