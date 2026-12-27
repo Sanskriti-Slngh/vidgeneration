@@ -299,7 +299,7 @@ def score_stage(a):
                 np.save(cp + ".tmp.npy", tp); os.replace(cp + ".tmp.npy", cp)
             parts.append(np.load(cp))
         np.savez(q, tracked=np.stack(parts)); print("tracked", a.name, item, flush=True)
-    open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
+    open(os.path.join(d, "DONE_score" + a.marker), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
 
 
 def main():
@@ -312,6 +312,10 @@ def main():
     ap.add_argument("--gen")
     ap.add_argument("--parts", default="std,p3")
     ap.add_argument("--limit", type=int, default=0)
+    # completion-marker suffix (2026-12-26, S3-1 hold): a std-only evaluation of an arm that also has a Phase 3
+    # evaluation (GHIER_s41) writes DONE_gen_std / DONE_score_std, so the later std,p3 job (DONE_gen / DONE_score) is not
+    # skipped. Default "" keeps every existing marker unchanged.
+    ap.add_argument("--marker", default="")
     a = ap.parse_args()
     if a.stage == "score":
         return score_stage(a)
@@ -323,7 +327,7 @@ def main():
         std_stage(a, d, tok, gen)
     if "p3" in a.parts:
         p3_stage(a, d, tok, gen)
-    open(os.path.join(d, "DONE_gen"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
+    open(os.path.join(d, "DONE_gen" + a.marker), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     JOB.close()
 
 

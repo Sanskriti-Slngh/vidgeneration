@@ -60,18 +60,39 @@ EVAL = dict(  # name -> (arm, tokenizer, parts)
 )
 
 
-def eval_jobs(name):
-    arm, tok, parts = EVAL[name]
+def eval_jobs(name, parts=None, marker=""):
+    arm, tok, p0 = EVAL[name]
+    parts = parts or p0
     g = gen_path(name)
     d = f(R3, "eval", name)
     wall = 1.2 if "p3" in parts else 0.6
-    return [dict(name=f"eval_{name}", kind="gpu", args=["study3/eval3.py", "gen", "--name", name, "--arm", arm, "--tok", tok, "--gen", g, "--parts", parts],
-                 done=f(d, "DONE_gen"), deps=[g, SMOKE_OK], wall_h=wall, mem_gb=8.4),
-            dict(name=f"score_{name}", kind="cpu", args=["study3/eval3.py", "score", "--name", name], done=f(d, "DONE_score"),
-                 deps=[f(d, "DONE_gen")], wall_h=6.0, restarts=3000)]
+    mk = ["--marker", marker] if marker else []
+    sfx = marker.replace("_", "-") if marker else ""
+    return [dict(name=f"eval_{name}{sfx}", kind="gpu", args=["study3/eval3.py", "gen", "--name", name, "--arm", arm, "--tok", tok, "--gen", g, "--parts", parts] + mk,
+                 done=f(d, "DONE_gen" + marker), deps=[g, SMOKE_OK], wall_h=wall, mem_gb=8.4),
+            dict(name=f"score_{name}{sfx}", kind="cpu", args=["study3/eval3.py", "score", "--name", name] + mk, done=f(d, "DONE_score" + marker),
+                 deps=[f(d, "DONE_gen" + marker)], wall_h=6.0, restarts=3000)]
+
+
+# S3-1 hold (2026-12-26, user decision after STOP_REPORT_S3.md, option D): while this file exists only S3-1 jobs are
+# listed (replication generators and their standard evaluations; GHIER_s41 std only, with its own markers). S3-2
+# training (G-NOISE, G-LAT, G-NAIVE, G-MASK, G-FLAT) and every Phase 3 evaluation are paused until the amendment is
+# reviewed. Remove the file only on the user's approval.
+HOLD = f(R3, "HOLD_S3_2")
+
+
+def s31_jobs():
+    J = [tok_job("A_s1", "A", 1), tok_job("A_ovr_s1", "A_ovr", 1)]
+    J += [gen_job("GHIER_s41"), gen_job("A_s1"), gen_job("A_ovr_s1"), gen_job("Aref_s41")]
+    J += eval_jobs("GHIER_s41", parts="std", marker="_std")
+    for n in ("Aref_s40", "Aref_s41", "A_s1", "A_ovr_s1"):
+        J += eval_jobs(n)
+    return J
 
 
 def jobs():
+    if os.path.exists(HOLD):
+        return s31_jobs()
     J = []
     J += [dict(name="smoke_resume", kind="gpu", args=["study3/smoke3.py", "resume"], done=SMOKE_PART["resume"], deps=[], wall_h=1.0, mem_gb=7.2),
           dict(name="smoke_arms", kind="gpu", args=["study3/smoke3.py", "arms"], done=SMOKE_PART["arms"], deps=[], wall_h=1.0, mem_gb=8.4),
