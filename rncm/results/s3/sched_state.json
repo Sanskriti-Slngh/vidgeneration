@@ -1,6 +1,17 @@
 {
- "running": [],
- "live_h": 4.914,
- "ledger_h": 4.914,
- "pending": []
+ "running": [
+  "gen_GFLAT_s40",
+  "gen_GMASK_s40",
+  "gen_GNAIVE_s40"
+ ],
+ "live_h": 9.155,
+ "ledger_h": 9.148,
+ "pending": [
+  "evalT_GNAIVE_s40",
+  "scoreT_GNAIVE_s40",
+  "evalT_GMASK_s40",
+  "scoreT_GMASK_s40",
+  "evalT_GFLAT_s40",
+  "scoreT_GFLAT_s40"
+ ]
 }

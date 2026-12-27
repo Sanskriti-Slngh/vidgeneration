@@ -648,7 +648,215 @@
    "t1": 1798350698.5848773,
    "hours": 0.0095,
    "done": true
+  },
+  {
+   "label": "S3 generator GLAT_s40",
+   "start": "2026-12-26 21:52:27",
+   "t0": 1798350747.809866,
+   "t1": 1798355998.2427886,
+   "hours": 1.4585,
+   "done": true
+  },
+  {
+   "label": "S3 generator GNOISE_s40",
+   "start": "2026-12-26 21:52:27",
+   "t0": 1798350747.815247,
+   "t1": 1798351257.036937,
+   "hours": 0.1415,
+   "done": true
+  },
+  {
+   "label": "S3 generator GNOISE_s41",
+   "start": "2026-12-26 21:52:27",
+   "t0": 1798350747.8098445,
+   "t1": 1798357691.0925329,
+   "hours": 1.9287,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm noise --tok A_ovr --name GNOISE_s40 --seed 40 --max_wall_h 3.5999999999999996",
+   "start": "2026-12-26 21:52:24",
+   "t0": 1798350744.6813178,
+   "t1": 1798351258.225149,
+   "hours": 0.1427,
+   "done": true
+  },
+  {
+   "label": "S3 generator GLAT_s41",
+   "start": "2026-12-26 22:01:28",
+   "t0": 1798351288.51665,
+   "t1": 1798356616.9552715,
+   "hours": 1.4801,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm lat --tok A_ovr --name GLAT_s40 --seed 40 --max_wall_h 1.9000000000000001",
+   "start": "2026-12-26 21:52:24",
+   "t0": 1798350744.736845,
+   "t1": 1798355999.3326602,
+   "hours": 1.4596,
+   "done": true
+  },
+  {
+   "label": "S3 eval GHIER_s41__dev3t",
+   "start": "2026-12-26 23:20:31",
+   "t0": 1798356031.420327,
+   "t1": 1798358096.4038339,
+   "hours": 0.5736,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm lat --tok A_ovr --name GLAT_s41 --seed 41 --max_wall_h 1.9000000000000001",
+   "start": "2026-12-26 22:01:25",
+   "t0": 1798351285.1643603,
+   "t1": 1798356618.0896666,
+   "hours": 1.4814,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_gen3.py --arm noise --tok A_ovr --name GNOISE_s41 --seed 41 --max_wall_h 3.5999999999999996",
+   "start": "2026-12-26 21:52:24",
+   "t0": 1798350744.6373174,
+   "t1": 1798357692.3411026,
+   "hours": 1.9299,
+   "done": true
+  },
+  {
+   "label": "S3 eval GHIER_s40__dev3t",
+   "start": "2026-12-26 23:48:20",
+   "t0": 1798357700.181947,
+   "t1": 1798359528.2461562,
+   "hours": 0.5078,
+   "done": true
+  },
+  {
+   "label": "S3 eval GLAT_s40__dev3t",
+   "start": "2026-12-26 23:48:20",
+   "t0": 1798357700.2799463,
+   "t1": 1798359546.7781272,
+   "hours": 0.5129,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GHIER_s41 --arm hier --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GHIER_s41\\gen.pt --parts p3 --pool dev3t",
+   "start": "2026-12-26 23:20:28",
+   "t0": 1798356028.2909493,
+   "t1": 1798358097.7676694,
+   "hours": 0.5749,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GHIER_s40 --arm hier --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt --parts p3 --pool dev3t",
+   "start": "2026-12-26 23:48:16",
+   "t0": 1798357696.9169066,
+   "t1": 1798359529.5154562,
+   "hours": 0.5091,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GLAT_s40 --arm lat --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GLAT_s40\\gen.pt --parts std,p3 --pool dev3t",
+   "start": "2026-12-26 23:48:16",
+   "t0": 1798357696.9789062,
+   "t1": 1798359548.1182177,
+   "hours": 0.5142,
+   "done": true
+  },
+  {
+   "label": "S3 eval GNOISE_s40__dev3t",
+   "start": "2026-12-27 00:19:09",
+   "t0": 1798359549.9766982,
+   "t1": 1798362083.0969088,
+   "hours": 0.7036,
+   "done": true
+  },
+  {
+   "label": "S3 eval GLAT_s41__dev3t",
+   "start": "2026-12-27 00:19:10",
+   "t0": 1798359549.9866977,
+   "t1": 1798362087.2268488,
+   "hours": 0.7048,
+   "done": true
+  },
+  {
+   "label": "S3 eval GNOISE_s41__dev3t",
+   "start": "2026-12-27 00:19:39",
+   "t0": 1798359579.6795363,
+   "t1": 1798362104.1463797,
+   "hours": 0.7012,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GNOISE_s40 --arm noise --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GNOISE_s40\\gen.pt --parts std,p3 --pool dev3t",
+   "start": "2026-12-27 00:19:05",
+   "t0": 1798359545.9683666,
+   "t1": 1798362084.210437,
+   "hours": 0.7051,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GLAT_s41 --arm lat --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GLAT_s41\\gen.pt --parts std,p3 --pool dev3t",
+   "start": "2026-12-27 00:19:06",
+   "t0": 1798359546.0273678,
+   "t1": 1798362088.4610684,
+   "hours": 0.7062,
+   "done": true
+  },
+  {
+   "label": "S3 generator GNAIVE_s40",
+   "start": "2026-12-27 01:01:41",
+   "t0": 1798362101.116093,
+   "t1": 1798365853.5991502,
+   "hours": 1.0424,
+   "done": false
+  },
+  {
+   "label": "S3 generator GMASK_s40",
+   "start": "2026-12-27 01:01:41",
+   "t0": 1798362101.1420891,
+   "t1": 1798365850.7476275,
+   "hours": 1.0416,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GNOISE_s41 --arm noise --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\gen_GNOISE_s41\\gen.pt --parts std,p3 --pool dev3t",
+   "start": "2026-12-27 00:19:36",
+   "t0": 1798359576.1663709,
+   "t1": 1798362105.8556592,
+   "hours": 0.7027,
+   "done": true
+  },
+  {
+   "label": "S3 generator GFLAT_s40",
+   "start": "2026-12-27 01:02:13",
+   "t0": 1798362133.1291656,
+   "t1": 1798365831.3542109,
+   "hours": 1.0273,
+   "done": false
+  },
+  {
+   "label": "S3 follow-up gnoise_grad_check",
+   "start": "2026-12-27 01:42:16",
+   "t0": 1798364536.7075126,
+   "t1": 1798364539.9734335,
+   "hours": 0.0009,
+   "done": true
+  },
+  {
+   "label": "S3 follow-up s_arm_val",
+   "start": "2026-12-27 01:45:20",
+   "t0": 1798364720.7080164,
+   "t1": 1798364720.7080164,
+   "hours": 0.0,
+   "done": false
+  },
+  {
+   "label": "S3 follow-up s_arm_val",
+   "start": "2026-12-27 01:45:43",
+   "t0": 1798364743.3449156,
+   "t1": 1798365006.7251177,
+   "hours": 0.0732,
+   "done": true
   }
  ],
- "total_h": 4.9506
+ "total_h": 9.1476
 }
