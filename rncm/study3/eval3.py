@@ -19,8 +19,21 @@
 Outputs runs/s3/eval/<name>/. usage: venv python rncm/study3/eval3.py gen --name X --arm hier --tok A_ovr --gen PATH
 """
 import argparse, json, os, sys, time
+# CPU score stage (fix 2026-12-26 19:50): on this VM, importing simevents with CUDA_VISIBLE_DEVICES=-1 makes pickle.load of
+# the evaluation pools crash natively (access violation, reproducible; with the device visible it loads). The score
+# stage therefore un-hides the device but disables CUDA in-process (is_available -> False, Tensor.cuda raises), so it
+# can never use the GPU; it asserts at exit that CUDA was never initialized.
+_CPU_ONLY = len(sys.argv) > 1 and sys.argv[1] == "score"
+if _CPU_ONLY and os.environ.get("CUDA_VISIBLE_DEVICES") == "-1":
+    os.environ.pop("CUDA_VISIBLE_DEVICES")
 import numpy as np
 import torch
+if _CPU_ONLY:
+    torch.cuda.is_available = lambda: False
+
+    def _no_cuda(*a, **k):
+        raise RuntimeError("CUDA disabled in the CPU score stage")
+    torch.Tensor.cuda = _no_cuda
 import torch.nn.functional as F
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -318,7 +331,9 @@ def main():
     ap.add_argument("--marker", default="")
     a = ap.parse_args()
     if a.stage == "score":
-        return score_stage(a)
+        score_stage(a)
+        assert not torch.cuda.is_initialized(), "CUDA was initialized in the CPU score stage"
+        return
     JOB = ledger.Job(f"S3 eval {a.name}{' smoke' if a.limit else ''}", mem_gib=C.MEM_EVAL)
     d = out_dir(a.name, bool(a.limit))
     json.dump(vars(a), open(os.path.join(d, "config.json"), "w"), indent=1)
