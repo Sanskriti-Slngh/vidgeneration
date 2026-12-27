@@ -1,0 +1,1030 @@
+{
+ "hier": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "skipped_steps": 0,
+  "n_params": 49,
+  "missing": [],
+  "n_missing": 0,
+  "exclusions": {},
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   }
+  },
+  "sec": 11.6
+ },
+ "mask": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "skipped_steps": 0,
+  "n_params": 49,
+  "missing": [],
+  "n_missing": 0,
+  "exclusions": {},
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   }
+  },
+  "sec": 2.0
+ },
+ "flat": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "skipped_steps": 0,
+  "n_params": 49,
+  "missing": [],
+  "n_missing": 0,
+  "exclusions": {},
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   }
+  },
+  "sec": 1.9
+ },
+ "lat_quantized": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "skipped_steps": 2,
+  "n_params": 112,
+  "missing": [],
+  "n_missing": 0,
+  "exclusions": {},
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "s_pos": {
+    "n_params": 1,
+    "numel": 1280,
+    "with_grad_and_update": 1
+   },
+   "s_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "s_mask": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "post.cpos": {
+    "n_params": 1,
+    "numel": 65280,
+    "with_grad_and_update": 1
+   },
+   "post.q": {
+    "n_params": 1,
+    "numel": 3840,
+    "with_grad_and_update": 1
+   },
+   "post.emb": {
+    "n_params": 4,
+    "numel": 786432,
+    "with_grad_and_update": 4
+   },
+   "post.ctx_proj": {
+    "n_params": 2,
+    "numel": 12480,
+    "with_grad_and_update": 2
+   },
+   "post.blocks": {
+    "n_params": 44,
+    "numel": 1187712,
+    "with_grad_and_update": 44
+   },
+   "post.n": {
+    "n_params": 2,
+    "numel": 384,
+    "with_grad_and_update": 2
+   },
+   "post.to_c": {
+    "n_params": 2,
+    "numel": 6176,
+    "with_grad_and_update": 2
+   },
+   "from_c": {
+    "n_params": 2,
+    "numel": 2112,
+    "with_grad_and_update": 2
+   },
+   "s_head": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   }
+  },
+  "sec": 3.5
+ },
+ "lat_warmup": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9761,
+  "skipped_steps": 0,
+  "n_params": 112,
+  "missing": [
+   "s_mask",
+   "s_head.weight",
+   "s_head.bias"
+  ],
+  "n_missing": 3,
+  "exclusions": {
+   "s_head.weight": "prior head: no loss during the posterior's continuous warm-up (by design)",
+   "s_head.bias": "prior head: no loss during warm-up (by design)",
+   "s_mask": "S mask embedding: S is never hidden during warm-up (by design)"
+  },
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "s_pos": {
+    "n_params": 1,
+    "numel": 1280,
+    "with_grad_and_update": 1
+   },
+   "s_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "s_mask": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 0
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "post.cpos": {
+    "n_params": 1,
+    "numel": 65280,
+    "with_grad_and_update": 1
+   },
+   "post.q": {
+    "n_params": 1,
+    "numel": 3840,
+    "with_grad_and_update": 1
+   },
+   "post.emb": {
+    "n_params": 4,
+    "numel": 786432,
+    "with_grad_and_update": 4
+   },
+   "post.ctx_proj": {
+    "n_params": 2,
+    "numel": 12480,
+    "with_grad_and_update": 2
+   },
+   "post.blocks": {
+    "n_params": 44,
+    "numel": 1187712,
+    "with_grad_and_update": 44
+   },
+   "post.n": {
+    "n_params": 2,
+    "numel": 384,
+    "with_grad_and_update": 2
+   },
+   "post.to_c": {
+    "n_params": 2,
+    "numel": 6176,
+    "with_grad_and_update": 2
+   },
+   "from_c": {
+    "n_params": 2,
+    "numel": 2112,
+    "with_grad_and_update": 2
+   },
+   "s_head": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 0
+   }
+  },
+  "sec": 4.2
+ },
+ "naive": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9999,
+  "skipped_steps": 0,
+  "n_params": 53,
+  "missing": [
+   "s_mask"
+  ],
+  "n_missing": 1,
+  "exclusions": {
+   "s_mask": "defined for every S arm, used only where S is hidden; noise / naive never hide S (unused by design, harmless)"
+  },
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "s_pos": {
+    "n_params": 1,
+    "numel": 1280,
+    "with_grad_and_update": 1
+   },
+   "s_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "s_mask": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 0
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "s_emb": {
+    "n_params": 1,
+    "numel": 65536,
+    "with_grad_and_update": 1
+   }
+  },
+  "sec": 1.9
+ },
+ "noise_as_trained": {
+  "status": "PASS (defect detected)",
+  "share_of_weights_trained": 0.486,
+  "skipped_steps": 0,
+  "n_params": 53,
+  "missing": [
+   "s_mask",
+   "pos.proj.weight",
+   "pos.proj.bias",
+   "ctx_proj.weight",
+   "ctx_proj.bias",
+   "tf.blocks.0.attn.qkv.weight",
+   "tf.blocks.0.attn.qkv.bias",
+   "tf.blocks.0.attn.proj.weight",
+   "tf.blocks.0.attn.proj.bias",
+   "tf.blocks.0.mlp.0.weight",
+   "tf.blocks.0.mlp.0.bias",
+   "tf.blocks.0.mlp.2.weight",
+   "tf.blocks.0.mlp.2.bias",
+   "tf.blocks.1.attn.qkv.weight",
+   "tf.blocks.1.attn.qkv.bias",
+   "tf.blocks.1.attn.proj.weight",
+   "tf.blocks.1.attn.proj.bias",
+   "tf.blocks.1.mlp.0.weight",
+   "tf.blocks.1.mlp.0.bias",
+   "tf.blocks.1.mlp.2.weight"
+  ],
+  "n_missing": 29,
+  "exclusions": {
+   "s_mask": "defined for every S arm, used only where S is hidden; noise / naive never hide S (unused by design, harmless)"
+  },
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "s_pos": {
+    "n_params": 1,
+    "numel": 1280,
+    "with_grad_and_update": 1
+   },
+   "s_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "s_mask": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 0
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 0
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 0
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 12
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 0
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 0
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 0
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 0
+   },
+   "s_emb": {
+    "n_params": 1,
+    "numel": 65536,
+    "with_grad_and_update": 1
+   }
+  },
+  "sec": 1.7
+ },
+ "noise_fixed_separate_regions": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9999,
+  "skipped_steps": 0,
+  "n_params": 53,
+  "missing": [
+   "s_mask"
+  ],
+  "n_missing": 1,
+  "exclusions": {
+   "s_mask": "defined for every S arm, used only where S is hidden; noise / naive never hide S (unused by design, harmless)"
+  },
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "s_pos": {
+    "n_params": 1,
+    "numel": 1280,
+    "with_grad_and_update": 1
+   },
+   "s_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "s_mask": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 0
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "s_emb": {
+    "n_params": 1,
+    "numel": 65536,
+    "with_grad_and_update": 1
+   }
+  },
+  "sec": 2.1
+ },
+ "noise_fixed_cache_disabled": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9999,
+  "skipped_steps": 0,
+  "n_params": 53,
+  "missing": [
+   "s_mask"
+  ],
+  "n_missing": 1,
+  "exclusions": {
+   "s_mask": "defined for every S arm, used only where S is hidden; noise / naive never hide S (unused by design, harmless)"
+  },
+  "components": {
+   "ctx_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "group_emb": {
+    "n_params": 1,
+    "numel": 256,
+    "with_grad_and_update": 1
+   },
+   "index_emb": {
+    "n_params": 1,
+    "numel": 21760,
+    "with_grad_and_update": 1
+   },
+   "s_pos": {
+    "n_params": 1,
+    "numel": 1280,
+    "with_grad_and_update": 1
+   },
+   "s_type": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 1
+   },
+   "s_mask": {
+    "n_params": 1,
+    "numel": 64,
+    "with_grad_and_update": 0
+   },
+   "pos": {
+    "n_params": 2,
+    "numel": 2368,
+    "with_grad_and_update": 2
+   },
+   "ctx_proj": {
+    "n_params": 2,
+    "numel": 4160,
+    "with_grad_and_update": 2
+   },
+   "emb.0": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.1": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.2": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "emb.3": {
+    "n_params": 1,
+    "numel": 65600,
+    "with_grad_and_update": 1
+   },
+   "tf.blocks": {
+    "n_params": 28,
+    "numel": 100032,
+    "with_grad_and_update": 28
+   },
+   "tf.ln_f": {
+    "n_params": 2,
+    "numel": 128,
+    "with_grad_and_update": 2
+   },
+   "heads.0": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.1": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.2": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "heads.3": {
+    "n_params": 2,
+    "numel": 66560,
+    "with_grad_and_update": 2
+   },
+   "s_emb": {
+    "n_params": 1,
+    "numel": 65536,
+    "with_grad_and_update": 1
+   }
+  },
+  "sec": 2.1
+ },
+ "torch": "2.9.1+cu126",
+ "note": "Gradient-flow regression tests for every Study 3 generator arm (2026-12-27; PROTOCOL_F2.md \u00a76). Required to pass\nbefore any future training (a new arm adds its own case here, with its real step function)."
+}
