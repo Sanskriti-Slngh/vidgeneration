@@ -128,7 +128,7 @@ def features(frames10, pool, i, det):
     own_det = cos.argmax(2)                                             # k, 10, 2gl: which detection matches glyph g
     pooled = F.avg_pool2d(crops.reshape(-1, 1, 32, 32), 4).view(k, 10, 2, 64)
     app = torch.stack([pooled[torch.arange(k)[:, None], torch.arange(10)[None], own_det[..., g]] for g in range(2)], 2).mean(1)  # k, 2, 64
-    return dict(det=det.cpu().half(), ev_cls=evr["cls"], ev_cell=evr["cell"], ev_reason=evr["reason"], ev_presence=evr["presence"],
+    return dict(det=det.cpu().half(), tracked=evr["tracked"].float().numpy().astype(np.float32), ev_cls=evr["cls"], ev_cell=evr["cell"], ev_reason=evr["reason"], ev_presence=evr["presence"],
                 ev_blend=evr["blend"], idcos=cos.cpu().half(), app=app.cpu().half(), sharp=lap(fr).cpu())
 
 
@@ -287,6 +287,9 @@ def score_stage(a):
         if not os.path.exists(p) or os.path.exists(q):
             continue
         r = torch.load(p, weights_only=False)
+        if r.get("tracked") is not None:                               # tracked on the GPU side (events_gpu)
+            np.savez(q, tracked=np.asarray(r["tracked"])); print("tracked (from gen stage)", a.name, item, flush=True)
+            continue
         det = r["det"].float()                                          # n, k, 10, 2, 2
         parts = []
         for i in range(det.shape[0]):

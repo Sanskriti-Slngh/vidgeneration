@@ -692,9 +692,12 @@ def events_gpu(frames10, pool, i, det, device="cuda", chunk=32):
     """glyph-fit event readout of k samples of context i (frames10 (k, 10, 64, 64) on any device, det (k, 10, 2, 2)).
     -> dict of (k,) arrays cls, cell, reason, presence, blend and fitted target positions (k, n_fit, 2)."""
     d, t, ev = int(pool.target[i]), int(pool.t_star[i]), pool.ev[i]
-    anc = anchor_other_from_det(det.cpu(), ev, t)
+    # the other digit's anchor = legal-graph tracking, exactly as readout_fit (the validated readout). Fix 2026-12-26,
+    # S3-0: the first GPU path used anchor_other_from_det (never validated) and read true frames at 0.875 vs 0.995.
+    tp = track(pool, [i], det.cpu()[None])[0]                          # k, 11, 2, 2
+    anc = tp[:, 1:, 1 - d]
     outs = [glyph_fit(frames10[a:a + chunk], pool.glyphs[i], d, t, ev, anc[a:a + chunk], device=device) for a in range(0, len(frames10), chunk)]
     pt = np.concatenate([o[0] for o in outs]); pr = np.concatenate([o[1] for o in outs]); bl = np.concatenate([o[2] for o in outs])
     c, rs = read_fit(pt, pr, ev, rho=-np.inf, blend=bl)               # raw: the presence rule is applied at analysis
     cell = np.array([ev["classes"][x]["cells"][0] if x >= 0 else INVALID for x in c])
-    return dict(cls=c, cell=cell, reason=rs, presence=pr, blend=bl, fit=pt)
+    return dict(cls=c, cell=cell, reason=rs, presence=pr, blend=bl, fit=pt, tracked=tp)
