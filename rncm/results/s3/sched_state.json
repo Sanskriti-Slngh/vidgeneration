@@ -1,18 +1,14 @@
 {
  "running": [
-  "gen_GNOISE_s40",
-  "tok_A_ovr_s1",
-  "tok_A_s1"
- ],
- "live_h": 1.168,
- "ledger_h": 1.165,
- "pending": [
   "gen_GHIER_s41",
-  "gen_GNOISE_s41",
+  "gen_GNOISE_s40",
+  "gen_GNOISE_s41"
+ ],
+ "live_h": 3.053,
+ "ledger_h": 3.052,
+ "pending": [
   "gen_GLAT_s40",
   "gen_GLAT_s41",
-  "eval_GHIER_s40",
-  "score_GHIER_s40",
   "eval_GHIER_s41",
   "score_GHIER_s41",
   "eval_GLAT_s40",

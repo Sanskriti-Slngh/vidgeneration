@@ -1,0 +1,412 @@
+{
+ "readout": {
+  "rho_present": 0.6600058078765869,
+  "G7": {
+   "pass": true,
+   "statistic": {
+    "event_acc": 0.9518229166666666,
+    "id_acc": 0.9810546636581421,
+    "n_event": 768,
+    "n_id": 768,
+    "degraded": {
+     "blur": {
+      "kind": "legal",
+      "acc": 0.986328125,
+      "n": 512
+     },
+     "contrast_noise": {
+      "kind": "legal",
+      "acc": 0.896484375,
+      "n": 512
+     },
+     "missing_target": {
+      "kind": "invalid",
+      "false_valid": 0.0,
+      "n": 512
+     },
+     "teleport": {
+      "kind": "invalid",
+      "false_valid": 0.0,
+      "n": 512
+     },
+     "early_bounce": {
+      "kind": "invalid",
+      "false_valid": 0.0,
+      "n": 512
+     },
+     "frozen": {
+      "kind": "invalid",
+      "false_valid": 0.0,
+      "n": 512
+     },
+     "rebounce": {
+      "kind": "invalid",
+      "false_valid": 0.005859375,
+      "n": 512
+     },
+     "blend": {
+      "kind": "invalid",
+      "false_valid": 0.0,
+      "n": 512
+     }
+    }
+   },
+   "threshold": {
+    "event": 0.9,
+    "id": 0.95,
+    "false_valid": 0.1,
+    "legal_acc": 0.8
+   },
+   "reason": "pass"
+  }
+ },
+ "notes": "PREREG.md; equal-step G-NOISE comparisons; exploratory labelled",
+ "tokenizer gates": {
+  "A_s1": "incomplete",
+  "A_ovr_s1": "incomplete"
+ },
+ "arms": {
+  "GHIER_s40": {
+   "p3": {
+    "n_ctx": 256,
+    "valid_rate": 0.01715087890625,
+    "invalid_reasons": {
+     "valid": 0.0172,
+     "pre_bounce": 0.5865,
+     "no_class": 0.3929,
+     "absent": 0.0034,
+     "blend": 0.0
+    },
+    "kappa": {
+     "n_ctx": 40,
+     "valid_rate": 0.01715087890625,
+     "A_w": 0.3477197802197802,
+     "A_b": 0.11988792210686224,
+     "kappa": 0.25886686915865853,
+     "reason": "ok",
+     "ci95": [
+      0.14209154665501061,
+      0.3790872265530762
+     ],
+     "n_ctx_defined": 40
+    },
+    "r_only_change": {
+     "est": 0.39743589743589747,
+     "ci95": [
+      0.15384615384615385,
+      0.6538461538461539
+     ],
+     "n": 13
+    },
+    "s_only_change": {
+     "est": 0.9285714285714286,
+     "ci95": [
+      0.7857142857142857,
+      1.0
+     ],
+     "n": 7
+    },
+    "coupled_pair_valid": {
+     "r": 0.002197265625,
+     "s": 0.0010986328125
+    },
+    "columns": {
+     "valid": {
+      "est": 0.01715087890625,
+      "ci95": [
+       0.0133056640625,
+       0.021331787109375
+      ],
+      "n": 256
+     },
+     "coverage": {
+      "est": 0.020096799334429864,
+      "ci95": [
+       0.015726305798875417,
+       0.025102321845235816
+      ],
+      "n": 256
+     },
+     "excess_tv": {
+      "est": 0.000929598791677238,
+      "ci95": [
+       0.00038662190242617634,
+       0.0015865197992778063
+      ],
+      "n": 126
+     },
+     "cond_cov": {
+      "est": 0.9845603067080047,
+      "ci95": [
+       0.9732036220077046,
+       0.993788953372264
+      ],
+      "n": 126
+     },
+     "excess_ent": {
+      "est": -0.02100913449288467,
+      "ci95": [
+       -0.036607631988283845,
+       -0.008303729307221336
+      ],
+      "n": 126
+     },
+     "l2": {
+      "est": 0.0611890875274123,
+      "ci95": [
+       0.02863967959990695,
+       0.09949553159307377
+      ],
+      "n": 85
+     }
+    },
+    "mi_share_descriptive": 0.3713823248608275,
+    "compensation": {
+     "validity_kappa": {
+      "n_ctx": 256,
+      "valid_rate": 1.0,
+      "A_w": 0.9698835100446428,
+      "A_b": 0.9681711832682292,
+      "kappa": 0.053798002949460376,
+      "reason": "ok",
+      "ci95": [
+       0.03089354409141804,
+       0.07592682695513046
+      ],
+      "n_ctx_defined": 256
+     },
+     "prefix_validity": {
+      "all_invalid": 0.901123046875,
+      "mixed": 0.098876953125,
+      "all_valid": 0.0,
+      "rescue_given_invalid_sibling": 0.015321013830608316
+     }
+    },
+    "variance_shares": {
+     "traj": {
+      "between": 641.951610647893,
+      "within": 173.8377377519726,
+      "share_between": 0.7869085468044569,
+      "reason": "ok",
+      "ci95": [
+       0.7774560444210917,
+       0.7963073839260344
+      ]
+     },
+     "app": {
+      "between": 0.25453981198489417,
+      "within": 0.37269138689839343,
+      "share_between": 0.40581497291281554,
+      "reason": "ok",
+      "ci95": [
+       0.39427995207048455,
+       0.41737132121092835
+      ]
+     }
+    },
+    "sharpness": 0.03164863586425781
+   },
+   "G6": {
+    "G6": {
+     "pass": true,
+     "statistic": {
+      "kl_swap": 1.210696816444397,
+      "posterior_gain": null,
+      "naive_kl": null
+     },
+     "threshold": {
+      "kl": 0.05,
+      "posterior_gain": 0.05,
+      "naive": 0.01
+     },
+     "reason": "pass"
+    },
+    "kl_swap": 1.210696816444397
+   },
+   "std": {
+    "ill": 0.46435546875,
+    "precision": 0.53564453125,
+    "idn": 0.46053997923156803,
+    "det_px": 2.0497569498398964,
+    "cov_over_ceiling": 0.7624915106238478,
+    "level_ce": [
+     4.357159852981567,
+     3.3767189979553223,
+     2.9889435172080994,
+     3.045407235622406
+    ],
+    "psnr_upto": {
+     "0": 15.42650318145752,
+     "1": 16.25579071044922,
+     "2": 20.49970054626465,
+     "3": 23.53180694580078
+    }
+   },
+   "G3": {
+    "pass": true,
+    "statistic": {
+     "ce": [
+      4.357159852981567,
+      3.3767189979553223,
+      2.9889435172080994,
+      3.045407235622406
+     ],
+     "unigram": [
+      6.553610413708489,
+      6.684991142982401,
+      6.745542404474171,
+      6.744807195736136
+     ]
+    },
+    "threshold": {
+     "margin": 0.75
+    },
+    "reason": "pass"
+   }
+  },
+  "GHIER_s41": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GLAT_s40": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GLAT_s41": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GNOISE_s40": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GNOISE_s41": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GNAIVE_s40": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GMASK_s40": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GFLAT_s40": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  },
+  "GNOISE_EC_s40": {
+   "p3": "incomplete",
+   "G6": "incomplete",
+   "std": "incomplete",
+   "G3": "n/a"
+  }
+ },
+ "arms_std_only": {
+  "Aref_s40": "incomplete",
+  "Aref_s41": "incomplete",
+  "A_s1": "incomplete",
+  "A_ovr_s1": "incomplete"
+ },
+ "H3-0 (family R)": {
+  "tok1_gen41": "incomplete",
+  "tok0_gen40": "incomplete",
+  "tok0_gen41": "incomplete",
+  "verdict": "incomplete"
+ },
+ "H3-1 (coordination exists, G-HIER, absolute)": {
+  "GHIER_s40": {
+   "criteria": {
+    "valid_rate": false,
+    "kappa": false,
+    "r_only": false,
+    "s_only": true
+   },
+   "all": false,
+   "kappa": 0.25886686915865853,
+   "kappa_ci95": [
+    0.14209154665501061,
+    0.3790872265530762
+   ],
+   "r_only": {
+    "est": 0.39743589743589747,
+    "ci95": [
+     0.15384615384615385,
+     0.6538461538461539
+    ],
+    "n": 13
+   },
+   "s_only": {
+    "est": 0.9285714285714286,
+    "ci95": [
+     0.7857142857142857,
+     1.0
+    ],
+    "n": 7
+   },
+   "valid_rate": 0.01715087890625
+  },
+  "GHIER_s41": "incomplete",
+  "verdict": "incomplete"
+ },
+ "confirmatory H3-2 / H3-3": {
+  "per_seed": {
+   "40": "incomplete",
+   "41": "incomplete"
+  },
+  "verdicts": "incomplete"
+ },
+ "exploratory": {
+  "H3-6 G-HIER - G-FLAT (seed 40, exploratory)": "incomplete",
+  "G-HIER - G-NOISE-EC (equal compute, seed 40, exploratory)": "incomplete",
+  "G-HIER - G-NAIVE (negative control, seed 40)": "incomplete",
+  "masked family (COV / ceiling differences; G-HIER masked = OOD diagnostic, G-MASK trained)": {
+   "GHIER_s40": {
+    "masked_minus_gen": {
+     "est": -0.18162413893470458,
+     "ci95": [
+      -0.20707565876329706,
+      -0.15629137529856874
+     ],
+     "n": 249
+    },
+    "reenc_minus_masked": {
+     "est": 0.016590666537304736,
+     "ci95": [
+      0.010472674917101094,
+      0.023559835508940526
+     ],
+     "n": 249
+    }
+   },
+   "GHIER_s41": "incomplete",
+   "GMASK_s40": "incomplete"
+  },
+  "kappa differences (descriptive)": {
+   "GHIER_s40 - GLAT_s40": "incomplete",
+   "GHIER_s41 - GLAT_s41": "incomplete",
+   "GHIER_s40 - GNOISE_s40": "incomplete",
+   "GHIER_s41 - GNOISE_s41": "incomplete",
+   "GHIER_s40 - GNAIVE_s40": "incomplete",
+   "GHIER_s40 - GMASK_s40": "incomplete",
+   "GHIER_s40 - GFLAT_s40": "incomplete"
+  }
+ }
+}

@@ -13,3 +13,59 @@
 {"cmd": ["study3/smoke3.py", "readout"], "attempt": 1, "code": 0, "s": 2203.6, "time": "2026-12-26 16:46:41"}
 {"cmd": ["I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\s3_analyze.py", "--smoke"], "attempt": 1, "code": 0, "s": 9.1, "time": "2026-12-26 16:47:14"}
 {"cmd": ["study3/smoke3.py", "final"], "attempt": 1, "code": 0, "s": 14.6, "time": "2026-12-26 16:47:15"}
+{"cmd": ["study3/train_tok3.py", "--arm", "A_ovr", "--seed", "1", "--out", "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\tok_A_ovr_s1", "--label", "S3 A_ovr_s1", "--max_wall_h", "3.8"], "attempt": 1, "code": 0, "s": 7106.1, "time": "2026-12-26 17:57:23"}
+{"cmd": ["study3/train_tok3.py", "--arm", "A", "--seed", "1", "--out", "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\tok_A_s1", "--label", "S3 A_s1", "--max_wall_h", "3.8"], "attempt": 1, "code": 0, "s": 7690.2, "time": "2026-12-26 18:01:37"}
+{"cmd": ["study3/eval3.py", "gen", "--name", "GHIER_s40", "--arm", "hier", "--tok", "A_ovr", "--gen", "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt", "--parts", "std,p3"], "attempt": 1, "code": 0, "s": 2431.6, "time": "2026-12-26 18:38:06"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 1, "code": 3221225477, "s": 39.7, "time": "2026-12-26 18:38:46"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 2, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:38:49"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 3, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:38:52"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 4, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:38:55"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 5, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:38:58"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 6, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:39:01"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 7, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:39:04"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 8, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:39:07"}
+{"cmd": ["study3/eval3.py", "score", "--name", "GHIER_s40"], "attempt": 9, "code": 0, "s": 79.5, "time": "2026-12-26 18:40:27"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 1, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:40:48"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 2, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:40:51"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 3, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:40:54"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 4, "code": 3221225477, "s": 3.3, "time": "2026-12-26 18:40:57"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 5, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:00"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 6, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:03"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 7, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:06"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 8, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:09"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 9, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:12"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 10, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:41:15"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 11, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:18"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 12, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:21"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 13, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:24"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 14, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:27"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 15, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:30"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 16, "code": 3221225477, "s": 3.2, "time": "2026-12-26 18:41:33"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 17, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:36"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 18, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:41:39"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 19, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:42"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 20, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:45"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 21, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:41:48"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 22, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:41:51"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 23, "code": 3221225477, "s": 2.8, "time": "2026-12-26 18:41:54"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 24, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:41:57"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 25, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:00"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 26, "code": 3221225477, "s": 2.9, "time": "2026-12-26 18:42:03"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 27, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:06"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 28, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:09"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 29, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:12"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 30, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:15"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 31, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:18"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 32, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:21"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 33, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:24"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 34, "code": 3221225477, "s": 3.2, "time": "2026-12-26 18:42:27"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 35, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:30"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 36, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:33"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 37, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:36"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 38, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:39"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 39, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:42"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 40, "code": 3221225477, "s": 3.1, "time": "2026-12-26 18:42:46"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 41, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:49"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 42, "code": 3221225477, "s": 3.0, "time": "2026-12-26 18:42:52"}
+{"cmd": ["rncm/study3/s3_analyze.py"], "attempt": 43, "code": 0, "s": 8.1, "time": "2026-12-26 18:43:00"}
+{"cmd": ["C:/Users/Manish/AppData/Local/Temp/claude/s/691380343623/scratchpad/diag_valid.py"], "attempt": 1, "code": 0, "s": 4.2, "time": "2026-12-26 18:44:28"}

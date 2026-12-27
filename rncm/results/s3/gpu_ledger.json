@@ -261,9 +261,9 @@
    "label": "S2 tokenizer A S3 A_s1",
    "start": "2026-12-26 15:53:39",
    "t0": 1798329219.4691408,
-   "t1": 1798332600.380956,
-   "hours": 0.9391,
-   "done": false
+   "t1": 1798336896.2677813,
+   "hours": 2.1324,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 3221225477): I:\\tiyavideoproj\\vidgeneration\\rncm\\study3\\eval3.py score --name smoke_mask --limit 64",
@@ -325,9 +325,9 @@
    "label": "S2 tokenizer A_ovr S3 A_ovr_s1",
    "start": "2026-12-26 15:59:03",
    "t0": 1798329543.022124,
-   "t1": 1798332617.7279446,
-   "hours": 0.8541,
-   "done": false
+   "t1": 1798336642.515887,
+   "hours": 1.9721,
+   "done": true
   },
   {
    "label": "S3 eval smoke_lat smoke",
@@ -421,10 +421,58 @@
    "label": "S3 generator GNOISE_s40",
    "start": "2026-12-26 16:47:05",
    "t0": 1798332425.752654,
-   "t1": 1798332620.6760712,
-   "hours": 0.0541,
+   "t1": 1798339393.3694878,
+   "hours": 1.9354,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_tok3.py --arm A_ovr --seed 1 --out I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\tok_A_ovr_s1 --label S3 A_ovr_s1 --max_wall_h 3.8",
+   "start": "2026-12-26 15:58:57",
+   "t0": 1798329537.6832447,
+   "t1": 1798336643.7432292,
+   "hours": 1.9739,
+   "done": true
+  },
+  {
+   "label": "S3 eval GHIER_s40",
+   "start": "2026-12-26 17:57:38",
+   "t0": 1798336658.953192,
+   "t1": 1798339085.4909499,
+   "hours": 0.674,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/train_tok3.py --arm A --seed 1 --out I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\tok_A_s1 --label S3 A_s1 --max_wall_h 3.8",
+   "start": "2026-12-26 15:53:27",
+   "t0": 1798329207.2995417,
+   "t1": 1798336897.4703484,
+   "hours": 2.1362,
+   "done": true
+  },
+  {
+   "label": "S3 generator GHIER_s41",
+   "start": "2026-12-26 18:02:09",
+   "t0": 1798336929.3661993,
+   "t1": 1798339413.1203244,
+   "hours": 0.6899,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/eval3.py gen --name GHIER_s40 --arm hier --tok A_ovr --gen I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s2\\gen_A_ovr\\gen.pt --parts std,p3",
+   "start": "2026-12-26 17:57:35",
+   "t0": 1798336655.0258226,
+   "t1": 1798339086.676957,
+   "hours": 0.6755,
+   "done": true
+  },
+  {
+   "label": "S3 generator GNOISE_s41",
+   "start": "2026-12-26 18:38:40",
+   "t0": 1798339120.436087,
+   "t1": 1798339374.1447577,
+   "hours": 0.0705,
    "done": false
   }
  ],
- "total_h": 1.1651
+ "total_h": 3.0519
 }
