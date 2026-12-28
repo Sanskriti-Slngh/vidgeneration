@@ -12,6 +12,7 @@ ci, boot_idx, boot_mean, boot_ratio, p_greater, holm = A.ci, A.boot_idx, A.boot_
 NS = A.NS
 EDIR = lambda a: A.EDIR(a)                                         # noqa: E731  (looked up at call time: dry-run hook)
 E3D = lambda d: os.path.join(A.EVAL3, d)                           # noqa: E731
+E3NAME = lambda a, s: f"P2_{a}_s{s}__dev3t"                        # noqa: E731  (eval3 dir of a PPL-2 arm; dry-run hook)
 CAT = ("C0", "CA", "CB", "CAB")
 PLAN_ARMS = CAT + ("LAT40", "DP")
 MARGIN = 0.05
@@ -208,7 +209,7 @@ def coordination_all(seed):
     sets = dict(all=sets["all"])
     dirs = dict(GLAT=f"GLAT_s{seed}__dev3t", GHIER=f"GHIER_s{seed}__dev3t", GFLAT=f"P2_GFLAT_s{seed}__dev3t")
     for a in CAT + ("LAT40", "DP"):
-        dirs[a] = f"P2_{src(a)}_s{seed}__dev3t"
+        dirs[a] = E3NAME(a, seed)
     S, KT = {}, {}
     for a, dn in dirs.items():
         ed = os.path.join(E, dn)
