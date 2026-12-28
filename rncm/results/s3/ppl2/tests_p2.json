@@ -1,0 +1,219 @@
+{
+ "A_C0_sampled": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "n_params": 197,
+  "missing": [],
+  "exclusions": {},
+  "skipped_steps": 0,
+  "sec": 4.9
+ },
+ "A_C0_warmup": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9781,
+  "n_params": 197,
+  "missing": [
+   "s_mask",
+   "post.log_kappa",
+   "s_head.weight",
+   "s_head.bias"
+  ],
+  "exclusions": {
+   "s_head.weight": "no prior loss during the warm-up (as G-LAT)",
+   "s_head.bias": "as G-LAT",
+   "post.log_kappa": "the sampled assignment starts after the warm-up",
+   "s_mask": "S never hidden during the warm-up without nested dropout (as G-LAT)"
+  },
+  "skipped_steps": 0,
+  "sec": 1.6
+ },
+ "A_CA_sampled": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "n_params": 197,
+  "missing": [],
+  "exclusions": {},
+  "skipped_steps": 0,
+  "sec": 1.5
+ },
+ "A_CA_warmup": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9781,
+  "n_params": 197,
+  "missing": [
+   "s_mask",
+   "post.log_kappa",
+   "s_head.weight",
+   "s_head.bias"
+  ],
+  "exclusions": {
+   "s_head.weight": "no prior loss during the warm-up (as G-LAT)",
+   "s_head.bias": "as G-LAT",
+   "post.log_kappa": "the sampled assignment starts after the warm-up",
+   "s_mask": "S never hidden during the warm-up without nested dropout (as G-LAT)"
+  },
+  "skipped_steps": 0,
+  "sec": 1.5
+ },
+ "A_CB_sampled": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "n_params": 197,
+  "missing": [],
+  "exclusions": {},
+  "skipped_steps": 0,
+  "sec": 1.5
+ },
+ "A_CB_warmup": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9781,
+  "n_params": 197,
+  "missing": [
+   "post.log_kappa",
+   "s_head.weight",
+   "s_head.bias"
+  ],
+  "exclusions": {
+   "s_head.weight": "no prior loss during the warm-up (as G-LAT)",
+   "s_head.bias": "as G-LAT",
+   "post.log_kappa": "the sampled assignment starts after the warm-up"
+  },
+  "skipped_steps": 0,
+  "sec": 1.5
+ },
+ "A_CAB_sampled": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "n_params": 197,
+  "missing": [],
+  "exclusions": {},
+  "skipped_steps": 0,
+  "sec": 1.5
+ },
+ "A_CAB_warmup": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9781,
+  "n_params": 197,
+  "missing": [
+   "post.log_kappa",
+   "s_head.weight",
+   "s_head.bias"
+  ],
+  "exclusions": {
+   "s_head.weight": "no prior loss during the warm-up (as G-LAT)",
+   "s_head.bias": "as G-LAT",
+   "post.log_kappa": "the sampled assignment starts after the warm-up"
+  },
+  "skipped_steps": 0,
+  "sec": 1.5
+ },
+ "A_lat40_quantized": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "n_params": 196,
+  "missing": [],
+  "exclusions": {},
+  "skipped_steps": 1,
+  "sec": 1.7
+ },
+ "A_lat40_warmup": {
+  "status": "PASS",
+  "share_of_weights_trained": 0.9781,
+  "n_params": 196,
+  "missing": [
+   "s_mask",
+   "s_head.weight",
+   "s_head.bias"
+  ],
+  "exclusions": {
+   "s_head.weight": "no prior loss during the VQ warm-up (as G-LAT)",
+   "s_head.bias": "as G-LAT",
+   "s_mask": "S never hidden during warm-up (as G-LAT)"
+  },
+  "skipped_steps": 0,
+  "sec": 1.7
+ },
+ "A_dprior": {
+  "status": "PASS",
+  "share_of_weights_trained": 1.0,
+  "n_params": 124,
+  "missing": [],
+  "exclusions": {},
+  "skipped_steps": 0,
+  "sec": 1.0,
+  "frozen_glat": "no gradient, parameters and buffers unchanged"
+ },
+ "B_pathways": {
+  "status": "PASS",
+  "real": {
+   "encoder_params_with_grad": 57,
+   "encoder_params": 57,
+   "generator_params_with_grad": 137,
+   "generator_params": 140,
+   "s_head": false,
+   "from_c": true,
+   "to_c": true,
+   "log_kappa": true
+  },
+  "commit": {
+   "encoder_params_with_grad": 56,
+   "encoder_params": 57,
+   "generator_params_with_grad": 0,
+   "generator_params": 140,
+   "s_head": false,
+   "from_c": false,
+   "to_c": true,
+   "log_kappa": false
+  },
+  "prior": {
+   "encoder_params_with_grad": 0,
+   "encoder_params": 57,
+   "generator_params_with_grad": 132,
+   "generator_params": 140,
+   "s_head": true,
+   "from_c": true,
+   "to_c": false,
+   "log_kappa": false
+  },
+  "enc_batch_rate_nats": 6.781630992889404,
+  "enc": {
+   "encoder_params_with_grad": 57,
+   "encoder_params": 57,
+   "generator_params_with_grad": 0,
+   "generator_params": 140,
+   "s_head": false,
+   "from_c": false,
+   "to_c": true,
+   "log_kappa": true
+  },
+  "enc_beta0": "no parameter receives a gradient",
+  "glat_vq_prior_ce_reaches_encoder": {
+   "encoder_params_with_grad": 56,
+   "encoder_params": 56,
+   "reading": "G-LAT / G-LAT-40 (unchanged): the prior-fitting CE trains the posterior encoder through visible STE tokens (pressure to make visible slots predictive of hidden slots); the categorical arms block it"
+  }
+ },
+ "C_sampler": {
+  "status": "PASS",
+  "plan_equal": true,
+  "codes_equal": true,
+  "hook_equal": true,
+  "batch_invariant": true,
+  "slot_vs_random_token_agreement": 0.11542969197034836
+ },
+ "D_leakage": {
+  "status": "PASS",
+  "glat_joint": "identical plans (random, slot T0.7, prefix 4) and realized codes",
+  "cat_joint": "identical plans (random, slot T0.7, prefix 4) and realized codes",
+  "dprior": "identical plans (random, slot T0.7, prefix 4) and realized codes",
+  "posterior_depends_on_future": 0.996874988079071
+ },
+ "E_nested_dropout": {
+  "status": "PASS",
+  "formula_mean": 7.992513340759813,
+  "empirical_mean": 8.00564956665039,
+  "p_m20": 0.10065999627113342
+ },
+ "torch": "2.9.1+cu126",
+ "sec": 42.8
+}

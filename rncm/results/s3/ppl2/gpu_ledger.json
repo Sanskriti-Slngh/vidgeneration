@@ -1,0 +1,94 @@
+{
+ "cap_h": 15.0,
+ "jobs": [
+  {
+   "label": "PPL2 pre-training tests",
+   "start": "2026-12-27 21:10:13",
+   "t0": 1798434613.5241518,
+   "t1": 1798434613.5241518,
+   "hours": 0.0,
+   "done": false
+  },
+  {
+   "label": "PPL2 pre-training tests",
+   "start": "2026-12-27 21:10:27",
+   "t0": 1798434627.1328995,
+   "t1": 1798434627.1328995,
+   "hours": 0.0,
+   "done": false
+  },
+  {
+   "label": "PPL2 pre-training tests",
+   "start": "2026-12-27 21:11:01",
+   "t0": 1798434661.9827003,
+   "t1": 1798434661.9827003,
+   "hours": 0.0,
+   "done": false
+  },
+  {
+   "label": "PPL2 pre-training tests",
+   "start": "2026-12-27 21:12:10",
+   "t0": 1798434730.1511629,
+   "t1": 1798434767.6539917,
+   "hours": 0.0104,
+   "done": true
+  },
+  {
+   "label": "PPL2 pre-training tests",
+   "start": "2026-12-27 21:13:07",
+   "t0": 1798434787.8294644,
+   "t1": 1798434825.2936928,
+   "hours": 0.0104,
+   "done": true
+  },
+  {
+   "label": "PPL2 profile train profile_CAB",
+   "start": "2026-12-27 21:14:23",
+   "t0": 1798434863.5826085,
+   "t1": 1798434968.231975,
+   "hours": 0.0291,
+   "done": true
+  },
+  {
+   "label": "PPL2 profile train profile_DP",
+   "start": "2026-12-27 21:14:23",
+   "t0": 1798434863.5826085,
+   "t1": 1798434952.597461,
+   "hours": 0.0247,
+   "done": true
+  },
+  {
+   "label": "PPL2 profile train profile_LAT40",
+   "start": "2026-12-27 21:14:23",
+   "t0": 1798434863.5826085,
+   "t1": 1798434968.0749748,
+   "hours": 0.029,
+   "done": true
+  },
+  {
+   "label": "PPL2 train smoke_C0",
+   "start": "2026-12-27 21:18:33",
+   "t0": 1798435113.458287,
+   "t1": 1798435364.364956,
+   "hours": 0.0697,
+   "done": false
+  },
+  {
+   "label": "PPL2 pre-training tests",
+   "start": "2026-12-27 21:24:59",
+   "t0": 1798435499.258941,
+   "t1": 1798435542.0689447,
+   "hours": 0.0119,
+   "done": true
+  },
+  {
+   "label": "PPL2 train smoke_C0",
+   "start": "2026-12-27 21:25:56",
+   "t0": 1798435556.402501,
+   "t1": 1798436226.3143556,
+   "hours": 0.1861,
+   "done": false
+  }
+ ],
+ "total_h": 0.3176
+}

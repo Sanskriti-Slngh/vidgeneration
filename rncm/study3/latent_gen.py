@@ -208,9 +208,10 @@ def ce_masked_per_example(lg, tgt, mask):
     return (ce * m).sum(1) / m.sum(1).clamp_min(1)
 
 
-def step_loss(gen, ctx, codes, K=4, compute=None):
+def step_loss(gen, ctx, codes, K=4, compute=None, prior_share=0.25):
     """one training batch for kind lat / noise / naive. -> loss, stats dict. compute: dict accumulating compute units
-    (1 unit = one forward of the batch; a backward = 2 units)."""
+    (1 unit = one forward of the batch; a backward = 2 units). prior_share (added 2026-12-27 for PPL-2's G-LAT-40 arm;
+    the default 0.25 is the Study 3 value and leaves every existing run's computation unchanged)."""
     B, dev = codes.shape[0], codes.device
     mask = r_masks(B, dev)
     inp = Mo.corrupt(codes, mask)
@@ -218,7 +219,7 @@ def step_loss(gen, ctx, codes, K=4, compute=None):
     if gen.kind == "lat":
         zq, commit, idx = gen.post(ctx, codes)
         s_vec = gen.from_c(zq)
-        prior = torch.rand(B, device=dev) < 0.25
+        prior = torch.rand(B, device=dev) < prior_share
         u = torch.rand(B, device=dev)
         ks = Mo.cosine_count(torch.tensor(float(N_S), device=dev), u)
         s_hid = (torch.rand(B, N_S, device=dev).argsort(1).argsort(1) < ks[:, None]) & prior[:, None]
