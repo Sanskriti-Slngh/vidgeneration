@@ -303,7 +303,34 @@ def ctx_use_measures(prior_fn, ctx, plans, ids, ms=MS_CU, orders=("random", "slo
     return out
 
 
+@torch.no_grad()
+def posterior_gain(arm, tok, gen, n=1024):
+    """PROTOCOL_PPL2.md §4.1 posterior gain: realization CE per code token, all codes hidden, the context's own
+    posterior plan vs another context's (rolled by one), dev2 val 0..n-1 (the training log's val_stats definition on
+    a fixed, larger evaluation set; identical for every arm, G-LAT included)."""
+    p = os.path.join(edir(arm), "pgain.json")
+    if os.path.exists(p):
+        return
+    ev = C.dev2()
+    true, ctx = C.encode(tok, ev.frames[:n])
+    ids = torch.arange(n, device=dev)
+    post = batched(lambda i, j: PS.posterior_plan(gen, ctx[i:j], true[i:j], ids[i:j]), n)
+    allh = torch.ones(128, Mo.N_TOK, dtype=torch.bool, device=dev)
+    noh = torch.zeros(128, N_S, dtype=torch.bool, device=dev)
+    ce = {}
+    for tag, S_all in (("own", post), ("other", post.roll(1, 0))):
+        tot = 0.0
+        for i in range(0, n, 128):
+            with torch.autocast("cuda", dtype=torch.float16):
+                lc, _ = gen.forward_s(ctx[i:i + 128], true[i:i + 128], allh, gen.s_embed_ids(S_all[i:i + 128]), noh)
+            tot += Fn.cross_entropy(lc.float().reshape(-1, Mo.VOCAB), true[i:i + 128].reshape(-1), reduction="sum").item()
+        ce[tag] = tot / (n * Mo.N_TOK)
+    json.dump(dict(posterior_gain=ce["other"] - ce["own"], ce_own_plan=ce["own"], ce_other_plan=ce["other"], n_contexts=n),
+              open(p, "w", encoding="utf-8"), indent=1)
+
+
 def part_ctxuse(arm, tok, gen, prior_fn):
+    posterior_gain(arm, tok, gen)
     p = os.path.join(edir(arm), "ctxuse.json")
     if os.path.exists(p):
         return
@@ -328,6 +355,19 @@ def part_ctxuse(arm, tok, gen, prior_fn):
                           agreement_context_and_key_swap=float((s_x == s_k).float().mean()),
                           per_slot_context_swap=(s_c == s_x).float().mean(0).tolist())
     res["plan_agreement"] = agr
+    # context-only rate KL(q || p(. | c)) = CE(q, p(. | c)) - H(q): CE estimated by valid_tokens random_m0 (sampled
+    # tokens); H(q) of the posterior over the same 4,096 futures (VQ arms: deterministic, H = 0)
+    if getattr(gen, "kind", "") == "cat":
+        fc = futures(tok)["codes"].long().to(dev)
+        ent, mx = [], []
+        for i in range(0, N3 * K3, E3.BS):
+            q = gen.post.q_of(cx[i:i + E3.BS], fc[i:i + E3.BS])
+            ent.append((-(q * q.log()).sum(-1)).mean().item()); mx.append(q.max(-1).values.mean().item())
+        res["posterior_entropy_nats"] = float(np.mean(ent)); res["posterior_maxp"] = float(np.mean(mx))
+        res["kappa"] = float(gen.post.log_kappa.exp())
+    else:
+        res["posterior_entropy_nats"] = 0.0
+    res["context_only_rate_nats"] = res["valid_tokens"]["random_m0"]["ce_correct"] - res["posterior_entropy_nats"]
     res["sec"] = time.time() - t0
     json.dump(res, open(p, "w", encoding="utf-8"), indent=1)
     E3.tick()
