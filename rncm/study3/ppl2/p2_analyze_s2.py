@@ -357,8 +357,16 @@ def flags(per_seed):
                 r["collapse_posterior_gain_lt_0_05"] = pw["posterior_gain"] < 0.05
             if isinstance(kt.get(a), dict) and kt_glat is not None:
                 r["collapse_kappa_T_below_glat_minus_0_05"] = kt[a]["kappa_T"]["est"] < kt_glat - MARGIN
-            r["information_discard_flag"] = any(r.get(k, False) for k in ("oracle_below_glat_oracle_minus_0_05", "valid_cov_below_glat_valid_minus_0_05", "posterior_gain_below_half_glat"))
-            r["collapse_rule"] = any(r.get(k, False) for k in ("collapse_posterior_gain_lt_0_05", "collapse_kappa_T_below_glat_minus_0_05"))
+            for nm, keys in (("information_discard_flag", ("oracle_below_glat_oracle_minus_0_05", "valid_cov_below_glat_valid_minus_0_05", "posterior_gain_below_half_glat")),
+                             ("collapse_rule", ("collapse_posterior_gain_lt_0_05", "collapse_kappa_T_below_glat_minus_0_05"))):
+                got = [k for k in keys if k in r]
+                if any(r[k] for k in got):
+                    r[nm] = True
+                elif len(got) == len(keys):
+                    r[nm] = False
+                else:
+                    r[nm] = None
+                    r[nm + "_missing_inputs"] = [k for k in keys if k not in r]
             f[a] = r
         out[s] = f
     return out
