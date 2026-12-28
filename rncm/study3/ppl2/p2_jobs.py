@@ -21,7 +21,7 @@ EDIR = lambda a: f(RUNS, "eval", a)
 
 def train(name, args, done, deps, wall):
     return dict(name=f"train_{name}", kind="gpu", args=[TP, "--name", name, "--max_wall_h", str(round(wall - 0.2, 2))] + args,
-                done=done, deps=[TESTS] + deps, wall_h=wall, mem_gb=7.2, resumable=True)
+                done=done, deps=[TESTS] + deps, wall_h=wall, mem_gb=5.0, resumable=True)   # 2026-12-28 00:55: measured peak 3.48 GiB allocated (profile_CAB; Study 2's 7.2 was the inherited default); +2 GB margin unchanged
 
 
 def evalj(arm, parts, tag, deps, wall):
