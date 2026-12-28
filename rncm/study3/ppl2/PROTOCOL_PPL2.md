@@ -388,6 +388,12 @@ Agreement near 1 under a context swap means the context does not move the plan.
 
 Evaluation sizes are never reduced. A secondary item that cannot fit is reported as **not run**.
 
+**Amendment A1 (2026-12-28 00:10; priority order only).**
+- **Change:** the 2 × 2 trainings (C0, CB, CA, CAB at both seeds; the primary family P1–P6) are launched before G-LAT-40 (secondary).
+- **Reason:** other users hold about 8 GB of GPU memory and the GPU is at about 90% utilization, so the memory guard admits two of this tier's jobs at a time. That makes the union-hour projection tight. The user's instruction is to prioritize the matched two-seed primary comparisons under contention.
+- **What had been observed:** the pilot and β* (§3.4), and the Stage I readout. No Stage II training had started, and no Stage II outcome exists.
+- **Unchanged:** every arm, criterion, test and evaluation size.
+
 **Estimate** (profile, 3 concurrent):
 - generator training 0.65 s per step (1.36 h per 240k);
 - DP 0.52 s per step (1.08 h);

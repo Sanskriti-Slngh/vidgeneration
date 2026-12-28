@@ -76,13 +76,15 @@ def jobs():
     # Stage II trainings
     bs = beta_star()
     cat_ok = bs is not None and bs.get("categorical_functional", False)
-    for s in SEEDS:
-        J.append(train(f"LAT40_s{s}", ["--arm", "lat40", "--seed", str(s)], GEN(f"LAT40_s{s}"), [STAGE1], 2.1))
+    # amendment 2026-12-28 00:10 (PROTOCOL_PPL2.md §5, A1): the primary 2 x 2 (P1-P6) trains before the secondary
+    # G-LAT-40 under contention (user instruction: prioritize matched two-seed primary comparisons); no Stage II run started
     if cat_ok:
         for s in SEEDS:
             for c, beta, nd in (("C0", "0", False), ("CB", "0", True), ("CA", str(bs["beta_star"]), False), ("CAB", str(bs["beta_star"]), True)):
                 J.append(train(f"{c}_s{s}", ["--arm", "cat", "--seed", str(s), "--beta", beta] + (["--nd"] if nd else []),
                                GEN(f"{c}_s{s}"), [STAGE1, BETA], 2.1))
+    for s in SEEDS:
+        J.append(train(f"LAT40_s{s}", ["--arm", "lat40", "--seed", str(s)], GEN(f"LAT40_s{s}"), [STAGE1], 2.1))
     # primary evaluations
     prim = [f"{c}_s{s}" for s in SEEDS for c in ("C0", "CA", "CB", "CAB")] if cat_ok else []
     for a in prim + [f"LAT40_s{s}" for s in SEEDS]:
