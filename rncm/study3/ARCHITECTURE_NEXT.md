@@ -1,6 +1,8 @@
 # Next architecture, revision 2: a context-predictable plan latent (PPL-2)
 
-**Date:** 2026-12-27. **Status:** **proposal only.** Nothing here has been trained. Training needs a new compute approval.
+**Date:** 2026-12-27. **Status:** **run as PPL-2, 2026-12-28.** The results are in `ppl2/REPORT_PPL2.md` and the protocol in `ppl2/PROTOCOL_PPL2.md`. The text below is the proposal as approved; it is kept unchanged.
+
+**Outcome in one line:** the categorical posterior (not the rate objective) makes the plan sampleable (precision 0.17 → 0.44–0.49). Nested dropout gives a coarse-to-fine first slot and +0.04. PPL-2 does not reach G-FLAT or G-HIER in precision.
 
 **History:** revision 1 is kept as `ARCHITECTURE_NEXT_r1.md`. This revision answers the user's review of 2026-12-27 (points A–E) and the training-free follow-up F2 (`f2/REPORT_F2.md`).
 

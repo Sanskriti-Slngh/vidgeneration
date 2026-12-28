@@ -1,6 +1,6 @@
 # Results, limitations and supported claims (living table for the ICML draft)
 
-*Updated 2026-12-27 05:00 (Study 3 final report and follow-up F1: `study3/REPORT_S3.md`).*
+*Updated 2026-12-28 (PPL-2: `study3/ppl2/REPORT_PPL2.md`, rows 22–28); earlier: 2026-12-27 05:00 (Study 3 final report and follow-up F1: `study3/REPORT_S3.md`).*
 
 **Status codes:**
 - **S**: supported by a preregistered rule.
@@ -35,6 +35,13 @@
 | 19 | Correct per-context plan tokens without joint structure recover most precision but not coverage | X (F2, both seeds) | REPORT_F2 §3 | RECOMB 0.44 / 0.42 (74–85% of the gap); COV / ceiling 0.54 / 0.57 vs 0.81; spread 0.48 / 0.55 vs 0.91 | VALID − RECOMB precision 0.049 / 0.083 (between the prespecified readings) |
 | 20 | The ≈ 0.53 plateau is not parallel realization; low-probability token draws contribute a little | X (F2 probe, both seeds, G-HIER and ORACLE G-LAT) | REPORT_F2 §4 | 16 vs 4 realization passes −0.024 to +0.018; realization T 0.7 +0.027 to +0.042 precision, −0.09 to −0.13 identity failure | Capacity / training length not separable without training |
 | 21 | Plan temperature 0.7 is a free gain for G-LAT (no collapse) | X (F2, both seeds) | REPORT_F2 §2 | precision +0.071 / +0.083, COV / ceiling +0.19 / +0.12, spread up | 20–24% of the ORACLE gap only |
+| 22 | A dedicated prior trained on the frozen G-LAT posterior does not recover G-LAT's prior gap | S (PPL-2 Stage I rule, both seeds) | `results/s3/ppl2/stage1_readout.json`, REPORT_PPL2 §2 | gap recovery 0.10 [0.04, 0.15] / 0.03 [−0.03, 0.09] (≥ 0.5 required); r_ctx 0.02 / 0.04 | One prior architecture and one training length; not proof of intrinsic unpredictability |
+| 23 | A stochastic categorical plan posterior (no prior-CE gradient into the encoder) makes the learned plan sampleable: PRIOR precision 0.44 / 0.42 vs G-LAT 0.17 / 0.19, without information discard | X (PPL-2 secondary contrast, prospective protocol, both seeds) | `results/s3/ppl2/p2_analysis.json`, REPORT_PPL2 §4–5 | C0 − G-LAT-40 +0.22 [0.20, 0.25] / +0.20 [0.18, 0.23]; reference gap closure 0.75 / 0.67 (CB 0.89 / 0.80); r_ctx 0.50–0.71 vs ≤ 0.04 for every VQ arm; ORACLE 0.64 vs 0.53 | "Posterior type" bundles stochastic code, blocked straight-through path and soft target; not isolated |
+| 24 | The encoder-side predictability (rate) objective does not improve PRIOR precision | N (PPL-2 P1, both seeds) | same, §4.2 | A main effect −0.009 [−0.027, 0.009] / +0.005 [−0.014, 0.024]; lowers the rate by raising posterior entropy (+0.28 / +0.59 nats) | β* = 0.1 by the pilot rule; larger β only in the 120k-video pilot |
+| 25 | Nested dropout gives a small PRIOR precision gain, below the prespecified finding margin | N as a finding (P2 Holm-significant both seeds, estimate < 0.05) | same, §4.2 | B main effect +0.045 [0.026, 0.064] / +0.040 [0.022, 0.059]; identity failure +0.09 / +0.03 | Margin 0.05 prespecified |
+| 26 | Nested dropout learns a coarse-to-fine plan: the first slot carries most of the plan's effect; inference order does not matter | X (PPL-2 secondary, both seeds) | same, §6 | ORACLE with slot 1 only: CB 0.51 / 0.42 vs C0 0.26 / 0.29; 1-slot PRIOR plan 85–90% of full-plan precision; slot − random inference within ±0.026 | B arms never trained on random subsets (first − random is an upper bound); B lowers the total plan information |
+| 27 | PPL-2 (CAB) is non-inferior to G-FLAT in coverage but not in precision; not non-inferior to G-HIER | S for P4 (both seeds); N for P3, P5, P6 | same, §4.2 | CAB − G-FLAT precision −0.042 / −0.044; COV +0.017 / −0.009; CAB − G-HIER precision −0.058 / −0.072, COV −0.007 / −0.059 | dev2 only; confirm3 sealed |
+| 28 | Categorical-plan generators coordinate future motion through the plan at least as much as the designed hierarchy | X (PPL-2, both seeds) | same, §5.4 | κ_T C0 0.389 / 0.431, CAB 0.350 / 0.371 vs G-HIER 0.378 / 0.332, G-LAT 0.256 / 0.332 | Descriptive; dev3t |
 
 ## B. Limitations to state in the paper
 1. **Synthetic, low-resolution domain:** two digits in 64×64, and the event law is known by construction. These are
@@ -54,6 +61,13 @@
 7. **Compute:** 12 GPU-hours per study, so effects are at small scale (5M-param tokenizers, a 240k-video generator).
 
 ## C. Claims we can currently make (draft wording)
+- "A learned plan latent fails to be sampleable when its prior barely conditions on the context. Neither a dedicated prior
+  on the fixed representation nor an explicit predictability (rate) penalty fixes this. A stochastic categorical posterior
+  trained without prior-fitting gradients does: it closes 67–89% of the prior gap, the prior uses the context, and the plan
+  controls future motion at least as much as a designed hierarchy. Nested dropout additionally concentrates the plan in its
+  first slot." (PPL-2, two seeds, dev pools; the causal ingredient within the posterior change is not yet isolated)
+- "The learned-plan generator remains 0.04–0.07 below no-plan and designed-plan baselines in precision; it matches the
+  no-plan baseline in coverage." (PPL-2 P3–P6)
 - "In a controlled environment with known future laws, replacing residual with override composition in a multiscale
   discrete tokenizer markedly improves coarse-to-fine generation (Study 2, replicated at an independent tokenizer seed and generator seed in Study 3)."
 - "A strict discrete-event readout, though validated on reconstructions, cannot resolve generated futures. We report

@@ -805,17 +805,17 @@
    "label": "PPL2 eval CAB_s40 slot,prefix,T07",
    "start": "2026-12-28 09:10:45",
    "t0": 1798477845.7762113,
-   "t1": 1798478474.3816566,
-   "hours": 0.1746,
-   "done": false
+   "t1": 1798478690.8801775,
+   "hours": 0.2348,
+   "done": true
   },
   {
    "label": "PPL2 eval C0_s41 slot,prefix,T07",
    "start": "2026-12-28 09:10:45",
    "t0": 1798477845.780212,
-   "t1": 1798478474.226653,
-   "hours": 0.1746,
-   "done": false
+   "t1": 1798478689.0013094,
+   "hours": 0.2342,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm LAT40_s41 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
@@ -829,10 +829,162 @@
    "label": "PPL2 eval CA_s41 slot,prefix,T07",
    "start": "2026-12-28 09:14:19",
    "t0": 1798478059.5348666,
-   "t1": 1798478641.3886526,
-   "hours": 0.1616,
-   "done": false
+   "t1": 1798478890.4414995,
+   "hours": 0.2308,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm C0_s41 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 09:10:42",
+   "t0": 1798477842.1978025,
+   "t1": 1798478690.0959578,
+   "hours": 0.2355,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CAB_s40 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 09:10:42",
+   "t0": 1798477842.137802,
+   "t1": 1798478692.0452573,
+   "hours": 0.2361,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CB_s41 slot,prefix,T07",
+   "start": "2026-12-28 09:25:17",
+   "t0": 1798478717.7957253,
+   "t1": 1798479452.1149442,
+   "hours": 0.204,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CAB_s41 slot,prefix,T07",
+   "start": "2026-12-28 09:25:17",
+   "t0": 1798478717.8087246,
+   "t1": 1798479452.9604862,
+   "hours": 0.2042,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CA_s41 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 09:14:13",
+   "t0": 1798478053.919504,
+   "t1": 1798478892.2318926,
+   "hours": 0.2329,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval LAT40_s40 T07,prefixce",
+   "start": "2026-12-28 09:28:51",
+   "t0": 1798478931.845827,
+   "t1": 1798479198.1607156,
+   "hours": 0.074,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm LAT40_s40 --parts T07,prefixce --done DONE_secondary",
+   "start": "2026-12-28 09:28:45",
+   "t0": 1798478925.9239419,
+   "t1": 1798479200.4194686,
+   "hours": 0.0762,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CB_s41 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 09:25:14",
+   "t0": 1798478714.49852,
+   "t1": 1798479453.2710426,
+   "hours": 0.2052,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CAB_s41 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 09:25:14",
+   "t0": 1798478714.5651147,
+   "t1": 1798479454.0441952,
+   "hours": 0.2054,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval GLAT_s40 prefixce",
+   "start": "2026-12-28 09:37:54",
+   "t0": 1798479474.9046888,
+   "t1": 1798479515.1268382,
+   "hours": 0.0112,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval DP_s40 T07,p3",
+   "start": "2026-12-28 09:37:55",
+   "t0": 1798479474.9988952,
+   "t1": 1798480992.2294502,
+   "hours": 0.4215,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval LAT40_s41 T07,prefixce",
+   "start": "2026-12-28 09:37:55",
+   "t0": 1798479475.0020692,
+   "t1": 1798479655.932975,
+   "hours": 0.0503,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm GLAT_s40 --parts prefixce --done DONE_secondary",
+   "start": "2026-12-28 09:37:51",
+   "t0": 1798479471.549523,
+   "t1": 1798479516.7203782,
+   "hours": 0.0125,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm LAT40_s41 --parts T07,prefixce --done DONE_secondary",
+   "start": "2026-12-28 09:37:51",
+   "t0": 1798479471.6765244,
+   "t1": 1798479657.2238371,
+   "hours": 0.0515,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval GLAT_s41 prefixce",
+   "start": "2026-12-28 09:41:28",
+   "t0": 1798479688.6650565,
+   "t1": 1798479726.5518308,
+   "hours": 0.0105,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval DP_s41 T07,p3",
+   "start": "2026-12-28 09:41:28",
+   "t0": 1798479688.8859823,
+   "t1": 1798481083.0441606,
+   "hours": 0.3873,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm GLAT_s41 --parts prefixce --done DONE_secondary",
+   "start": "2026-12-28 09:41:23",
+   "t0": 1798479683.6676865,
+   "t1": 1798479727.7438297,
+   "hours": 0.0122,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm DP_s40 --parts T07,p3 --done DONE_secondary",
+   "start": "2026-12-28 09:37:51",
+   "t0": 1798479471.6145258,
+   "t1": 1798480993.2270126,
+   "hours": 0.4227,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm DP_s41 --parts T07,p3 --done DONE_secondary",
+   "start": "2026-12-28 09:41:23",
+   "t0": 1798479683.8176835,
+   "t1": 1798481083.946972,
+   "hours": 0.3889,
+   "done": true
   }
  ],
- "total_h": 12.0994
+ "total_h": 12.773
 }

@@ -9,10 +9,24 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 | 3. S3-2 under S3-A: G-HIER / G-LAT / G-NOISE at 2 seeds on fresh dev3t contexts; dev2 standard metrics; exploratory arms; follow-up F1 | Dec 26–27 (**done**; ledger 11.53 of 12) | used | done |
 | 4. Study 3 final report | Dec 27 (**done**: `study3/REPORT_S3.md`) | — | — |
 | 4b. Follow-up F2 (training-free; 1 GPU-h separately authorized): plan sampling, conditional plan diagnostic, realization probe, audit, grad-flow tests | Dec 27 (**done**: `study3/f2/REPORT_F2.md`; 0.60 h) | used | done |
-| 5. Architecture experiment: **PPL-2** (`study3/ARCHITECTURE_NEXT.md` revision 2: dedicated-prior Stage I + 2 × 2 {rate, nested dropout} with a G-LAT-40% baseline and G-FLAT s41) | Dec 28 – Jan 6 | about 13–15 | **yes: a new tier** |
+| 5. Architecture experiment: **PPL-2** (**done Dec 28**: `study3/ppl2/REPORT_PPL2.md`) (`study3/ARCHITECTURE_NEXT.md` revision 2: dedicated-prior Stage I + 2 × 2 {rate, nested dropout} with a G-LAT-40% baseline and G-FLAT s41) | Dec 28 – Jan 6 | about 13–15 | **yes: a new tier** |
 | 6. One confirm3 opening for the final claims (the architecture, plus the best Study 3 claims) | Jan 3 | about 2 | **yes** |
 | 7. Writing, figures, internal review | Jan 3–11 | — | — |
 | 8. Abstract (Jan 12 internal, Jan 14 official); paper (Jan 22) | | | |
+
+## Update 2026-12-28: PPL-2 done (`study3/ppl2/REPORT_PPL2.md`; 12.77 of 15 GPU-h)
+**Results:**
+- **Stage I:** the dedicated prior does not recover the gap.
+- **Stage II:**
+  - The categorical posterior lifts PRIOR precision from 0.17 / 0.19 to 0.44–0.49, with r_ctx 0.5–0.7. It is the cause; the rate objective has no effect (P1 not found).
+  - Nested dropout gives +0.04 (below the 0.05 finding margin) and a coarse-to-fine first slot.
+  - CAB is non-inferior to G-FLAT in coverage only; it stays 0.04–0.07 below G-FLAT and G-HIER in precision.
+
+**Next (needs approval):** a 2-arm decomposition of "posterior type" at both seeds:
+- G-LAT with the straight-through path of the prior CE blocked;
+- the categorical posterior with that path opened.
+
+After that, the confirm3 opening (step 6) for the claims that survive.
 
 ## Update 2026-12-27 (evening): PPL revised to PPL-2 after F2
 F2 rejected dependency-aware plan sampling (no gain at 3x calls) and found that G-LAT's prior barely conditions on the
