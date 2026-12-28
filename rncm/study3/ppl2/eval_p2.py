@@ -361,7 +361,8 @@ def part_ctxuse(arm, tok, gen, prior_fn):
         fc = futures(tok)["codes"].long().to(dev)
         ent, mx = [], []
         for i in range(0, N3 * K3, E3.BS):
-            q = gen.post.q_of(cx[i:i + E3.BS], fc[i:i + E3.BS])
+            with torch.no_grad():
+                q = gen.post.q_of(cx[i:i + E3.BS], fc[i:i + E3.BS])
             ent.append((-(q * q.log()).sum(-1)).mean().item()); mx.append(q.max(-1).values.mean().item())
         res["posterior_entropy_nats"] = float(np.mean(ent)); res["posterior_maxp"] = float(np.mean(mx))
         res["kappa"] = float(gen.post.log_kappa.exp())
