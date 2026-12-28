@@ -83,8 +83,6 @@ def jobs():
             for c, beta, nd in (("C0", "0", False), ("CB", "0", True), ("CA", str(bs["beta_star"]), False), ("CAB", str(bs["beta_star"]), True)):
                 J.append(train(f"{c}_s{s}", ["--arm", "cat", "--seed", str(s), "--beta", beta] + (["--nd"] if nd else []),
                                GEN(f"{c}_s{s}"), [STAGE1, BETA], 2.1))
-    for s in SEEDS:
-        J.append(train(f"LAT40_s{s}", ["--arm", "lat40", "--seed", str(s)], GEN(f"LAT40_s{s}"), [STAGE1], 2.1))
     # primary evaluations
     prim = [f"{c}_s{s}" for s in SEEDS for c in ("C0", "CA", "CB", "CAB")] if cat_ok else []
     for a in prim + [f"LAT40_s{s}" for s in SEEDS]:
@@ -96,6 +94,9 @@ def jobs():
     J.append(score_e3("GFLAT_s41", "", [f(EDIR("GFLAT_s41"), "DONE_primary")]))
     J.append(evalj("GFLAT_s40", "p3,latency", "primary", [], 1.2))
     J.append(score_e3("GFLAT_s40", "", [f(EDIR("GFLAT_s40"), "DONE_primary")]))
+    # amendment A1 (2026-12-28 03:08): the secondary G-LAT-40 trainings follow the primary 2 x 2 / G-FLAT evaluations
+    for s in SEEDS:
+        J.append(train(f"LAT40_s{s}", ["--arm", "lat40", "--seed", str(s)], GEN(f"LAT40_s{s}"), [STAGE1], 2.1))
     # secondary
     for a in prim:
         J.append(evalj(a, "slot,prefix,T07", "secondary", [f(EDIR(a), "DONE_primary")], 1.0))

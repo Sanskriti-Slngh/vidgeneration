@@ -392,6 +392,7 @@ Evaluation sizes are never reduced. A secondary item that cannot fit is reported
 - **Change:** the 2 × 2 trainings (C0, CB, CA, CAB at both seeds; the primary family P1–P6) are launched before G-LAT-40 (secondary).
 - **Reason:** other users hold about 8 GB of GPU memory and the GPU is at about 90% utilization, so the memory guard admits two of this tier's jobs at a time. That makes the union-hour projection tight. The user's instruction is to prioritize the matched two-seed primary comparisons under contention.
 - **What had been observed:** the pilot and β* (§3.4), and the Stage I readout. No Stage II training had started, and no Stage II outcome exists.
+- **Extension (2026-12-28 03:08):** the primary evaluations of the 2 × 2 arms and G-FLAT also run before the G-LAT-40 trainings, for the same reason. At that time the seed-40 2 × 2 and C0 s41 were trained; no Stage II evaluation had run.
 - **Unchanged:** every arm, criterion, test and evaluation size.
 
 **Estimate** (profile, 3 concurrent):
