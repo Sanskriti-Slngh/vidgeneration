@@ -463,7 +463,7 @@ def part_pilot(arm, tok, gen, prior_fn):
     # rate: KL(q || p(. | c)) per slot with all slots hidden, and the prior CE of the posterior draw
     rate, n_tok = 0.0, 0
     for i in range(0, n, 128):
-        q = gen.post.probs(gen.post.logits(ctx[i:i + 128], true[i:i + 128]))
+        q = gen.post.q_of(ctx[i:i + 128], true[i:i + 128])
         lp = prior_fn(ctx[i:i + 128], post[i:i + 128], torch.ones(len(q), N_S, dtype=torch.bool, device=dev)).float().log_softmax(-1)
         rate += float((q * (q.log() - lp)).sum()); n_tok += q.shape[0] * N_S
     cu = ctx_use_measures(prior_fn, dict(c=ctx, x=ctx.roll(-1, 0)), post, ids, ms=(0,), orders=("random",))
