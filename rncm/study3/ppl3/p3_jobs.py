@@ -41,10 +41,11 @@ def score_x(arm, tag, deps):
 
 def jobs():
     J = []
-    # Phase 2 trainings (both seeds; matched to G-LAT-40 / C0 of the same seed)
+    # Phase 2 trainings (both seeds; matched to G-LAT-40 / C0 of the same seed). Wall 3.2 h (operational, 12:42 before
+    # launch: profile 0.41 s/step alone, four concurrent ~2.8 h each; the clean-exit limit would otherwise force a resume)
     for s in SEEDS:
-        J.append(train(f"LAT40SG_s{s}", ["--arm", "lat40", "--seed", str(s), "--prior_path", "blocked"], 2.3))
-        J.append(train(f"C0ST_s{s}", ["--arm", "cat", "--seed", str(s), "--beta", "0", "--prior_path", "open"], 2.3))
+        J.append(train(f"LAT40SG_s{s}", ["--arm", "lat40", "--seed", str(s), "--prior_path", "blocked"], 3.2))
+        J.append(train(f"C0ST_s{s}", ["--arm", "cat", "--seed", str(s), "--beta", "0", "--prior_path", "open"], 3.2))
     # Phase 2 evaluations of the new arms (eval_p2's PPL-2 primary set + realization CE gains + ctxdep)
     for s in SEEDS:
         for a in (f"LAT40SG_s{s}", f"C0ST_s{s}"):
