@@ -220,7 +220,10 @@ def coordination_all(seed):
             F = None
         if F is None:
             S[a] = "not run"; continue
-        s = SA.arm_summary(F, lawv, sets)
+        try:
+            s = SA.arm_summary(F, lawv, sets)
+        except Exception as e:                                     # malformed item: reported, never imputed
+            S[a] = f"error: {type(e).__name__}: {e}"; continue
         co = s["cv"]["all"]["coordination_all_samples"]
         S[a] = dict(kappa_T=co["kappa_T"], D_T=co["D_T"], between_share=co["between_share"], design_check_shared_S=s["design_check_shared_S"])
         KT[a] = s["cv"]["_kt"]
@@ -352,9 +355,10 @@ def flags(per_seed):
                 r["valid_cov_below_glat_valid_minus_0_05"] = cd["decoded"]["VALID"]["cov_over_ceiling"] < cg["decoded"]["VALID"]["cov_over_ceiling"] - MARGIN
             except (KeyError, TypeError):
                 pass
-            if pw.get("posterior_gain") is not None and pg_glat:
-                r["posterior_gain_below_half_glat"] = pw["posterior_gain"] < 0.5 * pg_glat
+            if pw.get("posterior_gain") is not None:
                 r["collapse_posterior_gain_lt_0_05"] = pw["posterior_gain"] < 0.05
+                if pg_glat:
+                    r["posterior_gain_below_half_glat"] = pw["posterior_gain"] < 0.5 * pg_glat
             if isinstance(kt.get(a), dict) and kt_glat is not None:
                 r["collapse_kappa_T_below_glat_minus_0_05"] = kt[a]["kappa_T"]["est"] < kt_glat - MARGIN
             for nm, keys in (("information_discard_flag", ("oracle_below_glat_oracle_minus_0_05", "valid_cov_below_glat_valid_minus_0_05", "posterior_gain_below_half_glat")),
