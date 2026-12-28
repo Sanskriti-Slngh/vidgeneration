@@ -301,8 +301,8 @@
    "label": "S3 generator GFLAT_s41",
    "start": "2026-12-27 23:35:55",
    "t0": 1798443355.1730452,
-   "t1": 1798443790.0460653,
-   "hours": 0.1208,
+   "t1": 1798444273.6007729,
+   "hours": 0.2551,
    "done": false
   },
   {
@@ -373,9 +373,9 @@
    "label": "PPL2 eval DP_s41 std,cond,ctxuse,latency",
    "start": "2026-12-27 23:41:26",
    "t0": 1798443686.3752854,
-   "t1": 1798443757.527231,
-   "hours": 0.0198,
-   "done": false
+   "t1": 1798444137.5266316,
+   "hours": 0.1253,
+   "done": true
   },
   {
    "label": "PPL2 eval PIL_b1 pilot",
@@ -397,10 +397,18 @@
    "label": "PPL2 eval GFLAT_s40 p3,latency",
    "start": "2026-12-27 23:42:26",
    "t0": 1798443746.1657755,
-   "t1": 1798443762.9565423,
-   "hours": 0.0047,
+   "t1": 1798444259.6700075,
+   "hours": 0.1426,
    "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm DP_s41 --parts std,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-27 23:41:22",
+   "t0": 1798443682.6043694,
+   "t1": 1798444138.5842597,
+   "hours": 0.1267,
+   "done": true
   }
  ],
- "total_h": 2.4186
+ "total_h": 2.5529
 }
