@@ -208,10 +208,14 @@ def ce_masked_per_example(lg, tgt, mask):
     return (ce * m).sum(1) / m.sum(1).clamp_min(1)
 
 
-def step_loss(gen, ctx, codes, K=4, compute=None, prior_share=0.25):
+def step_loss(gen, ctx, codes, K=4, compute=None, prior_share=0.25, prior_grad=True, return_parts=False):
     """one training batch for kind lat / noise / naive. -> loss, stats dict. compute: dict accumulating compute units
     (1 unit = one forward of the batch; a backward = 2 units). prior_share (added 2026-12-27 for PPL-2's G-LAT-40 arm;
-    the default 0.25 is the Study 3 value and leaves every existing run's computation unchanged)."""
+    the default 0.25 is the Study 3 value and leaves every existing run's computation unchanged).
+    prior_grad (added 2026-12-28 for PPL-3, study3/ppl3/PROTOCOL_PPL3.md; default True = every existing run): False
+    stops the gradient of the VISIBLE plan inputs of prior rows at the posterior encoder (their forward value, the STE
+    code vector, is unchanged; from_c and the generator still receive the prior CE's gradient). return_parts: also
+    return the loss terms (pathway tests)."""
     B, dev = codes.shape[0], codes.device
     mask = r_masks(B, dev)
     inp = Mo.corrupt(codes, mask)
@@ -225,6 +229,8 @@ def step_loss(gen, ctx, codes, K=4, compute=None, prior_share=0.25):
         s_hid = (torch.rand(B, N_S, device=dev).argsort(1).argsort(1) < ks[:, None]) & prior[:, None]
         mask = torch.where(prior[:, None], torch.ones_like(mask), mask)
         inp = torch.where(prior[:, None], codes, inp)
+        if not prior_grad:                                              # PPL-3: prior rows' visible inputs detached
+            s_vec = torch.where(prior[:, None, None], gen.from_c(zq.detach()), s_vec)
         lc, ls = gen.forward_s(ctx, inp, mask, s_vec, s_hid)
         r_sel = mask & ~prior[:, None]
         loss_r = F.cross_entropy(lc[r_sel].float(), codes[r_sel]) if r_sel.any() else lc.sum() * 0
@@ -235,6 +241,8 @@ def step_loss(gen, ctx, codes, K=4, compute=None, prior_share=0.25):
         st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
         if compute is not None:
             compute["units"] = compute.get("units", 0.0) + 3.0
+        if return_parts:
+            return loss, st, dict(real=loss_r, prior=loss_s, commit=commit)
         return loss, st
     s_hid = torch.zeros(B, N_S, dtype=torch.bool, device=dev)
     if gen.kind == "naive" or K == 1:

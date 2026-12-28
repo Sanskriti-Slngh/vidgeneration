@@ -172,9 +172,14 @@ def nd_mean():
     return sum((1 - ND_P) ** k for k in range(N_S))           # E[min(G, 20)] = sum_{k<20} P(G > k)
 
 
-def step_loss_cat(gen, ctx, codes, beta=0.0, nd=False, compute=None, terms=("real", "commit", "prior", "enc"), return_parts=False):
+def step_loss_cat(gen, ctx, codes, beta=0.0, nd=False, compute=None, terms=("real", "commit", "prior", "enc"), return_parts=False,
+                  prior_grad=False):
     """one training batch of a categorical arm (module docstring). terms: which loss terms enter the returned total (the
-    gradient-pathway tests back-propagate one term at a time; training always uses all four)."""
+    gradient-pathway tests back-propagate one term at a time; training always uses all four).
+    prior_grad (added 2026-12-28 for PPL-3, study3/ppl3/PROTOCOL_PPL3.md; default False = every PPL-2 run): True OPENS
+    the straight-through path of the visible plan inputs of prior rows: their forward value stays exactly from_c(cb[k])
+    (cb[k] + (a - sg a) with a = y~ @ cb, a - sg a == 0), their gradient is the posterior rows' straight-through
+    gradient, so L_prior reaches the encoder and kappa as G-LAT's prior CE reaches its VQ encoder. Targets stay sg(q)."""
     B, dev = codes.shape[0], codes.device
     mask = LG.r_masks(B, dev)
     inp = Mo.corrupt(codes, mask)
@@ -200,8 +205,12 @@ def step_loss_cat(gen, ctx, codes, beta=0.0, nd=False, compute=None, terms=("rea
         k = torch.multinomial(q.detach().reshape(-1, V), 1).view(B, N_S)
         y = F.one_hot(k, V).to(q.dtype)
         y_st = y + q - q.detach()
-        vec_st = gen.from_c(y_st @ cb)                                # posterior rows: straight-through
-        vec_hard = gen.from_c(cb[k])                                  # prior rows: hard, no path to the encoder
+        a_st = y_st @ cb
+        vec_st = gen.from_c(a_st)                                     # posterior rows: straight-through
+        if prior_grad:                                                # PPL-3: prior rows, same value, ST gradient
+            vec_hard = gen.from_c(cb[k] + (a_st - a_st.detach()))
+        else:
+            vec_hard = gen.from_c(cb[k])                              # prior rows: hard, no path to the encoder
         s_vec = torch.where(prior[:, None, None], vec_hard.to(vec_st.dtype), vec_st)
     mask = torch.where(prior[:, None], torch.ones_like(mask), mask)
     inp = torch.where(prior[:, None], codes, inp)

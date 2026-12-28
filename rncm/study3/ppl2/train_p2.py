@@ -49,12 +49,25 @@ def load_frozen_glat(seed):
     return g
 
 
-def make_step(arm, model, beta=0.0, nd=False, glat=None):
+PRIOR_PATH_DEFAULT = dict(cat=False, lat40=True)       # PPL-2 / Study 3 behavior of each family
+
+
+def prior_grad_of(arm, prior_path):
+    """--prior_path (PPL-3): 'default' = the family's PPL-2 behavior; 'open' / 'blocked' = the prior CE's gradient through
+    prior rows' visible plan inputs reaches / does not reach the posterior encoder."""
+    if prior_path in (None, "default"):
+        return PRIOR_PATH_DEFAULT[arm]
+    return dict(open=True, blocked=False)[prior_path]
+
+
+def make_step(arm, model, beta=0.0, nd=False, glat=None, prior_path=None):
     """-> f(ctx, codes, compute) -> (loss, stats): the production step of each arm."""
     if arm == "cat":
-        return lambda ctx, codes, comp=None: CG.step_loss_cat(model, ctx, codes, beta=beta, nd=nd, compute=comp)
+        pg = prior_grad_of(arm, prior_path)
+        return lambda ctx, codes, comp=None: CG.step_loss_cat(model, ctx, codes, beta=beta, nd=nd, compute=comp, prior_grad=pg)
     if arm == "lat40":
-        return lambda ctx, codes, comp=None: LG.step_loss(model, ctx, codes, compute=comp, prior_share=0.40)
+        pg = prior_grad_of(arm, prior_path)
+        return lambda ctx, codes, comp=None: LG.step_loss(model, ctx, codes, compute=comp, prior_share=0.40, prior_grad=pg)
     if arm == "dprior":
         return lambda ctx, codes, comp=None: CG.step_loss_dprior(model, glat, ctx, codes, compute=comp)
     raise ValueError(arm)
@@ -109,6 +122,8 @@ def main():
     ap.add_argument("--ckpt_every", type=int, default=1000)
     ap.add_argument("--max_wall_h", type=float, default=0.0)
     ap.add_argument("--profile_steps", type=int, default=0, help="profiling only: run N steps, report s/step, save nothing")
+    ap.add_argument("--prior_path", choices=("default", "open", "blocked"), default="default",
+                    help="PPL-3: gradient of the prior CE through prior rows' visible plan inputs into the encoder")
     a = ap.parse_args()
     if a.arm == "flat":
         import train_gen3 as TG
@@ -127,12 +142,13 @@ def main():
     warm = max(1, int(0.02 * total))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
     scaler = torch.amp.GradScaler()
-    step_fn = make_step(a.arm, model, a.beta, a.nd, glat)
+    step_fn = make_step(a.arm, model, a.beta, a.nd, glat, a.prior_path)
     cfg = dict(vars(a), out=out, total_steps=total, data_stream=1000 * a.seed, tok_path=C.tok_path("A_ovr"),
                params_M=round(sum(p.numel() for p in model.parameters()) / 1e6, 3),
                prior_share=CG.PRIOR_SHARE if a.arm == "cat" else (0.40 if a.arm == "lat40" else None),
                free_nats=CG.FREE_NATS, unimix=CG.UNIMIX, nd_rows=CG.ND_ROWS, nd_p=CG.ND_P, nd_mean_m=CG.nd_mean(),
-               glat_path=P.GLAT_GEN(a.glat_seed) if glat is not None else None)
+               glat_path=P.GLAT_GEN(a.glat_seed) if glat is not None else None,
+               prior_grad=prior_grad_of(a.arm, a.prior_path) if a.arm in PRIOR_PATH_DEFAULT else None)
     if not a.profile_steps:
         json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
     step, sec0, c, comp = 0, 0.0, None, {"units": 0.0}

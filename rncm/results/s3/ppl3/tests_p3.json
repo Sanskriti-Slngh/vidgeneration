@@ -1,0 +1,180 @@
+{
+ "T5_inference": {
+  "inference_modules_unchanged_since": "7813dd8",
+  "training_code_changed": [
+   "rncm/study3/latent_gen.py",
+   "rncm/study3/ppl2/catgen.py",
+   "rncm/study3/ppl2/train_p2.py"
+  ],
+  "eval_specs_equal_except_checkpoint": true
+ },
+ "T7_init": {
+  "shared_tensors": 201,
+  "identical": 201,
+  "differing": [],
+  "only_categorical": [
+   "post.log_kappa"
+  ],
+  "only_vq": []
+ },
+ "T1_T2_T3_T6_lat": {
+  "T1_quantized": {
+   "loss": 14.228301048278809,
+   "parts": {
+    "real": 7.084070205688477,
+    "prior": 7.144209384918213,
+    "commit": 2.1821504560648464e-05
+   },
+   "bitwise_identical": true
+  },
+  "T2_T3": {
+   "prior": {
+    "encoder_tensors_with_grad_default": 56,
+    "encoder_tensors_with_grad_flipped": 0,
+    "encoder_tensors": 56,
+    "replay_floor_rel": 0.0006697923643670462,
+    "generator_cross_setting_rel": 0.0006697923643670462,
+    "encoder_cross_setting_rel": 1.0,
+    "s_head": true,
+    "from_c": true
+   },
+   "real": {
+    "encoder_tensors_with_grad_default": 56,
+    "encoder_tensors_with_grad_flipped": 56,
+    "encoder_tensors": 56,
+    "replay_floor_rel": 0.0010683760683760685,
+    "generator_cross_setting_rel": 0.0008123476848090983,
+    "encoder_cross_setting_rel": 0.0010690287110568112,
+    "s_head": false,
+    "from_c": true
+   },
+   "commit": {
+    "encoder_tensors_with_grad_default": 56,
+    "encoder_tensors_with_grad_flipped": 56,
+    "encoder_tensors": 56,
+    "replay_floor_rel": 0.0006583278472679394,
+    "generator_cross_setting_rel": 0.0,
+    "encoder_cross_setting_rel": 0.0005571030640668524,
+    "s_head": false,
+    "from_c": false
+   }
+  },
+  "T6a_all_hidden_open_setting_encoder_tensors_with_grad": 0,
+  "T1_warmup": {
+   "loss": 7.084074974060059,
+   "parts": {
+    "real": 7.084074974060059,
+    "prior": 0.0,
+    "commit": 0.0
+   },
+   "bitwise_identical": true
+  }
+ },
+ "T1_T2_T3_T6_cat": {
+  "T1_quantized": {
+   "loss": 14.191465377807617,
+   "parts": {
+    "real": 7.084073543548584,
+    "commit": 0.0008341064676642418,
+    "prior": 7.106558322906494,
+    "enc": 0.0
+   },
+   "bitwise_identical": true
+  },
+  "T2_T3": {
+   "prior": {
+    "encoder_tensors_with_grad_default": 0,
+    "encoder_tensors_with_grad_flipped": 57,
+    "encoder_tensors": 57,
+    "replay_floor_rel": 0.0009082652134423251,
+    "generator_cross_setting_rel": 0.0009082652134423251,
+    "encoder_cross_setting_rel": 1.0,
+    "s_head": true,
+    "from_c": true,
+    "log_kappa_open": true
+   },
+   "real": {
+    "encoder_tensors_with_grad_default": 57,
+    "encoder_tensors_with_grad_flipped": 57,
+    "encoder_tensors": 57,
+    "replay_floor_rel": 0.016575600558168098,
+    "generator_cross_setting_rel": 0.0009174311926605505,
+    "encoder_cross_setting_rel": 0.0173827233117769,
+    "s_head": false,
+    "from_c": true
+   },
+   "commit": {
+    "encoder_tensors_with_grad_default": 56,
+    "encoder_tensors_with_grad_flipped": 56,
+    "encoder_tensors": 57,
+    "replay_floor_rel": 0.000725689404934688,
+    "generator_cross_setting_rel": 0.0,
+    "encoder_cross_setting_rel": 0.000725689404934688,
+    "s_head": false,
+    "from_c": false
+   }
+  },
+  "T6a_all_hidden_open_setting_encoder_tensors_with_grad": 0,
+  "T1_warmup": {
+   "loss": 7.084074974060059,
+   "parts": {
+    "real": 7.084074974060059,
+    "commit": -0.0,
+    "prior": 0.0,
+    "enc": -0.0
+   },
+   "bitwise_identical": true
+  }
+ },
+ "T4_updates": {
+  "C0ST_quantized": {
+   "status": "PASS",
+   "share_of_weights_trained": 1.0,
+   "missing": [],
+   "skipped_steps": 0,
+   "sec": 5.4
+  },
+  "C0ST_warmup": {
+   "status": "PASS",
+   "share_of_weights_trained": 0.9781,
+   "missing": [
+    "s_mask",
+    "post.log_kappa",
+    "s_head.weight",
+    "s_head.bias"
+   ],
+   "skipped_steps": 0,
+   "sec": 2.0
+  },
+  "C0ST_skipped_steps_before_first_update": {
+   "default": 0,
+   "open": 0
+  },
+  "C0ST_one_step_encoder_update_maxdiff": 0.0007884721853770316,
+  "LAT40SG_quantized": {
+   "status": "PASS",
+   "share_of_weights_trained": 1.0,
+   "missing": [],
+   "skipped_steps": 2,
+   "sec": 1.7
+  },
+  "LAT40SG_warmup": {
+   "status": "PASS",
+   "share_of_weights_trained": 0.9781,
+   "missing": [
+    "s_mask",
+    "s_head.weight",
+    "s_head.bias"
+   ],
+   "skipped_steps": 0,
+   "sec": 2.1
+  },
+  "LAT40SG_skipped_steps_before_first_update": {
+   "default": 1,
+   "blocked": 1
+  },
+  "LAT40SG_one_step_encoder_update_maxdiff": 0.0007953308522701263
+ },
+ "torch": "2.9.1+cu126",
+ "sec": 20.2
+}
