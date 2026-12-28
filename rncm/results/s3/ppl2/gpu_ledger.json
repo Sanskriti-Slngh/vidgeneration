@@ -301,9 +301,9 @@
    "label": "S3 generator GFLAT_s41",
    "start": "2026-12-27 23:35:55",
    "t0": 1798443355.1730452,
-   "t1": 1798444273.6007729,
-   "hours": 0.2551,
-   "done": false
+   "t1": 1798447810.1218963,
+   "hours": 1.2375,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm GLAT_s40 --parts ctxuse,latency --done DONE_primary",
@@ -397,9 +397,9 @@
    "label": "PPL2 eval GFLAT_s40 p3,latency",
    "start": "2026-12-27 23:42:26",
    "t0": 1798443746.1657755,
-   "t1": 1798444259.6700075,
-   "hours": 0.1426,
-   "done": false
+   "t1": 1798445392.1571326,
+   "hours": 0.4572,
+   "done": true
   },
   {
    "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm DP_s41 --parts std,cond,ctxuse,latency --done DONE_primary",
@@ -408,7 +408,431 @@
    "t1": 1798444138.5842597,
    "hours": 0.1267,
    "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm GFLAT_s40 --parts p3,latency --done DONE_primary",
+   "start": "2026-12-27 23:42:22",
+   "t0": 1798443742.741633,
+   "t1": 1798445393.3861067,
+   "hours": 0.4585,
+   "done": true
+  },
+  {
+   "label": "PPL2 train C0_s40",
+   "start": "2026-12-28 00:10:06",
+   "t0": 1798445406.2042978,
+   "t1": 1798450517.019523,
+   "hours": 1.4197,
+   "done": true
+  },
+  {
+   "label": "PPL2 train CB_s40",
+   "start": "2026-12-28 00:10:06",
+   "t0": 1798445406.2823,
+   "t1": 1798450518.2603576,
+   "hours": 1.42,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name GFLAT_s41 --max_wall_h 1.9 --arm flat --seed 41",
+   "start": "2026-12-27 23:35:51",
+   "t0": 1798443351.9233568,
+   "t1": 1798447811.3948324,
+   "hours": 1.2387,
+   "done": true
+  },
+  {
+   "label": "PPL2 train CA_s40",
+   "start": "2026-12-28 00:53:46",
+   "t0": 1798448026.885059,
+   "t1": 1798453195.3381758,
+   "hours": 1.4357,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name C0_s40 --max_wall_h 1.9 --arm cat --seed 40 --beta 0",
+   "start": "2026-12-28 00:10:01",
+   "t0": 1798445401.72039,
+   "t1": 1798450518.5343587,
+   "hours": 1.4213,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name CB_s40 --max_wall_h 1.9 --arm cat --seed 40 --beta 0 --nd",
+   "start": "2026-12-28 00:10:01",
+   "t0": 1798445401.7963545,
+   "t1": 1798450519.734013,
+   "hours": 1.4216,
+   "done": true
+  },
+  {
+   "label": "PPL2 train CAB_s40",
+   "start": "2026-12-28 01:35:50",
+   "t0": 1798450550.4350073,
+   "t1": 1798455849.0803742,
+   "hours": 1.4718,
+   "done": true
+  },
+  {
+   "label": "PPL2 train C0_s41",
+   "start": "2026-12-28 01:35:50",
+   "t0": 1798450550.4750082,
+   "t1": 1798455846.6361034,
+   "hours": 1.4712,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name CA_s40 --max_wall_h 1.9 --arm cat --seed 40 --beta 0.1",
+   "start": "2026-12-28 00:53:43",
+   "t0": 1798448023.3644378,
+   "t1": 1798453197.8099542,
+   "hours": 1.4373,
+   "done": true
+  },
+  {
+   "label": "PPL2 train CB_s41",
+   "start": "2026-12-28 02:20:25",
+   "t0": 1798453225.0914204,
+   "t1": 1798458554.9855351,
+   "hours": 1.4805,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name C0_s41 --max_wall_h 1.9 --arm cat --seed 41 --beta 0",
+   "start": "2026-12-28 01:35:46",
+   "t0": 1798450546.1085365,
+   "t1": 1798455849.2393718,
+   "hours": 1.4731,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name CAB_s40 --max_wall_h 1.9 --arm cat --seed 40 --beta 0.1 --nd",
+   "start": "2026-12-28 01:35:46",
+   "t0": 1798450546.0285363,
+   "t1": 1798455851.8099139,
+   "hours": 1.4738,
+   "done": true
+  },
+  {
+   "label": "PPL2 train CA_s41",
+   "start": "2026-12-28 03:04:27",
+   "t0": 1798455867.0093663,
+   "t1": 1798461138.0182805,
+   "hours": 1.4642,
+   "done": true
+  },
+  {
+   "label": "PPL2 train CAB_s41",
+   "start": "2026-12-28 03:04:27",
+   "t0": 1798455867.0513701,
+   "t1": 1798461134.179179,
+   "hours": 1.4631,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name CB_s41 --max_wall_h 1.9 --arm cat --seed 41 --beta 0 --nd",
+   "start": "2026-12-28 02:20:18",
+   "t0": 1798453218.7797072,
+   "t1": 1798458557.2164488,
+   "hours": 1.4829,
+   "done": true
+  },
+  {
+   "label": "PPL2 train LAT40_s40",
+   "start": "2026-12-28 03:49:31",
+   "t0": 1798458571.2012985,
+   "t1": 1798464276.825935,
+   "hours": 1.5849,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name CAB_s41 --max_wall_h 1.9 --arm cat --seed 41 --beta 0.1 --nd",
+   "start": "2026-12-28 03:04:21",
+   "t0": 1798455861.607504,
+   "t1": 1798461136.4813101,
+   "hours": 1.4652,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name CA_s41 --max_wall_h 1.9 --arm cat --seed 41 --beta 0.1",
+   "start": "2026-12-28 03:04:21",
+   "t0": 1798455861.5355034,
+   "t1": 1798461140.3822372,
+   "hours": 1.4663,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval C0_s40 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 04:32:33",
+   "t0": 1798461153.4156237,
+   "t1": 1798464511.2228298,
+   "hours": 0.9327,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CA_s40 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 04:32:33",
+   "t0": 1798461153.497963,
+   "t1": 1798464509.1191971,
+   "hours": 0.9321,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name LAT40_s40 --max_wall_h 1.9 --arm lat40 --seed 40",
+   "start": "2026-12-28 03:49:25",
+   "t0": 1798458565.5426764,
+   "t1": 1798464279.5182333,
+   "hours": 1.5872,
+   "done": true
+  },
+  {
+   "label": "PPL2 train LAT40_s41",
+   "start": "2026-12-28 05:25:07",
+   "t0": 1798464307.8963313,
+   "t1": 1798470529.574693,
+   "hours": 1.7282,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CA_s40 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 04:32:28",
+   "t0": 1798461148.2827437,
+   "t1": 1798464511.8408322,
+   "hours": 0.9343,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm C0_s40 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 04:32:28",
+   "t0": 1798461148.2077448,
+   "t1": 1798464513.7693722,
+   "hours": 0.9349,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CB_s40 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 05:28:38",
+   "t0": 1798464518.672114,
+   "t1": 1798467893.902371,
+   "hours": 0.9376,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CAB_s40 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 05:29:09",
+   "t0": 1798464549.0788422,
+   "t1": 1798467919.8502028,
+   "hours": 0.9363,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CB_s40 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 05:28:33",
+   "t0": 1798464513.0642319,
+   "t1": 1798467896.5950928,
+   "hours": 0.9399,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CAB_s40 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 05:29:03",
+   "t0": 1798464543.0300224,
+   "t1": 1798467923.052954,
+   "hours": 0.9389,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval C0_s41 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 06:25:45",
+   "t0": 1798467945.0831478,
+   "t1": 1798471187.3802588,
+   "hours": 0.9006,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CA_s41 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 06:25:45",
+   "t0": 1798467945.3766613,
+   "t1": 1798471186.3759542,
+   "hours": 0.9003,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/train_p2.py --name LAT40_s41 --max_wall_h 1.9 --arm lat40 --seed 41",
+   "start": "2026-12-28 05:25:02",
+   "t0": 1798464302.5263953,
+   "t1": 1798470531.486099,
+   "hours": 1.7303,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CA_s41 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 06:25:38",
+   "t0": 1798467938.758766,
+   "t1": 1798471189.235014,
+   "hours": 0.9029,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm C0_s41 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 06:25:38",
+   "t0": 1798467938.701765,
+   "t1": 1798471189.9820147,
+   "hours": 0.9031,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CAB_s41 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 07:19:55",
+   "t0": 1798471195.5287106,
+   "t1": 1798474802.364106,
+   "hours": 1.0019,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CB_s41 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 07:19:55",
+   "t0": 1798471195.5457115,
+   "t1": 1798474805.8296392,
+   "hours": 1.0029,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval LAT40_s40 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 07:20:26",
+   "t0": 1798471226.133634,
+   "t1": 1798474821.2381623,
+   "hours": 0.9986,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CAB_s41 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 07:19:50",
+   "t0": 1798471190.092016,
+   "t1": 1798474804.810038,
+   "hours": 1.0041,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CB_s41 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 07:19:50",
+   "t0": 1798471190.0420156,
+   "t1": 1798474808.4681003,
+   "hours": 1.0051,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm LAT40_s40 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 07:20:20",
+   "t0": 1798471220.2610567,
+   "t1": 1798474823.8264437,
+   "hours": 1.001,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval LAT40_s41 std,p3,swap,cond,ctxuse,latency",
+   "start": "2026-12-28 08:20:29",
+   "t0": 1798474829.743019,
+   "t1": 1798477993.3687215,
+   "hours": 0.8788,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval GFLAT_s41 std,p3,latency",
+   "start": "2026-12-28 08:20:29",
+   "t0": 1798474829.9315414,
+   "t1": 1798476959.4042103,
+   "hours": 0.5915,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval C0_s40 slot,prefix,T07",
+   "start": "2026-12-28 08:20:30",
+   "t0": 1798474830.3715763,
+   "t1": 1798475525.7891302,
+   "hours": 0.1932,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm C0_s40 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 08:20:24",
+   "t0": 1798474824.431212,
+   "t1": 1798475527.7450547,
+   "hours": 0.1954,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm GFLAT_s41 --parts std,p3,latency --done DONE_primary",
+   "start": "2026-12-28 08:20:24",
+   "t0": 1798474824.3542092,
+   "t1": 1798476961.0482848,
+   "hours": 0.5935,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CA_s40 slot,prefix,T07",
+   "start": "2026-12-28 08:56:15",
+   "t0": 1798476975.2406967,
+   "t1": 1798477831.4223244,
+   "hours": 0.2378,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CB_s40 slot,prefix,T07",
+   "start": "2026-12-28 08:56:15",
+   "t0": 1798476975.393213,
+   "t1": 1798477830.6199415,
+   "hours": 0.2376,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CB_s40 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 08:56:11",
+   "t0": 1798476971.4291735,
+   "t1": 1798477831.9693244,
+   "hours": 0.239,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm CA_s40 --parts slot,prefix,T07 --done DONE_secondary",
+   "start": "2026-12-28 08:56:11",
+   "t0": 1798476971.3751776,
+   "t1": 1798477832.7763987,
+   "hours": 0.2393,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CAB_s40 slot,prefix,T07",
+   "start": "2026-12-28 09:10:45",
+   "t0": 1798477845.7762113,
+   "t1": 1798478474.3816566,
+   "hours": 0.1746,
+   "done": false
+  },
+  {
+   "label": "PPL2 eval C0_s41 slot,prefix,T07",
+   "start": "2026-12-28 09:10:45",
+   "t0": 1798477845.780212,
+   "t1": 1798478474.226653,
+   "hours": 0.1746,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl2/eval_p2.py gen --arm LAT40_s41 --parts std,p3,swap,cond,ctxuse,latency --done DONE_primary",
+   "start": "2026-12-28 08:20:24",
+   "t0": 1798474824.1796916,
+   "t1": 1798477996.3018281,
+   "hours": 0.8811,
+   "done": true
+  },
+  {
+   "label": "PPL2 eval CA_s41 slot,prefix,T07",
+   "start": "2026-12-28 09:14:19",
+   "t0": 1798478059.5348666,
+   "t1": 1798478641.3886526,
+   "hours": 0.1616,
+   "done": false
   }
  ],
- "total_h": 2.5529
+ "total_h": 12.0994
 }
