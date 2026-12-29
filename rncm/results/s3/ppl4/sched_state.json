@@ -1,17 +1,10 @@
 {
- "running": [
-  "train_SGAS_s40",
-  "train_SGSH_s40",
-  "train_SGSS_s40"
- ],
+ "running": [],
  "stopping": [],
  "mode": "run",
- "live_h": 5.601,
- "ledger_h": 5.587,
+ "live_h": 7.942,
+ "ledger_h": 7.942,
  "pending": [
-  "train_SGAS_s41",
-  "train_SGSH_s41",
-  "train_SGSS_s41",
   "evalprimary_SGAS_s40",
   "scoreE3_P4_SGAS_s40",
   "scoreXprimary_SGAS_s40",

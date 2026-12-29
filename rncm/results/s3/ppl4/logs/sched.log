@@ -77,3 +77,14 @@
 12-29 06:54:11 start train_SGAS_s40 (live 5.484 h)
 12-29 06:54:11 start train_SGSH_s40 (live 5.484 h)
 12-29 06:54:11 start train_SGSS_s40 (live 5.484 h)
+12-29 07:59:23 done train_SGAS_s40 (1.09 h wall)
+12-29 07:59:23 start train_SGAS_s41 (live 6.570 h)
+12-29 07:59:53 done train_SGSH_s40 (1.09 h wall)
+12-29 07:59:53 start train_SGSH_s41 (live 6.579 h)
+12-29 08:10:54 done train_SGSS_s40 (1.28 h wall)
+12-29 08:10:54 start train_SGSS_s41 (live 6.762 h)
+12-29 09:07:34 launches stopped: live 7.707 h >= 7.7
+12-29 09:16:06 done train_SGAS_s41 (1.28 h wall)
+12-29 09:16:36 done train_SGSH_s41 (1.28 h wall)
+12-29 09:22:06 done train_SGSS_s41 (1.19 h wall)
+12-29 09:22:07 budget reached: no runnable CPU jobs, GPU launches stopped; scheduler exits

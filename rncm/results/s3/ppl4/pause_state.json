@@ -3,8 +3,8 @@
  "n_pauses": 2,
  "paused_at": null,
  "cooldown_until": 1798537895.0873077,
- "last_change": 1798540792.5431411,
- "last_progress": 1798535495.0032713,
+ "last_change": 1798560654.4512923,
+ "last_progress": 1798564536.4071167,
  "degraded_windows": [],
  "history": [
   {
@@ -34,87 +34,603 @@
  ],
  "normal_windows": [
   {
-   "t": 1798531540.5657535,
-   "n_gpu": 4,
-   "median_ratio": 2.04,
+   "t": 1798563362.126091,
+   "n_gpu": 3,
+   "median_ratio": 1.04,
    "ratios": [
-    1.95,
-    2.04
+    1.04,
+    1.05,
+    1.04
    ],
-   "base": 0.864,
-   "cpu_mean": 0.83,
+   "base": 0.679,
+   "cpu_mean": 0.281,
    "data_frac_median": 0.026,
-   "data_frac_profile": 0.021216053367080802,
+   "data_frac_profile": 0.026882251223198098,
    "attributed": null
   },
   {
-   "t": 1798531570.705646,
-   "n_gpu": 4,
-   "median_ratio": 2.13,
+   "t": 1798563392.2403088,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
    "ratios": [
-    2.03,
-    2.13
+    1.03,
+    1.03,
+    1.04
    ],
-   "base": 0.864,
-   "cpu_mean": 0.837,
+   "base": 0.679,
+   "cpu_mean": 0.281,
    "data_frac_median": 0.026,
-   "data_frac_profile": 0.021216053367080802,
+   "data_frac_profile": 0.026882251223198098,
    "attributed": null
   },
   {
-   "t": 1798531600.730308,
-   "n_gpu": 4,
-   "median_ratio": 2.35,
+   "t": 1798563422.3428283,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
    "ratios": [
-    2.23,
-    2.35
+    1.03,
+    1.03,
+    1.04
    ],
-   "base": 0.864,
-   "cpu_mean": 0.844,
-   "data_frac_median": 0.012,
-   "data_frac_profile": 0.021216053367080802,
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
    "attributed": null
   },
   {
-   "t": 1798534761.463636,
-   "n_gpu": 4,
-   "median_ratio": 2.25,
+   "t": 1798563452.4571877,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
    "ratios": [
-    2.25
+    1.03,
+    1.03,
+    1.04
    ],
-   "base": 0.864,
-   "cpu_mean": 0.908,
-   "data_frac_median": 0.025,
-   "data_frac_profile": 0.021216053367080802,
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
    "attributed": null
   },
   {
-   "t": 1798534791.896655,
-   "n_gpu": 4,
-   "median_ratio": 2.48,
+   "t": 1798563482.5967917,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
    "ratios": [
-    2.48,
-    2.36
+    1.03,
+    1.03,
+    1.04
    ],
-   "base": 0.864,
-   "cpu_mean": 0.912,
-   "data_frac_median": 0.018,
-   "data_frac_profile": 0.021216053367080802,
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
    "attributed": null
   },
   {
-   "t": 1798534822.0343301,
-   "n_gpu": 4,
-   "median_ratio": 2.49,
+   "t": 1798563512.672244,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
    "ratios": [
-    2.8,
-    2.49,
-    2.44
+    1.05,
+    1.04,
+    1.05
    ],
-   "base": 0.864,
-   "cpu_mean": 0.912,
-   "data_frac_median": 0.016,
-   "data_frac_profile": 0.021216053367080802,
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563542.7937298,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563572.8828437,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563602.984615,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.28,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563633.0605164,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563663.1336207,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563693.2402308,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.283,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563723.341751,
+   "n_gpu": 3,
+   "median_ratio": 1.04,
+   "ratios": [
+    1.04,
+    1.05,
+    1.04
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.283,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563753.4331234,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.04,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.283,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563783.5449042,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.283,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563813.672909,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563843.8085277,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.04
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563873.9187884,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.04,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563904.033957,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563934.1166012,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563964.205153,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798563994.3290024,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564024.4497283,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564054.5836546,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.28,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564084.693207,
+   "n_gpu": 3,
+   "median_ratio": 1.04,
+   "ratios": [
+    1.03,
+    1.05,
+    1.04
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564114.8242168,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564144.9154992,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564175.0226045,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.04,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564205.1415753,
+   "n_gpu": 3,
+   "median_ratio": 1.04,
+   "ratios": [
+    1.05,
+    1.04,
+    1.04
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.283,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564235.2523391,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564265.3415241,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564295.4261208,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564325.6077886,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.28,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564355.7336266,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564385.8532038,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564415.985815,
+   "n_gpu": 3,
+   "median_ratio": 1.05,
+   "ratios": [
+    1.05,
+    1.05,
+    1.05
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564446.1017332,
+   "n_gpu": 3,
+   "median_ratio": 1.04,
+   "ratios": [
+    1.03,
+    1.05,
+    1.04
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564476.202233,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.281,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564506.3050997,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.282,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
+   "attributed": null
+  },
+  {
+   "t": 1798564536.4071167,
+   "n_gpu": 3,
+   "median_ratio": 1.03,
+   "ratios": [
+    1.03,
+    1.03,
+    1.03
+   ],
+   "base": 0.679,
+   "cpu_mean": 0.283,
+   "data_frac_median": 0.027,
+   "data_frac_profile": 0.026882251223198098,
    "attributed": null
   }
  ]

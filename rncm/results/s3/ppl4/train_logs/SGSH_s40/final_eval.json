@@ -1,0 +1,17 @@
+{
+ "final_eval": {
+  "step": 7500,
+  "videos": 240000,
+  "fwd_ce": [
+   4.7982,
+   4.722,
+   4.8005,
+   5.0002
+  ],
+  "posterior_gain": 3.7447,
+  "ce_own_plan": 3.1457,
+  "units": 22500.0,
+  "sec": 7587.7
+ },
+ "compute_units": 22500.0
+}

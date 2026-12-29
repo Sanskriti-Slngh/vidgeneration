@@ -14,3 +14,9 @@
 {"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1615.6, "time": "2026-12-29 01:11:45"}
 {"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "soft", "--name", "SGSS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 147.9, "time": "2026-12-29 06:27:01"}
 {"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 148.2, "time": "2026-12-29 06:27:01"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 3904.5, "time": "2026-12-29 07:59:16"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 3920.0, "time": "2026-12-29 07:59:31"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "soft", "--name", "SGSS_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4594.1, "time": "2026-12-29 08:10:46"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4593.9, "time": "2026-12-29 09:15:57"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4584.7, "time": "2026-12-29 09:16:18"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "soft", "--name", "SGSS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4247.7, "time": "2026-12-29 09:21:42"}

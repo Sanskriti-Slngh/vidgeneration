@@ -1,0 +1,9 @@
+{
+ "select": "argmin",
+ "target": "soft",
+ "kappa": 18.6,
+ "unimix": 0.01,
+ "train_key_seed": 61041,
+ "threads": 2,
+ "base_recipe": "train_p2 --arm lat40 --prior_path blocked (PPL-3 LAT40SG)"
+}

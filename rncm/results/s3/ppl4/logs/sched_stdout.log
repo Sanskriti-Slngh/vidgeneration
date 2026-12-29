@@ -1,0 +1,90 @@
+12-28 23:52:39 scheduler start; ledger 0.284 h; pause controller mode run
+12-28 23:52:39 start train_SGAS_s40 (live 0.284 h)
+12-28 23:52:39 start train_SGSH_s40 (live 0.284 h)
+12-28 23:52:39 start train_SGSS_s40 (live 0.284 h)
+12-28 23:52:40 start train_SGAS_s41 (live 0.284 h)
+12-29 00:07:10 throughput window degraded: {'t': 1798531630.7705386, 'n_gpu': 4, 'median_ratio': 2.93, 'ratios': [2.93, 2.49], 'base': 0.864, 'cpu_mean': 0.841, 'data_frac_median': 0.011, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 00:17:11 throughput window degraded: {'t': 1798532231.2677736, 'n_gpu': 4, 'median_ratio': 12.27, 'ratios': [12.27, 6.08], 'base': 0.864, 'cpu_mean': 0.837, 'data_frac_median': 0.003, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 00:17:11 PAUSE #1 (sustained throughput degradation); cooldown 20 min
+12-29 00:17:11 pause requested: train_SGAS_s40 (contention)
+12-29 00:17:11 pause requested: train_SGSH_s40 (contention)
+12-29 00:17:11 pause requested: train_SGSS_s40 (contention)
+12-29 00:17:11 pause requested: train_SGAS_s41 (contention)
+12-29 00:17:41 released train_SGAS_s40: exit 5 (paused at a full checkpoint)
+12-29 00:17:41 released train_SGSH_s40: exit 5 (paused at a full checkpoint)
+12-29 00:17:41 released train_SGSS_s40: exit 5 (paused at a full checkpoint)
+12-29 00:17:41 released train_SGAS_s41: exit 5 (paused at a full checkpoint)
+12-29 00:37:15 RESUME: other users' mean utilisation 2% over 10 min
+12-29 00:37:15 RESUME: machine CPU mean 0.63 over 10 min
+12-29 00:37:15 start train_SGAS_s40 (live 0.695 h)
+12-29 00:37:15 start train_SGSH_s40 (live 0.695 h)
+12-29 00:37:15 start train_SGSS_s40 (live 0.695 h)
+12-29 00:37:15 start train_SGAS_s41 (live 0.695 h)
+12-29 00:44:49 FAILED train_SGAS_s40: exit 1 (see runs/s3/ppl4/train_SGAS_s40.log)
+12-29 00:44:49 FAILED train_SGSH_s40: exit 1 (see runs/s3/ppl4/train_SGSH_s40.log)
+12-29 00:44:49 FAILED train_SGSS_s40: exit 1 (see runs/s3/ppl4/train_SGSS_s40.log)
+12-29 00:44:49 FAILED train_SGAS_s41: exit 1 (see runs/s3/ppl4/train_SGAS_s41.log)
+12-29 00:44:49 start train_SGSH_s41 (live 0.816 h)
+12-29 00:44:49 start train_SGSS_s41 (live 0.816 h)
+12-29 00:44:49 start evalpostq_LAT40SG_s40 (live 0.816 h)
+12-29 00:44:50 start evalpostq_LAT40SG_s41 (live 0.816 h)
+12-29 00:45:20 done evalpostq_LAT40SG_s40 (0.01 h wall)
+12-29 00:45:20 done evalpostq_LAT40SG_s41 (0.01 h wall)
+12-29 00:46:20 start train_SGAS_s40 (live 0.841 h)
+12-29 00:46:20 start train_SGSH_s40 (live 0.841 h)
+12-29 01:00:53 throughput window degraded: {'t': 1798534853.687669, 'n_gpu': 4, 'median_ratio': 2.84, 'ratios': [3.01, 2.84, 2.74], 'base': 0.864, 'cpu_mean': 0.911, 'data_frac_median': 0.011, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 01:11:35 throughput window degraded: {'t': 1798535495.009272, 'n_gpu': 4, 'median_ratio': 7.68, 'ratios': [7.68], 'base': 0.864, 'cpu_mean': 0.998, 'data_frac_median': 0.004, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 01:11:35 PAUSE #2 (sustained throughput degradation); cooldown 40 min
+12-29 01:11:35 pause requested: train_SGSH_s41 (contention)
+12-29 01:11:35 pause requested: train_SGSS_s41 (contention)
+12-29 01:11:35 pause requested: train_SGAS_s40 (contention)
+12-29 01:11:35 pause requested: train_SGSH_s40 (contention)
+12-29 01:12:05 released train_SGSH_s41: exit 5 (paused at a full checkpoint)
+12-29 01:12:05 released train_SGSS_s41: exit 5 (paused at a full checkpoint)
+12-29 01:12:05 released train_SGAS_s40: exit 5 (paused at a full checkpoint)
+12-29 01:12:05 released train_SGSH_s40: exit 5 (paused at a full checkpoint)
+12-29 02:39:52 RESUME: other users' mean utilisation 12% over 10 min
+12-29 02:39:52 RESUME: machine CPU mean 0.72 over 10 min
+12-29 02:39:52 start train_SGAS_s40 (live 1.265 h)
+12-29 02:39:52 start train_SGSH_s40 (live 1.265 h)
+12-29 02:39:52 start train_SGSS_s40 (live 1.265 h)
+12-29 02:39:52 start train_SGAS_s41 (live 1.265 h)
+12-29 06:24:31 WALL LIMIT train_SGAS_s40: terminated after 3.74 h
+12-29 06:24:31 WALL LIMIT train_SGSH_s40: terminated after 3.74 h
+12-29 06:24:32 WALL LIMIT train_SGSS_s40: terminated after 3.74 h
+12-29 06:24:32 WALL LIMIT train_SGAS_s41: terminated after 3.74 h
+12-29 06:24:32 start train_SGSH_s41 (live 1.579 h)
+12-29 06:24:33 start train_SGSS_s41 (live 1.579 h)
+12-29 06:27:03 paused train_SGSH_s41 (exit 5, full checkpoint)
+12-29 06:27:03 paused train_SGSS_s41 (exit 5, full checkpoint)
+12-29 06:27:03 start train_SGSH_s41 (live 5.050 h)
+12-29 06:27:03 start train_SGSS_s41 (live 5.050 h)
+12-29 06:29:28 scheduler start; ledger 5.082 h; pause controller mode run
+12-29 06:29:28 start train_SGAS_s40 (live 5.082 h)
+12-29 06:29:28 start train_SGSH_s40 (live 5.082 h)
+12-29 06:29:28 start train_SGSS_s40 (live 5.082 h)
+12-29 06:29:28 start train_SGAS_s41 (live 5.082 h)
+12-29 06:52:29 HUNG train_SGAS_s40: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:29 HUNG train_SGSH_s40: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:30 HUNG train_SGSS_s40: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:30 HUNG train_SGAS_s41: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:35 waiting for GPU memory before train_SGAS_s40 (free 23.2 GB)
+12-29 06:52:35 start train_SGSH_s40 (live 5.466 h)
+12-29 06:52:35 start train_SGSS_s40 (live 5.466 h)
+12-29 06:52:35 start train_SGAS_s41 (live 5.466 h)
+12-29 06:52:35 start train_SGSH_s41 (live 5.466 h)
+12-29 06:54:11 scheduler start; ledger 5.484 h; pause controller mode run
+12-29 06:54:11 start train_SGAS_s40 (live 5.484 h)
+12-29 06:54:11 start train_SGSH_s40 (live 5.484 h)
+12-29 06:54:11 start train_SGSS_s40 (live 5.484 h)
+12-29 07:59:23 done train_SGAS_s40 (1.09 h wall)
+12-29 07:59:23 start train_SGAS_s41 (live 6.570 h)
+12-29 07:59:53 done train_SGSH_s40 (1.09 h wall)
+12-29 07:59:53 start train_SGSH_s41 (live 6.579 h)
+12-29 08:10:54 done train_SGSS_s40 (1.28 h wall)
+12-29 08:10:54 start train_SGSS_s41 (live 6.762 h)
+12-29 09:07:34 launches stopped: live 7.707 h >= 7.7
+12-29 09:16:06 done train_SGAS_s41 (1.28 h wall)
+12-29 09:16:36 done train_SGSH_s41 (1.28 h wall)
+12-29 09:22:06 done train_SGSS_s41 (1.19 h wall)
+12-29 09:22:07 budget reached: no runnable CPU jobs, GPU launches stopped; scheduler exits
