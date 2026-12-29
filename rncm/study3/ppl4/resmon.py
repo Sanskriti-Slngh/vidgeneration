@@ -56,7 +56,8 @@ def gpu():
             p = [x.strip() for x in ln.split(",")]
             if len(p) == 2 and p[0].isdigit():
                 apps[int(p[0])] = float(p[1]) if p[1].replace(".", "").isdigit() else None
-        return dict(util=float(o[0]), mem_used_mib=float(o[1]), mem_total_mib=float(o[2]), apps=apps)
+        num = lambda x: float(x.strip().strip("[]").split()[0]) if x.strip().strip("[]").split() and x.strip().strip("[]").split()[0].replace(".", "").isdigit() else None
+        return dict(util=num(o[0]), mem_used_mib=num(o[1]), mem_total_mib=num(o[2]), apps=apps, raw=",".join(o)[:80])
     except Exception as e:                                 # noqa: BLE001
         return dict(error=str(e)[:100])
 
