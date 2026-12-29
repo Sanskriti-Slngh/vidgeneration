@@ -1,0 +1,16 @@
+12-28 23:52:39 scheduler start; ledger 0.284 h; pause controller mode run
+12-28 23:52:39 start train_SGAS_s40 (live 0.284 h)
+12-28 23:52:39 start train_SGSH_s40 (live 0.284 h)
+12-28 23:52:39 start train_SGSS_s40 (live 0.284 h)
+12-28 23:52:40 start train_SGAS_s41 (live 0.284 h)
+12-29 00:07:10 throughput window degraded: {'t': 1798531630.7705386, 'n_gpu': 4, 'median_ratio': 2.93, 'ratios': [2.93, 2.49], 'base': 0.864, 'cpu_mean': 0.841, 'data_frac_median': 0.011, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 00:17:11 throughput window degraded: {'t': 1798532231.2677736, 'n_gpu': 4, 'median_ratio': 12.27, 'ratios': [12.27, 6.08], 'base': 0.864, 'cpu_mean': 0.837, 'data_frac_median': 0.003, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 00:17:11 PAUSE #1 (sustained throughput degradation); cooldown 20 min
+12-29 00:17:11 pause requested: train_SGAS_s40 (contention)
+12-29 00:17:11 pause requested: train_SGSH_s40 (contention)
+12-29 00:17:11 pause requested: train_SGSS_s40 (contention)
+12-29 00:17:11 pause requested: train_SGAS_s41 (contention)
+12-29 00:17:41 released train_SGAS_s40: exit 5 (paused at a full checkpoint)
+12-29 00:17:41 released train_SGSH_s40: exit 5 (paused at a full checkpoint)
+12-29 00:17:41 released train_SGSS_s40: exit 5 (paused at a full checkpoint)
+12-29 00:17:41 released train_SGAS_s41: exit 5 (paused at a full checkpoint)

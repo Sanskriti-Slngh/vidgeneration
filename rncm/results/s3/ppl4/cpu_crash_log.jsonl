@@ -1,0 +1,4 @@
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1475.7, "time": "2026-12-29 00:17:15"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1477.6, "time": "2026-12-29 00:17:17"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "soft", "--name", "SGSS_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1478.6, "time": "2026-12-29 00:17:18"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1479.4, "time": "2026-12-29 00:17:19"}

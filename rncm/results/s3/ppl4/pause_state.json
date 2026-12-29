@@ -1,0 +1,61 @@
+{
+ "mode": "paused",
+ "n_pauses": 1,
+ "paused_at": 1798532231.4247723,
+ "cooldown_until": 1798533431.4247723,
+ "last_change": 1798530760.0435288,
+ "last_progress": 1798532231.2677736,
+ "degraded_windows": [],
+ "history": [
+  {
+   "event": "pause",
+   "at": "2026-12-29 00:17:11",
+   "reason": "sustained throughput degradation",
+   "cooldown_s": 1200
+  }
+ ],
+ "normal_windows": [
+  {
+   "t": 1798531540.5657535,
+   "n_gpu": 4,
+   "median_ratio": 2.04,
+   "ratios": [
+    1.95,
+    2.04
+   ],
+   "base": 0.864,
+   "cpu_mean": 0.83,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.021216053367080802,
+   "attributed": null
+  },
+  {
+   "t": 1798531570.705646,
+   "n_gpu": 4,
+   "median_ratio": 2.13,
+   "ratios": [
+    2.03,
+    2.13
+   ],
+   "base": 0.864,
+   "cpu_mean": 0.837,
+   "data_frac_median": 0.026,
+   "data_frac_profile": 0.021216053367080802,
+   "attributed": null
+  },
+  {
+   "t": 1798531600.730308,
+   "n_gpu": 4,
+   "median_ratio": 2.35,
+   "ratios": [
+    2.23,
+    2.35
+   ],
+   "base": 0.864,
+   "cpu_mean": 0.844,
+   "data_frac_median": 0.012,
+   "data_frac_profile": 0.021216053367080802,
+   "attributed": null
+  }
+ ]
+}
