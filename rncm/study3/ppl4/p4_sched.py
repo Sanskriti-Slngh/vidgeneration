@@ -3,6 +3,9 @@ pause / resume, pre-cap and hard-stop rule unchanged) with: the PPL-4 ledger (re
 union GPU-hours, everything included), the job list p4_jobs.py, logs / state / failed markers under runs/s3/ppl4 and
 results/s3/ppl4, the CPU-extended controller pausectl4.Controller (throughput pause rule unchanged; CPU attribution;
 resume also needs low machine CPU), and MAX_GPU set from the pre-launch profile (results/s3/ppl4/profile.json).
+2026-12-29 (operational, after four trainings hung 02:47-06:24 unnoticed): a running training with no throughput row
+for 15 min is killed (our tree only), its [launch, kill] interval is entered in the ledger (as for wall-limit kills,
+whose supervisor entry is lost with the tree), and it is relaunched from its checkpoint (failed after 3 hangs).
 It terminates only process trees it started; other users' processes are never touched.
 usage: venv python rncm/study3/ppl4/p4_sched.py
 """
@@ -77,7 +80,40 @@ def tput_path(job):
     return os.path.join(P.RUNS, f"gen_{job['args'][job['args'].index('--name') + 1]}", "tput.jsonl")
 
 
+HANG_S = 900               # 2026-12-29 (after the 02:47-06:24 hang): a running training with no tput row for 15 min
+MAX_HANG_KILLS = 3         # (and launched > 15 min ago) is hung: kill our tree, record its interval, relaunch
+
+
+def last_tput_t(job):
+    p = tput_path(job)
+    try:
+        with open(p) as f:
+            rows = f.read().strip().splitlines()
+        return json.loads(rows[-1])["t"] if rows else 0.0
+    except (OSError, ValueError, KeyError):
+        return 0.0
+
+
+def record_kill(name, job, t_launch, why):
+    """a process tree we killed writes no ledger close and no supervisor entry: record [launch, now] (it held the GPU)
+    and close the job's open entries at their last tick."""
+    run = job["args"][job["args"].index("--name") + 1] if "--name" in job["args"] else name
+    try:
+        with ledger._Lock():
+            d = ledger._load()
+            for e in d["jobs"]:
+                if not e.get("done", True) and e["label"].endswith(" " + run) and e["t0"] >= t_launch - 5:
+                    e["done"] = True; e["note"] = f"killed by the scheduler ({why}); interval to the kill recorded separately"
+            now = time.time()
+            d["jobs"].append(dict(label=f"scheduler-recorded GPU hold: {name} ({why})", start=time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(t_launch)),
+                                  t0=t_launch, t1=now, hours=round((now - t_launch) / 3600, 4), done=True))
+            ledger._save(d)
+    except Exception as e:                                   # noqa: BLE001
+        log(f"ledger record of the kill of {name} failed: {e}")
+
+
 def main():
+    hang_kills = {}
     running = {}            # name -> (proc, job, launch time)
     stopping = {}           # name -> (proc, job, launch time): pause requested / stopped by us (not failures)
     asked = {}              # name -> time the pause / stop was requested
@@ -123,8 +159,17 @@ def main():
         for name, (proc, job, t) in list(running.items()):
             rc = proc.poll()
             if rc is None:
+                if job.get("resumable") and time.time() - t > HANG_S and time.time() - max(t, last_tput_t(job)) > HANG_S:
+                    kill(proc); del running[name]; ctl.changed(); record_kill(name, job, t, "hung: no progress for 15 min")
+                    hang_kills[name] = hang_kills.get(name, 0) + 1
+                    if hang_kills[name] > MAX_HANG_KILLS:
+                        open(os.path.join(FAILED, name), "w").write("hung repeatedly")
+                        log(f"HUNG {name} a {hang_kills[name]}th time: marked failed (checkpoint kept)")
+                    else:
+                        log(f"HUNG {name}: no progress for {HANG_S / 60:.0f} min; terminated our tree, interval recorded; relaunch from checkpoint")
+                    continue
                 if time.time() - t > 1.1 * job["wall_h"] * 3600:
-                    kill(proc); del running[name]; ctl.changed()
+                    kill(proc); del running[name]; ctl.changed(); record_kill(name, job, t, "wall limit")
                     wall_kills[name] = wall_kills.get(name, 0) + 1
                     if job.get("resumable_kill") and wall_kills[name] <= 2:
                         log(f"WALL LIMIT {name} after {(time.time() - t) / 3600:.2f} h: completed parts kept, will resume")

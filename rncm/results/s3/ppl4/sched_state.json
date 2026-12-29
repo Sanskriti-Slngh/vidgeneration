@@ -1,14 +1,15 @@
 {
- "running": [],
- "stopping": [],
- "mode": "paused",
- "live_h": 1.265,
- "ledger_h": 1.265,
- "pending": [
+ "running": [
   "train_SGAS_s40",
-  "train_SGSH_s40",
-  "train_SGSS_s40",
   "train_SGAS_s41",
+  "train_SGSH_s40",
+  "train_SGSS_s40"
+ ],
+ "stopping": [],
+ "mode": "run",
+ "live_h": 5.116,
+ "ledger_h": 5.103,
+ "pending": [
   "train_SGSH_s41",
   "train_SGSS_s41",
   "evalprimary_SGAS_s40",

@@ -1,0 +1,11 @@
+2026-12-29 02:39:52 four trainings resumed after pause #2 (SGAS_s40 / SGSH_s40 from 1528 / 1629, SGSS_s40 / SGAS_s41 from 1000)
+02:47:01-02:47:24 three stopped progressing (last tput rows), SGSH_s40 at 02:58:48; no driver, WHEA or system warning/error events
+in that window (System + Application logs); no telemetry was being sampled (resmon not running)
+06:24:31 killed at the scheduler's wall limit (1.1 x 3.4 h); checkpoints: SGAS_s40 / SGSH_s40 step 2000, SGSS_s40 / SGAS_s41 step 1000
+(progress 1000 -> ~1475 lost for those two)
+gap: the pause controller skips trainings without throughput rows, so the hang was not detected; supervisor ledger entries
+are lost when the scheduler kills a tree
+accounting: the GPU was held 02:39:52-06:24:32 -> recorded in the PPL-4 ledger as a scheduler-recorded GPU hold (3.74 h);
+conservative (the cap counts hours during which the card held one of our jobs; the scheduler's live count included it)
+fix (operational): p4_sched hang detection (no tput row for 15 min -> kill our tree, record [launch, kill], relaunch from
+checkpoint; failed after 3 hangs); wall-limit kills also recorded; resmon sampling every 60 s from 06:29

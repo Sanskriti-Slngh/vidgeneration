@@ -542,7 +542,141 @@
    "t1": 1798535505.592409,
    "hours": 0.4488,
    "done": true
+  },
+  {
+   "label": "PPL2 train SGSH_s40",
+   "start": "2026-12-29 02:39:56",
+   "t0": 1798540796.215048,
+   "t1": 1798541928.9339113,
+   "hours": 0.3146,
+   "done": true,
+   "note": "hung after its last tick; killed at the wall limit 06:24; interval to the kill recorded separately"
+  },
+  {
+   "label": "PPL2 train SGAS_s40",
+   "start": "2026-12-29 02:39:56",
+   "t0": 1798540796.3330448,
+   "t1": 1798541235.7828069,
+   "hours": 0.1221,
+   "done": true,
+   "note": "hung after its last tick; killed at the wall limit 06:24; interval to the kill recorded separately"
+  },
+  {
+   "label": "PPL2 train SGSS_s40",
+   "start": "2026-12-29 02:39:56",
+   "t0": 1798540796.3440447,
+   "t1": 1798541530.2957277,
+   "hours": 0.2039,
+   "done": true,
+   "note": "hung after its last tick; killed at the wall limit 06:24; interval to the kill recorded separately"
+  },
+  {
+   "label": "PPL2 train SGAS_s41",
+   "start": "2026-12-29 02:39:56",
+   "t0": 1798540796.343044,
+   "t1": 1798541232.9921126,
+   "hours": 0.1213,
+   "done": true,
+   "note": "hung after its last tick; killed at the wall limit 06:24; interval to the kill recorded separately"
+  },
+  {
+   "label": "PPL2 train SGSS_s41",
+   "start": "2026-12-29 06:24:36",
+   "t0": 1798554276.4684172,
+   "t1": 1798554419.811323,
+   "hours": 0.0398,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGSH_s41",
+   "start": "2026-12-29 06:24:36",
+   "t0": 1798554276.475418,
+   "t1": 1798554419.9933236,
+   "hours": 0.0399,
+   "done": true
+  },
+  {
+   "label": "scheduler-recorded GPU hold: train_SGAS_s40 / SGSH_s40 / SGSS_s40 / SGAS_s41 hung 02:47-06:24 holding the GPU, killed at the wall limit (supervisor entries lost with the tree kill)",
+   "start": "2026-12-29 02:39:52",
+   "t0": 1798540792.0,
+   "t1": 1798554272.0,
+   "hours": 3.7444,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl4/p4train.py --select sample --target soft --name SGSS_s41 --seed 41 --max_wall_h 3.2",
+   "start": "2026-12-29 06:24:33",
+   "t0": 1798554273.092057,
+   "t1": 1798554421.0147545,
+   "hours": 0.0411,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl4/p4train.py --select sample --target hard --name SGSH_s41 --seed 41 --max_wall_h 3.2",
+   "start": "2026-12-29 06:24:33",
+   "t0": 1798554273.0480545,
+   "t1": 1798554421.2219424,
+   "hours": 0.0412,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGSS_s41",
+   "start": "2026-12-29 06:27:06",
+   "t0": 1798554426.7794323,
+   "t1": 1798554435.460625,
+   "hours": 0.0024,
+   "done": true,
+   "note": "killed with the scheduler tree at 06:2x (operator stop for the hang-detection fix)"
+  },
+  {
+   "label": "PPL2 train SGSH_s41",
+   "start": "2026-12-29 06:27:06",
+   "t0": 1798554426.7864332,
+   "t1": 1798554435.6511526,
+   "hours": 0.0025,
+   "done": true,
+   "note": "killed with the scheduler tree at 06:2x (operator stop for the hang-detection fix)"
+  },
+  {
+   "label": "scheduler-recorded GPU hold: train_SGSH_s41 / SGSS_s41 relaunch killed with the scheduler tree (operator stop)",
+   "start": "2026-12-29 06:27:06",
+   "t0": 1798554426.7794323,
+   "t1": 1798554542.925006,
+   "hours": 0.0323,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGAS_s40",
+   "start": "2026-12-29 06:29:31",
+   "t0": 1798554571.5869348,
+   "t1": 1798554643.5678067,
+   "hours": 0.02,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSH_s40",
+   "start": "2026-12-29 06:29:31",
+   "t0": 1798554571.6989377,
+   "t1": 1798554643.464273,
+   "hours": 0.0199,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGAS_s41",
+   "start": "2026-12-29 06:29:31",
+   "t0": 1798554571.7279348,
+   "t1": 1798554644.669739,
+   "hours": 0.0203,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSS_s40",
+   "start": "2026-12-29 06:29:31",
+   "t0": 1798554571.7429345,
+   "t1": 1798554644.1707387,
+   "hours": 0.0201,
+   "done": false
   }
  ],
- "total_h": 1.2646
+ "total_h": 5.1028
 }

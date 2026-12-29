@@ -1,9 +1,9 @@
 {
- "mode": "paused",
+ "mode": "run",
  "n_pauses": 2,
- "paused_at": 1798535495.0873077,
+ "paused_at": null,
  "cooldown_until": 1798537895.0873077,
- "last_change": 1798533980.213374,
+ "last_change": 1798540792.5431411,
  "last_progress": 1798535495.0032713,
  "degraded_windows": [],
  "history": [
@@ -24,6 +24,12 @@
    "at": "2026-12-29 01:11:35",
    "reason": "sustained throughput degradation",
    "cooldown_s": 2400
+  },
+  {
+   "event": "resume",
+   "at": "2026-12-29 02:39:52",
+   "others_util_mean": 11.6,
+   "machine_cpu_mean": 0.717
   }
  ],
  "normal_windows": [

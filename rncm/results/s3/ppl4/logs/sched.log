@@ -43,3 +43,24 @@
 12-29 01:12:05 released train_SGSS_s41: exit 5 (paused at a full checkpoint)
 12-29 01:12:05 released train_SGAS_s40: exit 5 (paused at a full checkpoint)
 12-29 01:12:05 released train_SGSH_s40: exit 5 (paused at a full checkpoint)
+12-29 02:39:52 RESUME: other users' mean utilisation 12% over 10 min
+12-29 02:39:52 RESUME: machine CPU mean 0.72 over 10 min
+12-29 02:39:52 start train_SGAS_s40 (live 1.265 h)
+12-29 02:39:52 start train_SGSH_s40 (live 1.265 h)
+12-29 02:39:52 start train_SGSS_s40 (live 1.265 h)
+12-29 02:39:52 start train_SGAS_s41 (live 1.265 h)
+12-29 06:24:31 WALL LIMIT train_SGAS_s40: terminated after 3.74 h
+12-29 06:24:31 WALL LIMIT train_SGSH_s40: terminated after 3.74 h
+12-29 06:24:32 WALL LIMIT train_SGSS_s40: terminated after 3.74 h
+12-29 06:24:32 WALL LIMIT train_SGAS_s41: terminated after 3.74 h
+12-29 06:24:32 start train_SGSH_s41 (live 1.579 h)
+12-29 06:24:33 start train_SGSS_s41 (live 1.579 h)
+12-29 06:27:03 paused train_SGSH_s41 (exit 5, full checkpoint)
+12-29 06:27:03 paused train_SGSS_s41 (exit 5, full checkpoint)
+12-29 06:27:03 start train_SGSH_s41 (live 5.050 h)
+12-29 06:27:03 start train_SGSS_s41 (live 5.050 h)
+12-29 06:29:28 scheduler start; ledger 5.082 h; pause controller mode run
+12-29 06:29:28 start train_SGAS_s40 (live 5.082 h)
+12-29 06:29:28 start train_SGSH_s40 (live 5.082 h)
+12-29 06:29:28 start train_SGSS_s40 (live 5.082 h)
+12-29 06:29:28 start train_SGAS_s41 (live 5.082 h)
