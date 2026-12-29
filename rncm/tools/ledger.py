@@ -43,7 +43,12 @@ def _save(d):
     os.makedirs(os.path.dirname(PATH), exist_ok=True)
     with open(PATH + ".tmp", "w") as f:
         json.dump(d, f, indent=1)
-    os.replace(PATH + ".tmp", PATH)
+    for i in range(40):                          # Windows: replace fails while a reader holds the file open
+        try:
+            os.replace(PATH + ".tmp", PATH); return
+        except PermissionError:
+            if i == 39: raise
+            time.sleep(0.25)
 
 
 class _Lock:
