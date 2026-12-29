@@ -1,0 +1,258 @@
+{
+ "steps": 160,
+ "threads": 2,
+ "at": "2026-12-28 23:35:49",
+ "runs": {
+  "1": {
+   "n": 1,
+   "rc": [
+    0
+   ],
+   "s_per_step_median": 0.3111088275909424,
+   "workers": [
+    {
+     "s_per_step": 0.3111088275909424,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.06428751599486515,
+     "data_sec_per_call": 0.02042
+    }
+   ],
+   "data_frac_median": 0.06428751599486515,
+   "cpu_mean_busy": 0.20606,
+   "gpu_util_mean_busy": 56.0,
+   "gpu_mem_peak_mib": 4937.0,
+   "gpu_mem_before_mib": 775.0,
+   "ram_avail_min_gb": 83.96,
+   "aggregate_steps_per_s": 3.2143093069504207,
+   "pre": {
+    "t": 1798529750.23,
+    "cpu": 0.1044,
+    "ncpu": 16,
+    "ram_total_gb": 127.7,
+    "ram_avail_gb": 85.96,
+    "disk_free_gb": 164.3,
+    "gpu": {
+     "util": 2.0,
+     "mem_used_mib": 775.0,
+     "mem_total_mib": 24576.0,
+     "apps": {
+      "10356": null,
+      "13164": null,
+      "12788": null,
+      "15356": null,
+      "15524": null,
+      "16304": null,
+      "18308": null,
+      "13836": null,
+      "7508": null,
+      "17548": null,
+      "3616": null,
+      "20428": null,
+      "19880": null,
+      "20232": null,
+      "5956": null,
+      "4": null,
+      "30076": null,
+      "19228": null,
+      "14796": null,
+      "32252": null,
+      "37556": null,
+      "16432": null,
+      "6968": null,
+      "44308": null
+     }
+    }
+   }
+  },
+  "3": {
+   "n": 3,
+   "rc": [
+    0,
+    0,
+    0
+   ],
+   "s_per_step_median": 0.6477861404418945,
+   "workers": [
+    {
+     "s_per_step": 0.6476037502288818,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.026753086419753085,
+     "data_sec_per_call": 0.0175
+    },
+    {
+     "s_per_step": 0.649594783782959,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.026882251223198098,
+     "data_sec_per_call": 0.01753333333333333
+    },
+    {
+     "s_per_step": 0.6477861404418945,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.027308641975308644,
+     "data_sec_per_call": 0.0176
+    }
+   ],
+   "data_frac_median": 0.026882251223198098,
+   "cpu_mean_busy": 0.3094428571428572,
+   "gpu_util_mean_busy": 84.80952380952381,
+   "gpu_mem_peak_mib": 13255.0,
+   "gpu_mem_before_mib": 774.0,
+   "ram_avail_min_gb": 80.0,
+   "aggregate_steps_per_s": 4.631158051565469,
+   "pre": {
+    "t": 1798529818.59,
+    "cpu": 0.1135,
+    "ncpu": 16,
+    "ram_total_gb": 127.7,
+    "ram_avail_gb": 86.0,
+    "disk_free_gb": 164.3,
+    "gpu": {
+     "util": 1.0,
+     "mem_used_mib": 774.0,
+     "mem_total_mib": 24576.0,
+     "apps": {
+      "10356": null,
+      "13164": null,
+      "12788": null,
+      "15356": null,
+      "15524": null,
+      "16304": null,
+      "18308": null,
+      "13836": null,
+      "7508": null,
+      "17548": null,
+      "3616": null,
+      "20428": null,
+      "19880": null,
+      "20232": null,
+      "5956": null,
+      "4": null,
+      "30076": null,
+      "19228": null,
+      "14796": null,
+      "32252": null,
+      "37556": null,
+      "16432": null,
+      "6968": null,
+      "44308": null
+     }
+    }
+   }
+  },
+  "4": {
+   "n": 4,
+   "rc": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "s_per_step_median": 0.8635153770446777,
+   "workers": [
+    {
+     "s_per_step": 0.8600020408630371,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.021615091555315616,
+     "data_sec_per_call": 0.018626666666666666
+    },
+    {
+     "s_per_step": 0.8638083934783936,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.021216053367080802,
+     "data_sec_per_call": 0.01844
+    },
+    {
+     "s_per_step": 0.8635153770446777,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.020832947718587617,
+     "data_sec_per_call": 0.018153333333333334
+    },
+    {
+     "s_per_step": 0.8594405651092529,
+     "max_mem_gb": 3.451615333557129,
+     "data_frac": 0.021062424409704465,
+     "data_sec_per_call": 0.018366666666666667
+    }
+   ],
+   "data_frac_median": 0.021216053367080802,
+   "cpu_mean_busy": 0.3685892857142857,
+   "gpu_util_mean_busy": 85.71428571428571,
+   "gpu_mem_peak_mib": 17521.0,
+   "gpu_mem_before_mib": 776.0,
+   "ram_avail_min_gb": 76.21,
+   "aggregate_steps_per_s": 4.632227874956583,
+   "pre": {
+    "t": 1798529938.31,
+    "cpu": 0.1067,
+    "ncpu": 16,
+    "ram_total_gb": 127.7,
+    "ram_avail_gb": 85.99,
+    "disk_free_gb": 164.3,
+    "gpu": {
+     "util": 1.0,
+     "mem_used_mib": 776.0,
+     "mem_total_mib": 24576.0,
+     "apps": {
+      "10356": null,
+      "13164": null,
+      "12788": null,
+      "15356": null,
+      "15524": null,
+      "16304": null,
+      "18308": null,
+      "13836": null,
+      "7508": null,
+      "17548": null,
+      "3616": null,
+      "20428": null,
+      "19880": null,
+      "20232": null,
+      "5956": null,
+      "4": null,
+      "30076": null,
+      "19228": null,
+      "14796": null,
+      "32252": null,
+      "37556": null,
+      "16432": null,
+      "6968": null,
+      "44308": null
+     }
+    }
+   }
+  }
+ },
+ "rule_checks": {
+  "1": {
+   "mem": true,
+   "cpu": true,
+   "data": true,
+   "all_rc0": true,
+   "others_before_mib": 775.0
+  },
+  "3": {
+   "mem": true,
+   "cpu": true,
+   "data": true,
+   "all_rc0": true,
+   "others_before_mib": 774.0
+  },
+  "4": {
+   "mem": true,
+   "cpu": true,
+   "data": true,
+   "all_rc0": true,
+   "others_before_mib": 776.0
+  }
+ },
+ "max_gpu": 4,
+ "base_1": 0.3111088275909424,
+ "n_prof": 4,
+ "base_n": 0.8635153770446777,
+ "data_frac": {
+  "1": 0.06428751599486515,
+  "3": 0.026882251223198098,
+  "4": 0.021216053367080802
+ },
+ "sec": 343.5
+}

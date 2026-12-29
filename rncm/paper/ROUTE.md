@@ -14,6 +14,14 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 | 7. Writing, figures, internal review | Jan 3–11 | — | — |
 | 8. Abstract (Jan 12 internal, Jan 14 official); paper (Jan 22) | | | |
 
+## Update 2026-12-29: PPL-4 approved and preregistered (`study3/ppl4/PROTOCOL_PPL4.md`; new cap 8 GPU-h, target ~6)
+
+- **Design:** code selection (argmin vs sample) × prior target (hard vs soft sg(q)) on the blocked-path VQ plan.
+  - LAT40SG is reused as the AH cell; it was verified bitwise and in production (`results/s3/ppl4/tests_p4.json`).
+  - Three new cells × seeds 40 and 41.
+- **Levels:** A mechanistic, B representation, C architectural vs G-FLAT and G-HIER.
+- **Deferred:** compact planning. confirm3 stays sealed.
+
 ## Update 2026-12-28 (late): PPL-3 done (`study3/ppl3/REPORT_PPL3.md`; 7.96 of 8 GPU-h)
 
 **Phase 2 (both seeds, preregistered): branch 3, family-dependent.**

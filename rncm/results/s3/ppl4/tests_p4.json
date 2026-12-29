@@ -1,0 +1,392 @@
+{
+ "T0_closed_ledgers_before": {
+  "results\\gpu_ledger.json": "497fdd06b261beeffbb4a983f0e526e3da87697e",
+  "results\\s2\\gpu_ledger.json": "8f2bc25e9e4048d97e2da27362bd4b52f880cc26",
+  "results\\s3\\gpu_ledger.json": "7987423dfed13ef5809c399dbc66d6a3e324025f",
+  "results\\s3\\f2\\gpu_ledger.json": "7ccb9f867cf61ceaf6f8503a2c45ea456e9e6ca7",
+  "results\\s3\\ppl2\\gpu_ledger.json": "9054980696d3885651b4aadf9f0835efa1301fa0",
+  "results\\s3\\ppl3\\gpu_ledger.json": "ec8c87629cc2f07a2628f4295cb90dadb29b3878"
+ },
+ "T0_ledger": {
+  "path": "I:\\tiyavideoproj\\vidgeneration\\rncm\\results\\s3\\ppl4\\gpu_ledger.json",
+  "cap": 8.0,
+  "env": "I:\\tiyavideoproj\\vidgeneration\\rncm\\results\\s3\\ppl4\\gpu_ledger.json"
+ },
+ "T7_unchanged": {
+  "unchanged_since": "07c5b05",
+  "files": [
+   "rncm/study3/s3sampler.py",
+   "rncm/study3/ppl2/p2sample.py",
+   "rncm/study3/ppl2/eval_p2.py",
+   "rncm/study3/eval3.py",
+   "rncm/models.py",
+   "rncm/study3/latent_gen.py",
+   "rncm/study3/ppl2/catgen.py",
+   "rncm/study3/ppl2/train_p2.py",
+   "rncm/study3/ppl3/p3eval.py",
+   "rncm/study3/ppl3/p3common.py",
+   "rncm/study3/ppl2/p2common.py",
+   "rncm/tools/ledger.py",
+   "rncm/tools/rngstate.py",
+   "rncm/study3/s3common.py",
+   "rncm/study2/csampler.py",
+   "rncm/simcoupled.py",
+   "rncm/study3/gradflow.py"
+  ]
+ },
+ "T1_AH_equals_LAT40SG": {
+  "quantized": {
+   "loss": 14.228301048278809,
+   "parts": {
+    "real": 7.084070205688477,
+    "prior": 7.144209384918213,
+    "commit": 2.1821504560648464e-05
+   },
+   "stats": {
+    "loss_r": 7.084070205688477,
+    "loss_s": 7.144209384918213,
+    "commit": 2.1821504560648464e-05,
+    "live_latent": 21
+   },
+   "bitwise_forward": true,
+   "rng_after_equal": true,
+   "codebook_after_equal": true,
+   "grad_prior": {
+    "cross_rel": 0.0007369196757553427,
+    "replay_floor_rel": 0.0007639419404125286,
+    "bitwise": false,
+    "encoder_tensors_with_grad": 0
+   },
+   "grad_real": {
+    "cross_rel": 0.0012217470983506415,
+    "replay_floor_rel": 0.0010690287110568112,
+    "bitwise": false,
+    "encoder_tensors_with_grad": 56
+   },
+   "grad_commit": {
+    "cross_rel": 0.0007112375533428165,
+    "replay_floor_rel": 0.0007112375533428165,
+    "bitwise": false,
+    "encoder_tensors_with_grad": 56
+   }
+  },
+  "warmup": {
+   "loss": 7.084074974060059,
+   "parts": {
+    "real": 7.084074974060059,
+    "prior": 0.0,
+    "commit": 0.0
+   },
+   "stats": {
+    "loss_r": 7.084074974060059,
+    "loss_s": 0.0,
+    "commit": 0.0,
+    "live_latent": 1024
+   },
+   "bitwise_forward": true,
+   "rng_after_equal": true,
+   "codebook_after_equal": true
+  }
+ },
+ "T2_T3_cells": {
+  "AS": {
+   "rng_after_equal": true,
+   "codebook_after_equal": true,
+   "commit_equal": true,
+   "argmin_equal": true,
+   "stats": {
+    "loss_r": 7.084070205688477,
+    "loss_s": 7.109857082366943,
+    "commit": 2.1821504560648464e-05,
+    "live_latent": 21,
+    "q_entropy": 3.9859440326690674,
+    "q_maxp": 0.03706221282482147,
+    "sel_eq_argmin": 1.0
+   },
+   "loss": 14.193949699401855,
+   "parts": {
+    "real": 7.084070205688477,
+    "prior": 7.109857082366943,
+    "commit": 2.1821504560648464e-05
+   },
+   "T3_prior_encoder_tensors_with_grad": 0,
+   "T3_prior_s_head": true,
+   "T3_prior_from_c": true,
+   "T3_soft_recomputed": {
+    "loss_s": 7.109857082366943,
+    "recomputed": 7.109857082366943,
+    "hidden_slots": 37
+   }
+  },
+  "SH": {
+   "rng_after_equal": true,
+   "codebook_after_equal": true,
+   "commit_equal": true,
+   "argmin_equal": true,
+   "stats": {
+    "loss_r": 7.084072589874268,
+    "loss_s": 7.234922885894775,
+    "commit": 2.1821504560648464e-05,
+    "live_latent": 21,
+    "q_entropy": 3.9859440326690674,
+    "q_maxp": 0.03706221282482147,
+    "sel_eq_argmin": 0.03125
+   },
+   "loss": 14.31901741027832,
+   "parts": {
+    "real": 7.084072589874268,
+    "prior": 7.234922885894775,
+    "commit": 2.1821504560648464e-05
+   },
+   "sel_eq_argmin_one_step": 0.03125,
+   "freq_argmin_64": 0.038085938183940016,
+   "mean_q_argmin_64": 0.03706221282482147,
+   "T3_prior_encoder_tensors_with_grad": 0,
+   "T3_prior_s_head": true,
+   "T3_prior_from_c": true
+  },
+  "SS": {
+   "rng_after_equal": true,
+   "codebook_after_equal": true,
+   "commit_equal": true,
+   "argmin_equal": true,
+   "stats": {
+    "loss_r": 7.084072589874268,
+    "loss_s": 7.109849452972412,
+    "commit": 2.1821504560648464e-05,
+    "live_latent": 21,
+    "q_entropy": 3.9859440326690674,
+    "q_maxp": 0.03706221282482147,
+    "sel_eq_argmin": 0.03125
+   },
+   "loss": 14.193943977355957,
+   "parts": {
+    "real": 7.084072589874268,
+    "prior": 7.109849452972412,
+    "commit": 2.1821504560648464e-05
+   },
+   "sel_eq_argmin_one_step": 0.03125,
+   "freq_argmin_64": 0.038085938183940016,
+   "mean_q_argmin_64": 0.03706221282482147,
+   "T3_prior_encoder_tensors_with_grad": 0,
+   "T3_prior_s_head": true,
+   "T3_prior_from_c": true,
+   "T3_soft_recomputed": {
+    "loss_s": 7.109849452972412,
+    "recomputed": 7.109849452972412,
+    "hidden_slots": 37
+   }
+  }
+ },
+ "T4_updates": {
+  "AS_quantized": {
+   "status": "PASS",
+   "share_of_weights_trained": 1.0,
+   "missing": [],
+   "skipped_steps": 0,
+   "sec": 3.3
+  },
+  "AS_warmup": {
+   "status": "PASS",
+   "share_of_weights_trained": 0.9781,
+   "missing": [
+    "s_mask",
+    "s_head.weight",
+    "s_head.bias"
+   ],
+   "skipped_steps": 0,
+   "sec": 1.3
+  },
+  "SH_quantized": {
+   "status": "PASS",
+   "share_of_weights_trained": 1.0,
+   "missing": [],
+   "skipped_steps": 0,
+   "sec": 1.4
+  },
+  "SH_warmup": {
+   "status": "PASS",
+   "share_of_weights_trained": 0.9781,
+   "missing": [
+    "s_mask",
+    "s_head.weight",
+    "s_head.bias"
+   ],
+   "skipped_steps": 0,
+   "sec": 1.3
+  },
+  "SS_quantized": {
+   "status": "PASS",
+   "share_of_weights_trained": 1.0,
+   "missing": [],
+   "skipped_steps": 0,
+   "sec": 1.4
+  },
+  "SS_warmup": {
+   "status": "PASS",
+   "share_of_weights_trained": 0.9781,
+   "missing": [
+    "s_mask",
+    "s_head.weight",
+    "s_head.bias"
+   ],
+   "skipped_steps": 0,
+   "sec": 1.4
+  }
+ },
+ "T5_T6_eval_state": {
+  "AH": {
+   "deterministic": true,
+   "buffers_unchanged": true,
+   "argmax_q_is_argmin": true,
+   "equals_p2sample_plan": true
+  },
+  "AS": {
+   "deterministic": true,
+   "buffers_unchanged": true,
+   "argmax_q_is_argmin": true,
+   "equals_p2sample_plan": true
+  },
+  "SH": {
+   "deterministic": true,
+   "buffers_unchanged": true,
+   "argmax_q_is_argmin": true,
+   "ids_change_draws_share": 0.983593761920929,
+   "catgen_keys": true
+  },
+  "SS": {
+   "deterministic": true,
+   "buffers_unchanged": true,
+   "argmax_q_is_argmin": true,
+   "ids_change_draws_share": 0.983593761920929,
+   "catgen_keys": true
+  },
+  "T6_state_roundtrip": {
+   "n_fwd_restored": 123,
+   "same_draws": true
+  },
+  "T6_LAT40SG_loader": {
+   "plans_equal": true,
+   "logits_equal": true
+  }
+ },
+ "T9_pausectl4": {
+  "normal_no_pause": true,
+  "degraded_pause": true,
+  "attributed": [
+   "gpu / other",
+   "cpu"
+  ],
+  "resume_blocked_cpu_busy": true,
+  "resume_when_cpu_and_gpu_low": true,
+  "base_3": 0.9
+ },
+ "T8_production": {
+  "exit_codes": {
+   "BASE": 0,
+   "BASE2": 0,
+   "AH": 0,
+   "SSb": 0,
+   "AS": 0,
+   "SH": 0,
+   "SSa": 0
+  },
+  "ssb_pause": {
+   "exit": 5,
+   "step": 3775,
+   "n_fwd": 25
+  },
+  "sec": 140.1,
+  "a_data_identical_all": true,
+  "b_rng_identical_step2": true,
+  "rng_first_divergence_vs_BASE": {
+   "BASE": null,
+   "BASE2": null,
+   "AH": null,
+   "AS": null,
+   "SH": null,
+   "SSa": null,
+   "SSb": null
+  },
+  "loss_maxabs": {
+   "BASE_BASE2": 0.048304080963134766,
+   "BASE_AH": 0.04526090621948242,
+   "SSa_SSb": 0.056049346923828125,
+   "BASE_AS": 1.8978476524353027,
+   "BASE_SH": 2.5534863471984863,
+   "BASE_SSa": 2.2760958671569824
+  },
+  "c_AH_vs_BASE": true,
+  "param_rel": {
+   "BASE_BASE2": 0.020160880186652717,
+   "BASE_AH": 0.015547623107951993,
+   "SSa_SSb": 0.01821927053277125
+  },
+  "d_SSb_identical_stream": true,
+  "n_fwd_final": {
+   "AS": 0,
+   "SH": 51,
+   "SSa": 51,
+   "SSb": 51,
+   "AH": 0
+  },
+  "d_SSb_vs_SSa": true,
+  "n_fwd_argmin_cells_zero": true,
+  "threads": {
+   "BASE": [
+    "BASE torch threads 8 ledger I:\\tiyavideoproj\\vidgeneration\\rncm\\results\\s3\\ppl4\\gpu_ledger.json"
+   ],
+   "AH": [
+    "PPL-4 cell select=argmin target=hard kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file None"
+   ]
+  },
+  "ssb_resumed_lines": [
+   "resumed at 3750",
+   "resumed at 3775"
+  ],
+  "ssb_resume_sequence_ok": true,
+  "e_ledger_entries": {
+   "BASE": 1,
+   "BASE2": 1,
+   "AH": 1,
+   "AS": 1,
+   "SH": 1,
+   "SSa": 1,
+   "SSb": 2
+  },
+  "e_ok": true,
+  "test_union_h": 0.0355,
+  "logged_stats_3800": {
+   "AS": {
+    "q_entropy": 3.085930109024048,
+    "q_maxp": 0.21712474524974823,
+    "sel_eq_argmin": 1.0,
+    "loss_s": 4.3113508224487305
+   },
+   "SH": {
+    "q_entropy": 3.102186679840088,
+    "q_maxp": 0.22486238181591034,
+    "sel_eq_argmin": 0.23906250298023224,
+    "loss_s": 4.415927410125732
+   },
+   "SSa": {
+    "q_entropy": 3.0761983394622803,
+    "q_maxp": 0.23057079315185547,
+    "sel_eq_argmin": 0.2515625059604645,
+    "loss_s": 4.458895683288574
+   }
+  },
+  "pass": true
+ },
+ "T0_closed_ledgers_after": {
+  "results\\gpu_ledger.json": "497fdd06b261beeffbb4a983f0e526e3da87697e",
+  "results\\s2\\gpu_ledger.json": "8f2bc25e9e4048d97e2da27362bd4b52f880cc26",
+  "results\\s3\\gpu_ledger.json": "7987423dfed13ef5809c399dbc66d6a3e324025f",
+  "results\\s3\\f2\\gpu_ledger.json": "7ccb9f867cf61ceaf6f8503a2c45ea456e9e6ca7",
+  "results\\s3\\ppl2\\gpu_ledger.json": "9054980696d3885651b4aadf9f0835efa1301fa0",
+  "results\\s3\\ppl3\\gpu_ledger.json": "ec8c87629cc2f07a2628f4295cb90dadb29b3878"
+ },
+ "torch": "2.9.1+cu126",
+ "threads": 2,
+ "sec": 210.8
+}

@@ -146,6 +146,7 @@ The Phase 4 diagnostic was preregistered and implemented but not run within the 
   - The (argmin, hard) cell exists (LAT40SG); three new arms × 2 seeds.
 - **Primary outcome:** PRIOR precision, with ORACLE precision and the within-model gap as the representation check.
 - **Success:** a cell with PRIOR ≥ C0's at both seeds and ORACLE ≥ 0.6. That would combine the two families' strengths, and is the only route seen so far to a learned plan that could exceed G-FLAT's 0.50–0.52.
-- **Falsification:** if neither factor closes the residual, the cause is the straight-through form or the codebook timing, which this design leaves fixed.
+- ~~**Falsification:** if neither factor closes the residual, the cause is the straight-through form or the codebook timing, which this design leaves fixed.~~ **Erratum (2026-12-28, PPL-4 approval):** that inference is not licensed. If neither factor explains the residual, it stays **unresolved**. It is not attributed to the straight-through form or the codebook timing, which PPL-4 does not vary (`study3/ppl4/PROTOCOL_PPL4.md` §1, §4.2).
+- **Success criterion as approved and preregistered for PPL-4:** three levels: A mechanistic, B representation, C architectural vs G-FLAT and G-HIER (`PROTOCOL_PPL4.md` §4.2). "PRIOR ≥ C0 and ORACLE ≥ 0.6" alone is insufficient and is reported, never counted as Level C.
 - **Cost:** ≈ 6 union GPU-hours (6 trainings at 0.9–1.0 h concurrent-equivalent + primary evaluations).
 - **Why it comes before efficiency:** until the PRIOR − ORACLE gap closes, a compact or revisable plan would allocate computation over a plan the prior cannot sample well.

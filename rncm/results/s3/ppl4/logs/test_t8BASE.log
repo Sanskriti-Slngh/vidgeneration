@@ -1,0 +1,8 @@
+BASE torch threads 8 ledger I:\tiyavideoproj\vidgeneration\rncm\results\s3\ppl4\gpu_ledger.json
+resumed at 3750
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\latent_gen.py:241: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
+{"eval": {"step": 3800, "videos": 121600, "fwd_ce": [5.2751, 5.0193, 5.2711, 5.4279], "posterior_gain": 3.232, "ce_own_plan": 3.5663, "units": 150.0, "sec": 48.2}}
