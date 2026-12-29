@@ -18,8 +18,8 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 **Results:**
 - **Stage I:** the dedicated prior does not recover the gap.
 - **Stage II:**
-  - The categorical posterior lifts PRIOR precision from 0.17 / 0.19 to 0.44–0.49, with r_ctx 0.5–0.7. It is the cause; the rate objective has no effect (P1 not found).
-  - Nested dropout gives +0.04 (below the 0.05 finding margin) and a coarse-to-fine first slot.
+  - The categorical posterior lifts PRIOR precision from 0.17 / 0.19 to 0.44–0.49, with r_ctx 0.5–0.7 (PPL-3 E3: mostly from the smaller reference gap; the absolute conditioning gap is 2.2–4.5 × larger). It is the cause; the rate objective has no effect (P1 not found).
+  - Nested dropout gives +0.04 (below the 0.05 finding margin) and ~~a coarse-to-fine first slot~~ single slots that carry a large share of a smaller plan; the first-slot advantage is clear only under ORACLE (PPL-3 E2).
   - CAB is non-inferior to G-FLAT in coverage only; it stays 0.04–0.07 below G-FLAT and G-HIER in precision.
 
 **Next (needs approval):** a 2-arm decomposition of "posterior type" at both seeds:

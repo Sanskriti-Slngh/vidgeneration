@@ -106,7 +106,7 @@ An arm is flagged as having *discarded information* if any of the following hold
 - realization-CE gains vs m;
 - per-slot variability across valid futures.
 
-Because B arms are trained on prefixes only, their first-m minus random-m is an upper bound on a learned order. The in-distribution comparison is the B arms' first-m against the non-B arms' first-m.
+Because B arms are trained on prefixes only, their first-m minus random-m is an upper bound on a learned order. ~~The in-distribution comparison is the B arms' first-m against the non-B arms' first-m.~~ **[Erratum, PPL-3 E2]** The B arms' first-m against the non-B arms' first-m is *not* in distribution for both: the non-B realizers were never trained on truncated plans, so that contrast mixes the learned allocation with training-distribution match. Generator calls: every plan arm and G-FLAT use 8 generator calls per sample (G-FLAT 4 + 4 at 660 tokens, plan arms 4 + 4 at 680; +3.8% FLOPs; `results/s3/ppl3/cost.json`).
 
 **Cost.** We report training compute units, union GPU-hours, and measured plan/realization/decode latency.
 

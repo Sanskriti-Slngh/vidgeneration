@@ -1,6 +1,6 @@
 # PPL-2 report: dedicated prior (Stage I), 2 × 2 predictability × nested dropout (Stage II), evaluation (Stage III), interpretation (Stage IV)
 
-**Status:** final (2026-12-28).
+**Status:** final (2026-12-28). **Errata added 2026-12-28 by PPL-3 Phase 1 (§9 at the end):** generator-call counts (E1), the "first slot carries most" and "in-distribution" statements (E2), r_ctx normalization (E3). Every corrected statement is kept below, struck through, with the correction next to it. No result, verdict or criterion changed.
 - **Budget:** 12.77 of 15 union GPU-hours (`results/s3/ppl2/gpu_ledger.json`).
 - **Analyses:** `results/s3/ppl2/{stage1_readout,beta_selection,p2_analysis}.json`, computed mechanically by `p2_analyze.py` / `p2_analyze_s2.py`. Both were committed before the outputs existed.
 - **Pools and seeds:** dev2 and dev3t only; confirm3, confirm2 and the Study 1 pool stay sealed. Every main arm was trained at seeds 40 and 41; no seed was selected or pooled.
@@ -24,9 +24,9 @@
      - the training recipe (40% prior rows) gives +0.045 / +0.028;
      - a dedicated prior on the old representation gives +0.035 / +0.011.
 3. **Did the model learn a useful ordering? Partly.**
-   - **Factor B (nested dropout) learns a coarse-to-fine allocation.** The first plan slot alone carries most of the plan's effect:
-     - ORACLE precision with only slot 1 visible is 0.51 / 0.42 in CB, vs 0.26 / 0.29 in C0;
-     - a 1-slot PRIOR plan reaches 0.42 / 0.39, against 0.49 / 0.46 for the full plan.
+   - **Factor B (nested dropout) learns a coarse-to-fine allocation.** ~~The first plan slot alone carries most of the plan's effect:~~ **[E2]** A single plan slot carries a large share of the plan's effect in the B arms, but which slot matters is only partly ordered: under ORACLE the first slot beats a random slot in 3 of 4 arm × seed cases, while under PRIOR the first-slot advantage is not significant at either seed (CIs include 0). Part of the gap to C0 is training-distribution match, not allocation (E2).
+     - ORACLE precision with only slot 1 visible is 0.51 / 0.42 in CB, vs 0.26 / 0.29 in C0 (C0's realizer never saw truncated plans: out of distribution for C0, E2);
+     - a 1-slot PRIOR plan reaches 0.42 / 0.39, against 0.49 / 0.46 for the full plan; a 1-slot PRIOR plan of a RANDOM slot reaches 0.40 / 0.36 (CB) and 0.43 / 0.38 (CAB).
    - **Its effect on full-plan PRIOR precision is small:** +0.045 / +0.040. That is Holm-significant at both seeds but below the prespecified 0.05 margin for a finding.
    - **The sampling order at inference does not matter:** slot vs random order, |Δ| ≤ 0.026.
 4. **Were diversity and validity preserved? Mostly yes.**
@@ -36,9 +36,9 @@
    - **The exception is identity:** nested dropout increases identity failures (+0.09 / +0.03). CAB has IDN failure 0.64 / 0.58, vs G-FLAT 0.40 / 0.47.
 5. **Which components are responsible?** Posterior type: about +0.21 precision. Nested dropout: about +0.04. Training recipe: about +0.03. Rate penalty: about 0. Dedicated prior on the old representation: about +0.02.
 6. **What is the legitimate contribution?** A learned plan latent can be made sampleable.
-   - With the categorical posterior, the learned prior conditions on the context (r_ctx 0.50–0.71 vs 0.01–0.04 for every VQ-posterior arm, including the dedicated prior). It closes 67–89% of G-LAT's prior gap while keeping coverage and the plan's control over motion.
+   - With the categorical posterior, the learned prior conditions on the context (r_ctx 0.50–0.71 vs 0.01–0.04 for every VQ-posterior arm, including the dedicated prior). **[E3]** r_ctx is a ratio; most of its contrast comes from the denominator (the VALID plans' own conditioning gap is ~0.3–0.5 slots for categorical arms vs ~3.5–4.1 for VQ arms). The absolute PRIOR conditioning gap is still 2.2–4.5 × larger for categorical arms (0.19–0.25 vs 0.04–0.15 slots). It closes 67–89% of G-LAT's prior gap while keeping coverage and the plan's control over motion.
    - Explicit predictability pressure is not needed for this.
-   - Nested dropout makes the first slot carry most of the plan.
+   - ~~Nested dropout makes the first slot carry most of the plan.~~ **[E2]** Nested dropout makes single slots (first or random) carry a large share of the plan; a first-slot-specific advantage is clear under ORACLE at s40 and weaker / seed-dependent elsewhere.
    - The architecture does **not** beat a no-plan generator in precision.
 7. **Most important remaining experiment:** decompose "posterior type" (§7).
 
@@ -242,7 +242,7 @@ Reference gap closure = (PRIOR_X − PRIOR_G-LAT) / (ORACLE_G-LAT − PRIOR_G-LA
 | 8 | 0.52 / 0.48 | 0.57 / 0.58 | 0.55 / 0.55 | 0.58 / 0.57 |
 | 20 (full ORACLE) | 0.64 / 0.64 | 0.57 / 0.59 | 0.64 / 0.61 | 0.59 / 0.59 |
 
-**In-distribution comparison:** B arms' first-m minus the non-B partners' first-m, ORACLE.
+~~**In-distribution comparison:**~~ **[E2] Not in distribution for the non-B arms:** their realizers were never trained on truncated plans, so this contrast mixes allocation with training-distribution match. B arms' first-m minus the non-B partners' first-m, ORACLE.
 - **CB − C0:** m = 1: +0.25 [0.21, 0.28] / +0.12 [0.09, 0.16]; m = 4: +0.13 / +0.10; m = 8: +0.06 / +0.10.
 - **CAB − CA:** m = 1: +0.26 / +0.14.
 
@@ -261,10 +261,10 @@ Reference gap closure = (PRIOR_X − PRIOR_G-LAT) / (ORACLE_G-LAT − PRIOR_G-LA
 **Inference order (identical weights):** slot − random PRIOR precision is −0.016 / −0.011 (C0), +0.003 / +0.002 (CA), −0.026 / +0.015 (CB) and −0.021 / +0.001 (CAB). All |Δ| ≤ 0.026 and all CIs include or touch 0.
 
 **Reading:**
-- **A coarse-to-fine allocation emerged:** under nested dropout, the first one or two slots carry most of what the plan contributes.
+- **A coarse-to-fine allocation emerged:** ~~under nested dropout, the first one or two slots carry most of what the plan contributes.~~ **[E2]** under nested dropout one or two slots carry a large share of what the (smaller) full plan contributes: first slot 49–67% of the full-plan CE gain, a random slot 26–53% (C0: 24–26% either way). The ordered part (first − random) is 0.12–0.23 nats at m = 1.
 - **The total information in the plan falls:** the full-plan CE gain is about halved, and ORACLE drops.
 - **The sampling order at inference does not matter.**
-- **The learned order buys a small full-plan precision gain** (+0.04), and much shorter plans: a 1-slot plan is within about 0.06 of the 20-slot plan.
+- **The learned order buys a small full-plan precision gain** (+0.04), and much shorter plans: a 1-slot plan is within about 0.06 of the 20-slot plan. **[E2]** A 1-slot plan of a random slot is within about 0.05–0.10; plan calls still cost generator passes (E1), and the context-alone (0-slot) reference was not measured in PPL-2.
 
 ### 6.2 Plan temperature 0.7 (declared secondary)
 
@@ -290,12 +290,12 @@ By the §6.3 classification, the failure is the mechanism: the rate fell without
 
 **B worked weakly at the level of precision and strongly at the level of organization:**
 - a hierarchy emerged (§6.1);
-- shorter plans suffice (a 1-slot PRIOR plan reaches 85–90% of full-plan precision);
+- shorter plans suffice (a 1-slot PRIOR plan reaches 85–90% of full-plan precision; **[E2]** a random 1-slot plan 79–89%; without the 0-slot reference this is not a share of the plan's benefit);
 - the A × B interaction is ≈ 0.
 
 **The architecture approaches but does not match the baselines in precision.** Its concrete extra advantage, with its measure:
 - the learned plan controls future motion at least as much as the designed hierarchy (κ_T C0 0.39 / 0.43 vs G-HIER 0.38 / 0.33);
-- a one-slot plan suffices for most of the effect.
+- ~~a one-slot plan suffices for most of the effect.~~ **[E2]** a one-slot plan keeps most of the full-plan precision level (the plan's incremental benefit over context alone is not measured here).
 
 **What caused the large gain over G-LAT: "posterior type", a bundle of three changes:**
 1. stochastic categorical vs deterministic VQ codes;
@@ -321,4 +321,51 @@ If (i) closes most of the gap, the cause of G-LAT's failure is the implicit inte
   - DP 1.24 h;
   - G-FLAT s41 1.25 h.
 - **Compute units:** identical across the 2 × 2 (22,500). DP: 11,250.
-- **Inference:** every plan arm uses 8 generator calls per sample (4 plan + 4 realization), against G-FLAT's 4 realization passes. Measured latency on the shared GPU is noisy (1.5–3.3 s per 256-sample batch per stage; `latency.json`) and is not interpreted beyond "the plan doubles the generator calls".
+- **Inference:** every plan arm uses 8 generator calls per sample (4 plan + 4 realization), ~~against G-FLAT's 4 realization passes. Measured latency on the shared GPU is noisy (1.5–3.3 s per 256-sample batch per stage; `latency.json`) and is not interpreted beyond "the plan doubles the generator calls".~~ **[E1]** and so does G-FLAT (4 in `draw_S` + 4 in `draw_R`, 660 tokens vs 680). Measured with forward hooks (`results/s3/ppl3/cost.json`): 146.8 vs 141.4 GFLOPs per sample (+3.8%, from the 20 plan positions), latency 2.17 vs 2.16 s per 256 samples. The plan does not double the generator calls.
+
+## 9. Errata (PPL-3 Phase 1, 2026-12-28)
+
+Corrections the user requested in the PPL-3 approval. The original statements stay above, struck through, with the corrections next to them. The preregistered results and verdicts are unchanged.
+
+**E1. Generator calls.** Counted with forward hooks on every transformer module, for every arm and prefix length (`study3/ppl3/p3_cost.py` → `results/s3/ppl3/cost.json`; latency is the median of 3 interleaved repetitions per 256-sample batch on the shared GPU):
+
+| condition | generator calls (tokens) | GFLOPs / sample | latency s / 256 |
+|---|---|---|---|
+| G-FLAT std | 8 (4 S + 4 R; 660) | 141.4 | 2.16 |
+| G-HIER std | 8 (660) | 141.4 | 2.20 |
+| G-LAT / every plan arm, std | 8 (4 plan + 4 realization; 680) | 146.8 | 2.17 |
+| DP | 4 dp.tf (340) + 4 gen.tf (680) | 105.0 | 1.62 |
+| PRIOR plan of m slots, m = 0 / 1 / 2 / 4 / 8 / 20 | 4 / 5 / 6 / 6 / 7 / 8 (680) | 73.4 / 91.8 / 110.1 / 110.1 / 128.5 / 146.8 | 1.11 / 1.37 / 1.63 / 1.63 / 1.89 / 2.15 |
+| G-FLAT with n = 4 … 8 calls | n (660) | 70.7 / 88.4 / 106.0 / 123.7 / 141.4 | 1.08 / 1.34 / 1.60 / 1.87 / 2.14 |
+
+At matched generator calls, the plan arms cost 3.8% more FLOPs. The earlier sentence "against G-FLAT's 4 realization passes … the plan doubles the generator calls" was wrong.
+
+**E2. Ordering.** Paired bootstrap estimates with 95% CIs, s40 / s41 (`results/s3/ppl2/p2_analysis.json`, `ordering`):
+
+| | CB s40 | CB s41 | CAB s40 | CAB s41 | C0 s40 | C0 s41 |
+|---|---|---|---|---|---|---|
+| ORACLE first − random, m = 1 | +0.064 [+0.031, +0.098] | +0.015 [−0.017, +0.047] | +0.057 [+0.022, +0.090] | +0.032 [+0.001, +0.062] | +0.006 [−0.026, +0.037] | −0.028 [−0.058, +0.003] |
+| PRIOR slot − random, m = 1 | +0.024 [−0.011, +0.060] | +0.024 [−0.009, +0.058] | +0.003 [−0.030, +0.036] | +0.023 [−0.009, +0.057] | −0.020 [−0.048, +0.009] | −0.020 [−0.051, +0.012] |
+| PRIOR slot − random, m = 2 | −0.003 [−0.038, +0.033] | +0.048 [+0.014, +0.082] | +0.031 [−0.005, +0.067] | +0.052 [+0.016, +0.087] | −0.020 | +0.019 |
+| realization CE gain, first 1 / random 1 / all 20 (nats) | 0.62 / 0.47 / 0.93 | 0.53 / 0.30 / 0.99 | 0.58 / 0.46 / 0.87 | 0.45 / 0.24 / 0.92 | 0.48 / 0.47 / 1.84 | 0.38 / 0.41 / 1.57 |
+
+What these show, separated as the user asked:
+- **Robustness to missing plan tokens:** a single random slot still gives 0.24–0.47 nats in the B arms. Random-m subsets were never seen in B training, so these conditions are out of distribution for B.
+- **Redundancy across slots:** in the B arms, one random slot recovers 26–53% of the full-plan CE gain; in C0 it recovers 26%. In the B arms the full plan also carries less in total (0.87–0.99 vs 1.57–1.84 nats).
+- **Genuinely ordered information:** first − random at m = 1 is 0.12–0.23 nats of CE in the B arms vs −0.03 to +0.01 in C0. For precision it is significant under ORACLE in 3 of 4 B arm × seed cases (not CB s41). Under PRIOR it is not significant at m = 1 at either seed, and is significant at m = 2 only at s41.
+- **The context's own contribution** (0 visible plan tokens) was not measured in PPL-2. It is the PPL-3 Phase 4 NONE condition; see REPORT_PPL3.md for whether it ran.
+- **"In distribution for both" was wrong:** the non-B realizers (C0, CA) were never trained on truncated plans. Their first-m conditions are out of distribution, so B − non-B prefix contrasts mix allocation with training-distribution match.
+
+**E3. r_ctx normalization.** r_ctx = PRIOR conditioning gap / VALID conditioning gap. Each gap is the mean nearest-neighbour Hamming distance, in slots, to the other context's VALID plans minus that to the same context's. The two parts reported separately (`study3/ppl3/p3_analyze.py`, `rctx_normalization`):
+
+| arm | s40 PRIOR gap | s40 VALID gap | s40 r_ctx | s41 PRIOR gap | s41 VALID gap | s41 r_ctx |
+|---|---|---|---|---|---|---|
+| G-LAT-40 | 0.053 | 3.613 | 0.015 | 0.095 | 4.069 | 0.023 |
+| G-LAT | 0.036 | 3.766 | 0.010 | 0.095 | 3.453 | 0.027 |
+| DP | 0.084 | 3.766 | 0.022 | 0.146 | 3.453 | 0.042 |
+| C0 | 0.238 | 0.416 | 0.572 | 0.249 | 0.502 | 0.495 |
+| CA | 0.236 | 0.384 | 0.616 | 0.227 | 0.321 | 0.707 |
+| CB | 0.238 | 0.435 | 0.548 | 0.212 | 0.363 | 0.585 |
+| CAB | 0.191 | 0.368 | 0.520 | 0.214 | 0.330 | 0.649 |
+
+On the log scale, the numerator accounts for 0.36–0.41 (s40) and 0.24–0.32 (s41) of the categorical vs G-LAT-40 r_ctx contrast, so most of it comes from the smaller denominator. The absolute PRIOR conditioning gap is still 2.2–4.5 × larger for the categorical priors. Direct context-swap CE and KL, per row and at 0 / 1 / 8 visible tokens, are in PPL-3 (`ctxdep`; REPORT_PPL3.md).
