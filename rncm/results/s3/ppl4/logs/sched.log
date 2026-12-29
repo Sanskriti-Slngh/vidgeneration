@@ -32,3 +32,14 @@
 12-29 00:45:20 done evalpostq_LAT40SG_s41 (0.01 h wall)
 12-29 00:46:20 start train_SGAS_s40 (live 0.841 h)
 12-29 00:46:20 start train_SGSH_s40 (live 0.841 h)
+12-29 01:00:53 throughput window degraded: {'t': 1798534853.687669, 'n_gpu': 4, 'median_ratio': 2.84, 'ratios': [3.01, 2.84, 2.74], 'base': 0.864, 'cpu_mean': 0.911, 'data_frac_median': 0.011, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 01:11:35 throughput window degraded: {'t': 1798535495.009272, 'n_gpu': 4, 'median_ratio': 7.68, 'ratios': [7.68], 'base': 0.864, 'cpu_mean': 0.998, 'data_frac_median': 0.004, 'data_frac_profile': 0.021216053367080802, 'attributed': 'gpu / other'}
+12-29 01:11:35 PAUSE #2 (sustained throughput degradation); cooldown 40 min
+12-29 01:11:35 pause requested: train_SGSH_s41 (contention)
+12-29 01:11:35 pause requested: train_SGSS_s41 (contention)
+12-29 01:11:35 pause requested: train_SGAS_s40 (contention)
+12-29 01:11:35 pause requested: train_SGSH_s40 (contention)
+12-29 01:12:05 released train_SGSH_s41: exit 5 (paused at a full checkpoint)
+12-29 01:12:05 released train_SGSS_s41: exit 5 (paused at a full checkpoint)
+12-29 01:12:05 released train_SGAS_s40: exit 5 (paused at a full checkpoint)
+12-29 01:12:05 released train_SGSH_s40: exit 5 (paused at a full checkpoint)

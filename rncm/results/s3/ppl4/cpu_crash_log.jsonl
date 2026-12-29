@@ -8,3 +8,7 @@
 {"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 1, "s": 433.2, "time": "2026-12-29 00:44:28"}
 {"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "LAT40SG_s40", "--parts", "postq", "--done", "DONE_postq"], "attempt": 1, "code": 0, "s": 26.8, "time": "2026-12-29 00:45:16"}
 {"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "LAT40SG_s41", "--parts", "postq", "--done", "DONE_postq"], "attempt": 1, "code": 0, "s": 27.0, "time": "2026-12-29 00:45:17"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1523.3, "time": "2026-12-29 01:11:43"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s40", "--seed", "40", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1524.6, "time": "2026-12-29 01:11:44"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "soft", "--name", "SGSS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1615.3, "time": "2026-12-29 01:11:45"}
+{"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 5, "s": 1615.6, "time": "2026-12-29 01:11:45"}

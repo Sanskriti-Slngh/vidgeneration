@@ -7,7 +7,8 @@
    "t0": 1798529276.4188197,
    "t1": 1798529281.3997529,
    "hours": 0.0014,
-   "done": false
+   "done": true,
+   "note": "test process ended on an assertion before close(); interval ends at its last tick"
   },
   {
    "label": "PPL4 pre-training tests",
@@ -23,7 +24,8 @@
    "t0": 1798529439.152712,
    "t1": 1798529439.152712,
    "hours": 0.0,
-   "done": false
+   "done": true,
+   "note": "test process ended on an assertion before close(); interval ends at its last tick"
   },
   {
    "label": "PPL4 pre-training tests",
@@ -383,7 +385,8 @@
    "t0": 1798533440.143464,
    "t1": 1798533818.6914227,
    "hours": 0.1052,
-   "done": false
+   "done": true,
+   "note": "process killed by the 00:44 TDR; interval ends at its last tick"
   },
   {
    "label": "PPL2 train SGSS_s40",
@@ -391,7 +394,8 @@
    "t0": 1798533440.1494648,
    "t1": 1798533818.6894238,
    "hours": 0.1051,
-   "done": false
+   "done": true,
+   "note": "process killed by the 00:44 TDR; interval ends at its last tick"
   },
   {
    "label": "PPL2 train SGSH_s40",
@@ -399,7 +403,8 @@
    "t0": 1798533440.143464,
    "t1": 1798533819.1764975,
    "hours": 0.1053,
-   "done": false
+   "done": true,
+   "note": "process killed by the 00:44 TDR; interval ends at its last tick"
   },
   {
    "label": "PPL2 train SGAS_s40",
@@ -407,7 +412,8 @@
    "t0": 1798533440.143464,
    "t1": 1798533818.8074734,
    "hours": 0.1052,
-   "done": false
+   "done": true,
+   "note": "process killed by the 00:44 TDR; interval ends at its last tick"
   },
   {
    "label": "supervisor attempt 1 (exit 1): study3/ppl4/p4train.py --select sample --target hard --name SGSH_s40 --seed 40 --max_wall_h 3.2",
@@ -445,17 +451,17 @@
    "label": "PPL2 train SGSS_s41",
    "start": "2026-12-29 00:44:54",
    "t0": 1798533894.1786742,
-   "t1": 1798534028.8376448,
-   "hours": 0.0374,
-   "done": false
+   "t1": 1798535502.3989608,
+   "hours": 0.4467,
+   "done": true
   },
   {
    "label": "PPL2 train SGSH_s41",
    "start": "2026-12-29 00:44:54",
    "t0": 1798533894.1862912,
-   "t1": 1798534028.399138,
-   "hours": 0.0373,
-   "done": false
+   "t1": 1798535502.4864755,
+   "hours": 0.4468,
+   "done": true
   },
   {
    "label": "PPL4 eval LAT40SG_s40 postq",
@@ -493,18 +499,50 @@
    "label": "PPL2 train SGAS_s40",
    "start": "2026-12-29 00:46:24",
    "t0": 1798533984.0505962,
-   "t1": 1798533997.7953806,
-   "hours": 0.0038,
-   "done": false
+   "t1": 1798535502.3659625,
+   "hours": 0.4218,
+   "done": true
   },
   {
    "label": "PPL2 train SGSH_s40",
    "start": "2026-12-29 00:46:24",
    "t0": 1798533984.1435952,
-   "t1": 1798533998.320409,
-   "hours": 0.0039,
-   "done": false
+   "t1": 1798535501.1672468,
+   "hours": 0.4214,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl4/p4train.py --select sample --target hard --name SGSH_s40 --seed 40 --max_wall_h 3.2",
+   "start": "2026-12-29 00:46:20",
+   "t0": 1798533980.3223746,
+   "t1": 1798535503.616514,
+   "hours": 0.4231,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl4/p4train.py --select argmin --target soft --name SGAS_s40 --seed 40 --max_wall_h 3.2",
+   "start": "2026-12-29 00:46:20",
+   "t0": 1798533980.2553718,
+   "t1": 1798535504.8581874,
+   "hours": 0.4235,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl4/p4train.py --select sample --target soft --name SGSS_s41 --seed 41 --max_wall_h 3.2",
+   "start": "2026-12-29 00:44:50",
+   "t0": 1798533890.0002108,
+   "t1": 1798535505.2773128,
+   "hours": 0.4487,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl4/p4train.py --select sample --target hard --name SGSH_s41 --seed 41 --max_wall_h 3.2",
+   "start": "2026-12-29 00:44:49",
+   "t0": 1798533889.9322104,
+   "t1": 1798535505.592409,
+   "hours": 0.4488,
+   "done": true
   }
  ],
- "total_h": 0.8543
+ "total_h": 1.2646
 }
