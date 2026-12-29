@@ -12,7 +12,7 @@ Q.set_threads()
 import train_p2 as TP  # noqa: E402
 import selvq as SV  # noqa: E402
 Q.redirect_outputs()
-assert TP.P.RUNS == Q.RUNS and TP.ledger.PATH == Q.LEDGER_P4 and TP.ledger.CAP_H == 8.0
+assert TP.P.RUNS == Q.RUNS and TP.ledger.PATH == Q.LEDGER_P4 and TP.ledger.CAP_H == 10.5
 assert getattr(TP.ledger, "RETRY_VERSION", 0) >= 2, "stale ledger module"
 
 

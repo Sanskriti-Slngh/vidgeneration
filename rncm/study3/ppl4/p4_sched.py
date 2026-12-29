@@ -24,7 +24,7 @@ _rev = os.path.join(P.RES, "concurrency_revision.json")     # 2026-12-29: memory
 if os.path.exists(_rev):                                      # validation-step peak (see the file)
     MAX_GPU = min(MAX_GPU, json.load(open(_rev))["max_gpu"])
 MAX_CPU = 2
-CAP_H, STOP_LAUNCH_H, MARGIN_H = 8.0, 7.7, 0.15
+CAP_H, STOP_LAUNCH_H, MARGIN_H = 10.5, 10.2, 0.15  # 2026-12-29: cap raised 8.0 -> 10.5 by the user's written approval (evaluations only; PROTOCOL_PPL4.md §6.4).
 assert ledger.CAP_H == CAP_H and ledger.PATH == P.LEDGER_P4
 FAILED = os.path.join(P.RUNS, "failed")
 os.makedirs(FAILED, exist_ok=True)

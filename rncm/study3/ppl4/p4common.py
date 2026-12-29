@@ -32,14 +32,14 @@ RES = os.path.join(C.RES3, "ppl4")
 RUNS = os.path.join(C.RUNS3, "ppl4")
 os.makedirs(RES, exist_ok=True); os.makedirs(RUNS, exist_ok=True)
 LEDGER_P4 = os.path.join(RES, "gpu_ledger.json")
-CAP_P4 = 8.0
+CAP_P4 = 10.5  # 2026-12-29: cap raised 8.0 -> 10.5 by the user's written approval (evaluations only; PROTOCOL_PPL4.md §6.4).
 os.environ["RNCM_LEDGER"] = LEDGER_P4
 os.environ["RNCM_LEDGER_CAP"] = str(CAP_P4)
 os.environ["RNCM_CRASH_LOG"] = os.path.join(RES, "cpu_crash_log.jsonl")
 C.ledger.PATH, C.ledger.CAP_H = LEDGER_P4, CAP_P4
 P.LEDGER_P2, P.CAP_P2 = LEDGER_P4, CAP_P4                 # PPL-2 modules' asserts check the PPL-4 routing
 Q3.LEDGER_P3, Q3.CAP_P3 = LEDGER_P4, CAP_P4               # PPL-3 modules' asserts check the PPL-4 routing
-assert C.ledger.PATH.endswith(os.path.join("s3", "ppl4", "gpu_ledger.json")) and C.ledger.CAP_H == 8.0
+assert C.ledger.PATH.endswith(os.path.join("s3", "ppl4", "gpu_ledger.json")) and C.ledger.CAP_H == 10.5
 SEEDS = (40, 41)
 CELLS = dict(AH=("argmin", "hard"), AS=("argmin", "soft"), SH=("sample", "hard"), SS=("sample", "soft"))
 NEW_CELLS = ("AS", "SH", "SS")                            # AH = PPL-3's LAT40SG (reused; PROTOCOL_PPL4.md §2.3)

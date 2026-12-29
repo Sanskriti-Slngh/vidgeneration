@@ -349,3 +349,16 @@ If the budget runs short:
 - Every GPU job also requires `PREREGISTERED` (this protocol and `p4_analyze.py` committed and pushed).
 - Results are committed and pushed. A `runs/` folder name is never used inside `results/`, because `.gitignore`
   ignores `runs/` anywhere. Tracking is verified on the remote.
+
+### 6.4 Budget amendment (2026-12-29, after the trainings, before any evaluation)
+
+- **What changed:** the user raised the PPL-4 cap from 8.0 to 10.5 union GPU-h, in writing.
+  STOP_LAUNCH moves from 7.7 to 10.2 (cap minus 0.3, as before); PRECAP and MARGIN are unchanged.
+- **Why:** contention cost about 3.7 h — a driver reset, two simultaneous-validation hangs (root cause in
+  `incidents/`) and CPU-starvation pauses. The trainings ended at 7.942 h with no evaluation run.
+- **Scope:** the six preregistered primary evaluations, then CPU scoring and the analysis.
+  No new training, arms or seeds.
+- **Unchanged:** every threshold, margin, evaluation setting, sample size, bootstrap index and analysis rule
+  in §§3–4.
+- **Before the amendment:** no outcome measure of any new cell had been computed. Only training-time
+  validation summaries existed (`final_eval.json`); no level or analysis reads them.
