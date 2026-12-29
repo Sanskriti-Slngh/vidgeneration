@@ -23,7 +23,8 @@ def train(name, args, wall):
 
 def evalj(arm, parts, tag, deps, wall, mem=8.4, low=False):
     j = dict(name=f"eval{tag}_{arm}", kind="gpu", args=[EP, "gen", "--arm", arm, "--parts", parts, "--done", f"DONE_{tag}"],
-             done=f(EDIR(arm), f"DONE_{tag}"), deps=[TESTS] + deps, wall_h=wall, mem_gb=mem)
+             done=f(EDIR(arm), f"DONE_{tag}"), deps=[TESTS] + deps, wall_h=wall, mem_gb=mem,
+             resumable_kill=True)   # 2026-12-28: completed parts stay on disk; a stopped evaluation is relaunched, not failed
     if low:
         j["low_priority"] = True
     return j

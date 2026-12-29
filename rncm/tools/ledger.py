@@ -18,11 +18,24 @@ class BudgetExceeded(RuntimeError):
     pass
 
 
+# RETRY_VERSION 2 (PPL-3, 2026-12-28): reads and the atomic replace retry on the Windows sharing violation
+# (PermissionError) / torn read (JSONDecodeError) that crashed train_LAT40SG_s40 at 17:14 while a reader held the file.
+RETRY_VERSION = 2
+
+
 def _load():
-    if os.path.exists(PATH):
-        with open(PATH) as f:
-            return json.load(f)
-    return dict(cap_h=CAP_H, jobs=[])
+    for i in range(80):
+        if not os.path.exists(PATH):
+            if os.path.exists(PATH + ".tmp") and i < 79:     # mid-replace: never mistake it for an empty ledger
+                time.sleep(0.25); continue
+            return dict(cap_h=CAP_H, jobs=[])
+        try:
+            with open(PATH) as f:
+                return json.load(f)
+        except (PermissionError, json.JSONDecodeError, FileNotFoundError):
+            if i == 79:
+                raise
+            time.sleep(0.25)
 
 
 def _union_h(jobs):

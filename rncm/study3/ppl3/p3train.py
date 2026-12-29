@@ -11,6 +11,9 @@ import p3common as Q  # noqa: E402  (PPL-3 ledger; asserts)
 import train_p2 as TP  # noqa: E402  (its import-time assert checks the PPL-3 routing)
 Q.redirect_outputs()
 assert TP.P.RUNS == Q.RUNS and TP.ledger.PATH == Q.LEDGER_P3 and TP.ledger.CAP_H == 8.0
+# 2026-12-28: every (re)started worker must run the retrying ledger I/O (RETRY_VERSION 2; the 17:14 crash fix)
+assert getattr(TP.ledger, "RETRY_VERSION", 0) >= 2, "stale ledger module"
+print(f"ledger RETRY_VERSION {TP.ledger.RETRY_VERSION}; pause file {os.environ.get('RNCM_PAUSE_FILE')}", flush=True)
 
 if __name__ == "__main__":
     TP.main()

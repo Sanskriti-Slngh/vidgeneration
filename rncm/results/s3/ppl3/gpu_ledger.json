@@ -416,7 +416,55 @@
    "t1": 1798515186.466268,
    "hours": 0.0426,
    "done": true
+  },
+  {
+   "label": "PPL3 eval CA_s40 ctxdep",
+   "start": "2026-12-28 21:36:11",
+   "t0": 1798522571.8344884,
+   "t1": 1798522635.2054093,
+   "hours": 0.0176,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl3/p3eval.py gen --arm CA_s40 --parts ctxdep --done DONE_ctxdep",
+   "start": "2026-12-28 21:36:08",
+   "t0": 1798522568.5545723,
+   "t1": 1798522636.152107,
+   "hours": 0.0188,
+   "done": true
+  },
+  {
+   "label": "PPL2 train rtA",
+   "start": "2026-12-28 21:41:23",
+   "t0": 1798522883.0841358,
+   "t1": 1798522921.193782,
+   "hours": 0.0106,
+   "done": true
+  },
+  {
+   "label": "PPL2 train rtA2",
+   "start": "2026-12-28 21:41:23",
+   "t0": 1798522883.088139,
+   "t1": 1798522922.051939,
+   "hours": 0.0108,
+   "done": true
+  },
+  {
+   "label": "PPL2 train rtB",
+   "start": "2026-12-28 21:41:23",
+   "t0": 1798522883.096136,
+   "t1": 1798522907.6021051,
+   "hours": 0.0068,
+   "done": true
+  },
+  {
+   "label": "PPL2 train rtB",
+   "start": "2026-12-28 21:42:52",
+   "t0": 1798522972.9860232,
+   "t1": 1798522993.682082,
+   "hours": 0.0057,
+   "done": true
   }
  ],
- "total_h": 6.8567
+ "total_h": 6.892
 }

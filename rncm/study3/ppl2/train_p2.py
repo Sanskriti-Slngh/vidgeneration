@@ -169,10 +169,27 @@ def main():
     e = None
     stop_step = math.ceil(a.stop_videos / a.batch) if a.stop_videos else 0
     prof_t = []
+    # PPL-3 pause/resume (approved 2026-12-28; all off unless the environment sets them, so every earlier run is unchanged):
+    #   RNCM_PAUSE_FILE        if this file exists after a step: save the full checkpoint at that step, exit 5 (paused)
+    #   RNCM_PAUSE_AFTER_STEP  test hook: behave as if the pause file appeared after this step
+    #   RNCM_STEP_TRACE        test hook: append per-step data / RNG fingerprints, lr used, loss
+    # tput.jsonl (every 25 steps: wall time, step, pid) is the scheduler's throughput measurement.
+    pause_file = os.environ.get("RNCM_PAUSE_FILE") or None
+    pause_after = int(os.environ.get("RNCM_PAUSE_AFTER_STEP", "0") or 0)
+    trace = open(os.environ["RNCM_STEP_TRACE"], "a") if os.environ.get("RNCM_STEP_TRACE") else None
+    tput = open(os.path.join(out, "tput.jsonl"), "a") if not a.profile_steps else None
+
+    def save_ckpt():
+        torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
+                        step=step, sec=time.time() - t0, rng=rngstate.capture(src=src), compute=comp), ck + ".tmp")
+        os.replace(ck + ".tmp", ck)
     while step < total:
         step += 1
         ts = time.time()
         codes, ctx = C.encode(tok, src.single(a.batch), bs=a.batch)
+        if trace is not None:
+            fp_data, fp_rng = rngstate.fingerprint((codes, ctx), src=src)
+            lr_used = sched.get_last_lr()[0]
         with torch.autocast("cuda", dtype=torch.float16):
             loss, st = step_fn(ctx, codes, comp)
         if not torch.isfinite(loss):
@@ -182,6 +199,8 @@ def main():
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         scaler.step(opt); scaler.update(); sched.step()
         videos = step * a.batch
+        if trace is not None:
+            trace.write(json.dumps(dict(step=step, data=fp_data, rng=fp_rng, lr=lr_used, loss=loss.item(), scale=scaler.get_scale())) + "\n"); trace.flush()
         if a.profile_steps:
             torch.cuda.synchronize(); prof_t.append(time.time() - ts)
             if step >= a.profile_steps:
@@ -199,9 +218,7 @@ def main():
                 print(json.dumps(row), flush=True)
         job.tick()
         if step % a.ckpt_every == 0 and step < total:
-            torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
-                            step=step, sec=time.time() - t0, rng=rngstate.capture(src=src), compute=comp), ck + ".tmp")
-            os.replace(ck + ".tmp", ck)
+            save_ckpt()
             if a.max_wall_h and time.time() - t_start > a.max_wall_h * 3600:
                 print(f"wall limit {a.max_wall_h} h reached at step {step}: clean exit", flush=True)
                 job.close(); sys.exit(4)
@@ -218,6 +235,12 @@ def main():
             if os.path.exists(ck):
                 os.remove(ck)
             job.close(); return
+        if tput is not None and step % 25 == 0:
+            tput.write(json.dumps(dict(t=round(time.time(), 2), step=step, pid=os.getpid())) + "\n"); tput.flush()
+        if step < total and ((pause_file and os.path.exists(pause_file)) or step == pause_after):
+            save_ckpt()
+            print(f"pause requested: full checkpoint at step {step}; exit 5", flush=True)
+            job.close(); sys.exit(5)
     torch.save(model.state_dict(), os.path.join(out, "gen.pt"))
     json.dump(dict(final_eval=e, compute_units=comp["units"]), open(os.path.join(out, "final_eval.json"), "w"), indent=1)
     if os.path.exists(ck):

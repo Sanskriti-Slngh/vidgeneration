@@ -1,0 +1,185 @@
+{
+ "L": {
+  "L1": {
+   "writer_rc": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "reader_rc": [
+    0,
+    0,
+    0
+   ],
+   "reader_loads": [
+    "36789",
+    "36957",
+    "37630"
+   ],
+   "errors": [],
+   "n_jobs": 6,
+   "all_done": true,
+   "union_h": 0.0077,
+   "union_recomputed_h": 0.0077,
+   "ticks_per_job": [
+    0.0073,
+    0.0074,
+    0.0076,
+    0.0075,
+    0.0076,
+    0.0075
+   ],
+   "pass": true
+  },
+  "L2": {
+   "rc_after": 0,
+   "err": "",
+   "killed_entry": {
+    "label": "test writer killed",
+    "start": "2026-12-28 21:40:11",
+    "t0": 1798522811.040326,
+    "t1": 1798522836.2462733,
+    "hours": 0.007,
+    "done": false
+   },
+   "after_done": true,
+   "n_jobs": 8,
+   "pass": true
+  },
+  "L3": {
+   "jobs_seen": 8,
+   "waited_s": 6.18,
+   "expected": 8,
+   "err": "",
+   "pass": true
+  }
+ },
+ "all_pass_L": true,
+ "at_L": "2026-12-28 21:40:42",
+ "R": {
+  "R1": {
+   "exit_code": 5,
+   "step": 4020,
+   "sched_last_epoch": 4020,
+   "adam_steps": [
+    4020.0
+   ],
+   "n_adam_states": 196,
+   "scaler": {
+    "scale": 262144.0,
+    "growth_factor": 2.0,
+    "backoff_factor": 0.5,
+    "growth_interval": 2000,
+    "_growth_tracker": 20
+   },
+   "rng_keys": [
+    "np_global",
+    "py",
+    "streams",
+    "torch_cpu",
+    "torch_cuda"
+   ],
+   "rng_streams": [
+    "src"
+   ],
+   "compute": {
+    "units": 12060.0
+   },
+   "pass": true
+  },
+  "R2": {
+   "steps_A": true,
+   "steps_B": true,
+   "data_AB": true,
+   "rng_AB": true,
+   "lr_AB": true,
+   "data_AA2": true,
+   "lr_values": [
+    0.00017909430734646935,
+    0.00017742872302530367,
+    0.00017584788341720308
+   ],
+   "pass": true
+  },
+  "R3": {
+   "rc": [
+    0,
+    0,
+    0
+   ],
+   "param_rel_AA2": 0.018218337811305864,
+   "param_rel_AB": 0.013117520306481613,
+   "loss_maxabs_AA2": 0.06410932540893555,
+   "loss_maxabs_AB": 0.09175872802734375,
+   "A_A2_bitwise": false,
+   "loss_first_after_resume": {
+    "A": 6.648913383483887,
+    "A2": 6.644700050354004,
+    "B": 6.643125534057617
+   },
+   "pass": true
+  },
+  "R4": {
+   "entries": {
+    "rtA": [
+     {
+      "label": "PPL2 train rtA",
+      "hours": 0.0106,
+      "done": true
+     }
+    ],
+    "rtA2": [
+     {
+      "label": "PPL2 train rtA2",
+      "hours": 0.0108,
+      "done": true
+     }
+    ],
+    "rtB": [
+     {
+      "label": "PPL2 train rtB",
+      "hours": 0.0068,
+      "done": true
+     },
+     {
+      "label": "PPL2 train rtB",
+      "hours": 0.0057,
+      "done": true
+     }
+    ]
+   },
+   "gap_s": 60.3,
+   "B_entries_covering_gap": 0,
+   "test_union_h": 0.0166,
+   "pass": true
+  },
+  "R5": {
+   "retry_lines": 2,
+   "resumed_lines": 2,
+   "pause_line": true,
+   "pass": true
+  }
+ },
+ "all_pass_R": true,
+ "at_R": "2026-12-28 21:43:15",
+ "C": {
+  "normal_4": true,
+  "eval_mix_2": true,
+  "grace": true,
+  "two_windows": true,
+  "no_resume_in_cooldown": true,
+  "no_resume_busy": true,
+  "resume_when_idle": true,
+  "cooldown_doubles": true,
+  "cooldowns_s": [
+   1200.0,
+   2400.0
+  ],
+  "stall_6h": true,
+  "pass": true
+ },
+ "all_pass_C": true
+}
