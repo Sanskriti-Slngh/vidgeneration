@@ -1,0 +1,188 @@
+{
+ "params": {
+  "TAU": 3.0,
+  "H_SWITCH": 0.06,
+  "SPEED": [
+   2.5,
+   4.0
+  ],
+  "JITTER": 0.6,
+  "VMAX": 8.0,
+  "WALL_CLEAR": 2.0,
+  "STATIC_TOL": 0.1,
+  "N_DEV": 256,
+  "M_REF": 100,
+  "K": 16
+ },
+ "throughput_episodes_per_s": 14.096397856191675,
+ "eps": 4.068526823367623,
+ "detect_err_px_clean": {
+  "mean": 0.12692666489815332,
+  "max": 0.31543427055403683
+ },
+ "detect_err_px_blur": {
+  "mean": 0.0691652083495432,
+  "max": 0.3305619657225215
+ },
+ "detect_err_px_noise": {
+  "mean": 0.12937247914463637,
+  "max": 0.3499763673709617
+ },
+ "goal_readout_agreement": 0.755615234375,
+ "goal_readout_unreadable": 0.0,
+ "generators": {
+  "SIM": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.960205078125,
+   "cov": 0.8217578125,
+   "goal_tv": 0.127451171875,
+   "unreadable": 0.0
+  },
+  "STATIC": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.1484375,
+   "cov": 0.035078125,
+   "goal_tv": 0.4379296875,
+   "unreadable": 0.0
+  },
+  "LINEAR": {
+   "ill": 0.63671875,
+   "exist": 0.0,
+   "wall": 0.62890625,
+   "tunnel": 0.63671875,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.2890625,
+   "cov": 0.0380078125,
+   "goal_tv": 0.67828125,
+   "unreadable": 0.11328125
+  },
+  "MODE_GOAL": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 1.0,
+   "cov": 0.5501171875,
+   "goal_tv": 0.42763671875000003,
+   "unreadable": 0.0
+  },
+  "UNIFORM_GOAL": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.925537109375,
+   "cov": 0.8213671874999999,
+   "goal_tv": 0.19927734375,
+   "unreadable": 0.0
+  },
+  "STRAIGHT_LINE": {
+   "ill": 0.347412109375,
+   "exist": 0.0,
+   "wall": 0.3388671875,
+   "tunnel": 0.347412109375,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.43701171875,
+   "cov": 0.3119140625,
+   "goal_tv": 0.22708007812500003,
+   "unreadable": 0.047119140625
+  },
+  "TELEPORT": {
+   "ill": 0.974365234375,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.4111328125,
+   "speed": 0.974365234375,
+   "static": 0.0,
+   "prec": 0.12744140625,
+   "cov": 0.3225390625,
+   "goal_tv": 0.127451171875,
+   "unreadable": 0.0
+  },
+  "DOUBLE_AGENT": {
+   "ill": 1.0,
+   "exist": 1.0,
+   "wall": 0.0,
+   "tunnel": 0.462646484375,
+   "speed": 0.976318359375,
+   "static": 1.0,
+   "prec": 0.003662109375,
+   "cov": 0.0003515625,
+   "goal_tv": 0.682041015625,
+   "unreadable": 0.0
+  },
+  "ERASED_ONE_WALL": {
+   "ill": 1.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 1.0,
+   "prec": 0.960205078125,
+   "cov": 0.8217578125,
+   "goal_tv": 0.127451171875,
+   "unreadable": 0.0
+  },
+  "SIM_BLUR": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.959716796875,
+   "cov": 0.8215625,
+   "goal_tv": 0.1276953125,
+   "unreadable": 0.0
+  },
+  "SIM_NOISE": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.960205078125,
+   "cov": 0.8217968750000001,
+   "goal_tv": 0.12736328125000002,
+   "unreadable": 0.0
+  }
+ },
+ "goal_tv_floor": 0.127451171875,
+ "train_gen_episodes_per_s_1core": 277.7680169403693,
+ "storage_GB_per_100k_episodes_uint8": 6.144,
+ "checks": {
+  "sim_legal": true,
+  "sim_precision_near_095": true,
+  "static_low_precision": true,
+  "linear_illegal": true,
+  "straight_line_tunnels": true,
+  "mode_goal_low_coverage": true,
+  "mode_goal_precise": true,
+  "uniform_goal_miscalibrated": true,
+  "teleport_speed": true,
+  "double_exist": true,
+  "erased_static": true,
+  "blur_robust": true,
+  "noise_robust": true,
+  "readout_agreement": false
+ },
+ "all_checks_pass": false,
+ "seconds": 327.6618504524231
+}

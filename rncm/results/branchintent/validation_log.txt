@@ -1,0 +1,13 @@
+eps 4.069 detect {'mean': 0.12692666489815332, 'max': 0.31543427055403683}
+SIM {'ill': 0.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 0.0, 'prec': 0.96, 'cov': 0.822, 'goal_tv': 0.127, 'unreadable': 0.0} 20.7 s
+STATIC {'ill': 0.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 0.0, 'prec': 0.148, 'cov': 0.035, 'goal_tv': 0.438, 'unreadable': 0.0} 23.7 s
+LINEAR {'ill': 0.637, 'exist': 0.0, 'wall': 0.629, 'tunnel': 0.637, 'speed': 0.0, 'static': 0.0, 'prec': 0.289, 'cov': 0.038, 'goal_tv': 0.678, 'unreadable': 0.113} 23.6 s
+MODE_GOAL {'ill': 0.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 0.0, 'prec': 1.0, 'cov': 0.55, 'goal_tv': 0.428, 'unreadable': 0.0} 24.3 s
+UNIFORM_GOAL {'ill': 0.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 0.0, 'prec': 0.926, 'cov': 0.821, 'goal_tv': 0.199, 'unreadable': 0.0} 25.6 s
+STRAIGHT_LINE {'ill': 0.347, 'exist': 0.0, 'wall': 0.339, 'tunnel': 0.347, 'speed': 0.0, 'static': 0.0, 'prec': 0.437, 'cov': 0.312, 'goal_tv': 0.227, 'unreadable': 0.047} 22.3 s
+TELEPORT {'ill': 0.974, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.411, 'speed': 0.974, 'static': 0.0, 'prec': 0.127, 'cov': 0.323, 'goal_tv': 0.127, 'unreadable': 0.0} 22.4 s
+DOUBLE_AGENT {'ill': 1.0, 'exist': 1.0, 'wall': 0.0, 'tunnel': 0.463, 'speed': 0.976, 'static': 1.0, 'prec': 0.004, 'cov': 0.0, 'goal_tv': 0.682, 'unreadable': 0.0} 20.5 s
+ERASED_ONE_WALL {'ill': 1.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 1.0, 'prec': 0.96, 'cov': 0.822, 'goal_tv': 0.127, 'unreadable': 0.0} 19.3 s
+SIM_BLUR {'ill': 0.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 0.0, 'prec': 0.96, 'cov': 0.822, 'goal_tv': 0.128, 'unreadable': 0.0} 33.1 s
+SIM_NOISE {'ill': 0.0, 'exist': 0.0, 'wall': 0.0, 'tunnel': 0.0, 'speed': 0.0, 'static': 0.0, 'prec': 0.96, 'cov': 0.822, 'goal_tv': 0.127, 'unreadable': 0.0} 22.3 s
+checks {'sim_legal': True, 'sim_precision_near_095': True, 'static_low_precision': True, 'linear_illegal': True, 'straight_line_tunnels': True, 'mode_goal_low_coverage': True, 'mode_goal_precise': True, 'uniform_goal_miscalibrated': True, 'teleport_speed': True, 'double_exist': True, 'erased_static': True, 'blur_robust': True, 'noise_robust': True, 'readout_agreement': False} ALL False
