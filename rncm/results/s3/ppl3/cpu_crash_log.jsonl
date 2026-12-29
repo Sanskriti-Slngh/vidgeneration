@@ -1,0 +1,28 @@
+{"cmd": ["study3/ppl3/p3train.py", "--name", "C0ST_s40", "--max_wall_h", "3.0", "--arm", "cat", "--seed", "40", "--beta", "0", "--prior_path", "open"], "attempt": 1, "code": 4, "s": 11046.9, "time": "2026-12-28 15:46:22"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s40", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "40", "--prior_path", "blocked"], "attempt": 1, "code": 4, "s": 11524.6, "time": "2026-12-28 15:54:20"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s41", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "41", "--prior_path", "blocked"], "attempt": 1, "code": 4, "s": 11531.2, "time": "2026-12-28 15:54:27"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "C0ST_s41", "--max_wall_h", "3.0", "--arm", "cat", "--seed", "41", "--beta", "0", "--prior_path", "open"], "attempt": 1, "code": 4, "s": 11675.3, "time": "2026-12-28 15:56:51"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s40", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "40", "--prior_path", "blocked"], "attempt": 1, "code": 1, "s": 4745.4, "time": "2026-12-28 17:13:35"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "C0ST_s40", "--max_wall_h", "3.0", "--arm", "cat", "--seed", "40", "--beta", "0", "--prior_path", "open"], "attempt": 1, "code": 0, "s": 6917.9, "time": "2026-12-28 17:49:47"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "C0_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 407.9, "time": "2026-12-28 17:57:02"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "LAT40_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 481.8, "time": "2026-12-28 17:58:16"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "DP_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 181.8, "time": "2026-12-28 18:01:20"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "GLAT_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 268.8, "time": "2026-12-28 18:02:47"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s41", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "41", "--prior_path", "blocked"], "attempt": 1, "code": 0, "s": 8140.5, "time": "2026-12-28 18:10:10"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "CB_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 510.3, "time": "2026-12-28 18:11:23"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "LAT40_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 720.6, "time": "2026-12-28 18:23:26"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "CAB_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 728.0, "time": "2026-12-28 18:23:34"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "GLAT_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 148.1, "time": "2026-12-28 18:25:58"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "C0_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 148.7, "time": "2026-12-28 18:25:58"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "DP_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 102.9, "time": "2026-12-28 18:27:47"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "C0ST_s41", "--max_wall_h", "3.0", "--arm", "cat", "--seed", "41", "--beta", "0", "--prior_path", "open"], "attempt": 1, "code": 0, "s": 9824.1, "time": "2026-12-28 18:40:44"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "CA_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 602.4, "time": "2026-12-28 18:50:51"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "CB_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 667.4, "time": "2026-12-28 18:51:57"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "CAB_s41", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 121.8, "time": "2026-12-28 18:54:22"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "C0ST_s40", "--parts", "std,p3,swap,cond,ctxuse,ctxdep,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 3843.1, "time": "2026-12-28 19:30:07"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "LAT40SG_s41", "--parts", "std,p3,swap,cond,ctxuse,ctxdep,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 3843.9, "time": "2026-12-28 19:30:08"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P3_C0ST_s40", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 123.7, "time": "2026-12-28 19:32:36"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P3_LAT40SG_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 124.4, "time": "2026-12-28 19:32:37"}
+{"cmd": ["study3/ppl3/p3_cost.py"], "attempt": 1, "code": 0, "s": 153.3, "time": "2026-12-28 19:33:06"}
+{"cmd": ["study3/ppl3/p3eval.py", "score", "--arm", "C0ST_s40", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 343.2, "time": "2026-12-28 19:36:16"}
+{"cmd": ["study3/ppl3/p3eval.py", "score", "--arm", "LAT40SG_s41", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 266.6, "time": "2026-12-28 19:37:29"}

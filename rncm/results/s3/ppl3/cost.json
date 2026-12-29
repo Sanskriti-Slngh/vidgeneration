@@ -1,0 +1,444 @@
+{
+ "conditions": {
+  "G-FLAT std (s3sampler flat: S 1/3/5/11 + R 19/45/75/181)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 141388185600.0,
+   "latency_s_256": [
+    2.2052829265594482,
+    2.1557364463806152,
+    2.163724422454834
+   ],
+   "latency_median_s_256": 2.163724422454834,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 141.3881856
+  },
+  "G-HIER std (CSampler forward(2) x 2 group pairs)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 141388185600.0,
+   "latency_s_256": [
+    2.1956326961517334,
+    2.193188190460205,
+    2.223653554916382
+   ],
+   "latency_median_s_256": 2.1956326961517334,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 141.3881856
+  },
+  "G-LAT std (Study 3 draw_S / draw_R)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 146836275200.0,
+   "latency_s_256": [
+    2.176644802093506,
+    2.175818681716919,
+    2.1732544898986816
+   ],
+   "latency_median_s_256": 2.175818681716919,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 146.8362752
+  },
+  "DP std (dedicated prior plan + G-LAT realizer)": {
+   "calls_per_sample_batch": {
+    "dp.tf": {
+     "calls": 4,
+     "seq_lens": [
+      340
+     ]
+    },
+    "gen.tf": {
+     "calls": 4,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 104999731200.0,
+   "latency_s_256": [
+    1.6210007667541504,
+    1.6170012950897217,
+    1.6217882633209229
+   ],
+   "latency_median_s_256": 1.6210007667541504,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 104.9997312
+  },
+  "plan arm std (C0; same for CA / CB / CAB / G-LAT-40 / PPL-3 arms)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 146836275200.0,
+   "latency_s_256": [
+    2.1533939838409424,
+    2.170637369155884,
+    2.1830086708068848
+   ],
+   "latency_median_s_256": 2.170637369155884,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 146.8362752
+  },
+  "plan arm std, slot order": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 146836275200.0,
+   "latency_s_256": [
+    2.129213571548462,
+    2.149637222290039,
+    2.1541507244110107
+   ],
+   "latency_median_s_256": 2.149637222290039,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 146.8362752
+  },
+  "ORACLE (posterior plan + realization; diagnostic)": {
+   "calls_per_sample_batch": {
+    "gen.post": {
+     "calls": 1,
+     "seq_lens": [
+      20
+     ]
+    },
+    "gen.tf": {
+     "calls": 4,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 73571721216.0,
+   "latency_s_256": [
+    1.1170001029968262,
+    1.1332316398620605,
+    1.1254451274871826
+   ],
+   "latency_median_s_256": 1.1254451274871826,
+   "generator_calls": 4,
+   "GFLOPs_per_sample": 73.571721216
+  },
+  "plan arm PRIOR plan of m = 0 slots (slot order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 4,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 73417523200.0,
+   "latency_s_256": [
+    1.10255765914917,
+    1.112731695175171,
+    1.106654167175293
+   ],
+   "latency_median_s_256": 1.106654167175293,
+   "generator_calls": 4,
+   "GFLOPs_per_sample": 73.4175232
+  },
+  "plan arm PRIOR plan of m = 1 slots (slot order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 5,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 91772211200.0,
+   "latency_s_256": [
+    1.3580453395843506,
+    1.3660449981689453,
+    1.3696813583374023
+   ],
+   "latency_median_s_256": 1.3660449981689453,
+   "generator_calls": 5,
+   "GFLOPs_per_sample": 91.7722112
+  },
+  "plan arm PRIOR plan of m = 2 slots (slot order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 6,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 110126899200.0,
+   "latency_s_256": [
+    1.6190528869628906,
+    1.6389901638031006,
+    1.630692958831787
+   ],
+   "latency_median_s_256": 1.630692958831787,
+   "generator_calls": 6,
+   "GFLOPs_per_sample": 110.1268992
+  },
+  "plan arm PRIOR plan of m = 4 slots (slot order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 6,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 110126899200.0,
+   "latency_s_256": [
+    1.618286371231079,
+    1.630692720413208,
+    1.6391170024871826
+   ],
+   "latency_median_s_256": 1.630692720413208,
+   "generator_calls": 6,
+   "GFLOPs_per_sample": 110.1268992
+  },
+  "plan arm PRIOR plan of m = 8 slots (slot order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 7,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 128481587200.0,
+   "latency_s_256": [
+    1.881969928741455,
+    1.889404296875,
+    1.8904461860656738
+   ],
+   "latency_median_s_256": 1.889404296875,
+   "generator_calls": 7,
+   "GFLOPs_per_sample": 128.4815872
+  },
+  "plan arm PRIOR plan of m = 20 slots (slot order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 146836275200.0,
+   "latency_s_256": [
+    2.132328987121582,
+    2.1548197269439697,
+    2.1497206687927246
+   ],
+   "latency_median_s_256": 2.1497206687927246,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 146.8362752
+  },
+  "plan arm PRIOR plan of m = 1 slots (random order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 5,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 91772211200.0,
+   "latency_s_256": [
+    1.3959364891052246,
+    1.392242431640625,
+    1.3962852954864502
+   ],
+   "latency_median_s_256": 1.3959364891052246,
+   "generator_calls": 5,
+   "GFLOPs_per_sample": 91.7722112
+  },
+  "plan arm PRIOR plan of m = 2 slots (random order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 6,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 110126899200.0,
+   "latency_s_256": [
+    1.6616034507751465,
+    1.6480729579925537,
+    1.650580883026123
+   ],
+   "latency_median_s_256": 1.650580883026123,
+   "generator_calls": 6,
+   "GFLOPs_per_sample": 110.1268992
+  },
+  "plan arm PRIOR plan of m = 4 slots (random order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 6,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 110126899200.0,
+   "latency_s_256": [
+    1.6519849300384521,
+    1.660114049911499,
+    1.663123369216919
+   ],
+   "latency_median_s_256": 1.660114049911499,
+   "generator_calls": 6,
+   "GFLOPs_per_sample": 110.1268992
+  },
+  "plan arm PRIOR plan of m = 8 slots (random order)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 7,
+     "seq_lens": [
+      680
+     ]
+    }
+   },
+   "flops_per_sample": 128481587200.0,
+   "latency_s_256": [
+    1.9089922904968262,
+    1.9253594875335693,
+    1.921290397644043
+   ],
+   "latency_median_s_256": 1.921290397644043,
+   "generator_calls": 7,
+   "GFLOPs_per_sample": 128.4815872
+  },
+  "G-FLAT 4 calls (cosine schedule, p3eval.flatcalls)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 4,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 70694092800.0,
+   "latency_s_256": [
+    1.0793883800506592,
+    1.0784461498260498,
+    1.0693495273590088
+   ],
+   "latency_median_s_256": 1.0784461498260498,
+   "generator_calls": 4,
+   "GFLOPs_per_sample": 70.6940928
+  },
+  "G-FLAT 5 calls (cosine schedule, p3eval.flatcalls)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 5,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 88367616000.0,
+   "latency_s_256": [
+    1.331739902496338,
+    1.3401896953582764,
+    1.3483355045318604
+   ],
+   "latency_median_s_256": 1.3401896953582764,
+   "generator_calls": 5,
+   "GFLOPs_per_sample": 88.367616
+  },
+  "G-FLAT 6 calls (cosine schedule, p3eval.flatcalls)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 6,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 106041139200.0,
+   "latency_s_256": [
+    1.6004936695098877,
+    1.6031372547149658,
+    1.5995118618011475
+   ],
+   "latency_median_s_256": 1.6004936695098877,
+   "generator_calls": 6,
+   "GFLOPs_per_sample": 106.0411392
+  },
+  "G-FLAT 7 calls (cosine schedule, p3eval.flatcalls)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 7,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 123714662400.0,
+   "latency_s_256": [
+    1.8581311702728271,
+    1.867187738418579,
+    1.8671953678131104
+   ],
+   "latency_median_s_256": 1.867187738418579,
+   "generator_calls": 7,
+   "GFLOPs_per_sample": 123.7146624
+  },
+  "G-FLAT 8 calls (cosine schedule, p3eval.flatcalls)": {
+   "calls_per_sample_batch": {
+    "gen.tf": {
+     "calls": 8,
+     "seq_lens": [
+      660
+     ]
+    }
+   },
+   "flops_per_sample": 141388185600.0,
+   "latency_s_256": [
+    2.133875608444214,
+    2.1433656215667725,
+    2.1365838050842285
+   ],
+   "latency_median_s_256": 2.1365838050842285,
+   "generator_calls": 8,
+   "GFLOPs_per_sample": 141.3881856
+  }
+ },
+ "decode_detect_s_256": {
+  "each": [
+   1.7184407711029053,
+   1.0573890209197998,
+   1.2389752864837646
+  ],
+  "median": 1.2389752864837646
+ },
+ "note": "calls counted with forward hooks on the transformer modules (gen.tf: 660 tokens for G-FLAT / G-HIER, 680 for plan arms; DP.tf: 340); 'post' = the posterior encoder's first cross-attention block (ORACLE only). Latency: shared TITAN RTX, other users' processes running; medians of 3 interleaved repetitions.",
+ "at": "2026-12-28 19:33:04"
+}
