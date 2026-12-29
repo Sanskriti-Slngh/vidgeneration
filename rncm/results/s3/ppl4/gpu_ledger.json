@@ -649,34 +649,138 @@
    "label": "PPL2 train SGAS_s40",
    "start": "2026-12-29 06:29:31",
    "t0": 1798554571.5869348,
-   "t1": 1798554643.5678067,
-   "hours": 0.02,
-   "done": false
+   "t1": 1798555005.7818508,
+   "hours": 0.1206,
+   "done": true,
+   "note": "killed by the scheduler (hung: no progress for 15 min); interval to the kill recorded separately"
   },
   {
    "label": "PPL2 train SGSH_s40",
    "start": "2026-12-29 06:29:31",
    "t0": 1798554571.6989377,
-   "t1": 1798554643.464273,
-   "hours": 0.0199,
-   "done": false
+   "t1": 1798555005.3801646,
+   "hours": 0.1205,
+   "done": true,
+   "note": "killed by the scheduler (hung: no progress for 15 min); interval to the kill recorded separately"
   },
   {
    "label": "PPL2 train SGAS_s41",
    "start": "2026-12-29 06:29:31",
    "t0": 1798554571.7279348,
-   "t1": 1798554644.669739,
-   "hours": 0.0203,
-   "done": false
+   "t1": 1798555074.4193423,
+   "hours": 0.1396,
+   "done": true,
+   "note": "killed by the scheduler (hung: no progress for 15 min); interval to the kill recorded separately"
   },
   {
    "label": "PPL2 train SGSS_s40",
    "start": "2026-12-29 06:29:31",
    "t0": 1798554571.7429345,
-   "t1": 1798554644.1707387,
-   "hours": 0.0201,
+   "t1": 1798555067.7712958,
+   "hours": 0.1378,
+   "done": true,
+   "note": "killed by the scheduler (hung: no progress for 15 min); interval to the kill recorded separately"
+  },
+  {
+   "label": "scheduler-recorded GPU hold: train_SGAS_s40 (hung: no progress for 15 min)",
+   "start": "2026-12-29 06:29:28",
+   "t0": 1798554568.2531254,
+   "t1": 1798555949.5765028,
+   "hours": 0.3837,
+   "done": true
+  },
+  {
+   "label": "scheduler-recorded GPU hold: train_SGSH_s40 (hung: no progress for 15 min)",
+   "start": "2026-12-29 06:29:28",
+   "t0": 1798554568.3540504,
+   "t1": 1798555949.828795,
+   "hours": 0.3837,
+   "done": true
+  },
+  {
+   "label": "scheduler-recorded GPU hold: train_SGSS_s40 (hung: no progress for 15 min)",
+   "start": "2026-12-29 06:29:28",
+   "t0": 1798554568.4380467,
+   "t1": 1798555950.0907915,
+   "hours": 0.3838,
+   "done": true
+  },
+  {
+   "label": "scheduler-recorded GPU hold: train_SGAS_s41 (hung: no progress for 15 min)",
+   "start": "2026-12-29 06:29:28",
+   "t0": 1798554568.4940443,
+   "t1": 1798555950.3087904,
+   "hours": 0.3838,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGSH_s40",
+   "start": "2026-12-29 06:52:39",
+   "t0": 1798555959.2463958,
+   "t1": 1798555971.3346486,
+   "hours": 0.0034,
+   "done": true,
+   "note": "killed with the scheduler tree (operator stop for the concurrency revision)"
+  },
+  {
+   "label": "PPL2 train SGAS_s41",
+   "start": "2026-12-29 06:52:39",
+   "t0": 1798555959.365397,
+   "t1": 1798555971.324644,
+   "hours": 0.0033,
+   "done": true,
+   "note": "killed with the scheduler tree (operator stop for the concurrency revision)"
+  },
+  {
+   "label": "PPL2 train SGSS_s40",
+   "start": "2026-12-29 06:52:39",
+   "t0": 1798555959.3743994,
+   "t1": 1798555971.7346566,
+   "hours": 0.0034,
+   "done": true,
+   "note": "killed with the scheduler tree (operator stop for the concurrency revision)"
+  },
+  {
+   "label": "PPL2 train SGSH_s41",
+   "start": "2026-12-29 06:52:39",
+   "t0": 1798555959.429395,
+   "t1": 1798555971.7586641,
+   "hours": 0.0034,
+   "done": true,
+   "note": "killed with the scheduler tree (operator stop for the concurrency revision)"
+  },
+  {
+   "label": "scheduler-recorded GPU hold: relaunch killed with the scheduler tree (operator stop, concurrency revision)",
+   "start": "2026-12-29 06:52:39",
+   "t0": 1798555959.2463958,
+   "t1": 1798556022.049972,
+   "hours": 0.0174,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGAS_s40",
+   "start": "2026-12-29 06:54:14",
+   "t0": 1798556054.937404,
+   "t1": 1798556124.8764737,
+   "hours": 0.0194,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSH_s40",
+   "start": "2026-12-29 06:54:15",
+   "t0": 1798556055.203404,
+   "t1": 1798556125.7865787,
+   "hours": 0.0196,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSS_s40",
+   "start": "2026-12-29 06:54:15",
+   "t0": 1798556055.2044077,
+   "t1": 1798556125.405549,
+   "hours": 0.0195,
    "done": false
   }
  ],
- "total_h": 5.1028
+ "total_h": 5.5035
 }

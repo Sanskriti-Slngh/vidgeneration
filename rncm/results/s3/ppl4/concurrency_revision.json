@@ -1,0 +1,9 @@
+{
+ "max_gpu": 3,
+ "at": "2026-12-29 06:5x",
+ "rule": "p4_profile.py concurrency rule unchanged; its memory criterion (>= 4 GiB of the device free at peak) re-applied with the peak measured DURING validation, which the profile (profile_steps, no validation) did not include",
+ "evidence": "resmon_run.jsonl: 4 trainings 16,973 MiB steady; 06:37:27 23,603 MiB of 24,576 when all four ran val_stats at the same step (relaunched together from checkpoints 500 steps before a validation step), then 100% utilisation with no progress for 15 min and system RAM -17 GB (WDDM paging of oversubscribed video memory); same pattern at the 02:47 hang and, likely, the 00:44 TDR",
+ "n4_free_at_val_peak_gib": 0.95,
+ "n3_projected_free_at_val_peak_gib": 6.6,
+ "throughput_cost": "none measured: aggregate 4.631 (n=3) vs 4.632 (n=4) steps/s"
+}

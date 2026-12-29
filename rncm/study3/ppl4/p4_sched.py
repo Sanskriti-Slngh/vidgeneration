@@ -20,6 +20,9 @@ C = P.C
 
 PY = sys.executable
 MAX_GPU = json.load(open(os.path.join(P.RES, "profile.json")))["max_gpu"]
+_rev = os.path.join(P.RES, "concurrency_revision.json")     # 2026-12-29: memory criterion re-applied with the measured
+if os.path.exists(_rev):                                      # validation-step peak (see the file)
+    MAX_GPU = min(MAX_GPU, json.load(open(_rev))["max_gpu"])
 MAX_CPU = 2
 CAP_H, STOP_LAUNCH_H, MARGIN_H = 8.0, 7.7, 0.15
 assert ledger.CAP_H == CAP_H and ledger.PATH == P.LEDGER_P4

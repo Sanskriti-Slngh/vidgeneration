@@ -64,3 +64,16 @@
 12-29 06:29:28 start train_SGSH_s40 (live 5.082 h)
 12-29 06:29:28 start train_SGSS_s40 (live 5.082 h)
 12-29 06:29:28 start train_SGAS_s41 (live 5.082 h)
+12-29 06:52:29 HUNG train_SGAS_s40: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:29 HUNG train_SGSH_s40: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:30 HUNG train_SGSS_s40: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:30 HUNG train_SGAS_s41: no progress for 15 min; terminated our tree, interval recorded; relaunch from checkpoint
+12-29 06:52:35 waiting for GPU memory before train_SGAS_s40 (free 23.2 GB)
+12-29 06:52:35 start train_SGSH_s40 (live 5.466 h)
+12-29 06:52:35 start train_SGSS_s40 (live 5.466 h)
+12-29 06:52:35 start train_SGAS_s41 (live 5.466 h)
+12-29 06:52:35 start train_SGSH_s41 (live 5.466 h)
+12-29 06:54:11 scheduler start; ledger 5.484 h; pause controller mode run
+12-29 06:54:11 start train_SGAS_s40 (live 5.484 h)
+12-29 06:54:11 start train_SGSH_s40 (live 5.484 h)
+12-29 06:54:11 start train_SGSS_s40 (live 5.484 h)

@@ -1,0 +1,96 @@
+PPL-4 cell select=argmin target=soft kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGAS_s40
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1, "videos": 32, "loss": 7.0906, "lr": 5.333333099387159e-06, "units": 3.0, "sec": 1.1, "loss_r": 7.0905890464782715, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"step": 500, "videos": 16000, "loss": 5.46, "lr": 0.00039562952014676116, "units": 1500.0, "sec": 443.1, "loss_r": 5.460012912750244, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"eval": {"step": 500, "videos": 16000, "fwd_ce": [6.0385, 5.9155, 5.6934, 5.6719], "posterior_gain": 0.0, "ce_own_plan": 5.8131, "units": 1500.0, "sec": 623.7}}
+pause requested: full checkpoint at step 579; exit 5
+PPL-4 cell select=argmin target=soft kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGAS_s40
+resumed at 579
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1000, "videos": 32000, "loss": 4.6914, "lr": 0.0003827090915285202, "units": 3000.0, "sec": 1855.5, "loss_r": 4.691368103027344, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\random.py", line 199, in fork_rng
+    yield
+  File "I:\tiyavideoproj\vidgeneration\rncm\tools\rngstate.py", line 34, in isolated
+    yield
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 227, in main
+    e = dict(step=step, videos=videos, **val_stats(model, a.arm, vcodes, vctx, glat), units=comp["units"], sec=round(time.time() - t0, 1))
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 82, in val_stats
+    out.update(TG.val_ce(model, vcodes, vctx, "lat"))
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\train_gen3.py", line 53, in val_ce
+    tot += F.cross_entropy(lg[sel].float(), c[sel], reduction="sum").item()
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\p4train.py", line 58, in <module>
+    main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\p4train.py", line 54, in main
+    TP.main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 226, in main
+    with rngstate.isolated():
+  File "C:\Users\Manish\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "I:\tiyavideoproj\vidgeneration\rncm\tools\rngstate.py", line 33, in isolated
+    with torch.random.fork_rng(devices=devs):
+  File "C:\Users\Manish\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\random.py", line 203, in fork_rng
+    device_mod.set_rng_state(device_rng_state, device)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\random.py", line 79, in set_rng_state
+    _lazy_call(cb)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\__init__.py", line 341, in _lazy_call
+    callable()
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\random.py", line 77, in cb
+    default_generator.set_state(new_state)
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+PPL-4 cell select=argmin target=soft kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGAS_s40
+resumed at 1000
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\selvq.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((vq.cs > 0.1).sum()))
+{"step": 1500, "videos": 48000, "loss": 11.3401, "lr": 0.0003618033988749895, "units": 4500.0, "sec": 2348.0, "loss_r": 4.1947712898254395, "loss_s": 7.144933700561523, "commit": 0.0004039732739329338, "live_latent": 1, "q_entropy": 3.0188822746276855, "q_maxp": 0.18503665924072266, "sel_eq_argmin": 1.0}
+{"eval": {"step": 1500, "videos": 48000, "fwd_ce": [5.6884, 5.5636, 5.2965, 5.4556], "posterior_gain": 1.7918, "ce_own_plan": 4.303, "units": 4500.0, "sec": 2620.4}}
+pause requested: full checkpoint at step 1528; exit 5
+PPL-4 cell select=argmin target=soft kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGAS_s40
+resumed at 1528
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\selvq.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((vq.cs > 0.1).sum()))
+{"step": 2000, "videos": 64000, "loss": 8.0167, "lr": 0.00033382612127177166, "units": 6000.0, "sec": 3797.3, "loss_r": 3.9188506603240967, "loss_s": 4.097209930419922, "commit": 0.0006118584424257278, "live_latent": 1010, "q_entropy": 3.029784917831421, "q_maxp": 0.21174100041389465, "sel_eq_argmin": 1.0}
+PPL-4 cell select=argmin target=soft kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGAS_s40
+resumed at 2000
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\selvq.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((vq.cs > 0.1).sum()))
+{"step": 2500, "videos": 80000, "loss": 8.1472, "lr": 0.00030000000000000003, "units": 7500.0, "sec": 4261.3, "loss_r": 3.90875506401062, "loss_s": 4.237858772277832, "commit": 0.0005825820844620466, "live_latent": 1015, "q_entropy": 3.0565319061279297, "q_maxp": 0.2187861055135727, "sel_eq_argmin": 1.0}
+PPL-4 cell select=argmin target=soft kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGAS_s40
+resumed at 2000
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\selvq.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((vq.cs > 0.1).sum()))
