@@ -1,0 +1,86 @@
+{
+ "cap_h": 1.0,
+ "jobs": [
+  {
+   "label": "CGC diagnostic C0_s40 (profile)",
+   "start": "2026-12-29 15:05:38",
+   "t0": 1798585538.418677,
+   "t1": 1798585581.3761458,
+   "hours": 0.0119,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic SGSS_s40 (profile)",
+   "start": "2026-12-29 15:06:33",
+   "t0": 1798585593.7981558,
+   "t1": 1798585607.5742626,
+   "hours": 0.0038,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic LAT40SG_s40 (profile)",
+   "start": "2026-12-29 15:06:52",
+   "t0": 1798585612.314453,
+   "t1": 1798585625.0600405,
+   "hours": 0.0035,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic C0_s41 (profile)",
+   "start": "2026-12-29 15:07:59",
+   "t0": 1798585679.190201,
+   "t1": 1798585693.006328,
+   "hours": 0.0038,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic C0_s40 (profile)",
+   "start": "2026-12-29 15:12:11",
+   "t0": 1798585931.4235175,
+   "t1": 1798585945.121204,
+   "hours": 0.0038,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic SGSS_s40 (profile)",
+   "start": "2026-12-29 15:12:29",
+   "t0": 1798585949.6628036,
+   "t1": 1798585963.6824949,
+   "hours": 0.0039,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic LAT40SG_s40 (profile)",
+   "start": "2026-12-29 15:12:48",
+   "t0": 1798585968.4833882,
+   "t1": 1798585981.6778824,
+   "hours": 0.0037,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic C0_s40 (profile)",
+   "start": "2026-12-29 15:13:21",
+   "t0": 1798586001.3559763,
+   "t1": 1798586015.158699,
+   "hours": 0.0038,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic SGSS_s40 (profile)",
+   "start": "2026-12-29 15:13:39",
+   "t0": 1798586019.8034675,
+   "t1": 1798586033.8746886,
+   "hours": 0.0039,
+   "done": true
+  },
+  {
+   "label": "CGC diagnostic LAT40SG_s40 (profile)",
+   "start": "2026-12-29 15:13:58",
+   "t0": 1798586038.3602147,
+   "t1": 1798586051.4074645,
+   "hours": 0.0036,
+   "done": true
+  }
+ ],
+ "total_h": 0.0459
+}

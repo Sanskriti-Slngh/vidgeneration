@@ -7,6 +7,31 @@
 - This is a CPU-only exploratory analysis of existing evaluation outputs: 10 plan arms × 2 seeds, 256 dev2 contexts × 16 samples per plan set.
 - It is not preregistered, and no earlier verdict changes.
 
+## Errata and corrections (2026-12-29, after review). These override the text below where they conflict.
+
+1. **The evidence in §1 is about exact-code agreement, not about the loss.**
+   - `equiv_analysis.py` measures Hamming (and embedding) distance between sampled codes.
+   - The actual prior objectives are cross-entropies:
+     - the categorical and VQ-sample arms use soft targets −Σ q log p;
+     - the VQ-argmin arms use a hard target.
+   - What §1 supports: exact-code agreement weakly predicts generation quality, and successful prior plans rarely match the posterior's code.
+   - What §1 does **not** show: that the loss penalizes useful plans as heavily as unsuccessful ones. A soft target can give a useful plan's codes substantial probability even when it disagrees with a sampled code.
+   - The statement in §0 and the Q3 heading ("penalizes valid alternatives as heavily as failures") is withdrawn.
+   - The loss-level question is measured directly in the preregistered diagnostic (`study3/cgcdiag/PROTOCOL_CGCDIAG.md`, §7 L). It separates exact-code mismatch, embedding distance, posterior probability, the actual loss's push and downstream utility.
+2. **The estimator in §5.2 was wrong.** The audit is `proposal/CGC_ESTIMATOR.md`:
+   - The weighting prior p₀ (context only, factorized) is not the distribution of the multi-pass sampler, so the weights did not target p(x|c).
+   - Mean token CE is not log R: the marginal needs the sum over 340 tokens, about 10³ nats, against tens of nats for the 20 plan slots.
+   - The resampling step was described as "unbiased" without saying what it was unbiased for. It estimates the self-normalized gradient, which is itself biased.
+   - The corrected, exact extended-space estimator (over plan, sampler order and realizer order) is derived there. Exact weights are expected to degenerate to posterior imitation, and any tempering or mean-CE weighting is a heuristic surrogate. The diagnostic measures this (gate G3).
+3. **The gate in §6 is replaced** by `PROTOCOL_CGCDIAG.md`: 6 existing checkpoints, at most 1 GPU-hour, preregistered gates G1 to G3.
+4. **Novelty (replaces §0 item 2 and the novelty assessment in §4).** The training principle is not claimed as novel:
+   - It is prior work to credit any latent that explains the observed outcome by the marginal likelihood, with importance-weighted EM over discrete latents (RWS, TRICE/STaR, GFlowNet-EM), and to learn models for usefulness rather than reconstruction (value equivalence).
+   - What this project could contribute beyond prior work:
+     - (a) a measured diagnosis, in a visual environment with known laws, of how plan-code targets relate to law-based generation quality, across VQ-argmin, VQ-sample and categorical plan representations;
+     - (b) whether the exact weights are computable and usable for a two-level visual plan/realizer model with multi-pass masked samplers, where video likelihoods are three orders of magnitude larger than plan log-probabilities (the diagnostic answers this);
+     - (c) if training is later approved and succeeds, an empirical result against compute-matched controls and G-FLAT/G-HIER.
+   - Adaptive hierarchies and revision (§5.4) are **future hypotheses only**, not claims.
+
 ## 0. Bottom line
 
 1. **Yes: imitating posterior codes is misaligned with generation quality, and the existing data show it directly.**
@@ -78,7 +103,7 @@ How to read it:
   - categorical is *predictable because its targets are already randomized*.
   - Neither code type defines plans by what they do.
 
-### Q3. Does the current objective penalize valid alternative representations? Yes, as heavily as it penalizes failures.
+### Q3. Do successful prior plans agree with the posterior's code? Rarely (exact-code agreement only; see Errata 1: this is not a measurement of the loss)
 
 A **good** PRIOR sample is one that is lawful and whose video is at least as close to some valid future k* as the arm's own posterior-plan realizations are to theirs (the median, about 4 px). 7–20% of prior samples are good.
 
@@ -169,7 +194,7 @@ Changes:
    - p₀ is the prior's **context-only** factorized distribution (no visible plan tokens), which is exactly computable.
    - Using p₀ rewards plans that are predictable *from the context*. This guards against the PPL-3 shortcut, where plan tokens predict each other.
    - No temperature is tuned.
-4. **Losses.** One candidate is resampled from w̃, an unbiased estimate of the weighted sum, so the gradient pass costs one ordinary step:
+4. **Losses.** [Superseded: see Errata 2 and `proposal/CGC_ESTIMATOR.md`.] One candidate is resampled from w̃, an unbiased estimate of the weighted sum, so the gradient pass costs one ordinary step:
    - **prior:** −log p(z_k̂ | c, visible-mask), the current masked prior loss with the target replaced by the consequence-chosen plan. Any plan that realizes x can be the target.
    - **realizer:** CE(x | z_k̂, c). The realizer learns to realize the plans the prior actually emits, which removes the covariate shift.
    - **posterior:** −log q(z_k̂ | x, c), the RWS wake-q update. q learns to propose plans the prior can predict and the realizer can use. It is pulled toward the prior's "language" through distillation, not through a gradient path.
