@@ -1,16 +1,17 @@
 {
- "running": [],
- "stopping": [],
- "mode": "paused",
- "live_h": 0.695,
- "ledger_h": 0.695,
- "pending": [
+ "running": [
   "train_SGAS_s40",
   "train_SGSH_s40",
+  "train_SGSH_s41",
+  "train_SGSS_s41"
+ ],
+ "stopping": [],
+ "mode": "run",
+ "live_h": 0.849,
+ "ledger_h": 0.841,
+ "pending": [
   "train_SGSS_s40",
   "train_SGAS_s41",
-  "train_SGSH_s41",
-  "train_SGSS_s41",
   "evalprimary_SGAS_s40",
   "scoreE3_P4_SGAS_s40",
   "scoreXprimary_SGAS_s40",
@@ -28,8 +29,6 @@
   "scoreXprimary_SGSH_s41",
   "evalprimary_SGSS_s41",
   "scoreE3_P4_SGSS_s41",
-  "scoreXprimary_SGSS_s41",
-  "evalpostq_LAT40SG_s40",
-  "evalpostq_LAT40SG_s41"
+  "scoreXprimary_SGSS_s41"
  ]
 }

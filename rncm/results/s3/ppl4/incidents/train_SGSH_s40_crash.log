@@ -1,0 +1,59 @@
+PPL-4 cell select=sample target=hard kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGSH_s40
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1, "videos": 32, "loss": 7.0906, "lr": 5.333333099387159e-06, "units": 3.0, "sec": 1.1, "loss_r": 7.0905890464782715, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"step": 500, "videos": 16000, "loss": 5.526, "lr": 0.00039562952014676116, "units": 1500.0, "sec": 441.2, "loss_r": 5.526000499725342, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"eval": {"step": 500, "videos": 16000, "fwd_ce": [6.0819, 5.9344, 5.7874, 5.7303], "posterior_gain": 0.0, "ce_own_plan": 6.0567, "units": 1500.0, "sec": 593.1}}
+pause requested: full checkpoint at step 590; exit 5
+PPL-4 cell select=sample target=hard kappa=18.6; ledger RETRY_VERSION 2; threads 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\pause\train_SGSH_s40
+resumed at 590
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1000, "videos": 32000, "loss": 4.6711, "lr": 0.0003827090915285202, "units": 3000.0, "sec": 1836.4, "loss_r": 4.671051979064941, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\random.py", line 199, in fork_rng
+    yield
+  File "I:\tiyavideoproj\vidgeneration\rncm\tools\rngstate.py", line 34, in isolated
+    yield
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 227, in main
+    e = dict(step=step, videos=videos, **val_stats(model, a.arm, vcodes, vctx, glat), units=comp["units"], sec=round(time.time() - t0, 1))
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 95, in val_stats
+    ce.append(F.cross_entropy(lc.float().reshape(-1, Mo.VOCAB), c.reshape(-1)).item())
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\p4train.py", line 58, in <module>
+    main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl4\p4train.py", line 54, in main
+    TP.main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 226, in main
+    with rngstate.isolated():
+  File "C:\Users\Manish\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "I:\tiyavideoproj\vidgeneration\rncm\tools\rngstate.py", line 33, in isolated
+    with torch.random.fork_rng(devices=devs):
+  File "C:\Users\Manish\AppData\Local\Programs\Python\Python310\lib\contextlib.py", line 153, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\random.py", line 203, in fork_rng
+    device_mod.set_rng_state(device_rng_state, device)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\random.py", line 79, in set_rng_state
+    _lazy_call(cb)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\__init__.py", line 341, in _lazy_call
+    callable()
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\cuda\random.py", line 77, in cb
+    default_generator.set_state(new_state)
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+

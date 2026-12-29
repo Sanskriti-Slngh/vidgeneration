@@ -376,7 +376,135 @@
    "t1": 1798532239.3074741,
    "hours": 0.411,
    "done": true
+  },
+  {
+   "label": "PPL2 train SGAS_s41",
+   "start": "2026-12-29 00:37:20",
+   "t0": 1798533440.143464,
+   "t1": 1798533818.6914227,
+   "hours": 0.1052,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSS_s40",
+   "start": "2026-12-29 00:37:20",
+   "t0": 1798533440.1494648,
+   "t1": 1798533818.6894238,
+   "hours": 0.1051,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSH_s40",
+   "start": "2026-12-29 00:37:20",
+   "t0": 1798533440.143464,
+   "t1": 1798533819.1764975,
+   "hours": 0.1053,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGAS_s40",
+   "start": "2026-12-29 00:37:20",
+   "t0": 1798533440.143464,
+   "t1": 1798533818.8074734,
+   "hours": 0.1052,
+   "done": false
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/ppl4/p4train.py --select sample --target hard --name SGSH_s40 --seed 40 --max_wall_h 3.2",
+   "start": "2026-12-29 00:37:15",
+   "t0": 1798533435.3805737,
+   "t1": 1798533867.312383,
+   "hours": 0.12,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/ppl4/p4train.py --select argmin --target soft --name SGAS_s40 --seed 40 --max_wall_h 3.2",
+   "start": "2026-12-29 00:37:15",
+   "t0": 1798533435.3070595,
+   "t1": 1798533867.9059434,
+   "hours": 0.1202,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/ppl4/p4train.py --select sample --target soft --name SGSS_s40 --seed 40 --max_wall_h 3.2",
+   "start": "2026-12-29 00:37:15",
+   "t0": 1798533435.4715717,
+   "t1": 1798533868.4111552,
+   "hours": 0.1203,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 1): study3/ppl4/p4train.py --select argmin --target soft --name SGAS_s41 --seed 41 --max_wall_h 3.2",
+   "start": "2026-12-29 00:37:15",
+   "t0": 1798533435.561573,
+   "t1": 1798533868.8165596,
+   "hours": 0.1203,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGSS_s41",
+   "start": "2026-12-29 00:44:54",
+   "t0": 1798533894.1786742,
+   "t1": 1798534028.8376448,
+   "hours": 0.0374,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSH_s41",
+   "start": "2026-12-29 00:44:54",
+   "t0": 1798533894.1862912,
+   "t1": 1798534028.399138,
+   "hours": 0.0373,
+   "done": false
+  },
+  {
+   "label": "PPL4 eval LAT40SG_s40 postq",
+   "start": "2026-12-29 00:44:54",
+   "t0": 1798533894.2439156,
+   "t1": 1798533915.8830774,
+   "hours": 0.006,
+   "done": true
+  },
+  {
+   "label": "PPL4 eval LAT40SG_s41 postq",
+   "start": "2026-12-29 00:44:54",
+   "t0": 1798533894.2509434,
+   "t1": 1798533916.17914,
+   "hours": 0.0061,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm LAT40SG_s40 --parts postq --done DONE_postq",
+   "start": "2026-12-29 00:44:50",
+   "t0": 1798533890.0882077,
+   "t1": 1798533916.9110472,
+   "hours": 0.0075,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm LAT40SG_s41 --parts postq --done DONE_postq",
+   "start": "2026-12-29 00:44:50",
+   "t0": 1798533890.1492112,
+   "t1": 1798533917.2032406,
+   "hours": 0.0075,
+   "done": true
+  },
+  {
+   "label": "PPL2 train SGAS_s40",
+   "start": "2026-12-29 00:46:24",
+   "t0": 1798533984.0505962,
+   "t1": 1798533997.7953806,
+   "hours": 0.0038,
+   "done": false
+  },
+  {
+   "label": "PPL2 train SGSH_s40",
+   "start": "2026-12-29 00:46:24",
+   "t0": 1798533984.1435952,
+   "t1": 1798533998.320409,
+   "hours": 0.0039,
+   "done": false
   }
  ],
- "total_h": 0.6954
+ "total_h": 0.8543
 }
