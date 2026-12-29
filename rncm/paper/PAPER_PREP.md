@@ -6,7 +6,7 @@
   - **established**: a preregistered rule, both seeds, dev pools;
   - **exploratory**: a secondary or descriptive measure, or a post-hoc reading;
   - **hypothesis**: not tested.
-- PPL-4 items stay [PENDING] until `results/s3/ppl4/p4_analysis.json` exists.
+- PPL-4 results are in (2026-12-29, `study3/ppl4/REPORT_PPL4.md`); the former [PENDING] slots are filled below.
 - Nothing here is a confirmation-pool result; confirm3 is sealed.
 
 ## 1. Motivation (for the introduction)
@@ -102,7 +102,9 @@ flowchart LR
 G-LAT-40 (VQ, open path)          0.22 / 0.21
    | PPL-3: block the prior-fitting gradient into the encoder          +0.09 / +0.10   (established, VQ family)
 LAT40SG = AH (VQ, blocked)        0.31 / 0.31
-   | PPL-4: code selection (argmin -> sample) x prior target (hard -> soft)   [PENDING]
+   | PPL-4: sample + soft (SS)                                          +0.13 / +0.07   (established: simple effect S+)
+   |        selection alone (SH) +0.04 / +0.03 (U); soft target alone (AS) +0.02 / +0.01 (L)
+SS (VQ, blocked, sample + soft)  0.44 / 0.39   (ORACLE 0.67 / 0.65)
    | not varied: STE form, codebook timing / feed, learned kappa         (hypotheses only)
 C0 (categorical, blocked)         0.44 / 0.42
    | remaining to the no-plan / fixed-hierarchy references
@@ -126,6 +128,9 @@ G-FLAT 0.52 / 0.50        G-HIER 0.54 / 0.53
   - for a categorical plan, precision and COV are equivalent (L), though identity and the posterior plan still
     degrade when the path is open;
   - the effect is family-dependent (interaction S−; branch 3; PPL-3).
+- **E6 [PPL-4].** On the blocked VQ plan, sampled code selection with a soft prior target raises PRIOR precision
+  by +0.125 / +0.073 and COV by +0.055 / +0.053 (S+), recovering 95% / 73% of the gap to C0. Levels A, B and C are
+  not met: single factors are below the margin at s41, ORACLE drops at s41, and every cell is below G-FLAT and G-HIER.
 
 ### Exploratory
 
@@ -142,9 +147,18 @@ G-FLAT 0.52 / 0.50        G-HIER 0.54 / 0.53
   validation features enter the EMA codebook 15 times per run, with no generator training on them. It should be
   disclosed. It is not expected to change any comparison, because every lat40 arm has it.
 
+- **X6 [PPL-4].** Under sampled selection, the plan's information sits in code neighborhoods (VALID hit rate
+  0.07–0.08, ORACLE 0.61–0.67). With a hard target, sampling weakens the prior's context use (KL m0 1.27 / 1.13);
+  the soft target restores it (1.85 / 1.58). One reading is a train/test match between prior samples and realizer
+  inputs; it is not tested.
+- **X7 [PPL-4].** SS reaches C0's sampled precision (−0.006 / −0.027) with ORACLE 0.672 / 0.649. Level B still
+  fails: ORACLE drops by 0.037 vs AH at s41.
+
 ### Hypotheses (not tested)
 
-- **H1.** The remaining categorical-vs-VQ gap lies in code selection and/or the soft prior target [PPL-4 tests this].
+- ~~**H1.** The remaining categorical-vs-VQ gap lies in code selection and/or the soft prior target [PPL-4 tests this].~~
+  **[PPL-4]** Tested. Together they recover 73–95% of it (E6). Neither alone reaches the margin at both seeds
+  (Level A not met), so the attribution to a single factor stays unresolved.
 - **H2.** If PPL-4 leaves a residual: the STE form, the codebook timing and feed, or the learned κ. Untested; no
   attribution will be made.
 - **H3.** Compact or revisable plans improve efficiency or control. No evidence yet; compact planning was deferred.
@@ -155,7 +169,7 @@ G-FLAT 0.52 / 0.50        G-HIER 0.54 / 0.53
   No superiority claim is made unless PPL-4 Level C "exceeds" holds.
 - No efficiency claim is made: the matched-call comparison was not run.
 
-## 5. PPL-4 slots in the results section [PENDING]
+## 5. PPL-4 slots in the results section (filled 2026-12-29: `REPORT_PPL4.md` §§2–4, `results/s3/ppl4/p4_tables.md`)
 
 - **Levels A / B / C** (`PROTOCOL_PPL4.md` §4.2): reported verbatim from `p4_analysis.json`.
 - **Absolute table** (both seeds): CAB, C0, AH, AS, SH, SS, G-FLAT and G-HIER, for precision, COV, IDN, spread and

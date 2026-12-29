@@ -49,6 +49,11 @@
 | 33 | PPL-2's posterior-type gain is only partly the gradient path: with the path blocked in both families the categorical arm still leads by 0.10–0.13 | X (decomposition, both seeds) | same, §3.2 | G = Δ_VQ + R_blocked: Δ_VQ 41% / 50% of G; G = Δ_CAT + R_open: Δ_CAT 2% / −8% | Residual bundles code sampling, ST form, codebook timing, κ, soft target (audit §2.2); not decomposed |
 | 34 | Blocking the path gives the VQ family the most informative plan of any arm, but its prior lags further behind | O (both seeds, secondary) | same, §3.3 | LAT40SG ORACLE 0.672 / 0.686 (C0 0.64; G-FLAT 0.52 / 0.50 PRIOR); posterior gain 4.1–4.3 nats; within-model gap 0.36 / 0.37; VALID-plan dependency gain D 1.2–1.4 (categorical ≈ 0) | The D-based account of the remaining gap is a hypothesis |
 | 35 | Compact planning: does a short plan control motion or does the realizer rely on the context; short plans vs G-FLAT at matched calls | **P** (PPL-3 Phase 4 not run: budget) | `REPORT_PPL3.md` §6 | — | ≈ 1.5–2.3 GPU-h (compact + flatcalls) + 1.0–1.5 (short-plan coordination) to complete |
+| 36 | On the blocked VQ plan, sampled code selection combined with a soft prior target raises sampled-plan precision and coverage | **S** (PPL-4 simple effect SS − AH S+, Holm within seed, both seeds) | `results/s3/ppl4/p4_analysis.json`, `study3/ppl4/REPORT_PPL4.md` §3 | precision +0.125 [0.099, 0.152] / +0.073 [0.048, 0.099]; COV / ceiling +0.055 / +0.053; identity failure −0.071 / −0.041 (U); 95% / 73% of R = C0 − AH | dev pools; κ fixed at 18.6; 7,500 steps |
+| 37 | Either factor alone (code selection or soft target) explains the categorical-vs-VQ gap | **N at the preregistered magnitude** (Level A not met: main effects U, s41 below the 0.05 margin) | same, §3.1 | selection +0.070 / +0.047; target +0.056 / +0.027 (both Holm-significant at both seeds); interaction +0.068 / +0.028 (U) | R stays formally unresolved; not attributed to the STE or codebook timing |
+| 38 | SS preserves the VQ plan's information (representation success) | **N** (Level B: ORACLE non-inferiority fails at s41) | same, §3.4 | ORACLE SS − AH −0.000 [−0.021, 0.021] / −0.037 [−0.058, −0.015]; within-model gap −0.126 / −0.110 | SS ORACLE 0.672 / 0.649 still ≥ C0's 0.642 / 0.639 (cross-tier, descriptive) |
+| 39 | Any PPL-4 cell matches or exceeds G-FLAT and G-HIER | **N** (Level C not met for any cell) | same, §3.4 | SS − G-FLAT precision −0.084 / −0.117; SS − G-HIER −0.101 / −0.144; IDN +0.09–0.16 | No superiority claim |
+| 40 | Under sampled selection the plan's information is carried by code neighborhoods; the soft target restores the prior's context use lost under a hard target | X (descriptive, both seeds) | same, §4 | VALID hit rate 0.07–0.08 vs 0.45–0.47; ORACLE 0.61–0.67; KL m0 SH 1.27 / 1.13, SS 1.85 / 1.58, AH 1.80 / 1.87 | Hypothesis-level mechanism; F2 code-identity statistics not comparable across selection modes |
 
 ## B. Limitations to state in the paper
 1. **Synthetic, low-resolution domain:** two digits in 64×64, and the event law is known by construction. These are
@@ -93,3 +98,8 @@
 - "Coordinating a future is not sufficient for generating a lawful one: a learned plan latent that coordinates as much
   as coarse codes is 0.35 less precise, and a latent-swap diagnostic shows that a perfect plan closes the gap, while realization order
   does not affect it." (exploratory follow-up; two seeds)
+- "On a deterministic VQ plan latent with the prior-fitting path blocked, training with sampled code selection and a soft
+  prior target raises sampled-plan precision by 0.07–0.13 and coverage by 0.05, recovering 73–95% of the gap to a
+  stochastic categorical plan. Neither change alone does so at the prespecified magnitude, and the combination costs some
+  posterior-plan information at one of two seeds. All learned-plan generators remain below the no-plan and designed-plan
+  baselines (precision −0.08 to −0.14)." (PPL-4, two seeds, preregistered rule, dev pools)

@@ -14,6 +14,12 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 | 7. Writing, figures, internal review | Jan 3–11 | — | — |
 | 8. Abstract (Jan 12 internal, Jan 14 official); paper (Jan 22) | | | |
 
+## Update 2026-12-29 (afternoon): PPL-4 done (`study3/ppl4/REPORT_PPL4.md`; 8.947 of 10.5 GPU-h, cap raised by approval)
+
+- **SS (sample + soft) S+:** PRIOR +0.125 / +0.073, COV +0.055 / +0.053; 73–95% of the gap to C0.
+- **Levels:** A not met (single-factor main effects U), B not met (ORACLE −0.037 at s41), C not met (SS 0.08–0.14 below G-FLAT / G-HIER).
+- **Not started:** confirm3 sealed; no new training; compact planning deferred. Next-step recommendation in the hand-off message; awaiting approval.
+
 ## Update 2026-12-29: PPL-4 approved and preregistered (`study3/ppl4/PROTOCOL_PPL4.md`; new cap 8 GPU-h, target ~6)
 
 - **Design:** code selection (argmin vs sample) × prior target (hard vs soft sg(q)) on the blocked-path VQ plan.

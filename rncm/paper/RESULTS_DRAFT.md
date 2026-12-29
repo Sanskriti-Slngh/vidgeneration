@@ -115,7 +115,26 @@ The Phase 4 diagnostic was preregistered and implemented but not run within the 
 - **No efficiency or control claim is made.** Fewer plan tokens alone is not an efficiency claim, and the matched-call comparison was not run.
 - **Compute to complete:** ≈ 3–4.5 union GPU-hours (`REPORT_PPL3.md` §6).
 
+## R9. Code selection × prior target on the blocked VQ plan (S for SS's simple effect; levels A/B/C not met) [PPL-4]
+
+Source: `study3/ppl4/REPORT_PPL4.md`, `results/s3/ppl4/p4_analysis.json` (preregistered: `PROTOCOL_PPL4.md`).
+- **Design:** 2 × 2 on LAT40SG (= AH). Code selection: argmin vs a keyed sample from q, κ = 18.6. Prior target: hard vs soft sg(q). Seeds 40 and 41; everything else matched.
+- **Combination:** sampled selection with a soft target (SS) raises PRIOR precision by +0.125 [0.099, 0.152] / +0.073 [0.048, 0.099]. COV rises by +0.055 / +0.053 (both S+), and identity failure falls by 0.07 / 0.04. This recovers 95% / 73% of the gap R = C0 − AH.
+- **Single factors:**
+  - Both main effects are positive and Holm-significant at both seeds: selection +0.070 / +0.047, target +0.056 / +0.027.
+  - Neither reaches the 0.05 margin at seed 41, so both have status U. Alone, AS is L and SH is U.
+  - **Level A is not met**, so R stays formally unresolved at the preregistered magnitude. Nothing is attributed to the STE or the codebook timing.
+- **Level B (not met):** SS fails only ORACLE non-inferiority at seed 41 (−0.037 [−0.058, −0.015]; s40 −0.000). SH loses ORACLE at both seeds.
+- **Level C (not met):** SS is 0.08–0.14 below G-FLAT and G-HIER in precision, 0.05–0.11 below in COV, and 0.09–0.16 worse in identity. No superiority claim is made.
+- **Exploratory:**
+  - SS reaches C0's sampled precision (−0.006 [−0.033, 0.020] / −0.027 [−0.052, −0.001]) while keeping ORACLE 0.672 / 0.649 (C0 0.642 / 0.639).
+  - Under sampling, the plan's information sits in code neighborhoods, not exact codes: the VALID hit rate is 0.07–0.08.
+  - With a hard target, sampling weakens the prior's context use (KL m0 1.27 / 1.13 vs 1.80 / 1.87); the soft target restores it.
+  - The within-model gap of SS (0.24 / 0.26) leaves the prior as the bottleneck.
+
 ## R8. What is established, what is exploratory, what is new, what needs more evidence
+
+*(Update 2026-12-29: PPL-4 results are in R9. The "recommended next experiment" below was run as PPL-4.)*
 
 **Established** (preregistered rules, two seeds, dev pools):
 - override composition makes a multiscale tokenizer usable for coarse-to-fine generation (R1);
@@ -134,7 +153,7 @@ The Phase 4 diagnostic was preregistered and implemented but not run within the 
 **Needs more evidence:**
 - any claim that the learned plan beats a no-plan generator (it does not yet: 0.04–0.07 below G-FLAT / G-HIER in precision);
 - any compact-planning, allocation or efficiency claim (R7);
-- what causes the remaining 0.10–0.13 between the families;
+- what causes the remaining 0.10–0.13 between the families (PPL-4: sampled selection with a soft target recovers 73–95% of it; single factors are below the margin at one seed; see R9);
 - confirm3 (sealed) for whatever is claimed in the paper;
 - the long-term goal (learned hierarchical representations that allocate computation and reconsider earlier decisions) is **not** established by nested dropout's ordering.
 
