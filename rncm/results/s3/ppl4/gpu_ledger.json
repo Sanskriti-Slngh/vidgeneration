@@ -852,7 +852,103 @@
    "t1": 1798564902.2652292,
    "hours": 1.1799,
    "done": true
+  },
+  {
+   "label": "PPL4 eval SGAS_s40 std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency",
+   "start": "2026-12-29 12:39:27",
+   "t0": 1798576767.2308097,
+   "t1": 1798578489.1655536,
+   "hours": 0.4783,
+   "done": true
+  },
+  {
+   "label": "PPL4 eval SGSH_s40 std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency",
+   "start": "2026-12-29 12:39:27",
+   "t0": 1798576767.8134139,
+   "t1": 1798578495.9302418,
+   "hours": 0.48,
+   "done": true
+  },
+  {
+   "label": "PPL4 eval SGSS_s40 std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency",
+   "start": "2026-12-29 12:39:28",
+   "t0": 1798576768.0271103,
+   "t1": 1798578494.5253267,
+   "hours": 0.4796,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm SGAS_s40 --parts std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency --done DONE_primary",
+   "start": "2026-12-29 12:39:21",
+   "t0": 1798576761.466774,
+   "t1": 1798578494.2030814,
+   "hours": 0.4813,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm SGSS_s40 --parts std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency --done DONE_primary",
+   "start": "2026-12-29 12:39:21",
+   "t0": 1798576761.6522942,
+   "t1": 1798578497.9228892,
+   "hours": 0.4823,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm SGSH_s40 --parts std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency --done DONE_primary",
+   "start": "2026-12-29 12:39:21",
+   "t0": 1798576761.5137782,
+   "t1": 1798578498.5226376,
+   "hours": 0.4825,
+   "done": true
+  },
+  {
+   "label": "PPL4 eval SGAS_s41 std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency",
+   "start": "2026-12-29 13:08:36",
+   "t0": 1798578516.6020982,
+   "t1": 1798580374.101128,
+   "hours": 0.516,
+   "done": true
+  },
+  {
+   "label": "PPL4 eval SGSS_s41 std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency",
+   "start": "2026-12-29 13:08:37",
+   "t0": 1798578517.3212976,
+   "t1": 1798580384.3562515,
+   "hours": 0.5186,
+   "done": true
+  },
+  {
+   "label": "PPL4 eval SGSH_s41 std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency",
+   "start": "2026-12-29 13:08:37",
+   "t0": 1798578517.6155283,
+   "t1": 1798580382.4354844,
+   "hours": 0.518,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm SGAS_s41 --parts std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency --done DONE_primary",
+   "start": "2026-12-29 13:08:25",
+   "t0": 1798578505.258938,
+   "t1": 1798580375.3262627,
+   "hours": 0.5195,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm SGSH_s41 --parts std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency --done DONE_primary",
+   "start": "2026-12-29 13:08:25",
+   "t0": 1798578505.4840086,
+   "t1": 1798580383.6931255,
+   "hours": 0.5217,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 0): study3/ppl4/p4eval.py gen --arm SGSS_s41 --parts std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency --done DONE_primary",
+   "start": "2026-12-29 13:08:25",
+   "t0": 1798578505.4880128,
+   "t1": 1798580385.63423,
+   "hours": 0.5223,
+   "done": true
   }
  ],
- "total_h": 7.9422
+ "total_h": 8.9471
 }

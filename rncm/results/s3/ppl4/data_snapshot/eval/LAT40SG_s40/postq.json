@@ -1,0 +1,19 @@
+{
+ "cell": [
+  "argmin",
+  "hard"
+ ],
+ "kappa": 18.6,
+ "n_contexts": 1024,
+ "distinct_codes_own": 1024,
+ "distinct_codes_argmin": 1024,
+ "pooled_entropy_own_nats": 6.857917785644531,
+ "codebook_live_ema": 1024,
+ "mean_H_q": 3.0568110942840576,
+ "mean_maxp": 0.2417299598455429,
+ "mean_sel_eq_argmin": 1.0,
+ "mean_ce_prior_own": 3.7950234413146973,
+ "mean_kl_q_prior": 2.2731428146362305,
+ "mean_ce_prior_argmin": 3.7950234413146973,
+ "sec": 20.695751667022705
+}

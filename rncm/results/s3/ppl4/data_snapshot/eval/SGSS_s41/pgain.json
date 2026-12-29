@@ -1,0 +1,6 @@
+{
+ "posterior_gain": 3.412287274528952,
+ "ce_own_plan": 3.156953789206112,
+ "ce_other_plan": 6.569241063735064,
+ "n_contexts": 1024
+}

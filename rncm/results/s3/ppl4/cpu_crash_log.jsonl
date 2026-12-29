@@ -20,3 +20,21 @@
 {"cmd": ["study3/ppl4/p4train.py", "--select", "argmin", "--target", "soft", "--name", "SGAS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4593.9, "time": "2026-12-29 09:15:57"}
 {"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "hard", "--name", "SGSH_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4584.7, "time": "2026-12-29 09:16:18"}
 {"cmd": ["study3/ppl4/p4train.py", "--select", "sample", "--target", "soft", "--name", "SGSS_s41", "--seed", "41", "--max_wall_h", "3.2"], "attempt": 1, "code": 0, "s": 4247.7, "time": "2026-12-29 09:21:42"}
+{"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "SGAS_s40", "--parts", "std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 1732.7, "time": "2026-12-29 13:08:14"}
+{"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "SGSS_s40", "--parts", "std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 1736.3, "time": "2026-12-29 13:08:17"}
+{"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "SGSH_s40", "--parts", "std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 1737.0, "time": "2026-12-29 13:08:18"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P4_SGAS_s40", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 403.9, "time": "2026-12-29 13:15:08"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P4_SGSH_s40", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 620.3, "time": "2026-12-29 13:25:54"}
+{"cmd": ["study3/ppl4/p4eval.py", "score", "--arm", "SGAS_s40", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 1614.0, "time": "2026-12-29 13:35:19"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P4_SGSS_s40", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 75.8, "time": "2026-12-29 13:36:38"}
+{"cmd": ["study3/ppl4/p4eval.py", "score", "--arm", "SGSH_s40", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 695.5, "time": "2026-12-29 13:37:51"}
+{"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "SGAS_s41", "--parts", "std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 1870.1, "time": "2026-12-29 13:39:35"}
+{"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "SGSH_s41", "--parts", "std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 1878.2, "time": "2026-12-29 13:39:43"}
+{"cmd": ["study3/ppl4/p4eval.py", "gen", "--arm", "SGSS_s41", "--parts", "std,swap,cond,ctxdep,ctxuse,postq,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 1880.1, "time": "2026-12-29 13:39:45"}
+{"cmd": ["study3/ppl4/p4eval.py", "score", "--arm", "SGSS_s40", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 207.0, "time": "2026-12-29 13:40:19"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P4_SGAS_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 58.3, "time": "2026-12-29 13:40:51"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P4_SGSH_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 60.1, "time": "2026-12-29 13:41:53"}
+{"cmd": ["study3/ppl4/p4eval.py", "score", "--arm", "SGAS_s41", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 211.0, "time": "2026-12-29 13:43:54"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P4_SGSS_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 58.2, "time": "2026-12-29 13:45:21"}
+{"cmd": ["study3/ppl4/p4eval.py", "score", "--arm", "SGSH_s41", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 210.2, "time": "2026-12-29 13:45:53"}
+{"cmd": ["study3/ppl4/p4eval.py", "score", "--arm", "SGSS_s41", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 192.4, "time": "2026-12-29 13:48:35"}

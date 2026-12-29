@@ -2,26 +2,7 @@
  "running": [],
  "stopping": [],
  "mode": "run",
- "live_h": 7.942,
- "ledger_h": 7.942,
- "pending": [
-  "evalprimary_SGAS_s40",
-  "scoreE3_P4_SGAS_s40",
-  "scoreXprimary_SGAS_s40",
-  "evalprimary_SGSH_s40",
-  "scoreE3_P4_SGSH_s40",
-  "scoreXprimary_SGSH_s40",
-  "evalprimary_SGSS_s40",
-  "scoreE3_P4_SGSS_s40",
-  "scoreXprimary_SGSS_s40",
-  "evalprimary_SGAS_s41",
-  "scoreE3_P4_SGAS_s41",
-  "scoreXprimary_SGAS_s41",
-  "evalprimary_SGSH_s41",
-  "scoreE3_P4_SGSH_s41",
-  "scoreXprimary_SGSH_s41",
-  "evalprimary_SGSS_s41",
-  "scoreE3_P4_SGSS_s41",
-  "scoreXprimary_SGSS_s41"
- ]
+ "live_h": 8.947,
+ "ledger_h": 8.947,
+ "pending": []
 }

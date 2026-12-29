@@ -1,0 +1,6 @@
+scored I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\eval\SGSS_s40\ORACLE
+scored I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl4\eval\SGSS_s40\SHUF
+scored cond SGSS_s40 VALID
+scored cond SGSS_s40 OTHER
+scored cond SGSS_s40 RECOMB
+scored cond SGSS_s40 PRIOR

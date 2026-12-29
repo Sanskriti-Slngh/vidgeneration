@@ -1,0 +1,18 @@
+{
+ "name": "P4_SGSS_s40__dev3t",
+ "arm": "lat",
+ "tok": "A_ovr",
+ "limit": 0,
+ "pool": "dev3t",
+ "marker": "",
+ "arm_spec": {
+  "kind": "lat",
+  "gen": "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\ppl4\\gen_SGSS_s40\\gen.pt",
+  "seed": 40,
+  "prior": "joint",
+  "p4cell": [
+   "sample",
+   "soft"
+  ]
+ }
+}

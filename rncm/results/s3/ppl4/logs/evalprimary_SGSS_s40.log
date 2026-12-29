@@ -1,0 +1,12 @@
+PPL-4 eval SGSS_s40 cell ('SS', 'sample', 'soft') threads 2
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+P4_SGSS_s40__dev3t fwd2
+SGSS_s40 std 371s
+SGSS_s40 swap 273s
+SGSS_s40 cond 297s
+SGSS_s40 ctxdep 177s
+SGSS_s40 ctxuse 527s
+SGSS_s40 postq 16s
+SGSS_s40 prefixce 38s
+SGSS_s40 latency 26s
