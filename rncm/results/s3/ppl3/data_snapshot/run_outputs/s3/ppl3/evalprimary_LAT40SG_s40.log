@@ -1,0 +1,31 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+P3_LAT40SG_s40__dev3t fwd2
+LAT40SG_s40 std 217s
+P3_LAT40SG_s40__dev3t nested 0 9s
+P3_LAT40SG_s40__dev3t nested 16 78s
+P3_LAT40SG_s40__dev3t nested 32 149s
+P3_LAT40SG_s40__dev3t nested 48 232s
+LAT40SG_s40 std 24s
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+LAT40SG_s40 cond 204s
+LAT40SG_s40 ctxdep 123s
+LAT40SG_s40 prefixce 35s
+LAT40SG_s40 swap 200s
+LAT40SG_s40 ctxuse 184s
+LAT40SG_s40 latency 14s
+P3_LAT40SG_s40__dev3t nested 0 6s
+P3_LAT40SG_s40__dev3t nested 16 53s
+P3_LAT40SG_s40__dev3t nested 32 100s
+P3_LAT40SG_s40__dev3t nested 48 142s
+P3_LAT40SG_s40__dev3t nested 64 184s
+P3_LAT40SG_s40__dev3t nested 80 225s
+P3_LAT40SG_s40__dev3t nested 96 266s
+P3_LAT40SG_s40__dev3t nested 112 307s
+P3_LAT40SG_s40__dev3t nested 128 347s
+P3_LAT40SG_s40__dev3t nested 144 390s
+P3_LAT40SG_s40__dev3t nested 160 432s
+P3_LAT40SG_s40__dev3t nested 176 474s
+P3_LAT40SG_s40__dev3t nested 192 516s
+P3_LAT40SG_s40__dev3t nested 208 558s

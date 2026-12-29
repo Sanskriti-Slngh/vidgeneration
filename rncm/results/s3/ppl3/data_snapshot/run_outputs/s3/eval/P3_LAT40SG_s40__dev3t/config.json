@@ -1,0 +1,14 @@
+{
+ "name": "P3_LAT40SG_s40__dev3t",
+ "arm": "lat",
+ "tok": "A_ovr",
+ "limit": 0,
+ "pool": "dev3t",
+ "marker": "",
+ "arm_spec": {
+  "kind": "lat",
+  "gen": "I:\\tiyavideoproj\\vidgeneration\\rncm\\runs\\s3\\ppl3\\gen_LAT40SG_s40\\gen.pt",
+  "seed": 40,
+  "prior": "joint"
+ }
+}

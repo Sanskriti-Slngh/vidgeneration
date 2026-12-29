@@ -26,3 +26,10 @@
 {"cmd": ["study3/ppl3/p3_cost.py"], "attempt": 1, "code": 0, "s": 153.3, "time": "2026-12-28 19:33:06"}
 {"cmd": ["study3/ppl3/p3eval.py", "score", "--arm", "C0ST_s40", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 343.2, "time": "2026-12-28 19:36:16"}
 {"cmd": ["study3/ppl3/p3eval.py", "score", "--arm", "LAT40SG_s41", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 266.6, "time": "2026-12-28 19:37:29"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "CA_s40", "--parts", "ctxdep", "--done", "DONE_ctxdep"], "attempt": 1, "code": 0, "s": 67.6, "time": "2026-12-28 21:37:16"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s40", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "40", "--prior_path", "blocked"], "attempt": 1, "code": 5, "s": 139.2, "time": "2026-12-28 21:46:57"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s40", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "40", "--prior_path", "blocked"], "attempt": 1, "code": 5, "s": 21.1, "time": "2026-12-28 21:47:30"}
+{"cmd": ["study3/ppl3/p3train.py", "--name", "LAT40SG_s40", "--max_wall_h", "3.0", "--arm", "lat40", "--seed", "40", "--prior_path", "blocked"], "attempt": 1, "code": 0, "s": 1710.7, "time": "2026-12-28 22:18:03"}
+{"cmd": ["study3/ppl3/p3eval.py", "gen", "--arm", "C0ST_s41", "--parts", "std,p3,swap,cond,ctxuse,ctxdep,prefixce,latency", "--done", "DONE_primary"], "attempt": 1, "code": 0, "s": 2904.2, "time": "2026-12-28 22:37:57"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P3_C0ST_s41", "--pool", "dev3t"], "attempt": 1, "code": 0, "s": 89.4, "time": "2026-12-28 22:39:35"}
+{"cmd": ["study3/ppl3/p3eval.py", "score", "--arm", "C0ST_s41", "--done", "DONE_scoreXprimary"], "attempt": 1, "code": 0, "s": 276.8, "time": "2026-12-28 22:42:42"}

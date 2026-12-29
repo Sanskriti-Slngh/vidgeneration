@@ -50,7 +50,9 @@ def jobs():
     # Phase 2 evaluations of the new arms (eval_p2's PPL-2 primary set + realization CE gains + ctxdep)
     for s in SEEDS:
         for a in (f"LAT40SG_s{s}", f"C0ST_s{s}"):
-            J.append(evalj(a, "std,p3,swap,cond,ctxuse,ctxdep,prefixce,latency", "primary", [GEN(a)], 1.7))
+            # 2026-12-28 22:27 (budget nearly spent): same parts, primary outcomes first (std; cond, whose VALID plans ctxdep reads; ctxdep), the long
+            # secondary coordination part (p3) last; completed parts are kept, so the order changes nothing else
+            J.append(evalj(a, "std,cond,ctxdep,prefixce,swap,ctxuse,latency,p3", "primary", [GEN(a)], 1.7))
             J.append(score_e3(f"P3_{a}", [f(EDIR(a), "DONE_primary")]))
             J.append(score_x(a, "primary", [f(EDIR(a), "DONE_primary")]))
     # matched (existing) arms and every PPL-2 prior arm: per-row context dependence (prior forwards only)

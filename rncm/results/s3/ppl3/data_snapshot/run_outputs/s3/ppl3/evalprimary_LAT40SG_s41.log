@@ -1,0 +1,44 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+P3_LAT40SG_s41__dev3t fwd2
+LAT40SG_s41 std 353s
+P3_LAT40SG_s41__dev3t nested 0 22s
+P3_LAT40SG_s41__dev3t nested 16 218s
+P3_LAT40SG_s41__dev3t nested 32 391s
+P3_LAT40SG_s41__dev3t nested 48 514s
+P3_LAT40SG_s41__dev3t nested 64 1131s
+P3_LAT40SG_s41__dev3t nested 80 1227s
+P3_LAT40SG_s41__dev3t nested 96 1342s
+P3_LAT40SG_s41__dev3t nested 112 1408s
+P3_LAT40SG_s41__dev3t nested 128 1474s
+P3_LAT40SG_s41__dev3t nested 144 1543s
+P3_LAT40SG_s41__dev3t nested 160 1610s
+P3_LAT40SG_s41__dev3t nested 176 1678s
+P3_LAT40SG_s41__dev3t nested 192 1745s
+P3_LAT40SG_s41__dev3t nested 208 1814s
+P3_LAT40SG_s41__dev3t nested 224 1879s
+P3_LAT40SG_s41__dev3t nested 240 1947s
+P3_LAT40SG_s41__dev3t coupled 0 8s
+P3_LAT40SG_s41__dev3t coupled 16 42s
+P3_LAT40SG_s41__dev3t coupled 32 75s
+P3_LAT40SG_s41__dev3t coupled 48 109s
+P3_LAT40SG_s41__dev3t coupled 64 142s
+P3_LAT40SG_s41__dev3t coupled 80 175s
+P3_LAT40SG_s41__dev3t coupled 96 209s
+P3_LAT40SG_s41__dev3t coupled 112 242s
+P3_LAT40SG_s41__dev3t coupled 128 274s
+P3_LAT40SG_s41__dev3t coupled 144 310s
+P3_LAT40SG_s41__dev3t coupled 160 344s
+P3_LAT40SG_s41__dev3t coupled 176 380s
+P3_LAT40SG_s41__dev3t coupled 192 415s
+P3_LAT40SG_s41__dev3t coupled 208 450s
+P3_LAT40SG_s41__dev3t coupled 224 484s
+P3_LAT40SG_s41__dev3t coupled 240 520s
+P3_LAT40SG_s41__dev3t pathway {'kl_swap': 2.3262152671813965, 'posterior_gain': 4.3089118003845215, 'latent_live_codes': 1024}
+LAT40SG_s41 p3 2570s
+LAT40SG_s41 swap 193s
+LAT40SG_s41 cond 212s
+LAT40SG_s41 ctxuse 337s
+LAT40SG_s41 ctxdep 119s
+LAT40SG_s41 prefixce 29s
+LAT40SG_s41 latency 20s

@@ -1,0 +1,49 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+P3_C0ST_s41__dev3t fwd2
+C0ST_s41 std 174s
+P3_C0ST_s41__dev3t nested 0 8s
+P3_C0ST_s41__dev3t nested 16 70s
+P3_C0ST_s41__dev3t nested 32 132s
+P3_C0ST_s41__dev3t nested 48 193s
+P3_C0ST_s41__dev3t nested 64 256s
+P3_C0ST_s41__dev3t nested 80 328s
+P3_C0ST_s41__dev3t nested 96 392s
+P3_C0ST_s41__dev3t nested 112 455s
+P3_C0ST_s41__dev3t nested 128 523s
+P3_C0ST_s41__dev3t nested 144 590s
+P3_C0ST_s41__dev3t nested 160 652s
+P3_C0ST_s41__dev3t nested 176 1054s
+P3_C0ST_s41__dev3t nested 192 1115s
+P3_C0ST_s41__dev3t nested 208 1175s
+P3_C0ST_s41__dev3t nested 224 1231s
+P3_C0ST_s41__dev3t nested 240 1292s
+P3_C0ST_s41__dev3t coupled 0 8s
+P3_C0ST_s41__dev3t coupled 16 37s
+P3_C0ST_s41__dev3t coupled 32 66s
+P3_C0ST_s41__dev3t coupled 48 96s
+P3_C0ST_s41__dev3t coupled 64 125s
+P3_C0ST_s41__dev3t coupled 80 155s
+P3_C0ST_s41__dev3t coupled 96 186s
+P3_C0ST_s41__dev3t coupled 112 213s
+P3_C0ST_s41__dev3t coupled 128 252s
+P3_C0ST_s41__dev3t coupled 144 301s
+P3_C0ST_s41__dev3t coupled 160 348s
+P3_C0ST_s41__dev3t coupled 176 388s
+P3_C0ST_s41__dev3t coupled 192 433s
+P3_C0ST_s41__dev3t coupled 208 469s
+P3_C0ST_s41__dev3t coupled 224 508s
+P3_C0ST_s41__dev3t coupled 240 541s
+P3_C0ST_s41__dev3t pathway {'kl_swap': 1.0719579458236694, 'posterior_gain': 1.6982189416885376, 'latent_live_codes': 1024}
+C0ST_s41 p3 1927s
+C0ST_s41 swap 152s
+C0ST_s41 cond 190s
+I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\eval_p2.py:368: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  res["kappa"] = float(gen.post.log_kappa.exp())
+C0ST_s41 ctxuse 303s
+C0ST_s41 ctxdep 108s
+C0ST_s41 prefixce 26s
+C0ST_s41 latency 17s

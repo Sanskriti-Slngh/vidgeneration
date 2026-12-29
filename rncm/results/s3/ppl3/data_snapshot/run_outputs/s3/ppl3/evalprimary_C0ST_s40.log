@@ -1,0 +1,47 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+P3_C0ST_s40__dev3t fwd2
+C0ST_s40 std 353s
+P3_C0ST_s40__dev3t nested 0 22s
+P3_C0ST_s40__dev3t nested 16 209s
+P3_C0ST_s40__dev3t nested 32 387s
+P3_C0ST_s40__dev3t nested 48 502s
+P3_C0ST_s40__dev3t nested 64 1111s
+P3_C0ST_s40__dev3t nested 80 1222s
+P3_C0ST_s40__dev3t nested 96 1338s
+P3_C0ST_s40__dev3t nested 112 1404s
+P3_C0ST_s40__dev3t nested 128 1470s
+P3_C0ST_s40__dev3t nested 144 1539s
+P3_C0ST_s40__dev3t nested 160 1606s
+P3_C0ST_s40__dev3t nested 176 1673s
+P3_C0ST_s40__dev3t nested 192 1741s
+P3_C0ST_s40__dev3t nested 208 1810s
+P3_C0ST_s40__dev3t nested 224 1875s
+P3_C0ST_s40__dev3t nested 240 1943s
+P3_C0ST_s40__dev3t coupled 0 8s
+P3_C0ST_s40__dev3t coupled 16 42s
+P3_C0ST_s40__dev3t coupled 32 75s
+P3_C0ST_s40__dev3t coupled 48 108s
+P3_C0ST_s40__dev3t coupled 64 141s
+P3_C0ST_s40__dev3t coupled 80 175s
+P3_C0ST_s40__dev3t coupled 96 208s
+P3_C0ST_s40__dev3t coupled 112 242s
+P3_C0ST_s40__dev3t coupled 128 274s
+P3_C0ST_s40__dev3t coupled 144 308s
+P3_C0ST_s40__dev3t coupled 160 343s
+P3_C0ST_s40__dev3t coupled 176 380s
+P3_C0ST_s40__dev3t coupled 192 414s
+P3_C0ST_s40__dev3t coupled 208 449s
+P3_C0ST_s40__dev3t coupled 224 484s
+P3_C0ST_s40__dev3t coupled 240 521s
+P3_C0ST_s40__dev3t pathway {'kl_swap': 1.272144079208374, 'posterior_gain': 2.111603260040283, 'latent_live_codes': 1024}
+C0ST_s40 p3 2569s
+C0ST_s40 swap 193s
+C0ST_s40 cond 213s
+I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\eval_p2.py:368: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  res["kappa"] = float(gen.post.log_kappa.exp())
+C0ST_s40 ctxuse 338s
+C0ST_s40 ctxdep 118s
+C0ST_s40 prefixce 29s
+C0ST_s40 latency 20s

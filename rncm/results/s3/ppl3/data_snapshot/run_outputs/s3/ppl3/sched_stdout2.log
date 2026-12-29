@@ -1,0 +1,6 @@
+12-28 21:44:38 scheduler start; ledger 6.892 h; pause controller mode run
+12-28 21:44:38 start train_LAT40SG_s40 (live 6.892 h)
+12-28 21:47:08 paused train_LAT40SG_s40 (exit 5, full checkpoint)
+12-28 21:47:08 start train_LAT40SG_s40 (live 6.931 h)
+12-28 21:47:38 paused train_LAT40SG_s40 (exit 5, full checkpoint)
+12-28 21:47:39 start evalprimary_C0ST_s41 (live 6.937 h)

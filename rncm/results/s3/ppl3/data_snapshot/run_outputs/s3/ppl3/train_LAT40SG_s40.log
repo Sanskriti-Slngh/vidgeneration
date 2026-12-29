@@ -1,0 +1,77 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1, "videos": 32, "loss": 7.0906, "lr": 5.333333099387159e-06, "units": 3.0, "sec": 1.2, "loss_r": 7.0905890464782715, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"step": 500, "videos": 16000, "loss": 5.5276, "lr": 0.00039562952014676116, "units": 1500.0, "sec": 454.2, "loss_r": 5.52756929397583, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"eval": {"step": 500, "videos": 16000, "fwd_ce": [6.0667, 5.9587, 5.729, 5.7267], "posterior_gain": 0.0, "ce_own_plan": 5.9676, "units": 1500.0, "sec": 532.5}}
+{"step": 1000, "videos": 32000, "loss": 4.6955, "lr": 0.0003827090915285202, "units": 3000.0, "sec": 3185.4, "loss_r": 4.695498466491699, "loss_s": -0.0, "commit": 0.0, "live_latent": 1024}
+{"eval": {"step": 1000, "videos": 32000, "fwd_ce": [5.4726, 5.3946, 5.2439, 5.3982], "posterior_gain": 0.0, "ce_own_plan": 5.5673, "units": 3000.0, "sec": 3436.6}}
+I:\tiyavideoproj\vidgeneration\rncm\study3\latent_gen.py:241: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
+{"step": 1500, "videos": 48000, "loss": 11.5512, "lr": 0.0003618033988749895, "units": 4500.0, "sec": 5901.8, "loss_r": 4.318620204925537, "loss_s": 7.231973171234131, "commit": 0.0005964123411104083, "live_latent": 37}
+{"eval": {"step": 1500, "videos": 48000, "fwd_ce": [5.5868, 5.5355, 5.2819, 5.3986], "posterior_gain": 1.766, "ce_own_plan": 4.3125, "units": 4500.0, "sec": 6149.6}}
+{"step": 2000, "videos": 64000, "loss": 6.6916, "lr": 0.00033382612127177166, "units": 6000.0, "sec": 8887.1, "loss_r": 3.9513890743255615, "loss_s": 2.739805221557617, "commit": 0.00045378165668807924, "live_latent": 1003}
+{"eval": {"step": 2000, "videos": 64000, "fwd_ce": [5.3202, 5.1837, 5.1175, 5.37], "posterior_gain": 2.2602, "ce_own_plan": 4.0179, "units": 6000.0, "sec": 9171.6}}
+{"step": 2500, "videos": 80000, "loss": 6.909, "lr": 0.00030000000000000003, "units": 7500.0, "sec": 11156.5, "loss_r": 3.9788999557495117, "loss_s": 2.9295437335968018, "commit": 0.0005333385779522359, "live_latent": 1009}
+{"eval": {"step": 2500, "videos": 80000, "fwd_ce": [5.2527, 5.0861, 5.071, 5.2722], "posterior_gain": 2.4966, "ce_own_plan": 3.9113, "units": 7500.0, "sec": 11163.6}}
+{"step": 3000, "videos": 96000, "loss": 6.8672, "lr": 0.00026180339887498953, "units": 9000.0, "sec": 11500.4, "loss_r": 3.84047269821167, "loss_s": 3.0260863304138184, "commit": 0.0005995788960717618, "live_latent": 1006}
+wall limit 3.0 h reached at step 3000: clean exit
+resumed at 3000
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\latent_gen.py:241: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
+{"step": 3500, "videos": 112000, "loss": 6.9669, "lr": 0.00022090569265353075, "units": 10500.0, "sec": 11938.6, "loss_r": 3.7773497104644775, "loss_s": 3.1889755725860596, "commit": 0.0005888594896532595, "live_latent": 1017}
+{"eval": {"step": 3500, "videos": 112000, "fwd_ce": [5.1747, 4.9902, 5.1483, 5.3396], "posterior_gain": 3.2171, "ce_own_plan": 3.62, "units": 10500.0, "sec": 11950.0}}
+{"step": 4000, "videos": 128000, "loss": 6.3777, "lr": 0.00017909430734646935, "units": 12000.0, "sec": 14085.0, "loss_r": 3.4680869579315186, "loss_s": 2.9089865684509277, "commit": 0.0006333162891678512, "live_latent": 1021}
+{"eval": {"step": 4000, "videos": 128000, "fwd_ce": [5.2052, 5.0547, 5.1705, 5.3188], "posterior_gain": 3.5122, "ce_own_plan": 3.4881, "units": 12000.0, "sec": 14124.6}}
+{"step": 4500, "videos": 144000, "loss": 6.6045, "lr": 0.00013819660112501054, "units": 13500.0, "sec": 16123.6, "loss_r": 3.399127721786499, "loss_s": 3.204745292663574, "commit": 0.000672491267323494, "live_latent": 1024}
+{"eval": {"step": 4500, "videos": 144000, "fwd_ce": [5.1339, 4.9141, 5.1557, 5.2754], "posterior_gain": 3.6001, "ce_own_plan": 3.3895, "units": 13500.0, "sec": 16161.3}}
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl3\p3train.py", line 16, in <module>
+    TP.main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\ppl2\train_p2.py", line 200, in main
+    job.tick()
+  File "I:\tiyavideoproj\vidgeneration\rncm\tools\ledger.py", line 108, in tick
+    _save(d)
+  File "I:\tiyavideoproj\vidgeneration\rncm\tools\ledger.py", line 46, in _save
+    os.replace(PATH + ".tmp", PATH)
+PermissionError: [WinError 5] Access is denied: 'I:\\tiyavideoproj\\vidgeneration\\rncm\\results\\s3\\ppl3\\gpu_ledger.json.tmp' -> 'I:\\tiyavideoproj\\vidgeneration\\rncm\\results\\s3\\ppl3\\gpu_ledger.json'
+ledger RETRY_VERSION 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl3\pause\train_LAT40SG_s40
+resumed at 4000
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\latent_gen.py:241: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
+pause requested: full checkpoint at step 4306; exit 5
+ledger RETRY_VERSION 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl3\pause\train_LAT40SG_s40
+resumed at 4306
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\latent_gen.py:241: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
+pause requested: full checkpoint at step 4320; exit 5
+ledger RETRY_VERSION 2; pause file I:\tiyavideoproj\vidgeneration\rncm\runs\s3\ppl3\pause\train_LAT40SG_s40
+resumed at 4320
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+I:\tiyavideoproj\vidgeneration\rncm\study3\latent_gen.py:241: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\torch\csrc\autograd\generated\python_variable_methods.cpp:837.)
+  st = dict(loss_r=loss_r.item(), loss_s=loss_s.item(), commit=float(commit), live_latent=int((gen.post.vq.cs > 0.1).sum()))
+{"step": 4500, "videos": 144000, "loss": 6.7116, "lr": 0.00013819660112501054, "units": 13500.0, "sec": 14335.1, "loss_r": 3.3925487995147705, "loss_s": 3.318355083465576, "commit": 0.0006689587025903165, "live_latent": 1022}
+{"eval": {"step": 4500, "videos": 144000, "fwd_ce": [5.1306, 4.8868, 5.1016, 5.246], "posterior_gain": 3.5597, "ce_own_plan": 3.395, "units": 13500.0, "sec": 14339.2}}
+{"step": 5000, "videos": 160000, "loss": 6.1967, "lr": 0.00010000000000000005, "units": 15000.0, "sec": 14623.4, "loss_r": 3.1782543659210205, "loss_s": 3.017730951309204, "commit": 0.0007538941572420299, "live_latent": 1024}
+{"eval": {"step": 5000, "videos": 160000, "fwd_ce": [5.1545, 4.9786, 5.2348, 5.3985], "posterior_gain": 3.9433, "ce_own_plan": 3.2961, "units": 15000.0, "sec": 14626.9}}
+{"step": 5500, "videos": 176000, "loss": 6.1285, "lr": 6.617387872822842e-05, "units": 16500.0, "sec": 14898.2, "loss_r": 3.2369956970214844, "loss_s": 2.8906655311584473, "commit": 0.0008161500445567071, "live_latent": 1024}
+{"eval": {"step": 5500, "videos": 176000, "fwd_ce": [5.0969, 4.897, 5.173, 5.3171], "posterior_gain": 4.0462, "ce_own_plan": 3.237, "units": 16500.0, "sec": 14901.4}}
+{"step": 6000, "videos": 192000, "loss": 6.684, "lr": 3.819660112501053e-05, "units": 18000.0, "sec": 15161.0, "loss_r": 3.2507870197296143, "loss_s": 3.4324092864990234, "commit": 0.000815934909041971, "live_latent": 1024}
+{"eval": {"step": 6000, "videos": 192000, "fwd_ce": [5.1755, 4.9281, 5.1939, 5.3785], "posterior_gain": 4.1666, "ce_own_plan": 3.183, "units": 18000.0, "sec": 15164.0}}
+{"step": 6500, "videos": 208000, "loss": 6.249, "lr": 1.7290908471479805e-05, "units": 19500.0, "sec": 15379.6, "loss_r": 3.094477415084839, "loss_s": 3.1537418365478516, "commit": 0.000815765408333391, "live_latent": 1024}
+{"eval": {"step": 6500, "videos": 208000, "fwd_ce": [5.1496, 4.9204, 5.1448, 5.3231], "posterior_gain": 4.2476, "ce_own_plan": 3.1527, "units": 19500.0, "sec": 15382.3}}
+{"step": 7000, "videos": 224000, "loss": 5.9627, "lr": 4.370479853238885e-06, "units": 21000.0, "sec": 15636.8, "loss_r": 3.1941683292388916, "loss_s": 2.7677152156829834, "commit": 0.0008483649580739439, "live_latent": 1024}
+{"eval": {"step": 7000, "videos": 224000, "fwd_ce": [5.1478, 4.9003, 5.1315, 5.3163], "posterior_gain": 4.2527, "ce_own_plan": 3.1274, "units": 21000.0, "sec": 15640.2}}
+{"step": 7500, "videos": 240000, "loss": 5.9492, "lr": 0.0, "units": 22500.0, "sec": 15905.1, "loss_r": 2.931793212890625, "loss_s": 3.016526699066162, "commit": 0.0008403683314099908, "live_latent": 1024}
+{"eval": {"step": 7500, "videos": 240000, "fwd_ce": [5.1445, 4.8943, 5.1217, 5.2988], "posterior_gain": 4.2315, "ce_own_plan": 3.1183, "units": 22500.0, "sec": 15908.2}}

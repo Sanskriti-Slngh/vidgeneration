@@ -95,3 +95,5 @@
 {"cmd": ["probes.py", "--arm", "D"], "attempt": 1, "code": 0, "s": 4100.7, "time": "2026-12-25 03:02:45"}
 {"cmd": ["s1_report.py"], "attempt": 1, "code": 3221225477, "s": 5.8, "time": "2026-12-25 03:03:18"}
 {"cmd": ["s1_report.py"], "attempt": 2, "code": 0, "s": 21.2, "time": "2026-12-25 03:03:39"}
+{"cmd": ["study3/eval3.py", "score", "--name", "P3_LAT40SG_s40", "--pool", "dev3t", "--marker", "_partial"], "attempt": 1, "code": 0, "s": 58.0, "time": "2026-12-28 22:51:48"}
+{"cmd": ["study3/ppl3/p3eval.py", "score", "--arm", "LAT40SG_s40", "--done", "DONE_scoreXpartial"], "attempt": 1, "code": 0, "s": 232.2, "time": "2026-12-28 22:55:40"}

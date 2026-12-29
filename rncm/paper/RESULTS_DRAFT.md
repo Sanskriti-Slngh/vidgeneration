@@ -44,16 +44,108 @@ PPL-2 (`study3/ppl2/REPORT_PPL2.md`; prospective protocol; both seeds; dev2 / de
 - **Baselines:** CAB is non-inferior to G-FLAT in coverage (P4), but is 0.04 below G-FLAT and 0.06–0.07 below G-HIER in precision.
 - **What PPL-2 did not isolate:** "posterior type" bundles stochastic codes, the blocked prior-fitting gradient into the encoder, and the soft prior target. PPL-3 Phase 2 separates the gradient pathway [PPL-3].
 
-## R5. What nested dropout's ordering does and does not show (corrected; PPL-3 Phase 1.2 and Phase 4) [PPL-3]
+## R5. What nested dropout's ordering does and does not show (corrected; PPL-3 Phase 1.2) (X)
 
-PPL-2 stated that "the first slot carries most of the plan's effect". PPL-3 qualifies this:
-- With PRIOR plans, one slot drawn in slot order is no better than one drawn in random order (CAB 0.431 vs 0.428 at s40, 0.398 vs 0.375 at s41; both CIs include 0).
-- The B-vs-non-B first-m ORACLE comparison is not in distribution for both arms, because non-B realizers never saw truncated plans.
+PPL-2 stated that "the first slot carries most of the plan's effect". PPL-3 separates four things (`study3/ppl2/REPORT_PPL2.md` §9 E2; `results/s3/ppl2/p2_analysis.json`):
+- **Robustness to missing tokens:** a single *random* slot of a B-arm plan still gives 0.24–0.47 nats of realization-CE gain. Random subsets were never seen in B training, so this is out of distribution.
+- **Redundancy:**
+  - in the B arms, one random slot recovers 26–53% of the full-plan CE gain, vs 26% in C0;
+  - the B arms' full plan carries less in total (0.87–0.99 vs 1.57–1.84 nats);
+  - the redundancy index is 0.80–0.91 in every arm.
+- **Ordered content:**
+  - first − random at m = 1 is 0.12–0.23 nats in the B arms vs ≈ 0 in C0;
+  - in precision it is significant under ORACLE in 3 of 4 B arm × seed cases;
+  - under PRIOR it is not significant at m = 1 at either seed (CAB 0.431 vs 0.428 at s40, 0.398 vs 0.375 at s41), and is significant at m = 2 only at s41.
+- **Context alone (0 visible tokens):** not measured (PPL-3 Phase 4 not run).
+- **Distribution:** the B-vs-non-B first-m comparison is not in distribution for the non-B arms, whose realizers never saw truncated plans.
 
-The separation into context alone, robustness to missing tokens, redundancy across slots and ordered content is in [PPL-3].
+**Reading:** nested dropout concentrates a smaller plan into few, partly redundant slots, with some genuine ordering visible under the posterior plan. The first PRIOR slot is not demonstrably special.
 
-## R6. Gradient pathway isolation [PPL-3]
+## R6. The gradient pathway: harmful for a VQ plan, not the source of the categorical gain (S for the contrasts; X for the decomposition) [PPL-3]
 
-## R7. Compact planning [PPL-3]
+**Design** (`study3/ppl3/PROTOCOL_PPL3.md`, preregistered; `results/s3/ppl3/p3_analysis.json`):
+- two new arms at seeds 40 and 41, each matched to an existing arm;
+- within each pair only the gradient of the prior-fitting loss through prior rows' visible plan tokens changes;
+- forward values identical, tested bitwise; targets detached; generator gradients unchanged.
 
-## R8. What is established, what is exploratory, what is new [PPL-3]
+**VQ family** (LAT40SG, blocked, vs G-LAT-40, open):
+- precision +0.090 [0.066, 0.113] / +0.102 [0.078, 0.125];
+- COV / ceiling +0.16 / +0.20;
+- identity failure −0.15 / −0.18;
+- the prior's direct context dependence (KL per hidden token, no plan visible) ×3.7–4.0;
+- the posterior plan's information about the future doubles (posterior gain 2.0 → 4.1–4.3 nats; ORACLE precision 0.46 → 0.67–0.69).
+
+**Categorical family** (C0, blocked, vs C0ST, open):
+- precision and COV unchanged: L status, CIs inside ±0.05 at both seeds;
+- opening still raises identity failure (+0.11 / +0.10), weakens the posterior plan (ORACLE −0.10 / −0.12; posterior gain 3.3 → 1.7–2.1), and removes the prior's context dependence once 8 plan tokens are visible (KL 0.57 / 0.42 → 0.05 / 0.03).
+
+**Interaction:** substantial at both seeds (precision −0.086 / −0.117). The preregistered decision is branch 3: report the interaction, no universal claim.
+
+**Shortcut:** in both families, the open path teaches the prior to predict plan tokens from other plan tokens rather than from the context:
+- CE drop from 0 to 1 visible token larger by 2.45–2.71 nats (VQ) and 0.53–0.61 nats (categorical);
+- context KL at m = 8 lower by 0.39–0.60.
+
+Only for the VQ plan does this cost sampled-plan quality.
+
+**Decomposition of PPL-2's 0.20–0.22 gain:**
+- measured from the VQ side, the path accounts for 41% / 50%;
+- measured from the categorical side, 2% / −8%;
+- with the path blocked in both families, the categorical arm still leads by 0.13 / 0.10.
+
+The remainder lies in the other bundled differences: code sampling vs argmin, the straight-through form, codebook update timing, the learned temperature, and the soft vs hard prior target (audit, `PROTOCOL_PPL3.md` §2.2). One candidate:
+- the VQ posterior's plans have strong inter-slot dependencies (dependency gain D 1.0–1.4), the categorical posterior's have none (≈ 0);
+- a slot-factorized prior cannot represent such dependencies from the context.
+
+This is exploratory.
+
+## R7. Compact planning [PPL-3: not run]
+
+The Phase 4 diagnostic was preregistered and implemented but not run within the 8 GPU-hour budget:
+- 0 / 1 / 2 / 4 / 8 / 20 visible tokens;
+- first-m vs random-m;
+- same vs shuffled-context plans;
+- G-FLAT at matched generator calls;
+- the 1-slot plan's coordination.
+
+**What is known:**
+- **Call accounting** (`results/s3/ppl3/cost.json`):
+  - a PRIOR plan of m slots costs 4 / 5 / 6 / 6 / 7 / 8 generator calls for m = 0 / 1 / 2 / 4 / 8 / 20;
+  - G-FLAT at n calls costs n;
+  - plan-arm calls run 680 tokens vs 660, so +3.8% FLOPs at matched calls.
+- **No efficiency or control claim is made.** Fewer plan tokens alone is not an efficiency claim, and the matched-call comparison was not run.
+- **Compute to complete:** ≈ 3–4.5 union GPU-hours (`REPORT_PPL3.md` §6).
+
+## R8. What is established, what is exploratory, what is new, what needs more evidence
+
+**Established** (preregistered rules, two seeds, dev pools):
+- override composition makes a multiscale tokenizer usable for coarse-to-fine generation (R1);
+- a hierarchical generator's coarse draw coordinates future motion (R2);
+- a dedicated prior and a rate objective do not fix G-LAT's prior (R3, R4);
+- the VQ plan's straight-through prior-fitting path is harmful, the categorical plan is robust to it for precision and coverage, and the effect is family-dependent (R6).
+
+**Exploratory:**
+- the categorical posterior's gain over G-LAT (R4; secondary contrast of a prospective protocol);
+- the decomposition of that gain and the shortcut account (R6);
+- the nested-dropout ordering findings (R5);
+- the inter-slot dependency hypothesis for the remaining gap (R6).
+
+**New architectural contribution** (candidate, needs the confirmation pool): a learned plan latent becomes sampleable when the prior is not allowed to shape the plan encoder through visible plan tokens, and when the plan is a stochastic categorical code. The two help in different ways: the first doubles the plan's information in a VQ latent, the second makes the plan predictable from the context. The best sampled plans so far are categorical (PRIOR 0.42–0.44). The most informative plans are the blocked-path VQ plans (ORACLE 0.67–0.69), above every baseline's sampled quality.
+
+**Needs more evidence:**
+- any claim that the learned plan beats a no-plan generator (it does not yet: 0.04–0.07 below G-FLAT / G-HIER in precision);
+- any compact-planning, allocation or efficiency claim (R7);
+- what causes the remaining 0.10–0.13 between the families;
+- confirm3 (sealed) for whatever is claimed in the paper;
+- the long-term goal (learned hierarchical representations that allocate computation and reconsider earlier decisions) is **not** established by nested dropout's ordering.
+
+**Recommended single next architecture experiment (quality; not implemented, needs approval):**
+- **Starting point:** the blocked-path VQ plan, which keeps the most informative representation (ORACLE 0.67–0.69). The question is which part of the categorical recipe makes a plan sampleable.
+- **Design:** a 2 × 2 on LAT40SG's recipe at seeds 40 and 41:
+  - (a) code selection: argmin vs a sample from softmax(κ cos);
+  - (b) prior target: hard id vs soft sg(q).
+  - The (argmin, hard) cell exists (LAT40SG); three new arms × 2 seeds.
+- **Primary outcome:** PRIOR precision, with ORACLE precision and the within-model gap as the representation check.
+- **Success:** a cell with PRIOR ≥ C0's at both seeds and ORACLE ≥ 0.6. That would combine the two families' strengths, and is the only route seen so far to a learned plan that could exceed G-FLAT's 0.50–0.52.
+- **Falsification:** if neither factor closes the residual, the cause is the straight-through form or the codebook timing, which this design leaves fixed.
+- **Cost:** ≈ 6 union GPU-hours (6 trainings at 0.9–1.0 h concurrent-equivalent + primary evaluations).
+- **Why it comes before efficiency:** until the PRIOR − ORACLE gap closes, a compact or revisable plan would allocate computation over a plan the prior cannot sample well.

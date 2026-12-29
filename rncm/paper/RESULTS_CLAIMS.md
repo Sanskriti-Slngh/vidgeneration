@@ -1,6 +1,6 @@
 # Results, limitations and supported claims (living table for the ICML draft)
 
-*Updated 2026-12-28 (PPL-2: `study3/ppl2/REPORT_PPL2.md`, rows 22–28); earlier: 2026-12-27 05:00 (Study 3 final report and follow-up F1: `study3/REPORT_S3.md`).*
+*Updated 2026-12-28 late (PPL-3: `study3/ppl3/REPORT_PPL3.md`, rows 29–35, errata to rows 23 and 26); 2026-12-28 (PPL-2: `study3/ppl2/REPORT_PPL2.md`, rows 22–28); earlier: 2026-12-27 05:00 (Study 3 final report and follow-up F1: `study3/REPORT_S3.md`).*
 
 **Status codes:**
 - **S**: supported by a preregistered rule.
@@ -42,6 +42,13 @@
 | 26 | Nested dropout learns a coarse-to-fine plan: ~~the first slot carries most of the plan's effect~~ **[PPL-3 E2] single slots carry a large share of the (smaller) plan; a first-slot-specific advantage is clear under ORACLE (3 of 4 arm × seed cases) but not under PRIOR (m = 1 CIs include 0 at both seeds)**; inference order does not matter | X (PPL-2 secondary, both seeds) | same, §6 | ORACLE with slot 1 only: CB 0.51 / 0.42 vs C0 0.26 / 0.29; 1-slot PRIOR plan 85–90% of full-plan precision (random slot 79–89%); first − random CE gain at m = 1: 0.12–0.23 nats (C0 ≈ 0); slot − random inference within ±0.026 | B arms never trained on random subsets (first − random is an upper bound); B lowers the total plan information; **[E2]** non-B realizers never saw truncated plans, so B − non-B prefix contrasts are not in distribution for both; the context-alone (0-slot) reference was not in PPL-2 |
 | 27 | PPL-2 (CAB) is non-inferior to G-FLAT in coverage but not in precision; not non-inferior to G-HIER | S for P4 (both seeds); N for P3, P5, P6 | same, §4.2 | CAB − G-FLAT precision −0.042 / −0.044; COV +0.017 / −0.009; CAB − G-HIER precision −0.058 / −0.072, COV −0.007 / −0.059 | dev2 only; confirm3 sealed |
 | 28 | Categorical-plan generators coordinate future motion through the plan at least as much as the designed hierarchy | X (PPL-2, both seeds) | same, §5.4 | κ_T C0 0.389 / 0.431, CAB 0.350 / 0.371 vs G-HIER 0.378 / 0.332, G-LAT 0.256 / 0.332 | Descriptive; dev3t |
+| 29 | The prior-fitting gradient through visible plan tokens into the encoder (straight-through) harms a deterministic VQ plan latent | **S** (PPL-3 Phase 2, preregistered, Holm over 18 per seed, both seeds) | `results/s3/ppl3/p3_analysis.json`, `study3/ppl3/REPORT_PPL3.md` §3 | blocked − open (LAT40SG − G-LAT-40): precision +0.090 [0.066, 0.113] / +0.102 [0.078, 0.125]; COV / ceiling +0.16 / +0.20; identity failure −0.15 / −0.18; context KL at m = 0 +1.32 / +1.40 nats | dev pools; 240k-video scale; one recipe (40% prior rows) |
+| 30 | The same pathway has little effect on a stochastic categorical plan's sampled-plan precision and coverage | **S** (L status: CIs inside ±0.05 at both seeds) | same | C0 − C0ST: precision +0.003 [−0.022, 0.029] / −0.016 [−0.042, 0.010]; COV −0.006 / −0.023 | Opening still raises identity failure (+0.11 / +0.10) and weakens the posterior plan (ORACLE −0.10 / −0.12) |
+| 31 | The pathway effect depends on the representation family (interaction) | **S** (I = S− on precision and COV; branch 3) | same | I precision −0.086 / −0.117; COV −0.17 / −0.22 | No universal gradient-path claim |
+| 32 | The open pathway produces an inter-token shortcut in both families: more reliance on visible plan tokens, less on the context | X (prespecified branch-1 check, reported descriptively under branch 3; both seeds) | same, §3.3 | CE drop m 0 → 1, open − blocked: VQ +2.45 / +2.71, categorical +0.61 / +0.53 nats; KL at m = 8: −0.52 / −0.60 and −0.52 / −0.39 | Mechanism not intervened on beyond the path itself |
+| 33 | PPL-2's posterior-type gain is only partly the gradient path: with the path blocked in both families the categorical arm still leads by 0.10–0.13 | X (decomposition, both seeds) | same, §3.2 | G = Δ_VQ + R_blocked: Δ_VQ 41% / 50% of G; G = Δ_CAT + R_open: Δ_CAT 2% / −8% | Residual bundles code sampling, ST form, codebook timing, κ, soft target (audit §2.2); not decomposed |
+| 34 | Blocking the path gives the VQ family the most informative plan of any arm, but its prior lags further behind | O (both seeds, secondary) | same, §3.3 | LAT40SG ORACLE 0.672 / 0.686 (C0 0.64; G-FLAT 0.52 / 0.50 PRIOR); posterior gain 4.1–4.3 nats; within-model gap 0.36 / 0.37; VALID-plan dependency gain D 1.2–1.4 (categorical ≈ 0) | The D-based account of the remaining gap is a hypothesis |
+| 35 | Compact planning: does a short plan control motion or does the realizer rely on the context; short plans vs G-FLAT at matched calls | **P** (PPL-3 Phase 4 not run: budget) | `REPORT_PPL3.md` §6 | — | ≈ 1.5–2.3 GPU-h (compact + flatcalls) + 1.0–1.5 (short-plan coordination) to complete |
 
 ## B. Limitations to state in the paper
 1. **Synthetic, low-resolution domain:** two digits in 64×64, and the event law is known by construction. These are
@@ -68,6 +75,12 @@
   first slot~~ **[E2] lets one or two slots carry a large share of a smaller plan, with an ordered first-slot advantage under the
   posterior plan**." (PPL-2, two seeds, dev pools; the causal ingredient within the posterior change is not yet isolated;
   PPL-3 Phase 2 tests the gradient-path part of it)
+- "For a deterministic VQ plan latent, letting the prior-fitting loss reach the encoder through the straight-through
+  path of visible plan tokens is harmful: blocking it raises sampled-plan precision by 0.09–0.10 and coverage by
+  0.16–0.20, and doubles the plan's information about the future. A stochastic categorical plan is robust to the same
+  path for precision and coverage, although it develops the same shortcut on visible plan tokens. The effect depends on
+  the representation; about half of the categorical advantage remains with the path blocked." (PPL-3, two seeds,
+  preregistered rule, dev pools)
 - "The learned-plan generator remains 0.04–0.07 below no-plan and designed-plan baselines in precision; it matches the
   no-plan baseline in coverage." (PPL-2 P3–P6)
 - "In a controlled environment with known future laws, replacing residual with override composition in a multiscale

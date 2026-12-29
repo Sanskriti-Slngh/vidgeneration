@@ -1,0 +1,24 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+G-FLAT std (s3sampler flat: S 1/3/5/11 + R 19/45/75/181)               calls  8 {"gen.tf": {"calls": 8, "seq_lens": [660]}} GFLOPs/sample 141.39 lat 2.16s
+G-HIER std (CSampler forward(2) x 2 group pairs)                       calls  8 {"gen.tf": {"calls": 8, "seq_lens": [660]}} GFLOPs/sample 141.39 lat 2.20s
+G-LAT std (Study 3 draw_S / draw_R)                                    calls  8 {"gen.tf": {"calls": 8, "seq_lens": [680]}} GFLOPs/sample 146.84 lat 2.18s
+DP std (dedicated prior plan + G-LAT realizer)                         calls  8 {"dp.tf": {"calls": 4, "seq_lens": [340]}, "gen.tf": {"calls": 4, "seq_lens": [680]}} GFLOPs/sample 105.00 lat 1.62s
+plan arm std (C0; same for CA / CB / CAB / G-LAT-40 / PPL-3 arms)      calls  8 {"gen.tf": {"calls": 8, "seq_lens": [680]}} GFLOPs/sample 146.84 lat 2.17s
+plan arm std, slot order                                               calls  8 {"gen.tf": {"calls": 8, "seq_lens": [680]}} GFLOPs/sample 146.84 lat 2.15s
+ORACLE (posterior plan + realization; diagnostic)                      calls  4 {"gen.post": {"calls": 1, "seq_lens": [20]}, "gen.tf": {"calls": 4, "seq_lens": [680]}} GFLOPs/sample 73.57 lat 1.13s
+plan arm PRIOR plan of m = 0 slots (slot order)                        calls  4 {"gen.tf": {"calls": 4, "seq_lens": [680]}} GFLOPs/sample 73.42 lat 1.11s
+plan arm PRIOR plan of m = 1 slots (slot order)                        calls  5 {"gen.tf": {"calls": 5, "seq_lens": [680]}} GFLOPs/sample 91.77 lat 1.37s
+plan arm PRIOR plan of m = 2 slots (slot order)                        calls  6 {"gen.tf": {"calls": 6, "seq_lens": [680]}} GFLOPs/sample 110.13 lat 1.63s
+plan arm PRIOR plan of m = 4 slots (slot order)                        calls  6 {"gen.tf": {"calls": 6, "seq_lens": [680]}} GFLOPs/sample 110.13 lat 1.63s
+plan arm PRIOR plan of m = 8 slots (slot order)                        calls  7 {"gen.tf": {"calls": 7, "seq_lens": [680]}} GFLOPs/sample 128.48 lat 1.89s
+plan arm PRIOR plan of m = 20 slots (slot order)                       calls  8 {"gen.tf": {"calls": 8, "seq_lens": [680]}} GFLOPs/sample 146.84 lat 2.15s
+plan arm PRIOR plan of m = 1 slots (random order)                      calls  5 {"gen.tf": {"calls": 5, "seq_lens": [680]}} GFLOPs/sample 91.77 lat 1.40s
+plan arm PRIOR plan of m = 2 slots (random order)                      calls  6 {"gen.tf": {"calls": 6, "seq_lens": [680]}} GFLOPs/sample 110.13 lat 1.65s
+plan arm PRIOR plan of m = 4 slots (random order)                      calls  6 {"gen.tf": {"calls": 6, "seq_lens": [680]}} GFLOPs/sample 110.13 lat 1.66s
+plan arm PRIOR plan of m = 8 slots (random order)                      calls  7 {"gen.tf": {"calls": 7, "seq_lens": [680]}} GFLOPs/sample 128.48 lat 1.92s
+G-FLAT 4 calls (cosine schedule, p3eval.flatcalls)                     calls  4 {"gen.tf": {"calls": 4, "seq_lens": [660]}} GFLOPs/sample 70.69 lat 1.08s
+G-FLAT 5 calls (cosine schedule, p3eval.flatcalls)                     calls  5 {"gen.tf": {"calls": 5, "seq_lens": [660]}} GFLOPs/sample 88.37 lat 1.34s
+G-FLAT 6 calls (cosine schedule, p3eval.flatcalls)                     calls  6 {"gen.tf": {"calls": 6, "seq_lens": [660]}} GFLOPs/sample 106.04 lat 1.60s
+G-FLAT 7 calls (cosine schedule, p3eval.flatcalls)                     calls  7 {"gen.tf": {"calls": 7, "seq_lens": [660]}} GFLOPs/sample 123.71 lat 1.87s
+G-FLAT 8 calls (cosine schedule, p3eval.flatcalls)                     calls  8 {"gen.tf": {"calls": 8, "seq_lens": [660]}} GFLOPs/sample 141.39 lat 2.14s

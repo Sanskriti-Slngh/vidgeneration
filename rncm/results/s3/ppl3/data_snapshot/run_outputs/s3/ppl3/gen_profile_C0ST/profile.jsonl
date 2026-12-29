@@ -1,0 +1,1 @@
+{"name": "profile_C0ST", "arm": "cat", "steps": 60, "sec_per_step_median_after10": 0.41347527503967285, "projected_h_240k": 0.8614068229993185, "max_mem_gb": 3.451374053955078, "last_stats": {"loss_r": 6.760885238647461, "warm": true, "kappa": 10.0, "live_latent": 1024, "nd_hidden_share": 0.0}, "at": "2026-12-28 12:41:52"}

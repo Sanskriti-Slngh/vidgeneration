@@ -14,6 +14,28 @@ Deadlines: internal abstract January 12; official abstract January 14; full pape
 | 7. Writing, figures, internal review | Jan 3–11 | — | — |
 | 8. Abstract (Jan 12 internal, Jan 14 official); paper (Jan 22) | | | |
 
+## Update 2026-12-28 (late): PPL-3 done (`study3/ppl3/REPORT_PPL3.md`; 7.96 of 8 GPU-h)
+
+**Phase 2 (both seeds, preregistered): branch 3, family-dependent.**
+- Blocking the prior-fitting straight-through path helps the VQ plan (precision +0.09 / +0.10, COV +0.16 / +0.20, plan information doubled).
+- The categorical plan is unaffected in precision and COV (L), although it develops the same visible-token shortcut.
+- With the path blocked in both families, the categorical arm still leads by 0.10–0.13.
+
+**Phase 1:** errata in REPORT_PPL2 §9:
+- 8 generator calls for G-FLAT and for the plan arms;
+- the first-slot statement qualified;
+- "in distribution" corrected;
+- r_ctx broken into numerator and denominator.
+
+**Phase 4:** not run (budget); ≈ 3–4.5 GPU-h to complete.
+
+**Next (each needs approval):**
+- (a) the ONE recommended architecture experiment: a 2 × 2 on the blocked-path VQ plan, code selection (argmin vs sampled) × prior target (hard vs soft), both seeds, ≈ 6 GPU-h (`paper/RESULTS_DRAFT.md` §R8);
+- (b) optionally, completing PPL-3 Phase 4 (≈ 3–4.5 GPU-h);
+- (c) then the confirm3 opening (step 6) for the claims that survive.
+
+**Deadline check:** internal abstract January 12. At about 1 day of calendar time per 6 GPU-h under light contention, (a) and (c) fit before January 6 if approved by December 30.
+
 ## Update 2026-12-28: PPL-2 done (`study3/ppl2/REPORT_PPL2.md`; 12.77 of 15 GPU-h)
 **Results:**
 - **Stage I:** the dedicated prior does not recover the gap.

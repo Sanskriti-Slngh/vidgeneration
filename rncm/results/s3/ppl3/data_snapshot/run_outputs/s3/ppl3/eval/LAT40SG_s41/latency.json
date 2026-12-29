@@ -1,0 +1,30 @@
+{
+ "sec_per_batch_256": {
+  "plan": {
+   "each": [
+    2.1671316623687744,
+    2.114860773086548,
+    2.101641893386841
+   ],
+   "median": 2.114860773086548
+  },
+  "realization": {
+   "each": [
+    2.0908002853393555,
+    2.1265406608581543,
+    2.0441343784332275
+   ],
+   "median": 2.0908002853393555
+  },
+  "decode_detect": {
+   "each": [
+    1.4569804668426514,
+    1.4029006958007812,
+    1.2506816387176514
+   ],
+   "median": 1.4029006958007812
+  }
+ },
+ "generator_calls_per_sample": 8,
+ "note": "shared TITAN RTX; other processes may run; plan calls of DP use a 340-token model"
+}

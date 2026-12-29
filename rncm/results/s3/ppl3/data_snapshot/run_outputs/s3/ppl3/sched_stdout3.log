@@ -1,0 +1,21 @@
+12-28 21:49:32 scheduler start; ledger 6.951 h; pause controller mode run
+12-28 21:49:32 start train_LAT40SG_s40 (live 6.951 h)
+12-28 21:49:32 start evalprimary_C0ST_s41 (live 6.951 h)
+12-28 22:18:04 done train_LAT40SG_s40 (0.48 h wall)
+12-28 22:18:04 start evalprimary_LAT40SG_s40 (live 7.426 h)
+12-28 22:18:34 start evalcompact_CB_s40 (live 7.435 h)
+12-28 22:18:34 start evalcompact_CAB_s40 (live 7.435 h)
+12-28 22:19:04 FAILED evalcompact_CB_s40: exit 1 (see runs/s3/ppl3/evalcompact_CB_s40.log)
+12-28 22:19:04 FAILED evalcompact_CAB_s40: exit 1 (see runs/s3/ppl3/evalcompact_CAB_s40.log)
+12-28 22:27:04 FAILED evalprimary_LAT40SG_s40: exit 1 (see runs/s3/ppl3/evalprimary_LAT40SG_s40.log)
+12-28 22:27:34 start evalprimary_LAT40SG_s40 (live 7.585 h)
+12-28 22:34:35 launches stopped: live 7.702 h >= 7.7
+12-28 22:38:05 done evalprimary_C0ST_s41 (0.81 h wall)
+12-28 22:38:05 start scoreE3_P3_C0ST_s41 (live 7.760 h)
+12-28 22:38:05 start scoreXprimary_C0ST_s41 (live 7.760 h)
+12-28 22:39:35 done scoreE3_P3_C0ST_s41 (0.03 h wall)
+12-28 22:43:05 done scoreXprimary_C0ST_s41 (0.08 h wall)
+12-28 22:50:05 BUDGET: live 7.960 h >= 7.96 h: checkpointing / stopping our GPU jobs before the cap
+12-28 22:50:06 stopped evalprimary_LAT40SG_s40 (budget; completed parts kept, relaunched later)
+12-28 22:50:36 released evalprimary_LAT40SG_s40: exit 1
+12-28 22:50:36 budget reached: no runnable CPU jobs, GPU launches stopped; scheduler exits
