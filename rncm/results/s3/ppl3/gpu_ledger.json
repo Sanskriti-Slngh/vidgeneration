@@ -464,7 +464,47 @@
    "t1": 1798522993.682082,
    "hours": 0.0057,
    "done": true
+  },
+  {
+   "label": "PPL2 train LAT40SG_s40",
+   "start": "2026-12-28 21:44:42",
+   "t0": 1798523082.9043057,
+   "t1": 1798523216.1907387,
+   "hours": 0.037,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl3/p3train.py --name LAT40SG_s40 --max_wall_h 3.0 --arm lat40 --seed 40 --prior_path blocked",
+   "start": "2026-12-28 21:44:38",
+   "t0": 1798523078.817902,
+   "t1": 1798523218.0048652,
+   "hours": 0.0387,
+   "done": true
+  },
+  {
+   "label": "PPL2 train LAT40SG_s40",
+   "start": "2026-12-28 21:47:13",
+   "t0": 1798523233.4439607,
+   "t1": 1798523248.7402055,
+   "hours": 0.0042,
+   "done": true
+  },
+  {
+   "label": "supervisor attempt 1 (exit 5): study3/ppl3/p3train.py --name LAT40SG_s40 --max_wall_h 3.0 --arm lat40 --seed 40 --prior_path blocked",
+   "start": "2026-12-28 21:47:09",
+   "t0": 1798523229.0203443,
+   "t1": 1798523250.1362479,
+   "hours": 0.0059,
+   "done": true
+  },
+  {
+   "label": "PPL3 eval C0ST_s41 std,p3,swap,cond,ctxuse,ctxdep,prefixce,latency",
+   "start": "2026-12-28 21:47:43",
+   "t0": 1798523263.2334135,
+   "t1": 1798523314.4700508,
+   "hours": 0.0142,
+   "done": false
   }
  ],
- "total_h": 6.892
+ "total_h": 6.9508
 }

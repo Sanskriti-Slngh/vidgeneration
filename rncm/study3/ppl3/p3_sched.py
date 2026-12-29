@@ -66,7 +66,11 @@ def live_total(running):
 def projected(running, extra_h):
     """union of the ledger, running GPU jobs extended to their wall limit (1.1 x wall_h), and [now, now + extra_h]."""
     now = time.time()
-    jobs = list(ledger._load()["jobs"]) + [dict(t0=t, t1=max(now, t + 1.1 * j["wall_h"] * 3600)) for (_, j, t) in running.values() if j["kind"] == "gpu"]
+    # 2026-12-28: a running job that the pre-cap step can checkpoint (resumable) or stop keeping its completed parts
+    # (resumable_kill) is projected MIN_USEFUL_H ahead, not to its full wall limit (it never runs into the hard stop).
+    ext = lambda j, t: (min(t + 1.1 * j["wall_h"] * 3600, now + MIN_USEFUL_H * 3600) if (j.get("resumable") or j.get("resumable_kill"))
+                        else t + 1.1 * j["wall_h"] * 3600)
+    jobs = list(ledger._load()["jobs"]) + [dict(t0=t, t1=max(now, ext(j, t))) for (_, j, t) in running.values() if j["kind"] == "gpu"]
     if extra_h:
         jobs.append(dict(t0=now, t1=now + extra_h * 3600))
     return ledger._union_h(jobs)
