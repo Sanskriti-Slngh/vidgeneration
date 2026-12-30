@@ -317,3 +317,52 @@ videos (7,924 steps) at the same seed and stream. About 1.06× a baseline run ea
 - **Earliest signals:** validation at step 500, about 10 minutes in; the midpoint verdict about 1–1.3 h in.
 - **Full result:** about 5–6 h wall after approval.
 - **Optional compute-matched G-HIER baselines (§5.2):** about 3 GPU-h at both seeds, concurrent, about 1.6 h wall.
+
+## 10. Recipe v2: the corrected rerun (written 2026-12-30, before any v2 result)
+
+**Why.** Both v1 runs collapsed by step 500. The posterior became deterministic and ignored the video:
+- q's data dependence (total-variation distance) was about 1e-4;
+- code-usage perplexity was about 1.1 of 256;
+- KL was about 0.01 nats per level, with 0 active slots;
+- gain was ≤ 0.
+
+The failure is in optimization, not architecture. Hard straight-through slot inputs gave the realizer no early reason to read z. The continuous warm-up of the earlier LatVQ fix had not been carried over. The v1 checkpoints, logs and diagnostics are kept unchanged (`runs/hrc/gen_HRC_s{40,41}`, `results/hrc/diag`).
+
+**Approval.** The user approved, on 2026-12-30:
+- CPU implementation and validation of the two fixes;
+- one corrected rerun at seeds 40 and 41 with both fixes together, conditional on the CPU checks below;
+- total GPU use within the original 8.0 h cap.
+
+**The two changes.** Nothing else changes: thresholds, midpoint rule, evaluation items, architecture and budget are all as before.
+1. **Relaxed warm-up.** For steps 1–1,500 the slot inputs are Gumbel-softmax rows, with the temperature annealed linearly from 1.0 to 0.3. Hard straight-through draws are used from step 1,501.
+2. **Role RH.** RH takes a share of 0.10 from R (R becomes 0.25) and has weight 0.25. On RH rows:
+   - v is entirely hidden;
+   - z¹ and z² are visible;
+   - the realizer term is the order-averaged CE over all 340 positions.
+
+   So M has to reconstruct the video from (c, z¹, z²) alone.
+
+**CPU conditions for the rerun.** The rerun launches only if all of the following hold.
+- **(a) No bypass.** Every v code replaced, with corruption at the training rate, leaves RH-row logits bit-identical, and changing z¹ or z² changes them. Test: `v2_no_bypass_on_hidden_rows`.
+- **(b) Gradients reach both levels.** RH rows alone send non-zero gradient to E's level-1 and level-2 paths and to M's slot embeddings of both levels, during the warm-up (τ = 1.0 and 0.3) and after it (hard straight-through). Test: `v2_hidden_rows_reach_both_levels`.
+- **(c) v1 and the existing tests are intact.** v1's role assignment, loss and gradients are bit-identical to before (`v2_recipe_v1_unchanged`), the warm-up schedule is as specified (`v2_relaxed_warmup_rows`), and every Phase A test still passes.
+- **(d) The encoder stays non-collapsed during initialization.** Matched CPU runs of v1 and v2 use the same settings:
+  - seed 39, batch 8, 2,400 videos (300 steps);
+  - warm-up shortened to 150 steps, with the temperature schedule compressed accordingly;
+  - validation every 100 steps on 64 dev2 contexts.
+
+  v2 passes if, at every validation, both of these hold for both levels:
+  - Hq ≥ 0.5 nats per slot;
+  - ≥ 16 distinct codes across the 64 contexts.
+
+  In addition, the final checkpoint's data dependence of q (`hrc_diag` code usage, total-variation distance) must be ≥ 10× v1's.
+
+  If v1 does not collapse at this scale either, check (d) cannot tell the recipes apart. It is then reported as non-discriminative, and the decision rests on (a)–(c) and on the GPU run's own step-500 diagnostics.
+
+**The rerun.** `hrc_run_phaseB.py --recipe v2`:
+- arms HRCv2_s40 and HRCv2_s41; the v1 arms are untouched;
+- the same 240k videos, midpoint rule and evaluation, under the same ledger cap.
+
+**Diagnostics.** Steps 500, 1,500 and 3,750 are reported separately for v1 and v2 (`hrc_diag.py`): entropy, code usage, gain, KL and gradient flow.
+
+**If v2 collapses again** (midpoint T1 at both seeds), the runs stop under the existing rule and the work returns for review. No further training modification is made without approval. Revision training is not started.

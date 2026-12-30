@@ -405,6 +405,126 @@ def params_and_init():
     return rep
 
 
+# ------------------------------------------------------------------------------------------------ 9. recipe v2 (approved 2026-12-30)
+def _groups(m):
+    """parameter groups for gradient-flow checks: E's level-1 / level-2 heads, E's trunk, M's slot embeddings per level."""
+    P = dict(m.post.named_parameters())
+    return dict(E_head1=[P[k] for k in P if k.startswith(("h1.", "q1", "b1."))],
+                E_head2=[P[k] for k in P if k.startswith(("h2.", "q2", "z1_emb", "b2."))],
+                E_trunk=[P[k] for k in P if k.startswith(("emb.", "cpos", "ctx_proj"))],
+                M_z1=list(m.z_emb[0].parameters()) if isinstance(m.z_emb[0], torch.nn.Module) else [m.z_emb[0]],
+                M_z2=list(m.z_emb[1].parameters()) if isinstance(m.z_emb[1], torch.nn.Module) else [m.z_emb[1]])
+
+
+def _gnorms(term, groups):
+    out = {}
+    for k, ps in groups.items():
+        g = torch.autograd.grad(term, ps, allow_unused=True, retain_graph=True)
+        out[k] = float(sum(float(x.norm()) ** 2 for x in g if x is not None) ** 0.5)
+    return out
+
+
+@test
+def v2_recipe_v1_unchanged():
+    """adding role RH (share 0 in v1) leaves v1's role assignment, loss and gradients bit-identical, and v1 has no warm-up."""
+    old_roles = HL.ROLES[:-1]
+
+    def assign_old(B):
+        n = HL.role_counts(B)
+        ids = torch.cat([torch.full((n[r],), i, dtype=torch.long) for i, r in enumerate(old_roles)])
+        return ids[torch.randperm(B)]
+    torch.manual_seed(3); a = HL.assign_roles(32, torch.device("cpu"))
+    torch.manual_seed(3); b = assign_old(32)
+    assert torch.equal(a, b) and HL.role_counts(32)["RH"] == 0
+    assert all(HL.tau_at("v1", s) is None for s in (1, 500, 1500, 5000))
+    assert HL.RECIPES["v1"]["shares"] is HL.SHARES
+    return dict(v1_roles=HL.role_counts(32), v2_roles=HL.role_counts(32, HL.SHARES_V2))
+
+
+@test
+def v2_relaxed_warmup_rows():
+    """v2: soft Gumbel-softmax slot inputs (rows sum to 1, not one-hot) for steps 1..1500, temperature 1.0 -> 0.3;
+    hard straight-through one-hot rows from step 1501."""
+    R = HL.RECIPES["v2"]
+    taus = {s: HL.tau_at("v2", s) for s in (1, 750, 1500, 1501)}
+    assert abs(taus[1] - 1.0) < 1e-9 and abs(taus[1500] - 0.3) < 1e-9 and taus[1501] is None and R["warm"] == 1500
+    torch.manual_seed(4)
+    lg = torch.randn(4, HM.K1, HM.C1)
+    y, z = HL.relaxed_rows(lg, 1.0)
+    assert torch.allclose(y.sum(-1), torch.ones(4, HM.K1), atol=1e-5) and float(y.max(-1).values.mean()) < 0.99
+    assert torch.equal(z, y.argmax(-1))
+    st = HL.st_rows(lg.softmax(-1), HL.gumbel_draw(lg), HM.C1)
+    assert torch.allclose(st.detach().max(-1).values, torch.ones(4, HM.K1))
+    return dict(taus=taus, soft_row_max_mean=float(y.max(-1).values.mean()))
+
+
+@test
+def v2_hidden_rows_reach_both_levels():
+    """rows of role RH alone (v entirely hidden, z1 and z2 visible): the realizer term sends gradient into E's level-1
+    and level-2 heads and into M's slot embeddings of both levels, during the relaxed warm-up and after it."""
+    torch.manual_seed(7)
+    m = HM.HRCGen()
+    ctx, codes = torch.randn(16, 64, 5, 8, 8), torch.randint(0, 1024, (16, 340))
+    only_rh = {r: 0.0 for r in HL.ROLES}; only_rh["RH"] = 1.0
+    out = {}
+    for name, tau in (("warm_tau1.0", 1.0), ("warm_tau0.3", 0.3), ("hard_st", None)):
+        loss, st, P = HL.step_loss(m, ctx, codes, shares=only_rh, tau=tau, return_parts=True)
+        assert bool((P["role"] == HL.ROLES.index("RH")).all())
+        assert bool(P["v_mask"].all()) and not bool(P["z1_hid"].any()) and not bool(P["z2_hid"].any())
+        g = _gnorms(P["terms"]["RH"], _groups(m))
+        for k in ("E_head1", "E_head2", "M_z1", "M_z2"):
+            assert g[k] > 0, (name, k)
+        out[name] = g
+    return out
+
+
+@test
+def v2_no_bypass_on_hidden_rows():
+    """on RH rows the generator's v predictions depend on (c, z1, z2) only: replacing every v code (and corrupting at
+    the training rate) leaves the logits bit-identical, while changing z1 or z2 changes them."""
+    torch.manual_seed(8)
+    m = HM.HRCGen().eval()
+    B = 8
+    ctx = torch.randn(B, 64, 5, 8, 8)
+    v_a, v_b = torch.randint(0, 1024, (B, 340)), torch.randint(0, 1024, (B, 340))
+    hid = torch.ones(B, 340, dtype=torch.bool)
+    z1, z2 = torch.randint(0, HM.C1, (B, HM.K1)), torch.randint(0, HM.C2, (B, HM.K2))
+    n1, n2 = torch.zeros(B, HM.K1, dtype=torch.bool), torch.zeros(B, HM.K2, dtype=torch.bool)
+    with torch.no_grad():
+        f = lambda v, a, b: m.forward_hrc(ctx, Mo.corrupt(v, hid, HL.CORRUPT), hid, m.embed_z(0, a), n1, m.embed_z(1, b), n2)[0]
+        la, lb = f(v_a, z1, z2), f(v_b, z1, z2)
+        d1 = float((f(v_a, (z1 + 1) % HM.C1, z2) - la).abs().max())
+        d2 = float((f(v_a, z1, (z2 + 1) % HM.C2) - la).abs().max())
+    assert torch.equal(la, lb), "v leaks into fully hidden rows"
+    assert d1 > 0 and d2 > 0
+    return dict(max_abs_change_v_replaced=0.0, max_abs_change_z1=d1, max_abs_change_z2=d2)
+
+
+@test
+def midpoint_gate_skips_stopped_runs():
+    """a final evaluation waits for its run's midpoint analysis; skipped (marker written, scoring skipped) iff the
+    preregistered rule stopped the run; a run without a midpoint checkpoint is not gated."""
+    import hrc_eval as HE, hrc_analyze as HA
+    tmp = tempfile.mkdtemp()
+    runs0, res0 = H.RUNS, H.RES
+    H.RUNS, H.RES = os.path.join(tmp, "runs"), os.path.join(tmp, "res")
+    try:
+        out = {}
+        for pre, stop in (("XA", True), ("XB", False)):
+            os.makedirs(os.path.join(H.RUNS, f"gen_{pre}_s40")); open(os.path.join(H.RUNS, f"gen_{pre}_s40", "gen_120k.pt"), "w").close()
+            os.makedirs(H.RES, exist_ok=True)
+            json.dump(dict(midpoint_stop=stop), open(os.path.join(H.RES, HA.analysis_name(pre, True)), "w"))
+            out[pre] = HE.midpoint_gate(f"{pre}_s40", wait_s=0.1)
+            assert out[pre] == stop
+            assert os.path.exists(os.path.join(H.RUNS, "eval", f"{pre}_s40", "SKIPPED_MIDPOINT_STOP")) == stop
+        assert HE.midpoint_gate("XC_s40") is False and HE.midpoint_gate("XA_s40_mid") is False
+        HE.stage_score(type("A", (), dict(arm="XA_s40"))())                  # returns at the marker, loads nothing
+        return out
+    finally:
+        H.RUNS, H.RES = runs0, res0
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

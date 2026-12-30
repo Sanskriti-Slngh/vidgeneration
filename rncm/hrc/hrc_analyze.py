@@ -197,9 +197,9 @@ def ss_shortcut(seed):
     return t["random_m0"]["ce_correct"] - t["random_m1"]["ce_correct"]
 
 
-def analyze_seed(seed, ev, mid=False):
+def analyze_seed(seed, ev, mid=False, prefix="HRC"):
     import torch
-    arm = f"HRC_s{seed}"
+    arm = f"{prefix}_s{seed}"
     d = os.path.join(H.RUNS, "eval", arm + ("_mid" if mid else ""))
     out = dict(arm=arm)
     if mid:
@@ -299,17 +299,31 @@ def analyze_seed(seed, ev, mid=False):
     return out
 
 
+def analysis_name(prefix, mid):
+    """results file: hrc_analysis[_mid].json for HRC (v1), hrc_analysis_<prefix>[_mid].json otherwise."""
+    return "hrc_analysis" + ("" if prefix == "HRC" else f"_{prefix}") + ("_mid" if mid else "") + ".json"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--mid", action="store_true")
     ap.add_argument("--seeds", default="40,41")
+    ap.add_argument("--prefix", default="HRC", help="arm prefix: HRC (recipe v1) or HRCv2 (approved corrected rerun)")
     a = ap.parse_args()
     global H
     import hrc_common as H
     import torch
     ev = H.C.dev2()
     seeds = [int(s) for s in a.seeds.split(",")]
-    res = dict(thresholds=THR, per_seed={f"s{s}": analyze_seed(s, ev, a.mid) for s in seeds})
+    mp = os.path.join(H.RES, analysis_name(a.prefix, True))
+    if not a.mid and os.path.exists(mp) and json.load(open(mp)).get("midpoint_stop"):
+        res = dict(thresholds=THR, prefix=a.prefix, midpoint_analysis=json.load(open(mp)),
+                   verdicts=dict(stopped_by_midpoint_rule=True, note="T1 or T2 flagged at both seeds at the midpoint; "
+                                 "no final evaluation (PROTOCOL_HRC.md §4). See the midpoint analysis and results/hrc/diag."))
+        json.dump(res, open(os.path.join(H.RES, analysis_name(a.prefix, False)), "w"), indent=1, default=float)
+        print(json.dumps(res["verdicts"], indent=1))
+        return
+    res = dict(thresholds=THR, prefix=a.prefix, per_seed={f"s{s}": analyze_seed(s, ev, a.mid, a.prefix) for s in seeds})
     ps = res["per_seed"]
     if a.mid:
         res["midpoint_stop"] = all(v["flagged"] for v in ps.values())
@@ -320,7 +334,7 @@ def main():
             realization_T2_ok=all(not v["realization"]["T2_flag"] for v in ps.values()),
             split_seeds=len({v["superiority"]["primary_pass_vs_GHIER"] for v in ps.values()}) > 1,
             revision_followup_eligible=all(v["revision_followup_eligible"] for v in ps.values()))
-    json.dump(res, open(os.path.join(H.RES, "hrc_analysis_mid.json" if a.mid else "hrc_analysis.json"), "w"), indent=1, default=float)
+    json.dump(res, open(os.path.join(H.RES, analysis_name(a.prefix, a.mid)), "w"), indent=1, default=float)
     print(json.dumps(res.get("verdicts", res.get("midpoint_stop")), indent=1))
     assert not torch.cuda.is_initialized()
 

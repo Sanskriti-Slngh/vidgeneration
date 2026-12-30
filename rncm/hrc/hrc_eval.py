@@ -335,8 +335,32 @@ def render_visual(d):
 ITEMS = ("fwd2", "oracle", "cond", "fixc", "post", "lik", "cost", "curve", "visual", "mid")
 
 
+def midpoint_gate(arm, wait_s=30, max_wait_h=4.0):
+    """preregistered midpoint rule (PROTOCOL_HRC.md §4): a run stopped by the rule gets no final evaluation. For a final
+    (non-mid) arm whose run has a midpoint checkpoint, wait until the midpoint analysis exists; return True if the rule
+    stopped the run (the evaluation is then skipped and SKIPPED_MIDPOINT_STOP is written). Added 2026-12-30 because the
+    midpoint decision can arrive after training has finished (the evaluation gate waits for the CPU dry run)."""
+    if arm.endswith("_mid") or not os.path.exists(os.path.join(H.RUNS, f"gen_{arm}", "gen_120k.pt")):
+        return False
+    import hrc_analyze as HA
+    mp = os.path.join(H.RES, HA.analysis_name(arm.rsplit("_s", 1)[0], True))
+    t0 = time.time()
+    while not os.path.exists(mp):
+        if time.time() - t0 > max_wait_h * 3600:
+            raise RuntimeError(f"no midpoint analysis after {max_wait_h} h: {mp}")
+        time.sleep(wait_s)
+    time.sleep(2)
+    if json.load(open(mp)).get("midpoint_stop"):
+        open(os.path.join(H.edir(arm), "SKIPPED_MIDPOINT_STOP"), "w").write(f"final evaluation skipped: midpoint stop rule ({mp})")
+        print("midpoint stop rule fired: final evaluation skipped", arm, flush=True)
+        return True
+    return False
+
+
 def stage_gen(a):
     global JOB
+    if midpoint_gate(a.arm):
+        return
     H.require_gpu_approval(f"evaluation {a.arm}")
     dev = torch.device("cuda")
     JOB = C.ledger.Job(f"HRC eval {a.arm} {a.items}", mem_gib=C.MEM_EVAL)
@@ -416,8 +440,11 @@ def score_det(path_npz, det, ev, idx, frames=None, chunk=256):
 
 def stage_score(a):
     torch.set_num_threads(4)
-    ev = C.dev2()
     d = H.edir(a.arm)
+    if os.path.exists(os.path.join(d, "SKIPPED_MIDPOINT_STOP")):
+        print("skipped (midpoint stop rule)", a.arm, flush=True)
+        return
+    ev = C.dev2()
     p = os.path.join(d, "fwd2.pt")
     if os.path.exists(p) and not os.path.exists(os.path.join(d, "fwd2.npz")):          # eval3-compatible scoring
         r = torch.load(p, weights_only=False)

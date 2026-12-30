@@ -8,8 +8,11 @@
   Evaluations (midpoint and final) wait until results/hrc/DRYRUN_OK exists (the CPU dry run passed).
   Compute-matched baselines (hrc_baseline_cm.py) are NOT launched here: PROTOCOL_HRC.md §5 makes them conditional.
 Before every GPU launch the ledger's live total must leave >= 0.25 h; the ledger itself raises at the cap.
-usage: venv python rncm/hrc/hrc_run_phaseB.py   (logs: results/hrc/logs/phaseB_*.log)"""
-import json, os, subprocess, sys, time
+usage: venv python rncm/hrc/hrc_run_phaseB.py [--recipe v2]   (logs: results/hrc/logs/phaseB_*.log)
+--recipe v2 (corrected rerun, conditionally approved 2026-12-30; PROTOCOL_HRC.md §10): arms HRCv2_s40 / HRCv2_s41,
+logs phaseB_HRCv2_*.log, status phaseB_status_HRCv2.json, analysis hrc_analysis_HRCv2[_mid].json; the v1 profile is
+reused (same per-step cost); the midpoint rule, thresholds and evaluation items are unchanged."""
+import argparse, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import hrc_common as H  # noqa: E402
@@ -18,6 +21,7 @@ LOG = os.path.join(H.RES, "logs"); os.makedirs(LOG, exist_ok=True)
 PROFILE_MAX_H = 3.0
 SEEDS = H.SEEDS
 STATUS = os.path.join(H.RES, "phaseB_status.json")
+PREFIX, TAG, RECIPE = "HRC", "", "v1"                 # set from --recipe in main()
 DRYRUN_OK = os.path.join(H.RES, "DRYRUN_OK")          # written after dryrun_pipeline.py passes; gates every evaluation
 
 
@@ -33,7 +37,7 @@ def launch(name, args):
     if room < 0.25:
         say("ledger room below 0.25 h: not launching", job=name, room_h=room)
         return None
-    f = open(os.path.join(LOG, f"phaseB_{name}.log"), "a")
+    f = open(os.path.join(LOG, f"phaseB_{TAG}{name}.log"), "a")
     return subprocess.Popen([PY] + args, stdout=f, stderr=subprocess.STDOUT, cwd=H.RNCM)
 
 
@@ -43,6 +47,15 @@ def run(name, args):
 
 
 def main():
+    global PREFIX, TAG, RECIPE, STATUS
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--recipe", default="v1", choices=("v1", "v2"))
+    a = ap.parse_args()
+    RECIPE = a.recipe
+    if RECIPE != "v1":
+        PREFIX, TAG = "HRCv2", "HRCv2_"
+        STATUS = os.path.join(H.RES, f"phaseB_status_{PREFIX}.json")
+    import hrc_analyze as HA
     H.require_gpu_approval("Phase B orchestrator")
     # 1. profile
     pf = os.path.join(H.RUNS, "gen_HRC_profile", "profile.jsonl")
@@ -60,7 +73,7 @@ def main():
     stage = {s: "train" for s in SEEDS}               # train -> eval -> score -> done
     mid = {s: "wait" for s in SEEDS}                  # wait -> eval -> score -> done
     procs = {}
-    gen = lambda s: os.path.join(H.RUNS, f"gen_HRC_s{s}")
+    gen = lambda s: os.path.join(H.RUNS, f"gen_{PREFIX}_s{s}")
     mid_decided = False
     while True:
         for s in SEEDS:
@@ -76,14 +89,15 @@ def main():
                         if restarts[s] > 2:
                             stage[s] = "failed"; say("training failed repeatedly", seed=s, rc=rc); continue
                         say("restarting training from checkpoint", seed=s, rc=rc)
-                    tr[s] = launch(f"train_s{s}", [os.path.join(HERE, "hrc_train.py"), "--name", f"HRC_s{s}", "--seed", str(s), "--max_wall_h", "3.5"])
+                    tr[s] = launch(f"train_s{s}", [os.path.join(HERE, "hrc_train.py"), "--name", f"{PREFIX}_s{s}", "--seed", str(s),
+                                                   "--max_wall_h", "3.5", "--recipe", RECIPE])
             # midpoint chain
             g120 = os.path.join(gen(s), "gen_120k.pt")
             if mid[s] == "wait" and os.path.exists(g120) and os.path.exists(DRYRUN_OK):
-                procs[("mid", s)] = launch(f"mid_s{s}", [os.path.join(HERE, "hrc_eval.py"), "gen", "--arm", f"HRC_s{s}_mid", "--ckpt", g120, "--items", "mid"])
+                procs[("mid", s)] = launch(f"mid_s{s}", [os.path.join(HERE, "hrc_eval.py"), "gen", "--arm", f"{PREFIX}_s{s}_mid", "--ckpt", g120, "--items", "mid"])
                 mid[s] = "eval"
             elif mid[s] == "eval" and procs[("mid", s)].poll() is not None:
-                procs[("mids", s)] = launch(f"midscore_s{s}", [os.path.join(HERE, "hrc_eval.py"), "score", "--arm", f"HRC_s{s}_mid"])
+                procs[("mids", s)] = launch(f"midscore_s{s}", [os.path.join(HERE, "hrc_eval.py"), "score", "--arm", f"{PREFIX}_s{s}_mid"])
                 mid[s] = "score"
             elif mid[s] == "score" and procs[("mids", s)].poll() is not None:
                 mid[s] = "done"
@@ -91,15 +105,15 @@ def main():
             if stage[s] == "eval" and ("ev", s) not in procs and not os.path.exists(DRYRUN_OK):
                 pass                                                   # evaluation waits for the CPU dry run to pass
             elif stage[s] == "eval" and ("ev", s) not in procs:
-                procs[("ev", s)] = launch(f"eval_s{s}", [os.path.join(HERE, "hrc_eval.py"), "gen", "--arm", f"HRC_s{s}"])
+                procs[("ev", s)] = launch(f"eval_s{s}", [os.path.join(HERE, "hrc_eval.py"), "gen", "--arm", f"{PREFIX}_s{s}"])
             elif stage[s] == "eval" and procs[("ev", s)].poll() is not None:
-                procs[("sc", s)] = launch(f"score_s{s}", [os.path.join(HERE, "hrc_eval.py"), "score", "--arm", f"HRC_s{s}"])
+                procs[("sc", s)] = launch(f"score_s{s}", [os.path.join(HERE, "hrc_eval.py"), "score", "--arm", f"{PREFIX}_s{s}"])
                 stage[s] = "score"
             elif stage[s] == "score" and procs[("sc", s)].poll() is not None:
                 stage[s] = "done"; say("evaluated", seed=s)
         if not mid_decided and all(mid[s] == "done" for s in SEEDS):
-            run("analyze_mid", [os.path.join(HERE, "hrc_analyze.py"), "--mid"])
-            r = json.load(open(os.path.join(H.RES, "hrc_analysis_mid.json")))
+            run("analyze_mid", [os.path.join(HERE, "hrc_analyze.py"), "--mid", "--prefix", PREFIX])
+            r = json.load(open(os.path.join(H.RES, HA.analysis_name(PREFIX, True))))
             mid_decided = True
             say("midpoint analysis", midpoint_stop=r["midpoint_stop"])
             if r["midpoint_stop"]:
@@ -109,8 +123,8 @@ def main():
             break
         time.sleep(30)
     if all(stage[s] == "done" for s in SEEDS):
-        run("analyze", [os.path.join(HERE, "hrc_analyze.py")])
-        say("Phase B complete", verdicts=json.load(open(os.path.join(H.RES, "hrc_analysis.json")))["verdicts"])
+        run("analyze", [os.path.join(HERE, "hrc_analyze.py"), "--prefix", PREFIX])
+        say("Phase B complete", verdicts=json.load(open(os.path.join(H.RES, HA.analysis_name(PREFIX, False))))["verdicts"])
     else:
         say("Phase B ended without full evaluation", stages=stage)
 

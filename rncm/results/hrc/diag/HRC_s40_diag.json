@@ -1,0 +1,154 @@
+{
+ "arm": "HRC_s40",
+ "recipe": "v1",
+ "500": {
+  "checkpoint": "runs\\hrc\\gen_HRC_s40\\gen_step00500.pt",
+  "code_usage": {
+   "Hq1": 0.08681393414735794,
+   "distinct_z1_codes": 17,
+   "usage_perplexity_z1": 1.0772481448931948,
+   "q1_data_dependence_tv": 9.215109457727522e-05,
+   "Hq2": 0.045310333371162415,
+   "distinct_z2_codes": 16,
+   "usage_perplexity_z2": 1.0347045868925755,
+   "q2_data_dependence_tv": 4.421236735652201e-05,
+   "distinct_z1_tuples": 19
+  },
+  "validation": {
+   "source": "training validation (log.jsonl)",
+   "gain": -0.7184,
+   "rec_full": 2203.957,
+   "rec_none": 2203.2385,
+   "kl1_level": 0.0117,
+   "kl2_level": 0.0121,
+   "active1": 0,
+   "active2": 0,
+   "hit1": 0.9946,
+   "hit2": 0.9971,
+   "Hq1": 0.0868,
+   "Hq2": 0.0453,
+   "distinct_z1_codes": 11,
+   "distinct_z2_codes": 12
+  },
+  "gradient_flow": {
+   "per_loss_group": {
+    "realizer": {
+     "E_level1": 2.664484206598507e-06,
+     "E_level2": 1.8071084391491282e-06,
+     "E_trunk": 5.691839555062825e-08,
+     "M_z1": 0.02017904445528984,
+     "M_z2": 0.01133133377879858,
+     "M_all": 1.3854606966574277
+    },
+    "rate_A": {
+     "E_level1": 0.0,
+     "E_level2": 0.0,
+     "E_trunk": 0.0,
+     "M_z1": 0.00018735537014435977,
+     "M_z2": 0.0003801767306867987,
+     "M_all": 0.0014315461149559698
+    },
+    "rate_B": {
+     "E_level1": 0.0,
+     "E_level2": 0.0,
+     "E_trunk": 0.0,
+     "M_z1": 1.3715541172132362e-05,
+     "M_z2": 0.0002736874739639461,
+     "M_all": 0.0014954044306989623
+    },
+    "prior_P": {
+     "E_level1": 0.0,
+     "E_level2": 0.0,
+     "E_trunk": 0.0,
+     "M_z1": 0.0003511399554554373,
+     "M_z2": 0.0006424513412639499,
+     "M_all": 0.0029053241521048226
+    }
+   },
+   "tau": null,
+   "batch_stats": {
+    "Hq1": 0.08671149611473083,
+    "Hq2": 0.04527272284030914,
+    "kl1": 0.00334075465798378,
+    "kl2": 0.004294028040021658,
+    "distinct_z1": 1,
+    "distinct_z2": 2
+   }
+  }
+ },
+ "1500": {
+  "checkpoint": "runs\\hrc\\gen_HRC_s40\\gen_step01500.pt",
+  "code_usage": {
+   "Hq1": 0.31083816289901733,
+   "distinct_z1_codes": 48,
+   "usage_perplexity_z1": 1.3046150323055783,
+   "q1_data_dependence_tv": 0.00022595848713535815,
+   "Hq2": 0.47668442130088806,
+   "distinct_z2_codes": 108,
+   "usage_perplexity_z2": 1.5269369398396333,
+   "q2_data_dependence_tv": 0.0006262331735342741,
+   "distinct_z1_tuples": 52
+  },
+  "validation": {
+   "source": "training validation (log.jsonl)",
+   "gain": -0.0284,
+   "rec_full": 1567.98,
+   "rec_none": 1567.9517,
+   "kl1_level": 0.0046,
+   "kl2_level": 0.1149,
+   "active1": 0,
+   "active2": 0,
+   "hit1": 0.9668,
+   "hit2": 0.9475,
+   "Hq1": 0.3108,
+   "Hq2": 0.4767,
+   "distinct_z1_codes": 52,
+   "distinct_z2_codes": 116
+  },
+  "gradient_flow": {
+   "per_loss_group": {
+    "realizer": {
+     "E_level1": 5.2826797553224606e-05,
+     "E_level2": 0.00020490727414428298,
+     "E_trunk": 2.8487455766530527e-06,
+     "M_z1": 0.02424701675772667,
+     "M_z2": 0.03944873809814453,
+     "M_all": 5.792411014399601
+    },
+    "rate_A": {
+     "E_level1": 0.0,
+     "E_level2": 0.0,
+     "E_trunk": 0.0,
+     "M_z1": 0.00028670026222243905,
+     "M_z2": 6.946278881514445e-05,
+     "M_all": 0.002478907585162618
+    },
+    "rate_B": {
+     "E_level1": 0.0,
+     "E_level2": 0.0,
+     "E_trunk": 0.0,
+     "M_z1": 0.00014573686348740011,
+     "M_z2": 0.004138557706028223,
+     "M_all": 0.03240735423499436
+    },
+    "prior_P": {
+     "E_level1": 0.0,
+     "E_level2": 0.0,
+     "E_trunk": 0.0,
+     "M_z1": 0.0001478707417845726,
+     "M_z2": 0.0018985018832609057,
+     "M_all": 0.015319045647156153
+    }
+   },
+   "tau": null,
+   "batch_stats": {
+    "Hq1": 0.31103312969207764,
+    "Hq2": 0.4763787090778351,
+    "kl1": 0.005126096773892641,
+    "kl2": 0.12080031633377075,
+    "distinct_z1": 9,
+    "distinct_z2": 24
+   }
+  }
+ }
+}
