@@ -40,3 +40,24 @@ SGSS_s40 ctx 19 114s cos(P_obs,P_exp) 0.459 cos(R_obs,R_exp) 0.689
 SGSS_s40 ctx 20 113s cos(P_obs,P_exp) -0.026 cos(R_obs,R_exp) 0.425
 SGSS_s40 ctx 21 115s cos(P_obs,P_exp) -0.108 cos(R_obs,R_exp) 0.527
 SGSS_s40 done 2273 s
+LAT40SG_s40 ctx 0 134s cos(P_obs,P_exp) 0.880 cos(R_obs,R_exp) 0.951
+LAT40SG_s40 ctx 1 115s cos(P_obs,P_exp) 0.643 cos(R_obs,R_exp) -0.013
+LAT40SG_s40 ctx 2 116s cos(P_obs,P_exp) 0.448 cos(R_obs,R_exp) 0.810
+LAT40SG_s40 ctx 3 115s cos(P_obs,P_exp) 0.258 cos(R_obs,R_exp) 0.365
+LAT40SG_s40 ctx 4 115s cos(P_obs,P_exp) 0.232 cos(R_obs,R_exp) 0.835
+LAT40SG_s40 ctx 5 114s cos(P_obs,P_exp) 0.315 cos(R_obs,R_exp) 0.472
+LAT40SG_s40 ctx 6 115s cos(P_obs,P_exp) -0.066 cos(R_obs,R_exp) -0.004
+LAT40SG_s40 ctx 8 115s cos(P_obs,P_exp) 0.099 cos(R_obs,R_exp) 0.465
+LAT40SG_s40 ctx 9 114s cos(P_obs,P_exp) 0.188 cos(R_obs,R_exp) 0.608
+LAT40SG_s40 ctx 10 114s cos(P_obs,P_exp) 0.365 cos(R_obs,R_exp) 0.625
+LAT40SG_s40 ctx 11 114s cos(P_obs,P_exp) 0.003 cos(R_obs,R_exp) 0.514
+LAT40SG_s40 ctx 12 113s cos(P_obs,P_exp) 0.273 cos(R_obs,R_exp) 0.522
+LAT40SG_s40 ctx 13 115s cos(P_obs,P_exp) 0.108 cos(R_obs,R_exp) 0.531
+LAT40SG_s40 ctx 14 114s cos(P_obs,P_exp) 0.461 cos(R_obs,R_exp) 0.631
+LAT40SG_s40 ctx 15 114s cos(P_obs,P_exp) -0.177 cos(R_obs,R_exp) 0.301
+LAT40SG_s40 ctx 16 113s cos(P_obs,P_exp) 0.008 cos(R_obs,R_exp) 0.573
+LAT40SG_s40 ctx 18 114s cos(P_obs,P_exp) 0.533 cos(R_obs,R_exp) 0.718
+LAT40SG_s40 ctx 19 111s cos(P_obs,P_exp) 0.194 cos(R_obs,R_exp) 0.543
+LAT40SG_s40 ctx 20 104s cos(P_obs,P_exp) 0.203 cos(R_obs,R_exp) 0.415
+LAT40SG_s40 ctx 21 104s cos(P_obs,P_exp) 0.088 cos(R_obs,R_exp) 0.465
+LAT40SG_s40 done 2287 s

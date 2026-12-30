@@ -142,6 +142,13 @@ def item1():
                                                        R=boot([spear(E["R_obs"][i], E["R_exp"][i]) for i in range(len(y))]))
             o[f"def_{name}"] = dict(n_good=int(good.sum()), n_bad=int(bad.sum()), effects=d)
         o["norms_median"] = dict(zip(dirs, np.median(nrm, 0).tolist()))
+        # the preregistered local push proxy vs the measured effect of the actual step, same 16 plans per context
+        push = s["X_push"][cx]
+        o["proxy_vs_actual"] = dict(
+            spearman_push_vs_Tobs=boot([spear(push[i], E["T_obs"][i]) for i in range(len(cx))]),
+            spearman_push_vs_Pobs=boot([spear(push[i], E["P_obs"][i]) for i in range(len(cx))]),
+            sign_agreement_push_vs_Tobs=float(((push < 0) == (E["T_obs"] < 0)).mean()),
+            frac_push_neg=float((push < 0).mean()), frac_Tobs_neg=float((E["T_obs"] < 0).mean()))
         out[arm] = o
     return out
 

@@ -37,7 +37,7 @@ The key facts, with their sources (the companion review gives the numbers):
 | F3 | Sampled codes with a soft prior target (SS) gave the best plan prior. Information moved from exact codes to code neighborhoods (exact-code hit rate 0.07–0.08, yet ORACLE stayed at 0.61–0.67). | PPL-4 | keep sampled selection and soft targets; treat neighborhoods, not identities, as the unit |
 | F4 | Among plans the realizer accepts, the code-level scores of the CGC diagnostic rank futures barely better than chance (ρ 0.12–0.21). Exact importance weights collapse (ESS 1.0). | CGC diagnostic (V-C) | do not train the prior on credit assigned by the realizer to individual candidate plans; use the analytic rate instead |
 | F5 | Plan-code equivalence is mostly embedding-local. Embedding distance predicts a substitution's realizer effect with cross-validated R² of 0.93 / 0.81 / 0.64 (C0 / SGSS / LAT40SG). Far-apart codes with a nearest-neighbour-level effect: 0% / 0% / 4.4%. The realizer largely ignores the variation between posterior draws of one future (13–22× smaller than a random plan's). Random-code effects on trajectories partly cancel and genuinely interact (≈ 0.57 non-additive for pairs). | review item 3 | effect-equivalence comes from metric neighbourhoods and rate canonicalization. An explicit equivalence model is a fallback only for representations where embedding and effect diverge (§3.4). Equivalence is judged on plans in context, not on codes alone |
-| F6 | The local push proxy and the measured gradient effects disagree in places (review item 1). | review item 1 | the training signal is checked by finite-difference effects, not by proxies |
+| F6 | The actual step of the existing losses is near-neutral toward useful plans. Within-context ρ is −0.05 to 0.19 single-reference and 0.05 to 0.29 expected over valid futures. 39–54% of useful plans lose probability, and realized training raised useful and non-useful plans alike. The push proxy's sign is biased: 80–87% of plans "pushed down", vs 51–54% actually. | review item 1 | more futures per context would not fix the objective; its target must change. The proposal changes the representation and the prior's factorization rather than the per-plan credit. Training signals are checked by finite-difference effects, not proxies |
 | F7 | The coarse revision attempts of NCM had nothing to work with: coarse logits saw no fine evidence (critic AUROC ≤ 0.57), fine levels were deterministic, and edits were harmful 26–31% of the time. | ncm_bidir REPORT_adaptive | revision needs native coarse-given-fine conditionals, stochastic fine levels and an intrinsic acceptance score |
 | F8 | About a third of the futures counted as precise fail legality on all three realizations. | review item 2 | report every outcome under both definitions: precise, and precise-and-legal |
 
@@ -92,9 +92,15 @@ straight-through gradient (the PPL-4 SS selection). Then compute:
 - **One future per context.**
   - The objective is an ordinary variational bound. Its expectation over the data distribution is the expectation over valid
     futures, so no multi-future data are needed.
-  - What one future cannot provide is the *expected gradient for that context*: a single sample has noise. Review item 1 measures
-    how far apart the single-reference and expected gradients of the existing training losses are, and whether each raises the
-    probability of useful plans.
+  - What one future cannot provide is the *expected gradient for that context*: a single sample has noise. Review item 1
+    measured this for the existing losses.
+    - Single-reference and expected gradients have cosine 0.25–0.55.
+    - Yet even the expected gradient is only weakly aligned with usefulness (ρ ≤ 0.29) and lowers 39–50% of useful plans.
+    - So one future per context is not the binding limitation; the objective's target is.
+  - HRC therefore does not try to recover a better per-plan credit from more futures. It changes what the prior must predict:
+    a rate-canonicalized, conditionally independent plan.
+  - Whether that works is exactly H-rate, and it is not assumed. Stage 2 measures it, and Stage 2 includes the same
+    finite-difference check as review item 1, applied to HRC's own losses (CPU, no extra GPU).
 
 ### 2.4 Inference
 1. **Ancestral, the default.** Sample z¹ with MaskGIT-style iterative unmasking (L_prior head), then z² given z¹, then v given z,

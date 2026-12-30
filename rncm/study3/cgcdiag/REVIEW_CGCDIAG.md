@@ -21,7 +21,28 @@ throughout:
 
 ## 0. Summary
 
-ITEM1_SUMMARY
+1. **Actual training signal.** Measured on C0_s40, SGSS_s40 and LAT40SG_s40, 20 G1-eligible contexts each. The measure is the
+   finite-difference change in each sampled plan's log-probability under a step of the real training losses, with the real masks
+   and all shared parameters.
+   - **The preregistered push proxy has the wrong sign balance.**
+     - It ranks plans similarly to the actual step (ρ 0.26–0.46).
+     - It says 80–87% of plans are pushed down, but the actual step lowers only 51–54% of them.
+     - The earlier reading that most useful plans are pushed down does not hold for the actual update. **About half of useful
+       plans gain probability and half lose it** (44–54% lose).
+   - **The step barely prefers useful plans.** Within-context rank correlation between a plan's probability change and its
+     usefulness, single-reference step:
+     - 0.16 / 0.19 / 0.06 under P;
+     - 0.08 / 0.18 / −0.05 under PL.
+   - **The expected gradient across valid futures** (16 simulator futures, conditioned on the context) is better aligned with
+     usefulness in SGSS and LAT40SG: ρ 0.29 / 0.22 under P, 0.27 / 0.12 under PL. In C0 it is not (0.15 / 0.05). It still lowers
+     39–50% of useful plans.
+   - **Single-reference gradients are noisy estimates of the expected gradient.** Cosine is 0.25–0.41 for the prior loss and
+     0.52–0.55 for the realizer loss.
+   - **The prior and realizer gradients are nearly orthogonal** on the shared parameters (0.00–0.05).
+   - **Actual training** (AdamW, step 3,750 → 7,500) raised useful and non-useful plans alike under both definitions. Every
+     difference CI includes 0.
+   - **Reading.** The weakness is mainly in *what the losses reward*, not in the single-reference noise. Averaging over valid
+     futures helps modestly in two of three arms and does not make the step favour useful plans.
 
 2. **Definitions of a useful plan.** The independent figure is verified:
    - Among plans that are good under the three-realization precision criterion (G1-eligible contexts), the share that fail
@@ -59,7 +80,100 @@ ITEM1_SUMMARY
    - The failed validation (`validation.json`, readout agreement 0.756) is preserved unchanged. §4 proposes how to fix the
      target, not the threshold.
 
-ITEM1_SECTION
+5. **Research direction.** See `proposal/HIERARCHICAL_REVISABLE_CONCEPTS.md`, which proposes Hierarchical Revisable Concepts
+   (HRC).
+   - **Architecture:** one masked model over context, coarse concepts, fine concepts and video tokens, with independent mask
+     rates per level. A posterior encoder is trained through the video likelihood plus an exact per-level rate to a factorized,
+     context-only prior. Revision is driven by the model's own coarse-given-fine conditionals and gated by pseudo-likelihood.
+   - **Novelty is modest at the component level.** The closest work is LARP/CRT, FlexTok and Token-Critic/ReMDM. The proposal
+     is worth pursuing only if it beats G-FLAT / G-HIER.
+   - **The first step is a training-free go/no-go** on the existing G-FLAT checkpoints (≤ 1.5 GPU-h), which needs your approval.
+
+
+## 1. Item 1: the actual training signal (`r1_gradients.py`; C0_s40, SGSS_s40, LAT40SG_s40; 20 G1-eligible contexts each)
+
+### 1.1 What was measured
+- **The losses are rebuilt from the training code** for the final checkpoint:
+  - **P**: the prior-row loss. Cosine count of hidden slots; visible slots hold the posterior code; all code tokens are hidden.
+    The target is the soft q for C0/SGSS and the hard index for LAT40SG.
+  - **R**: the realizer-row loss. CE under `LG.r_masks`: all 340 tokens hidden with probability 0.5, otherwise `train_masks`.
+  - The training step uses T = P + R. Each term is a mean over its own rows, as in training.
+- **Parameters.** All shared non-posterior parameters. The posterior's parameters are excluded; it is asserted that they do not
+  affect log Q.
+- **Two gradients per loss:**
+  - **single-reference (obs):** the one observed future x_obs, averaged over 8 mask draws;
+  - **expected (exp):** the mean over 16 simulator futures of the same context (the F2 valid-future samples) × 2 mask draws
+    each. This approximates E_{x ~ p(x | c)}[∇L].
+- **Effect on plans.** For the 16 sampled gate plans of each context, the change in path log Q (one fixed order) and in log p0 is
+  computed under a step along −g.
+  - Method: central finite difference along the unit direction, H = 1e-2, with exact parameter restore. Checks against 2H agree
+    to a median of 0.6–1.5%.
+  - The step is scaled by ‖g‖, i.e. the first-order effect of one SGD step at unit learning rate.
+  - **Caveat:** training used AdamW. Its preconditioned step direction differs from −g, so the *realized* update below is the
+    measure of what training actually did.
+- **Realized update.** log Q under `gen_120k.pt` (step 3,750) vs `gen.pt` (step 7,500), the same plans and order.
+  - **Caveat:** the plans were sampled from the final model, so their mean log Q rises by selection. The useful-vs-non-useful
+    *difference* is not affected by this.
+
+### 1.2 Results
+
+| | C0_s40 | SGSS_s40 | LAT40SG_s40 |
+|---|---|---|---|
+| cos(P_obs, P_exp) | 0.33 [0.17, 0.48] | 0.41 [0.29, 0.52] | 0.25 [0.15, 0.36] |
+| cos(R_obs, R_exp) | 0.54 [0.43, 0.64] | 0.55 [0.48, 0.63] | 0.52 [0.41, 0.62] |
+| cos(P_obs, R_obs) / cos(P_exp, R_exp) | 0.05 / 0.12 | 0.02 / 0.15 | 0.00 / 0.10 |
+| within-context Spearman of the effects, obs vs exp (T) | 0.51 [0.36, 0.67] | 0.50 [0.30, 0.69] | 0.45 [0.25, 0.63] |
+
+**Does a step raise useful plans?** Within-context Spearman (plan's Δlog Q, its usefulness share), with 95% CI, and the share of
+useful plans whose probability *decreases*.
+
+| direction | def | C0_s40 | SGSS_s40 | LAT40SG_s40 |
+|---|---|---|---|---|
+| T_obs (the actual single-reference step) | P | 0.16 [0.03, 0.29]; dec 0.48 | 0.19 [0.06, 0.32]; dec 0.46 | 0.06 [−0.07, 0.19]; dec 0.47 |
+| | PL | 0.08 [−0.06, 0.23]; dec 0.46 | 0.18 [0.03, 0.32]; dec 0.44 | −0.05 [−0.19, 0.10]; dec 0.54 |
+| T_exp (the expected step over valid futures) | P | 0.15 [0.00, 0.28]; dec 0.48 | 0.29 [0.19, 0.40]; dec 0.45 | 0.22 [0.12, 0.32]; dec 0.39 |
+| | PL | 0.05 [−0.07, 0.17]; dec 0.50 | 0.27 [0.15, 0.38]; dec 0.39 | 0.12 [0.00, 0.23]; dec 0.39 |
+| P_obs (prior rows only) | P | 0.12 [−0.01, 0.25] | 0.16 [0.03, 0.28] | 0.05 [−0.09, 0.18] |
+| R_obs (realizer rows only) | P | 0.12 [0.00, 0.23] | 0.15 [0.03, 0.26] | 0.01 [−0.12, 0.14] |
+| P_exp | P | 0.09 [−0.04, 0.22] | 0.23 [0.14, 0.32] | 0.11 [−0.02, 0.22] |
+| R_exp | P | 0.12 [−0.03, 0.26] | 0.25 [0.14, 0.37] | 0.22 [0.12, 0.32] |
+| realized update (3,750 → 7,500), useful − non-useful Δlog Q (nats) | P | +0.95 [−1.41, 3.21] | +1.52 [−0.38, 3.95] | −0.63 [−2.89, 1.72] |
+| | PL | −0.33 [−2.83, 2.16] | +0.16 [−2.36, 2.58] | −0.48 [−3.24, 2.72] |
+| realized update, Spearman with usefulness | P / PL | 0.02 / 0.05 | 0.10 / 0.02 | 0.00 / −0.02 |
+
+**The push proxy vs the actual step** (same 16 plans per context):
+
+| | C0_s40 | SGSS_s40 | LAT40SG_s40 |
+|---|---|---|---|
+| Spearman (push, T_obs effect) within context | 0.31 [0.17, 0.43] | 0.26 [0.15, 0.37] | 0.46 [0.35, 0.57] |
+| share of plans with push < 0 / with actual Δlog Q < 0 | 0.87 / 0.54 | 0.87 / 0.51 | 0.80 / 0.53 |
+| sign agreement | 0.58 | 0.54 | 0.65 |
+
+### 1.3 Interpretation
+- **The proxy's ranking is partly right, but its sign is not.** The local logit-gradient push ignores the normalization and
+  parameter sharing that redistribute probability across all plans.
+  - The proxy says most plans, useful ones included, are pushed down.
+  - The actual step moves about half of the sampled plans up and half down.
+  - The statement "most useful plans are pushed down" (REPORT_CGCDIAG loss audit) is a statement about the proxy. It should not
+    be read as a statement about training.
+- **What the actual step does to useful plans is close to neutral.** Correlations with usefulness range from −0.05 to 0.19 for
+  the real single-reference step, and are weaker under PL. Over the second half of real training, useful plans gained no more
+  probability than non-useful ones.
+- **Single-reference vs expected gradients.**
+  - With one observed future, the per-context gradient is a noisy estimate of the expected one (cosine 0.25–0.55).
+  - The expected gradient is more aligned with usefulness in SGSS and LAT40SG (+0.10 and +0.16 in ρ under P), but not in C0.
+  - Even the expected step lowers 39–50% of useful plans.
+  - So access to the full set of valid futures would not by itself make these losses favour useful plans. The deficiency is in
+    the objective's target (code reproduction under these masks), not only in sampling noise.
+  - Across a batch of 32 contexts the noise would average out, but the bias toward reproducing codes would not.
+- **The two losses act on the shared parameters almost independently** (cosine ≈ 0–0.15). The realizer term's effect on useful
+  plans is as large as the prior term's, and in LAT40SG's expected gradient it is larger.
+- **Limits.**
+  - The effect is first-order SGD, not AdamW. The realized update covers AdamW.
+  - Path log Q is under one fixed order.
+  - 20 contexts per arm; one seed per family.
+  - The 16 plans are the model's own samples, not all useful plans.
+
 
 ## 2. Item 2: definitions of a useful plan
 
@@ -144,7 +258,7 @@ preregistered comparator set under that definition; it is lp0 in every cell.
 
 - Under either definition, **most useful plans have a negative local push** (73–89%).
 - The proxy's small preference for useful over non-useful plans shrinks under PL. Its CI includes 0 at five of six arms.
-- Whether the *actual* gradient update behaves like this proxy is item 1.
+- Whether the *actual* gradient update behaves like this proxy is item 1: it does not. The actual step lowers only 51–54% of plans, and useful ones about as often as the rest (§1.2).
 
 ## 3. Item 3: representation equivalence from effects (`r3_equivalence.py`; C0_s40, SGSS_s40, LAT40SG_s40)
 
@@ -303,9 +417,14 @@ Readout accuracy on final intent, by frames since the last switch:
   - single-reference consequence scores (s0_obs) are not a usable training signal for plan usefulness, and are worse under the
     physically stricter definition;
   - consequence against the set of valid futures (s0_best) remains informative.
+- **Corrected:** the loss audit's "most useful plans are pushed down" holds for the local proxy only. The actual training step
+  is close to neutral toward useful plans, with a weak positive preference in two of three arms. Realized training did not
+  favour useful plans (§1).
 - **New for the design** (`proposal/HIERARCHICAL_REVISABLE_CONCEPTS.md`):
   - outcomes must be reported under P and PL;
   - credit to individual candidate plans assigned by the realizer is not the way to train the prior. An analytic rate to a
     context-only prior is proposed instead;
+  - more valid futures per context would not fix the existing losses (expected-gradient ρ ≤ 0.29). Their target is what must
+    change;
   - equivalence is handled as stated in item 3;
   - the branching-intent evaluator needs an identifiable target before it can test intent revision.
