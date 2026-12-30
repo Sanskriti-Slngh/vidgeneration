@@ -1,0 +1,131 @@
+{
+ "bound_ardm_exact_toy": {
+  "ok": true,
+  "result": {
+   "videos": 405,
+   "min_gap_nats": 1.1928328006469124,
+   "per_token_mean_violations": 386
+  },
+  "sec": 1.4
+ },
+ "ardm_mask_distribution": {
+  "ok": true,
+  "result": {
+   "max_k_freq_dev": 0.0010866671800613403,
+   "est": 20.998228073120117,
+   "exact": 21.0
+  },
+  "sec": 0.1
+ },
+ "kl_analytic_vs_mc": {
+  "ok": true,
+  "result": {
+   "analytic": 3.107372283935547,
+   "monte_carlo": 3.10560941696167
+  },
+  "sec": 0.0
+ },
+ "free_bits_split_gradients": {
+  "ok": true,
+  "result": {
+   "0.0": [
+    0.07559805538051023,
+    0.03919890150427818
+   ],
+   "1000000.0": [
+    0.0,
+    0.03919890150427818
+   ]
+  },
+  "sec": 11.5
+ },
+ "hidden_slots_carry_no_information": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 2.4
+ },
+ "role_visibility": {
+  "ok": true,
+  "result": {
+   "R": 11,
+   "R1": 3,
+   "R2": 2,
+   "R0": 1,
+   "A": 5,
+   "B": 5,
+   "P": 5,
+   "V": 0
+  },
+  "sec": 4.9
+ },
+ "gradient_isolation_and_flow": {
+  "ok": true,
+  "result": {
+   "R": 0.07031596028423337,
+   "R1": 0.024762226703614942,
+   "R2": 0.03824474279136569,
+   "R0": 0.0,
+   "A": 9.715894314140314,
+   "B": 15.825304486961926,
+   "P": 0.0
+  },
+  "sec": 56.4
+ },
+ "sampler_keyed_and_passes": {
+  "ok": true,
+  "result": {
+   "passes": 8
+  },
+  "sec": 10.8
+ },
+ "t4_split_half_detector": {
+  "ok": true,
+  "result": {
+   "ignored": 0.0,
+   "used": 2.0046063060124184,
+   "raw_ignored": 1.256611055497113
+  },
+  "sec": 0.0
+ },
+ "lik_and_eval_items_cpu": {
+  "ok": true,
+  "result": {
+   "active1": 8,
+   "active2": 16,
+   "regen_code_agreement": 1.0
+  },
+  "sec": 122.5
+ },
+ "train_resume_equivalence_cpu": {
+  "ok": true,
+  "result": {
+   "max_abs_param_diff_resumed": 4.5355409383773804e-07,
+   "max_abs_param_diff_two_uninterrupted": 3.110617399215698e-07,
+   "max_loss_dev": 4.76837158203125e-07,
+   "sec": 91.5
+  },
+  "sec": 91.5
+ },
+ "gpu_jobs_refuse_without_approval": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 10.8
+ },
+ "params_and_init": {
+  "ok": true,
+  "result": {
+   "total_M": 15.4731,
+   "generator_M": 12.972,
+   "encoder_M": 2.5012,
+   "gflat_M": 12.635,
+   "generator_vs_gflat": 0.0267,
+   "total_vs_gflat": 0.2246
+  },
+  "sec": 0.5
+ },
+ "_at": "2026-12-30 11:39:49"
+}

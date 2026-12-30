@@ -1,0 +1,30 @@
+{
+ "params": {
+  "total_M": 15.4731,
+  "generator_M": 12.972,
+  "encoder_M": 2.5012,
+  "gflat_M": 12.635,
+  "generator_vs_gflat": 0.0267,
+  "total_vs_gflat": 0.2246
+ },
+ "gflat_params_M": 12.6348,
+ "train_step_gflops_per_row": {
+  "hrc": 56.00534528,
+  "gflat": 53.008384,
+  "encoder_forward": 0.18896896
+ },
+ "train_flop_ratio_hrc_over_gflat": 1.0565374956535178,
+ "compute_matched_baseline_steps": 7924,
+ "compute_matched_baseline_videos": 253569,
+ "infer_gflops_per_sample": {
+  "hrc": 147.8443008,
+  "gflat": 141.3955584,
+  "gflat_stage0_gpu_counter": 141.4397952
+ },
+ "infer_flop_ratio_hrc_over_gflat": 1.0456078145096812,
+ "passes_per_sample": {
+  "hrc": 8,
+  "gflat": 8
+ },
+ "note": "FlopCounterMode counts matmul / attention FLOPs (fp32 CPU); per-row values are batch-independent. Attention counted through an explicit matmul implementation (the CPU counter skips the fused kernel). G-FLAT's CPU count is checked against Stage 0's GPU count (17.68 GFLOPs per pass)."
+}

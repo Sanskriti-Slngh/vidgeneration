@@ -1,0 +1,319 @@
+# HRC protocol: Phase A (implemented, CPU) and Phase B (prepared, awaiting approval)
+
+**Status (2026-12-30).**
+- Phase A is approved and implemented. All CPU correctness tests are in `results/hrc/tests_phaseA.json`.
+- **Phase B is not approved. No GPU training or evaluation has run.** Every GPU entry point refuses to start unless
+  `runs/hrc/PHASE_B_APPROVED` exists; this is tested.
+- **Preserved:** confirm3, confirm2 and the Study 1 pool stay sealed. Every earlier result, threshold and verdict is preserved,
+  including the Stage 0 NO-GO, which applies to training-free revision on G-FLAT only.
+- **Ledger:** `results/hrc/gpu_ledger.json`, cap 8.0 GPU-h. The closed ledgers are never written.
+
+**Code:** `rncm/hrc/`
+
+| file | contents |
+|---|---|
+| `hrc_model.py` | model |
+| `hrc_loss.py` | objective |
+| `hrc_sample.py` | samplers |
+| `hrc_lik.py` | likelihood, rates and predictability |
+| `hrc_train.py` | training |
+| `hrc_eval.py` | GPU items and CPU scoring |
+| `hrc_analyze.py` | verdicts |
+| `hrc_cost.py` | FLOPs and parameters |
+| `hrc_baseline_cm.py` | compute-matched baselines |
+| `hrc_run_phaseB.py` | orchestrator |
+| `dryrun_pipeline.py` | CPU dry run of the evaluation chain |
+| `tests/test_hrc.py` | Phase A tests |
+
+## 1. Architecture as implemented
+
+**Variables:** c, z¹, z² and v. This section only summarizes; the code docstrings are normative.
+
+| variable | definition |
+|---|---|
+| c | A_ovr context latent of frames 0–4: 320 tokens of 64 channels, always visible |
+| z¹ | K1 = 8 slots, each categorical over 256 codes |
+| z² | K2 = 16 slots, each categorical over 256 codes |
+| v | the 340 A_ovr codes of frames 5–14, the same observation layer as G-FLAT and G-HIER |
+
+The levels differ only in where they sit in the factorization (z² conditions on z¹, never the reverse), in their size, and in
+their nested-dropout roles. **Nothing assigns semantic content to a level.** What each level holds is measured (§4).
+
+**M, the generator used at inference.**
+- It subclasses AOGen and constructs AOGen's parameters first. With the same seed, its backbone is initialized exactly as
+  G-FLAT's (tested).
+- Sequence: `[c | z¹ | z² | v]`, 684 tokens (G-FLAT: 660).
+- It accepts **any** visibility pattern over z¹, z² and v. A hidden slot is replaced by its level's [MASK] embedding and
+  carries no information about its value (tested).
+- This is the interface for coarse-given-fine conditionals and revision. It is **disabled** in the primary run (role V,
+  share 0).
+
+**E, the posterior encoder, used in training and for posterior plans only.**
+- It gives q(z¹ | c, v) and q(z² | c, v, z¹).
+- Structure: 8 + 16 queries cross-attending to the true code embeddings. Stage 2's memory also holds the drawn z¹.
+
+**Parameters.** Generator 12.972 M (G-FLAT 12.635 M, +2.7%). Encoder 2.501 M, training only. Total 15.473 M (+22%).
+- This deviates from the proposal's "M + E within ±5%". The generator was kept identical to G-FLAT's backbone, as for every
+  earlier plan arm (G-LAT, SS: generator plus a training-only encoder).
+- The encoder's cost is fully counted in training FLOPs (§5).
+- **For review:** a 7-layer generator plus a 1.5 M encoder would meet the ±5% total at the cost of a weaker realizer.
+
+**Sampling: 8 generator passes per sample, the same as G-FLAT.**
+
+| stage | passes | commits per pass |
+|---|---|---|
+| z¹ | 2 | 2, 6 |
+| z² given z¹ | 2 | 5, 11 |
+| v given the plan | 4 | 26, 74, 110, 130 (the PPL arms' realization schedule) |
+
+All draws are keyed (study2 `csampler.keyed`) with separate plan and realization seeds. Revision is not in the sampler.
+
+## 2. Objective (fixed before training; `hrc_loss.py`)
+
+### 2.1 Roles
+Each row takes one role. Each role's loss is its mean over its rows times its weight. The whole batch is one M forward plus
+one E forward.
+
+| role | share | rows per batch of 32 | visible to M | term (nats per video) | weight | gradient into E |
+|---|---|---|---|---|---|---|
+| R | 0.35 | 11 | c, z¹, z²; v under an ARDM mask | L_ARDM(v \| c, z) | 1 | straight-through |
+| R1 | 0.10 | 3 | c, z¹ | L_ARDM(v \| c, z¹) | 0.25 | straight-through |
+| R2 | 0.05 | 2 | c, z² | L_ARDM(v \| c, z²) | 0.10 | straight-through |
+| R0 | 0.05 | 1 | c | L_ARDM(v \| c) | 0.10 | none |
+| A | 0.15 | 5 | c only | KL(q(z¹) ‖ p_fac(z¹ \| c)) | 1 | exact |
+| B | 0.15 | 5 | c, z¹ (input detached) | KL(q(z²) ‖ p_fac(z² \| c, z¹)) | 1 | exact (through q(z²)) |
+| P | 0.15 | 5 | c; level ℓ under an ARDM mask (ℓ = 1: z² hidden; ℓ = 2: z¹ visible) | CE(sg q, M) | 1 | none |
+| V | **0** | 0 | c, z², part of v; z¹ masked | CE(sg q(z¹), M) | — | none (disabled) |
+
+**Changes from the proposal's role table, made before any training:**
+- **R0 and R2 were added.** They are needed to measure NOPLAN, the posterior gain G (T2b), the fine-only condition and bypass.
+- **R goes back to 0.35** (the proposal had 0.45 after removing V).
+- **The R1 / R2 / R0 / P weights were fixed here;** the proposal had left them open.
+
+### 2.2 Realizer term, a discrete-time form of the masked-diffusion bound
+- **Estimator:** L_ARDM = N · mean over hidden positions of CE, where k ~ U{1..N} positions are hidden uniformly at random
+  and N = 340.
+- **Its expectation is the order-averaged negative log-likelihood** (Uria et al. 2014; Hoogeboom et al. 2022):
+  - E[L_ARDM] = E_σ[−Σ_t log p(v_σ(t) | v_σ(<t))] ≥ −log p_mix(v), by Jensen.
+  - Its per-row weight N/k is bounded, unlike the 1/t weight of the continuous form.
+- **Full bound:** L_bound = E_q[L_ARDM] + KL¹ + E_q[KL²] ≥ −log p(v | c), with p(v | c) = Σ_z p_fac(z | c) p_mix(v | z, c).
+- **Verified exactly** on an enumerable toy model (test `bound_ardm_exact_toy`, 405 videos):
+  - the estimand equals the order-averaged NLL;
+  - both inequalities hold;
+  - the withdrawn per-token scale violates the bound.
+
+### 2.3 Terms that are not part of the bound
+- 10% corruption of visible v codes in the R-type rows (G-FLAT's recipe).
+- Free bits, λ = 0.5 nats per slot, applied to the batch-mean KL of each slot. **Gradients are split:**
+  - E gets the gradient of max(λ, KL(q ‖ sg p));
+  - M's prior always gets the gradient of KL(sg q ‖ p) (tested).
+  - The logged and evaluated rate is the plain KL.
+- The auxiliary rows R1, R2, R0 and P.
+- Straight-through gradients for z.
+
+### 2.4 Loss scale
+The total is divided by 340. This is a constant: it does not change the minimizer or the relative weights.
+
+## 3. Training (Phase B; `hrc_train.py`)
+
+**Recipe: G-FLAT's.**
+- 240k videos as 7,500 steps of 32.
+- AdamW 4e-4, betas (0.9, 0.95), weight decay 0.01; 2% warm-up then cosine; gradient clip 1.0; fp16 with GradScaler.
+- Data stream Source(1000 · seed); torch seed = seed; seeds 40 and 41; frozen A_ovr tokenizer.
+
+**Protections.**
+- Approval marker plus the HRC ledger.
+- Resumable checkpoint every 500 steps with every RNG stream. A run interrupted and resumed on CPU sees an **identical data stream at every step**. Its final parameters
+  differ by 4.5×10⁻⁷, against 3.1×10⁻⁷ between two uninterrupted CPU runs; CPU float reductions are not
+  bit-reproducible across processes (tested).
+- Pause file (exit 5), STOP file (exit 6), wall limit (exit 4).
+- A non-finite loss raises.
+- Validation every 500 steps on 256 dev2 contexts: rates, active slots, posterior gain, prior hit rates.
+- `gen_120k.pt` is saved at the midpoint.
+
+## 4. Evaluation and the four separate verdicts (`hrc_eval.py`, `hrc_analyze.py`)
+
+### 4.0 Evaluation items
+All on dev2.
+
+| item | contents |
+|---|---|
+| fwd2 | sampled-plan samples with the Study 3 std item's contexts, sizes and seeds (2,048 × 1, COV 256 × 16) |
+| oracle | the posterior plan of the true future, realized with the same keys |
+| cond | the hierarchy conditions (below) on 512 contexts |
+| fixc | 256 contexts × 8 |
+| post | posteriors and plan-space influence |
+| lik | 1,024 contexts |
+| cost | compute and latency |
+
+Scoring uses `evalmetrics` exactly as for the baselines. Baseline LEGAL is read from their existing files. Baseline VREF was
+computed once on CPU from their **existing** samples (`hrc_eval.py basevref`, LEGAL reproduced exactly):
+
+| baseline | LEGAL s40 / s41 | VREF s40 / s41 |
+|---|---|---|
+| G-FLAT | 0.519 / 0.504 | 0.707 / 0.697 |
+| G-HIER | 0.536 / 0.532 | 0.716 / 0.722 |
+
+### 4.1 Midpoint stop rule (preregistered in the proposal, unchanged)
+- At `gen_120k.pt`, the run is flagged if either test fires:
+  - **T1:** fewer than 25% of a level's slots are active, or a level's KL is below 2 nats;
+  - **T2:** ORACLE LEGAL is below 0.55 (512 contexts), or the posterior gain G ≤ 0.
+- If both seeds are flagged, both runs stop and the failure is reported. The orchestrator writes the STOP files.
+
+### 4.2 Verdict 1, representation emergence (is there a meaningful hierarchy?)
+**Conditions.** All on 512 contexts, with the posterior plan (z¹\*, z²\*) of the true future and matched realization keys:
+
+| condition | plan given to the realizer |
+|---|---|
+| FULL | z¹\*, z²\* |
+| COARSE (coarse-only) | z¹\*; z² hidden |
+| FINE (fine-only) | z²\*; z¹ hidden |
+| NOPLAN | both hidden |
+| RANDZ1 | uniform random z¹; z²\* |
+| RANDZ2 | z¹\*; uniform random z² |
+| SWAPZ1 | context i+1's z¹; z²\* |
+| REGEN | z¹\*; z² regenerated from the prior |
+| SWAPZ1_REGEN | context i+1's z¹; z² regenerated from the prior |
+| `_K2` variants | a second realization key set, for split-half estimates |
+
+**Measures.**
+- **T1, collapse.** Flag as in §4.1.
+- **T3, z¹ carries the plan.** Flag if (COARSE − NOPLAN) < 0.5 × (FULL − NOPLAN) in LEGAL.
+- **T4, nominal coarse level.** D¹ is the split-half systematic displacement of RANDZ1 vs FULL; D² is the same for RANDZ2.
+  Flag if D¹ < 1.0 px or D¹ < 0.25 × D². The split-half detector is tested: about 0 for an ignored level, the true shift
+  for a used one.
+- **Bypass (finer levels bypassing the coarse representation).** Fine-only − full, in LEGAL and VREF. Flagged if FINE is
+  within 0.02 of FULL **and** T4 flags.
+- **Direct vs indirect influence of z¹.**
+  - Direct, on decoding: the displacement of SWAPZ1 vs FULL, with z² held fixed.
+  - Total, through regenerating z²: SWAPZ1_REGEN vs REGEN.
+  - In plan space: KL(p(z² | c, z¹\*) ‖ p(z² | c, z¹′)), and the share of z² codes that stay equal under the same keys.
+  - Reference: realization key noise, FULL vs FULL_K2.
+- **Fix coarse, resample fine.**
+  - Fix z¹ (a prior draw), resample z² 8 times, and compare with 8 independent draws.
+  - Report the ratio of within-group variance for final positions and velocities, and the pairwise trajectory distance.
+  - A ratio below 1 means the fixed coarse draw preserves those properties.
+- **What each level captures.** Cross-fitted ridge probes (2-fold by context, α = 1, fixed) on the posterior probabilities
+  of z¹, z² and both:
+  - **motion** (mean velocity) and **spatial** (final positions): R², alone and added on top of the context features;
+  - **identity**: digit-class accuracy against the majority class;
+  - **uncertainty**: R² of the within-context deviations of the 16 F2 valid futures per context, for contexts 0–255.
+- **T5, duplication (descriptive):** z¹ predicted from z² with accuracy above 0.9. Also reported: how much conditioning on
+  z¹ reduces z²'s rate.
+
+**Emergence passes** when none of T1, T3 or T4 flags, at both seeds.
+
+### 4.3 Verdict 2, predictability (are the concepts both informative and predictable?)
+- The rate per level.
+- The prior's argmax hit rate and its CE.
+- The PRIOR vs ORACLE gap in LEGAL. The comparison point is SS's gap of 0.24 / 0.26.
+- **T6, shortcut:** the CE drop from 0 to 1 visible same-level slot. Flag if it exceeds SS's value (0.30 nats at s40) by
+  more than 1 nat.
+- **T7:** p_fac vs p_mask.
+
+### 4.4 Verdict 3, realization quality
+- ORACLE LEGAL and VREF, against the baselines.
+- **T2 at the end:** flag if ORACLE LEGAL < 0.60 or G ≤ 0.
+
+### 4.5 Verdict 4, generation superiority (the PRIMARY criterion; preregistered, unchanged)
+- **GO** if, at both seeds, HRC PRIOR − G-HIER ≥ 0.03 with the 95% CI above 0, in LEGAL **and** in VREF.
+- This compares against the existing 240k G-HIER checkpoints, so it is the **matched-training-data** comparison.
+- The comparison against G-FLAT is reported under the same rule.
+- Inference compute is reported alongside: 8 passes for both models; 1.046× G-FLAT's FLOPs; measured latency in `cost.json`.
+
+## 5. Fair comparisons: data and compute reported separately
+
+### 5.1 Matched training data
+The existing G-FLAT and G-HIER checkpoints: same 240k videos, same stream and seeds. They are never retrained or modified.
+
+### 5.2 Matched training compute (`results/hrc/cost_cpu.json`)
+**Measured cost.** Counted with FlopCounterMode on CPU. Attention is counted through an explicit implementation, because the
+CPU counter skips the fused kernel (measured). G-FLAT's CPU count of 141.40 GFLOPs per sample matches Stage 0's GPU count of
+141.44.
+
+| quantity | HRC | G-FLAT | ratio |
+|---|---|---|---|
+| training GFLOPs per row (all roles in one pass; encoder 0.19 GFLOPs forward) | 56.0 | 53.0 | **1.057** |
+| inference GFLOPs per sample | 147.8 | 141.4 | **1.046** |
+| generator passes per sample | 8 | 8 | 1 |
+
+**Compute-matched baselines** (`hrc_baseline_cm.py`): `train_gen3` unchanged, with the schedule lengthened to 253,569
+videos (7,924 steps) at the same seed and stream. About 1.06× a baseline run each.
+- **Conditional:** they are trained only if HRC passes the matched-data criterion, or misses it by less than the margin.
+  Otherwise they cannot change the conclusion, because a baseline given more compute is not expected to get worse.
+- Estimated about 1.5 GPU-h per checkpoint, for G-HIER at both seeds, needing separate approval. G-FLAT is optional.
+- **Why the half-trained checkpoint is not used as the compute control:** `gen_120k` shows the baseline's slope at half
+  compute. It does not show the baseline at +5.7% compute, and the user has ruled it insufficient on its own.
+
+## 6. Phase A tests (`tests/test_hrc.py`; results in `results/hrc/tests_phaseA.json`)
+1. ARDM bound, exact on a toy model.
+2. ARDM mask distribution.
+3. KL, analytic vs Monte Carlo.
+4. Free-bits gradient split.
+5. Hidden slots carry no information.
+6. Role visibility.
+7. Gradient isolation and flow (every parameter receives gradient).
+8. Keyed sampler: batch-independent, 8 passes, hidden slots honored.
+9. T4 split-half detector.
+10. lik_stats consistency, and the evaluation items running on CPU.
+11. Resume equivalence of training on CPU.
+12. GPU entry points refuse without approval.
+13. Parameter report, and initialization identical to G-FLAT's.
+
+**Also:**
+- A CPU smoke run of training: 16 steps, with checkpoint, validation and midpoint save.
+- `dryrun_pipeline.py`: the full chain gen → score → analyze, midpoint and final, for both seeds. It uses synthetic
+  detections where the CUDA locator is needed.
+
+## 7. Interpretation rules
+- **The four verdicts are reported separately.** A failure is reported as the mechanism that failed (`hrc_analyze`
+  diagnosis):
+  - collapse (T1);
+  - uninformative concepts (T2);
+  - prior bottleneck (good ORACLE, poor PRIOR);
+  - no non-nominal coarse level (T3/T4), with or without bypass;
+  - shortcut (T6).
+- **A failure is not evidence against learned conceptual hierarchies or revision in general.** It counts only against this
+  implementation at this scale, and the diagnosis says which component to change.
+- **On failure:** stop, report the failed mechanism, and recommend next steps. The project is not abandoned automatically.
+- **Split seeds** are reported as inconclusive. No third seed is run without approval.
+
+## 8. Follow-up: learned bidirectional revision (conditional on emergence, independent of superiority)
+**Trigger.** Emergence passes at both seeds: T1, T3 and T4 do not flag. Superiority is not required.
+
+**Arms.**
+- **HRC-V:** the same recipe with role V on, at share 0.10 taken from R, so R becomes 0.25. Trained from scratch at seeds
+  40 and 41 with the same budget, which isolates the learned coarse-given-fine conditional.
+- **Control:** the Phase B HRC checkpoints (V = 0).
+
+**Tests.** Stage 0's design and thresholds, transferred to learned levels.
+- **(a) Detection of harmful coarse slots.**
+  - Score: s_i = log p(z¹ᵢ | c, z¹₋ᵢ, z², v). It is defined only for HRC-V.
+  - Labels:
+    - Substitute z¹ᵢ ← the z¹ᵢ of the posterior of the nearest F2 valid future.
+    - Regenerate z² and v.
+    - Harmful = the substitution helps by more than 1 px, under legality and, separately, under valid-reference precision.
+  - Pass: held-out AUROC ≥ 0.70.
+- **(b) Revision vs best-of-N.** One sweep resamples the 2 lowest-scoring z¹ slots, refits z² and v, and accepts if the
+  pseudo-likelihood rises. It is compared with best-of-N matched in passes, FLOPs and latency, and with a random-slot
+  revision control.
+  - Pass: at least +0.03, with the CI above 0, in LEGAL and VREF, and above random-slot revision.
+- **Also reported:** whether revision changes the coarse intent when late fine evidence contradicts it, on branching intent
+  with the v2 evaluator.
+
+**Budget:** about 4 GPU-h. Needs separate approval.
+
+## 9. Phase B runtime estimate and budget (cap 8.0 GPU-h)
+
+| step | estimate |
+|---|---|
+| profile | ~0.05 h |
+| training, 2 seeds concurrent | ~2.0–2.5 h wall (Study 3 G-FLAT took 1.25–1.4 h per seed; HRC is ×1.06 in FLOPs; both seeds share the GPU) |
+| midpoint evaluation | ~0.1 h, overlapping training |
+| final evaluation | ~0.8–1.0 h for both seeds (fixc and cond: 6,100 videos per seed) |
+| ledger total | **~3.5–4.5 GPU-h** |
+| CPU scoring and analysis | ~1.5–2 h, not on the ledger |
+
+- **Earliest signals:** validation at step 500, about 10 minutes in; the midpoint verdict about 1–1.3 h in.
+- **Full result:** about 5–6 h wall after approval.
+- **Optional compute-matched G-HIER baselines (§5.2):** about 3 GPU-h at both seeds, concurrent, about 1.6 h wall.

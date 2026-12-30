@@ -1,0 +1,197 @@
+"""HRC training (PROTOCOL_HRC.md §3). Recipe = G-FLAT's (study3/train_gen3.py / ppl2/train_p2.py), line for line except
+the step: 240k videos (7,500 steps of 32), AdamW 4e-4 betas (0.9, 0.95) wd 0.01, 2% warm-up + cosine, clip 1, CUDA fp16
+autocast + GradScaler, data stream simcoupled.Source(1000 * seed), torch seed = seed, frozen A_ovr tokenizer.
+Step: hrc_loss.step_loss (one M forward of 684 tokens per row + one E forward).
+
+Protections:
+  - GPU runs refuse to start without runs/hrc/PHASE_B_APPROVED and open a Job on HRC's own ledger (cap 8.0).
+  - Resumable: ckpt.pt every --ckpt_every steps with model, optimizer, scheduler, scaler, step, compute and every RNG
+    stream (rngstate); a resumed run follows the same sequence as an uninterrupted one (tested on CPU).
+  - Pause: if RNCM_PAUSE_FILE exists after a step -> full checkpoint, exit 5. Stop: if gen_<name>/STOP exists (midpoint
+    stop rule) -> full checkpoint, exit 6. Wall limit --max_wall_h -> checkpoint, exit 4.
+  - Non-finite loss -> RuntimeError (no silent skip). Every 100 steps a log row; every 500 steps lik_stats on 256 dev2
+    contexts (T1 / T2b inputs); gen_120k.pt at half the schedule (midpoint checks, PROTOCOL_HRC.md §4.1).
+  - --device cpu: smoke runs only (no ledger, no approval, CUDA never initialized; asserted).
+usage: venv python rncm/hrc/hrc_train.py --name HRC_s40 --seed 40 [--device cpu --videos 200 --batch 4 ...]"""
+import argparse, contextlib, json, math, os, random, sys, time
+import numpy as np
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import hrc_common as H  # noqa: E402
+H.set_threads()
+import torch  # noqa: E402
+C = H.C
+import simcoupled as S  # noqa: E402
+import hrc_model as HM, hrc_loss as HL, hrc_lik as HK  # noqa: E402
+
+VAL_EVERY, N_VAL, SEED_VAL = 500, 256, 61_001
+
+
+def rng_capture(src, cuda):
+    return dict(torch_cpu=torch.get_rng_state(), torch_cuda=torch.cuda.get_rng_state_all() if cuda else [],
+                py=random.getstate(), np_global=np.random.get_state(), src=src.rng.bit_generator.state)
+
+
+def rng_restore(st, src, cuda):
+    torch.set_rng_state(st["torch_cpu"])
+    if cuda and st["torch_cuda"]:
+        torch.cuda.set_rng_state_all(st["torch_cuda"])
+    random.setstate(st["py"]); np.random.set_state(st["np_global"]); src.rng.bit_generator.state = st["src"]
+
+
+@contextlib.contextmanager
+def isolated(cuda):
+    py, npg = random.getstate(), np.random.get_state()
+    with torch.random.fork_rng(devices=[torch.cuda.current_device()] if cuda else []):
+        yield
+    random.setstate(py); np.random.set_state(npg)
+
+
+@torch.no_grad()
+def val_stats(model, vctx, vcodes):
+    model.eval()
+    ids = torch.arange(len(vctx), device=vctx.device)
+    parts = [HK.lik_stats(model, vctx[i:i + 64], vcodes[i:i + 64], ids[i:i + 64], SEED_VAL, n_masks=2) for i in range(0, len(vctx), 64)]
+    res = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
+    model.train()
+    s = HK.summarize(res)
+    keep = ("rec_full", "rec_z1", "rec_z2", "rec_none", "gain", "bound", "kl1_level", "kl2_level", "active1", "active2",
+            "kl2_given_c_level", "hit1", "hit2", "ce_fac1", "ce_fac2", "ce_mask1", "ce_mask2", "Hq1", "Hq2",
+            "distinct_z1_codes", "distinct_z2_codes")
+    return {k: round(s[k], 4) if isinstance(s[k], float) else s[k] for k in keep}
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--seed", type=int, required=True)
+    ap.add_argument("--videos", type=int, default=240_000)
+    ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--ckpt_every", type=int, default=500)
+    ap.add_argument("--max_wall_h", type=float, default=0.0)
+    ap.add_argument("--device", default="cuda", choices=("cuda", "cpu"))
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--stop_after", type=int, default=0, help="test hook: exit 3 after this step (no checkpoint)")
+    ap.add_argument("--val_n", type=int, default=N_VAL)
+    ap.add_argument("--val_every", type=int, default=VAL_EVERY)
+    ap.add_argument("--profile_steps", type=int, default=0)
+    a = ap.parse_args(argv)
+    cuda = a.device == "cuda"
+    dev = torch.device(a.device)
+    out = a.out or os.path.join(H.RUNS, f"gen_{a.name}")
+    os.makedirs(out, exist_ok=True)
+    job = None
+    if cuda:
+        H.require_gpu_approval(f"training {a.name}")
+        job = C.ledger.Job(f"HRC {'profile ' if a.profile_steps else ''}train {a.name}", mem_gib=C.MEM_TRAIN)
+    torch.manual_seed(a.seed)
+    tok = C.load_tok("A_ovr", dev=a.device)
+    model = HM.HRCGen().to(dev).train()
+    total = math.ceil(a.videos / a.batch)
+    opt = torch.optim.AdamW(model.parameters(), lr=4e-4, betas=(0.9, 0.95), weight_decay=0.01)
+    warm = max(1, int(0.02 * total))
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
+    scaler = torch.amp.GradScaler(enabled=cuda)
+    cfg = dict(vars(a), out=out, total_steps=total, data_stream=1000 * a.seed, tok_path=C.tok_path("A_ovr"),
+               params=HM.param_report(model), shares=HL.SHARES, weights=HL.WEIGHTS, free_bits=HL.LAMBDA, corrupt=HL.CORRUPT,
+               K1=HM.K1, K2=HM.K2, C1=HM.C1, C2=HM.C2, threads=H.THREADS)
+    if not a.profile_steps:
+        json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
+    step, sec0, comp, c = 0, 0.0, {"units": 0.0}, None
+    ck = os.path.join(out, "ckpt.pt")
+    if os.path.exists(ck) and not a.profile_steps:
+        c = torch.load(ck, map_location="cpu", weights_only=False)
+        model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"]); scaler.load_state_dict(c["scaler"])
+        step, sec0, comp = c["step"], c["sec"], c["compute"]
+        print("resumed at", step, flush=True)
+    src = S.Source(1000 * a.seed)
+    ev = C.dev2()
+    vcodes, vctx = C.encode(tok, ev.frames[:a.val_n], bs=128, dev=a.device)
+    if c is not None:
+        rng_restore(c["rng"], src, cuda)
+    log = open(os.path.join(out, "log.jsonl" if not a.profile_steps else "profile.jsonl"), "a")
+    t0, t_start = time.time() - sec0, time.time()
+    pause_file = os.environ.get("RNCM_PAUSE_FILE") or None
+    stop_file = os.path.join(out, "STOP")
+    trace = open(os.environ["RNCM_STEP_TRACE"], "a") if os.environ.get("RNCM_STEP_TRACE") else None
+    ac = (lambda: torch.autocast("cuda", dtype=torch.float16)) if cuda else contextlib.nullcontext
+    prof_t, e = [], None
+
+    def save_ckpt():
+        torch.save(dict(model=model.state_dict(), opt=opt.state_dict(), sched=sched.state_dict(), scaler=scaler.state_dict(),
+                        step=step, sec=time.time() - t0, rng=rng_capture(src, cuda), compute=comp), ck + ".tmp")
+        os.replace(ck + ".tmp", ck)
+
+    def finish(code=None):
+        if job is not None:
+            job.close()
+        if not cuda:
+            assert not torch.cuda.is_initialized(), "CPU run initialized CUDA"
+        if code is not None:
+            sys.exit(code)
+    while step < total:
+        step += 1
+        ts = time.time()
+        codes, ctx = C.encode(tok, src.single(a.batch), bs=a.batch, dev=a.device)
+        with ac():
+            loss, st = HL.step_loss(model, ctx, codes, compute=comp)
+        if not torch.isfinite(loss):
+            raise RuntimeError(f"non-finite loss at step {step}")
+        opt.zero_grad(set_to_none=True)
+        scaler.scale(loss).backward(); scaler.unscale_(opt)
+        gn = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+        scaler.step(opt); scaler.update(); sched.step()
+        videos = step * a.batch
+        if trace is not None:
+            trace.write(json.dumps(dict(step=step, loss=loss.item(), data=float(codes.float().sum()))) + "\n"); trace.flush()
+        if a.profile_steps:
+            if cuda:
+                torch.cuda.synchronize()
+            prof_t.append(time.time() - ts)
+            if step >= a.profile_steps:
+                med = sorted(prof_t[10:])[len(prof_t[10:]) // 2] if len(prof_t) > 10 else float(np.median(prof_t))
+                r = dict(name=a.name, steps=step, sec_per_step_median_after10=med, projected_h_240k=med * total / 3600,
+                         max_mem_gb=torch.cuda.max_memory_allocated() / 2 ** 30 if cuda else None, last_stats=st,
+                         at=time.strftime("%Y-%m-%d %H:%M:%S"))
+                log.write(json.dumps(r) + "\n"); log.close(); print(json.dumps(r), flush=True)
+                return finish()
+            continue
+        if step % 100 == 0 or step == 1:
+            row = dict(step=step, videos=videos, loss=round(loss.item(), 4), lr=sched.get_last_lr()[0], gnorm=round(float(gn), 4),
+                       units=comp["units"], sec=round(time.time() - t0, 1), **st)
+            log.write(json.dumps(row) + "\n"); log.flush()
+            if step % 500 == 0 or step == 1:
+                print(json.dumps(row), flush=True)
+        if job is not None:
+            job.tick()
+        if a.stop_after and step == a.stop_after:
+            print("simulated interruption after step", step, flush=True); log.close()
+            if job is not None:
+                job.tick(force=True)
+            os._exit(3)
+        if step % a.ckpt_every == 0 and step < total:
+            save_ckpt()
+            if a.max_wall_h and time.time() - t_start > a.max_wall_h * 3600:
+                print(f"wall limit {a.max_wall_h} h reached at step {step}: clean exit", flush=True)
+                finish(4)
+        if step % a.val_every == 0 or step == total:
+            with isolated(cuda):
+                e = dict(step=step, videos=videos, **val_stats(model, vctx, vcodes), units=comp["units"], sec=round(time.time() - t0, 1))
+            log.write(json.dumps(dict(eval=e)) + "\n"); log.flush()
+            print(json.dumps(dict(eval=e)), flush=True)
+        if videos - a.batch < a.videos // 2 <= videos:
+            torch.save(model.state_dict(), os.path.join(out, f"gen_{a.videos // 2000}k.pt"))
+            json.dump(dict(step=step, videos=videos, last_eval=e), open(os.path.join(out, "midpoint.json"), "w"), indent=1)
+        if step < total and pause_file and os.path.exists(pause_file):
+            save_ckpt(); print(f"pause requested: checkpoint at step {step}; exit 5", flush=True); finish(5)
+        if step < total and os.path.exists(stop_file):
+            save_ckpt(); print(f"STOP file present: checkpoint at step {step}; exit 6", flush=True); finish(6)
+    torch.save(model.state_dict(), os.path.join(out, "gen.pt"))
+    json.dump(dict(final_eval=e, compute_units=comp["units"]), open(os.path.join(out, "final_eval.json"), "w"), indent=1)
+    if os.path.exists(ck):
+        os.remove(ck)
+    finish()
+
+
+if __name__ == "__main__":
+    main()

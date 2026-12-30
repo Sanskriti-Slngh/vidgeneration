@@ -304,6 +304,17 @@ threshold fixed now. "Matched keys" means that every compared variant is realize
 
 ### Phase A: implementation and correctness tests (CPU only; no GPU; starts on acceptance of this plan)
 
+**Update 2026-12-30.** Phase A is approved and implemented in `rncm/hrc/`. The normative implementation document is
+`hrc/PROTOCOL_HRC.md`, which supersedes the details below where they differ:
+- roles R0 / R2 added for the hierarchy tests;
+- the ARDM form of the bound;
+- generator-only parameter matching, with the encoder counted in FLOPs;
+- the measured compute ratio is 1.057×;
+- revision follow-up per §8 there.
+
+The user's 2026-12-30 interpretation also applies: a failure is diagnosed by mechanism and is not read as evidence
+against learned hierarchies or revision in general.
+
 Code goes in a new folder, `rncm/hrc/`. Existing code is imported, never modified.
 
 The tests below must all pass before Phase B is requested:

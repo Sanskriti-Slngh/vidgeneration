@@ -1,0 +1,17 @@
+PASS bound_ardm_exact_toy {"videos": 405, "min_gap_nats": 1.1928328006469124, "per_token_mean_violations": 386}
+PASS ardm_mask_distribution {"max_k_freq_dev": 0.0010866671800613403, "est": 20.998228073120117, "exact": 21.0}
+PASS kl_analytic_vs_mc {"analytic": 3.107372283935547, "monte_carlo": 3.10560941696167}
+FAIL free_bits_split_gradients AssertionError()
+PASS hidden_slots_carry_no_information {"ok": true}
+PASS role_visibility {"R": 11, "R1": 3, "R2": 2, "R0": 1, "A": 5, "B": 5, "P": 5, "V": 0}
+FAIL gradient_isolation_and_flow AssertionError('A')
+PASS sampler_keyed_and_passes {"passes": 8}
+PASS t4_split_half_detector {"ignored": 0.0, "used": 2.0046063060124184, "raw_ignored": 1.256611055497113}
+saved cond
+saved fixc
+saved post
+saved lik
+PASS lik_and_eval_items_cpu {"active1": 8, "active2": 16, "regen_code_agreement": 1.0}
+FAIL train_resume_equivalence_cpu AssertionError(4.377216100692749e-07)
+PASS gpu_jobs_refuse_without_approval {"ok": true}
+PASS params_and_init {"total_M": 15.4731, "generator_M": 12.972, "encoder_M": 2.5012, "gflat_M": 12.635, "generator_vs_gflat": 0.0267, "total_vs_gflat": 0.2246}
