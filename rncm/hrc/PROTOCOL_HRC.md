@@ -403,3 +403,37 @@ Added for this rerun (instrumentation only; the training objective is unchanged)
    - This runs in every validation (per-video arrays in `val_step<N>.npz`), at the midpoint and in the final likelihood item. The final analysis reports it under `realization.true_shuffled_none`.
    - High entropy or code usage alone is never counted as evidence of useful representations.
 6. **If both seeds fail the midpoint:** stop and diagnose. No further training modification is made automatically.
+
+### 10.3 Outcome of the v2 rerun (2026-12-30 14:59): stopped by the midpoint rule at both seeds
+Files:
+- `results/hrc/hrc_analysis_HRCv2_mid.json` (rule);
+- `results/hrc/hrc_analysis_HRCv2.json` (verdict: stopped_by_midpoint_rule);
+- `results/hrc/diag/HRCv2_s4{0,1}_diag.json`.
+
+Checkpoints and validations are preserved in `runs/hrc/gen_HRCv2_s4{0,1}/`. GPU ledger total: 1.59 of 8.0 h.
+
+| at gen_120k (step 3,750) | s40 | s41 | threshold |
+|---|---|---|---|
+| active share z¹ / z² | 1.00 / 1.00 | 1.00 / 1.00 | ≥ 0.25 (T1) |
+| KL z¹ / z² (nats) | 3.64 / 5.23 | 3.64 / 4.80 | ≥ 2.0 (T1) |
+| posterior gain G (nats) | 8.27 | 9.78 | > 0 (T2) |
+| ORACLE LEGAL | **0.258** | **0.229** | ≥ 0.55 (T2) |
+| NOPLAN LEGAL | 0.154 | 0.164 | (reference) |
+| T1 / T2 | pass / **flag** | pass / **flag** | |
+
+- **Emergence:** T1 passes. Both levels are *informative* at every step from 1,500 on. The posterior concepts carry video-specific information that the realizer uses. Against concepts shuffled under matched randomness, the gain at step 3,750 is:
+  - z¹ alone: +14.6 / +15.2 nats;
+  - z² alone: +11.5 / +13.4 nats;
+  - both levels: +25.4 / +26.3 nats.
+
+  All 95% CIs exclude 0. The v1 failure (posterior collapse) is resolved.
+- **The stop is T2, on sample quality.**
+  - The concepts help: ORACLE beats NOPLAN by about +0.07 to +0.10 LEGAL.
+  - But absolute LEGAL is far below 0.55.
+  - For reference, the 0.55 threshold is above the *fully trained* baselines (G-FLAT 0.519 / 0.504, G-HIER 0.536 / 0.532). No baseline LEGAL is on file at step 3,750.
+  - Per §10.2 item 6, no modification was made. The paused runs were not resumed.
+- **Code usage is shrinking but has not collapsed.** From step 1,500 to step 3,750:
+  - distinct z¹ codes fell from 211 to 60 (s40) and from 181 to 32 (s41);
+  - z¹ usage perplexity fell from 45 to 6 (s40) and from 38 to 10 (s41);
+  - distinct z¹ tuples stay high (206 / 255 of 256);
+  - video dependence stays about 0.44 (z¹) and 0.35 (z²).

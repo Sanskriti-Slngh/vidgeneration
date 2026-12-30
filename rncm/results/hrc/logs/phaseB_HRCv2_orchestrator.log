@@ -1,0 +1,8 @@
+13:27:04 profile {'projected_h_240k': 0.6649211049079895, 'max_mem_gb': 3.4842615127563477}
+13:58:05 paused at the midpoint for the decision {'seed': 40}
+13:58:05 paused at the midpoint for the decision {'seed': 41}
+14:28:40 midpoint analysis {'midpoint_stop': True}
+14:59:08 midpoint diagnostics written {'files': ['results/hrc/diag/HRCv2_s40_diag.json', 'results/hrc/diag/HRCv2_s41_diag.json']}
+14:59:08 stopped at midpoint rule (paused run not resumed) {'seed': 40}
+14:59:08 stopped at midpoint rule (paused run not resumed) {'seed': 41}
+14:59:08 Phase B ended without full evaluation {'stages': {40: 'stopped', 41: 'stopped'}}
