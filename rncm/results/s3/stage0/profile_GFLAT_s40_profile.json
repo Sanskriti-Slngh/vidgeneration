@@ -1,0 +1,54 @@
+{
+ "seed": 40,
+ "profile": true,
+ "nt": 16,
+ "nr": 16,
+ "kt": 3,
+ "passes": {
+  "BASE": 8,
+  "BoN2": 56,
+  "BoN3": 84,
+  "BoN4": 112,
+  "REVG1": 53,
+  "REVG2": 78,
+  "REVR1": 53,
+  "REVR2": 78
+ },
+ "flops_per_pass": 17679974400,
+ "gpu_sec_total": 52.71226358413696,
+ "component_sec": {
+  "sample": 2.577169895172119,
+  "score": 10.991772174835205,
+  "resample": 0.30034899711608887,
+  "refit": 1.190915584564209,
+  "decode_detect": 2.4177908897399902,
+  "decode_detect_T": 14.411072731018066,
+  "refit_T": 17.696434020996094
+ },
+ "component_rows": {
+  "sample": 256,
+  "score": 512,
+  "resample": 256,
+  "refit": 256,
+  "decode_detect": 512,
+  "decode_detect_T": 4096,
+  "refit_T": 4032
+ },
+ "per_row_ms": {
+  "sample": 10.06706990301609,
+  "score": 21.46830502897501,
+  "resample": 1.1732382699847221,
+  "refit": 4.652014002203941,
+  "decode_detect": 4.722247831523418,
+  "decode_detect_T": 3.5183283034712076,
+  "refit_T": 4.388996532985142
+ },
+ "torch": "2.9.1+cu126",
+ "gpu": "NVIDIA TITAN RTX",
+ "projection_h_per_seed": {
+  "nt256_nr512_kt3": 0.3278660089704725,
+  "nt256_nr256_kt3": 0.24241802099015974,
+  "nt256_nr256_kt2": 0.1904616252647506,
+  "nt128_nr256_kt2": 0.13795480662253168
+ }
+}

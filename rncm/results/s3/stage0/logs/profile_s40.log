@@ -1,0 +1,5 @@
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+R ctx 15 20s
+T sample 12 26s
+{"nt256_nr512_kt3": 0.3278660089704725, "nt256_nr256_kt3": 0.24241802099015974, "nt256_nr256_kt2": 0.1904616252647506, "nt128_nr256_kt2": 0.13795480662253168}
+done GFLAT_s40_profile 53 s
