@@ -1,0 +1,20 @@
+40 done
+41 done
+{
+ "per_seed": {
+  "40": {
+   "a_detection": false,
+   "b_revision_vs_bon": false,
+   "control_guided_vs_random": false,
+   "compute_matched": true
+  },
+  "41": {
+   "a_detection": false,
+   "b_revision_vs_bon": false,
+   "control_guided_vs_random": false,
+   "compute_matched": true
+  }
+ },
+ "outcome": "NO-GO for revision",
+ "scope": "a failure is evidence against training-free self-consistency revision on G-FLAT, not against learned hierarchical revision in general (protocol \u00a76)"
+}

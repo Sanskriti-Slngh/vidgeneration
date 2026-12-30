@@ -2,7 +2,8 @@
 
 **Status:** proposal for review.
 - No HRC training has been run.
-- Stage 0, the training-free test on G-FLAT, has been run under approval; see `study3/stage0/REPORT_STAGE0.md`.
+- Stage 0, the training-free test on G-FLAT, has been run under approval: **NO-GO for revision** (`study3/stage0/REPORT_STAGE0.md`).
+  Revision is removed from the primary design.
 - Every training stage in §6 needs your approval.
 
 **Revision log.**
@@ -11,32 +12,48 @@
     derivation that separates the bound term from the auxiliary terms, and a per-token vs per-video scale error is fixed.
   - Collapse, informativeness and hierarchy-emergence tests added (§3.5).
   - The implementation plan is revised (§6).
-  - The Stage 0 result is incorporated.
+  - The Stage 0 result is incorporated: §0, F9–F10, role V removed, revision deferred to a descriptive check, and §6 replaced by
+    Phases A–D.
   - Terminology: "precision" in the Study 3 tables is LEGAL = 1 − ILL. VREF denotes valid-reference precision.
 **Companion review:** `rncm/study3/cgcdiag/REVIEW_CGCDIAG.md` holds the evidence: items 1–4 of the review request and the measurements behind each design choice.
 **Unchanged:** the V-C verdict of the CGC diagnostic stands, and CGC is not trained. confirm3, confirm2 and the Study 1 pool stay sealed. No closed ledger is written, and no earlier verdict changes.
 
-## 0. Bottom line
+## 0. Bottom line (revised after Stage 0, 2026-12-29)
 
-- **Recommendation: one architecture, HRC.** It is a single bidirectional masked model over
-  `[context | coarse concepts z¹ | fine concepts z² | video tokens v]`. Each segment has its own mask rate, so one network gives
-  the plan prior, the realizer, and the coarse-given-fine conditionals that revision needs.
-- **Concepts come from a posterior encoder** trained through the video likelihood. Its only extra gradient is a per-level rate:
-  the KL to a prior that sees **only the context and coarser levels, never same-level slots**.
-- That rate is computable exactly for categorical slots. It is designed to do three things:
-  1. remove the within-level shortcut that PPL-3 measured;
-  2. push slots toward conditional independence given the context, which is what parallel plan sampling assumes (the "prior hole");
-  3. let effect-equivalent codes share posterior mass, so the prior is not penalized for choosing either member.
-- **Revision** resamples coarse slots that the full state disagrees with, using the model's own p(z¹ᵢ | everything else), and
-  then refits the fine slots.
-- **Novelty is modest at the component level** (§5). Every ingredient has close precedents: hierarchical VAEs, LARP/CRT, FlexTok,
-  MaskGIT/Token-Critic/ReMDM, and bisimulation. What may be new is the combination (a rate on the context-only factorized prior plus any-level revision of learned concept levels), together with measured evidence of whether revision fixes real errors.
-  The architecture is worth a paper only if it beats G-FLAT / G-HIER at matched compute. The plan in §6 is built so that it can
-  fail early and cheaply.
-- **The first step is training-free (Stage 0).** Do G-FLAT's own any-subset conditionals detect harmful generated tokens, and does
-  one revision sweep beat best-of-N at matched compute?
-  - If not, "revision from coarse-given-fine conditionals" is not the lever on this data. Only the rate-canonicalization half
-    of HRC would remain, and I would come back to you before any training.
+- **Stage 0 result: NO-GO for revision.** Training-free self-consistency revision on G-FLAT failed every preregistered rule at
+  both seeds:
+  - G-FLAT's coarse-given-fine conditionals do not detect harmful coarse tokens (held-out AUROC 0.47–0.49, threshold 0.70).
+  - One revision sweep does not beat best-of-N at matched passes, FLOPs and latency (Δ LEGAL −0.003 / +0.005).
+  - Guided revision is indistinguishable from random-position revision.
+  - Scope, as preregistered: this is evidence against **training-free self-consistency revision on G-FLAT**, not against
+    learned hierarchical revision in general. Details: `study3/stage0/REPORT_STAGE0.md`.
+- **Why it failed, and why that matters for the architecture (F9, F10).** A_ovr's coarse token groups are **nominal**: the
+  decoder ignores them once the fine groups are present. Randomizing all 20 coarse tokens moves trajectories by about 0.2 px.
+  There were no coarse decisions to detect or revise. The "hierarchy" that G-HIER exploits and G-FLAT ignores is not a
+  hierarchy of decisions. That makes the case for a **learned** concept hierarchy, and it makes T3/T4 (does a real coarse level
+  emerge?) central tests rather than side checks.
+- **Recommendation: HRC without revision as the one architecture to test, in a single decisive run.**
+  - **Design:** a bidirectional masked model over `[context | z¹ | z² | v]`. Concepts come from a posterior encoder. The
+    encoder's only extra gradient is an exact per-level rate to a prior that sees only the context and coarser levels.
+  - **Removed:** the revision head (role V, L_rev) and revision at inference. Its row share goes to the realizer.
+  - **Kept as a free, descriptive check:** revision on learned levels can be re-measured training-free from the any-subset prior
+    rows, and only if T3/T4 show a non-nominal coarse level. It is not part of any decision.
+- **Success means beating G-HIER and G-FLAT,** not lowering a training loss.
+  - One run per seed at G-FLAT's training budget, compared on the existing baseline scoring files.
+  - Collapse and informativeness stop rules at the midpoint.
+  - Ablations only after a win.
+  - **If HRC fails the primary comparison at both seeds, this line stops.** No loss-weight or schedule follow-ups. I would come
+    back with the negative result and a structurally different option.
+- **Honest expected value.**
+  - To beat G-HIER by the 0.03 margin, HRC's sampled-plan LEGAL must reach about 0.57.
+  - The best learned-plan prior so far (SS) reached 0.39–0.44, with posterior plans at 0.65–0.67.
+  - So HRC must close roughly 60% of the prior gap measured in PPL-4. Its two mechanisms aimed at that gap, an exact
+    context-only rate and a two-level factorization, are new to this line. But nothing so far shows a learned prior closing more
+    than a small part of it.
+  - My estimate is a **20–30% chance** of passing the primary comparison. Even a failure would decide cleanly whether a learned
+    concept hierarchy helps on this data.
+- **Novelty is modest at the component level** (§5). The paper case rests on H-arch, a learned concept hierarchy beating the
+  no-plan baselines, plus measured emergence or non-emergence of a coarse level (T3/T4).
 
 ## 1. What the evidence requires of an architecture
 
@@ -52,6 +69,8 @@ The key facts, with their sources (the companion review gives the numbers):
 | F6 | The actual step of the existing losses is near-neutral toward useful plans. Within-context ρ is −0.05 to 0.19 single-reference and 0.05 to 0.29 expected over valid futures. 39–54% of useful plans lose probability, and realized training raised useful and non-useful plans alike. The push proxy's sign is biased: 80–87% of plans "pushed down", vs 51–54% actually. | review item 1 | more futures per context would not fix the objective; its target must change. The proposal changes the representation and the prior's factorization rather than the per-plan credit. Training signals are checked by finite-difference effects, not proxies |
 | F7 | The coarse revision attempts of NCM had nothing to work with: coarse logits saw no fine evidence (critic AUROC ≤ 0.57), fine levels were deterministic, and edits were harmful 26–31% of the time. | ncm_bidir REPORT_adaptive | revision needs native coarse-given-fine conditionals, stochastic fine levels and an intrinsic acceptance score |
 | F8 | About a third of the futures counted as precise fail legality on all three realizations. | review item 2 | report every outcome under both definitions: precise, and precise-and-legal |
+| F9 | G-FLAT's coarse-given-fine PLL does not detect harmful coarse tokens (held-out AUROC 0.47–0.49 under both labels). One revision sweep does not beat best-of-N at matched passes, FLOPs and latency, and equals random-position revision. | Stage 0 | revision removed from the primary design. Any later revision claim needs a non-nominal coarse level first |
+| F10 | A_ovr's coarse groups are nominal. Randomizing all of G0 / G1 moves trajectories 0.15 / 0.25 px, while coarse-only decodes are about 11 px off. Single tokens at every level are effect-redundant (median ≤ 0.07 px; re-encoding snaps back 58–80%). Trajectory content sits in G3. | Stage 0-CPU | the designed token hierarchy is not a hierarchy of decisions, which motivates learned concepts. A coarse level must be **shown** to emerge (T3/T4) |
 
 ## 2. Architecture
 
@@ -125,7 +144,7 @@ L_bound = E_q[L_MD(v | z, c)] + KL¹ + E_q[KL²] ≥ −log p_θ(v | c), in nats
 | free bits, λ = 0.5 nats per slot: KL_slot → max(λ, KL_slot) | relaxation against collapse | since max(λ, KL) ≥ KL, the relaxed loss is still ≥ L_bound ≥ −log p. It remains an **upper bound**, but its **minimizer is not the ELBO's**, because KL below λ is unpenalized. **Evaluation always reports L_bound with λ = 0.** |
 | nested dropout: realizer rows with z² hidden (share fixed below) | auxiliary reconstruction for the one-level model p(v \| z¹, c) | trains a different conditional. Not part of the full model's bound |
 | L_prior: CE(sg q, M) on rows with z¹ / z² masked at partial rates t₁, t₂ | distills the **within-level sampling prior** p_mask | not in any bound. **Samples come from p_mask, not p_fac**, so the bound describes the p_fac-model, and p_mask's quality is measured empirically. KL(q ‖ p_mask) and KL(q ‖ p_fac) are both reported |
-| L_rev: CE(sg q(z¹), M) on rows with z¹ partly masked and z², v partly visible | trains the coarse-given-fine conditional for revision | not in any bound; kept only if Stage 0 / Stage 2 support it |
+| L_rev: CE(sg q(z¹), M) on rows with z¹ partly masked and z², v partly visible | trains the coarse-given-fine conditional for revision | not in any bound. **Removed after the Stage 0 NO-GO** |
 | straight-through gradient for z ~ q in E_q[L_MD] | gradient estimator | biased gradient; the objective value is unaffected. Fixed now, following the PPL-4 SS precedent. The rate gradient is exact |
 
 **Rows, one M pass each.** Compute per step matches G-FLAT's one pass per row, plus the encoder. Every row draws z ~ q, then
@@ -133,12 +152,12 @@ takes one role. Each role's loss is divided by its share, so its expected weight
 
 | role | share | visible to M | loss | gradient into E |
 |---|---|---|---|---|
-| R: realizer, full plan | 0.35 | c, z¹, z²; v masked at t ~ U(0, 1) | (1/t)-weighted masked CE (part of L_MD) | yes (straight-through) |
+| R: realizer, full plan | 0.45 (was 0.35; takes V's share after Stage 0) | c, z¹, z²; v masked at t ~ U(0, 1) | (1/t)-weighted masked CE (part of L_MD) | yes (straight-through) |
 | R1: realizer, coarse plan only | 0.10 | c, z¹; z² hidden; v masked at t | (1/t)-weighted masked CE, auxiliary | yes (straight-through) |
 | A: rate and prior, coarse | 0.15 | c only (z¹, z², v all masked) | KL¹ with free bits. The same pass gives the t₁ = 1 prior rows | **yes, exact** |
 | B: rate and prior, fine | 0.15 | c, z¹ (z², v masked) | KL² with free bits | **yes, exact** |
 | P: within-level prior | 0.15 | c; z¹ masked at t₁, z² masked at t₂, independent U(0, 1); coarser level visible when the finer level is the target; v masked | CE(sg q, M) at masked slots | no |
-| V: coarse-given-fine | 0.10 | c, z², v visible at rate 1 − t_v; z¹ masked at t₁ | CE(sg q(z¹), M) | no |
+| ~~V: coarse-given-fine~~ | ~~0.10~~ **removed after Stage 0** | — | — | — |
 
 These shares, λ, K1 = 8, K2 = 16, C1 = C2 = 256 and the encoder size are **fixed before any training. There is no search.**
 
@@ -170,7 +189,7 @@ These shares, λ, K1 = 8, K2 = 16, C1 = C2 = 256 and the encoder size are **fixe
 ### 2.4 Inference
 1. **Ancestral, the default.** Sample z¹ with MaskGIT-style iterative unmasking (L_prior head), then z² given z¹, then v given z,
    using the same steps and temperature schedule as G-HIER.
-2. **Revision (R sweeps, R ∈ {0, 1, 2} reported).**
+2. **Revision: deferred after the Stage 0 NO-GO.** The primary design uses R = 0. The procedure below is kept as a descriptive, training-free check, run only if T3 and T4 pass. It uses the role-P conditional p(z¹ | c, z² partly visible) in place of the removed L_rev head. Original text:
    - For each coarse slot, score s_i = log M(z¹ᵢ | c, z¹₋ᵢ, z², v): the L_rev conditional, with the whole current state visible.
    - Remask the k = 2 lowest-scoring coarse slots and resample them from M(· | c, rest).
    - Refit z² given the new z¹ (L_prior head), then regenerate v.
@@ -190,7 +209,7 @@ directly how much of the generation error is of the detectable kind.
    - PRIOR precision rises above SS's (0.435 / 0.388), and ORACLE stays ≥ 0.60.
    - Signature: posterior total correlation given c falls, and the PPL-3 shortcut measures (CE drop m 0 → 1; KL at m = 8) do not
      move toward the open-path values.
-2. **H-rev: the coarse-given-fine conditional flags harmful coarse decisions, and revising them helps at matched compute.**
+2. **H-rev (not supported on G-FLAT by Stage 0; deferred).** The coarse-given-fine conditional flags harmful coarse decisions, and revising them helps at matched compute.
    Signature: held-out AUROC of s_i for "harmful" slots (definition in §6, Stage 0) ≥ 0.70, against NCM's 0.57.
 3. **H-arch: together these beat the no-plan and designed-plan baselines.** HRC precision exceeds G-HIER's at matched training
    compute, under both outcome definitions.
@@ -230,7 +249,7 @@ threshold fixed now. "Matched keys" means that every compared variant is realize
 | learned plan | no | no (designed coarse group) | yes | yes | yes, two levels |
 | prior gradient into the encoder | — | — | blocked (open path harmful) | — (credit by realizer) | **only an exact KL to the factorized context-only prior** |
 | coarse-given-fine conditional | yes, over A_ovr tokens | no | no | no | **yes, over learned concept levels** |
-| revision | no | no | no | no | **pseudo-likelihood-gated resampling** |
+| revision | no | no | no | no | removed after Stage 0; descriptive check only if T3/T4 pass |
 | scale entanglement | — | residual groups | flat slots | flat slots | **nested-dropout order, not residual** |
 
 ## 5. Related work and a critical novelty assessment
@@ -264,80 +283,121 @@ threshold fixed now. "Matched keys" means that every compared variant is realize
 - Without one of those it is a negative result. It would still be useful as a measured negative result, but it would not be an
   architectural contribution.
 
-## 6. Conditional experimental plan (each stage needs your approval; budgets are caps)
+## 6. Implementation plan (revised after Stage 0; each GPU phase needs your approval; budgets are caps)
 
-### Stage 0: training-free go/no-go on existing G-FLAT checkpoints (GPU, ≤ 1.5 GPU-h; dev pools only)
-- **Question.** G-FLAT already has any-subset conditionals over all 340 A_ovr tokens, including coarse-group-given-fine.
-  - Do those conditionals detect harmful generated tokens?
-  - Does revision driven by them improve generation at matched compute?
-  If the answer is no here, where the conditionals exist and are trained, revision of learned concepts is unlikely to be the lever.
-- **Data.** 512 dev3t contexts, 4 samples each, from GFLAT_s40 and GFLAT_s41 (existing `gen.pt`).
-- **Measures** (fixed now):
-  1. **Token level.**
-     - Take each sample, and for each of 16 random coarse-group tokens substitute the true-future token at that position.
-       Then regenerate the remaining *fine* tokens. A token is "harmful" if this substitution **lowers** the sample's mean
-       per-frame trajectory error (over the 3 realization keys) by more than 1 px. That is, the original token was hurting
-       the sample.
-     - Score: s_i = log p(x_i | x₋ᵢ, c), computed in a single pass with position i masked.
-     - Outcome: AUROC of −s_i for harmful vs not, with held-out halves split by context.
-  2. **Sample level.** AUROC of the mean pseudo-log-likelihood for precise vs not, under both definitions.
-  3. **Revision.** One and two sweeps of §2.4 (k = 2 coarse tokens) vs best-of-N under the same score, at equal forward passes.
-     Outcomes: precision (both definitions), COV, and IDN failure.
-- **Decision rules, fixed now.**
-  - **GO for the full HRC**, both seeds: the token-level held-out AUROC is ≥ 0.70 **and** revision beats best-of-N in precision by
-    ≥ 0.03 with the 95% CI above 0.
-  - **PARTIAL**: AUROC ≥ 0.70 but no revision gain. Proceed with HRC minus revision (H-rate only) and report revision as not
-    useful at this scale.
-  - **NO-GO for revision**: AUROC < 0.70. Revision is dropped. I would return with the rate-only design and its expected value
-    before asking for any training.
+### Done: Stage 0 and Stage 0-CPU (approved 2026-12-29)
+- Results are in `study3/stage0/REPORT_STAGE0.md`. GPU used: 0.62 of 1.5 GPU-h.
+- **NO-GO for revision.** Following the preregistered rule, revision is removed from the primary design (§0, §2.3).
+- The A_ovr redundancy analysis is done (F10). The corrected branching-intent evaluator `validation_v2.json` passes (§6, Phase D).
+- **Superseded, kept for the record:** the earlier Stage 1–3 text, which included revision arms and HRC-SG in the main run, is
+  replaced by Phases A–D below. The Stage 0 protocol and decision rules are in `study3/stage0/PROTOCOL_STAGE0.md`.
 
-### Stage 0-CPU (no approval needed beyond this proposal's acceptance; CPU only)
-1. **Effect-redundancy of the A_ovr tokens.**
-   - Substitute true-future tokens with nearest-neighbor and random codes, decode with the tokenizer, and measure the per-frame
-     trajectory displacement.
-   - This tells whether G-FLAT's own targets are effect-redundant (many token sequences, one video), which would bound what any
-     token-level prior can reach.
-2. **Fix the branching-intent evaluator** (review item 4) and re-run `bi_validate` as a **new, separately named validation**. The
-   preserved failed `validation.json` is not overwritten.
+### Design changes after Stage 0 (fixed before any HRC training)
 
-### Stage 1: HRC implementation and tests (CPU only; no approval needed for code, approval needed before Stage 2)
-- Unit tests:
-  - the analytic KL equals a Monte-Carlo estimate;
-  - no gradient reaches E from L_prior or L_rev;
-  - the factorized rate's prior cannot see same-level slots (an attention-mask test);
-  - the nested-dropout schedule is applied;
-  - the parameter count matches G-FLAT within ±5%;
-  - a smoke train of 50 steps runs on CPU.
+| item | before | now | reason |
+|---|---|---|---|
+| role V (coarse-given-fine, L_rev) | share 0.10 | **removed** | Stage 0 NO-GO |
+| role R (realizer, full plan) | 0.35 | **0.45** | V's share goes to the term that matters for H-arch |
+| revision at inference (§2.4.2) | R ∈ {0, 1, 2} | **R = 0 only.** Training-free revision via role-P conditionals is descriptive and runs only if T3 and T4 pass | Stage 0; no revision claim without a real coarse level |
+| main-run arms | HRC, HRC-SG, HRC-noREV | **HRC only** | priority is beating the baselines; ablations only after a win |
+| everything else in §2 (λ = 0.5, K1 = 8, K2 = 16, C = 256, nested dropout 0.5 / 0.1, encoder size, L_MD with 1/t weighting, nats per video, β = 1) | — | unchanged | fixed before training; no search |
 
-### Stage 2: HRC training vs G-FLAT and G-HIER (GPU, ≤ 12 GPU-h, needs approval)
-- **Arms** (seeds 40 and 41, matched compute: 7,500 steps × batch 32, the same 240k videos):
-  1. **HRC**, the full design;
-  2. **HRC-SG**: the same, with the rate's gradient into E blocked. This isolates H-rate, and it is the SS-like control;
-  3. **HRC-noREV**: no extra training run. HRC's checkpoint with R = 0. Free.
-  G-FLAT and G-HIER are the existing checkpoints, scored on the same contexts and draws.
-- **Outcomes** (dev3t, as PPL-4): PRIOR precision under both definitions, COV, IDN failure, ORACLE, the shortcut measures, and
-  posterior total correlation.
-- **Primary comparison.** HRC (best of R ∈ {0, 1, 2}, chosen on dev2, then scored on dev3t) − G-HIER in precision. Margin 0.03, at both seeds, 95% CI above 0. This is H-arch.
-- **Secondary comparisons.** HRC − HRC-SG (H-rate). R = 1 vs R = 0 at matched compute (H-rev).
-- **Stop rule.** If HRC's ORACLE falls below 0.55 at the midpoint checkpoint at both seeds, stop and report. That is the PPL-3
-  failure mode returning.
+### Phase A: implementation and correctness tests (CPU only; no GPU; starts on acceptance of this plan)
 
-### Stage 3: generalization on branching intent (GPU, ≤ 6 GPU-h, needs approval; only after a Stage 2 GO and a passing new evaluator validation)
-- The same three arms on the branching-intent environment.
-- Additional outcome: whether revision changes the **coarse intent** when late fine evidence contradicts it. This is the
-  NCM motivating case, measured with the corrected evaluator.
+Code goes in a new folder, `rncm/hrc/`. Existing code is imported, never modified.
 
-### Never, under any stage
+The tests below must all pass before Phase B is requested:
+
+1. **Bound correctness on a toy problem with an exact likelihood.**
+   - Use a 6-token, 3-symbol sequence model, for which −log p(v) is exact by enumeration.
+   - Check E[L_MD] ≥ −log p^∞ with Monte Carlo over t and masks, then the full L_bound ≥ −log p(v | c), with z enumerable.
+   - Check that the 1/t weighting gives the bound and that the per-token mean does not. This guards against the scale error
+     withdrawn in §2.3.
+2. **Rate correctness.**
+   - The analytic per-slot categorical KL equals a Monte-Carlo estimate within 1%.
+   - KL² uses p_fac(z² | z¹, c) with z¹ drawn from q.
+   - With free bits, the logged evaluation value uses λ = 0.
+3. **Visibility masks.**
+   - Attention-mask tests show that in roles A and B no same-level slot and no v token is visible.
+   - Perturbing a hidden slot changes no output logit at the target slots, within fp32 tolerance.
+4. **Gradient isolation.**
+   - E receives gradient only from the R and R1 terms (straight-through) and the A and B terms (exact). It receives none from
+     role P.
+   - Checked with `autograd.grad` on each term separately.
+5. **Collapse and nesting diagnostics.**
+   - The T1–T5 measurement code runs end to end on a randomly initialized model.
+   - On a constructed toy case, T4 returns "nominal" for a decoder that ignores z¹ and "non-nominal" for one that uses it. This
+     uses the review item 3 split-half method, so the test is known to detect the A_ovr pattern.
+6. **Parameter and compute match.**
+   - M plus E is within ±5% of G-FLAT's 12.635 M parameters.
+   - FLOPs per training step are measured with `FlopCounterMode` against G-FLAT's step. Expected about 1.25× (encoder pass plus
+     24 slot positions). Training is matched by steps and videos (7,500 × 32, the same 240k-video stream). The FLOP ratio is
+     reported, and the scaling check in Phase B prices it.
+7. **CPU smoke run.** 50 steps at batch 4 with all roles. The losses are finite, and the rates move away from initialization.
+8. **The item-1 finite-difference check, ported to HRC's losses,** so that after training it can be run on the checkpoint (CPU).
+
+### Phase B: the decisive run, HRC vs G-FLAT and G-HIER (GPU, cap 8 GPU-h, needs approval)
+
+- **Arms.** HRC at seeds 40 and 41.
+  - 7,500 steps at batch 32, on the same 240k-video data stream as G-FLAT / G-HIER.
+  - G-FLAT and G-HIER are the existing checkpoints, with their existing dev3t scoring files and bootstrap draws (as in PPL-3/4).
+- **Compute fairness.**
+  - HRC costs about 1.25× G-FLAT's training FLOPs. G-FLAT's `gen_120k` checkpoint (half the steps) is scored against `gen.pt`
+    on the same pool, so the gain per unit of compute in the baseline is measured, not assumed.
+  - If HRC wins by less than G-FLAT's measured gain over the corresponding ~25% of extra compute (interpolated from the
+    120k → 240k slope), the win is reported as **not compute-robust**.
+  - Inference: HRC uses 8 generator passes (z¹, z², then v) plus no encoder, the same as G-FLAT's 8. FLOPs are measured.
+- **Midpoint checkpoint (step 3,750): T1 and T2 at both seeds.**
+  - If T1 (collapse) or T2 (ORACLE LEGAL < 0.55, or gain ≤ 0) flags at both seeds, stop and report. This saves the second half
+    of the budget.
+- **End: primary comparison (H-arch), thresholds as preregistered in the earlier §6.**
+  - Sampled-plan HRC − G-HIER ≥ 0.03 in LEGAL, with the 95% CI above 0, at both seeds.
+  - Also ≥ 0.03 in VREF at both seeds. VREF is computed for HRC, G-FLAT and G-HIER on dev2 contexts 256–2047 (stored 64
+    references; disjoint from the T-test contexts), from 4 samples per context generated with fixed keys. That is about
+    0.3 GPU-h for the baselines, included in the cap.
+  - The same comparison against G-FLAT is reported.
+- **Also at the end.**
+  - T1–T7 in full.
+  - COV / ceiling, IDN failure, ORACLE.
+  - The PPL-3 shortcut measures.
+  - Posterior total correlation.
+  - Training-free revision on learned levels (descriptive, only if T3 and T4 pass).
+- **Budget estimate.**
+  - Training: about 1.6–2.0 h per seed on the shared GPU. G-FLAT took 1.25–1.4 h; HRC is ×1.25.
+  - Evaluation: about 0.8 h per seed.
+  - Baseline VREF scoring and the `gen_120k` check: about 0.5 h.
+  - Total about 5–6 GPU-h, with cap 8. The same profile-then-fallback rule as Stage 0 applies.
+  - If the profiled projection exceeds 7 h, the evaluation pool is reduced first, never the training steps.
+- **Decision.**
+  - **GO:** proceed to Phase C and Phase D.
+  - **Fail at both seeds:** stop this line, report, and propose a structurally different option. No reweighting, schedule or
+    λ follow-ups.
+  - **Split seeds:** report as inconclusive and return for a decision. No third seed without approval.
+
+### Phase C: attribution, only after a Phase B GO (GPU, cap 6 GPU-h, needs approval)
+- **HRC-SG:** the rate gradient into E is blocked. This attributes the gain to H-rate.
+- **HRC-1L:** one level, 24 slots. This attributes the gain to the hierarchy, and is read together with T3/T4.
+- Both at seeds 40 and 41 at the same budget. The primary metric is the same as Phase B.
+
+### Phase D: generalization on branching intent, only after a Phase B GO (GPU, cap 6 GPU-h, needs approval)
+- HRC vs the G-FLAT-recipe baseline on the branching-intent environment, scored with the **v2 evaluator**
+  (`branchintent/bi_validate_v2.py`, `validation_v2.json`, all 14 checks pass).
+- The heading readout is validated against dominant intent. Final-intent claims are restricted to identifiable samples, as
+  documented in `validation_v2.json`.
+- **Descriptive:** whether z¹ encodes the dominant intent (a probe) and whether late fine evidence changes it. This is the NCM
+  motivating case. It is measured, not assumed.
+
+### Never, under any phase
 - opening confirm3 or confirm2;
 - writing the closed ledgers;
-- tuning β, free bits, K1/K2 or k after seeing outcomes;
+- tuning β, free bits, K1/K2, shares or schedules after seeing outcomes;
 - any action on other users' processes.
 
 ## 7. Decisions needed from you
-1. Approve Stage 0 (≤ 1.5 GPU-h, existing G-FLAT checkpoints, training-free), or ask for changes to its decision rules.
-2. Approve the Stage 0-CPU items: the A_ovr effect-redundancy analysis, and a corrected branching-intent evaluator under a new name.
-3. Confirm that HRC is the architecture to pursue if Stage 0 passes. Alternatively, choose rate-only (H-rate) from the start.
-4. Stages 2 and 3 are listed for planning only. I would come back with Stage 0 results before asking for them.
+1. Accept the post-Stage-0 design changes (revision removed, R share 0.45, HRC-only main run) and Phase A (CPU only).
+2. Phase B (cap 8 GPU-h) would be requested only after Phase A's tests pass. Its thresholds are those above, carried over
+   unchanged from the earlier §6.
+3. The stop commitment: if Phase B fails at both seeds, this line ends without incremental loss experiments.
 
 ## Sources
 - LARP: https://arxiv.org/abs/2410.21264

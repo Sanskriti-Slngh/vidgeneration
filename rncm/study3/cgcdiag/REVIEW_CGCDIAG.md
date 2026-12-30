@@ -5,6 +5,9 @@
 - Everything was computed on CPU from saved results and saved checkpoints, with the GPU visible but never initialized
   (asserted in every script).
 - No training, no GPU run, no downloads. confirm3, confirm2 and the Study 1 pool stay sealed, and no closed ledger was written.
+- **Terminology note (added 2026-12-29, after Stage 0).** The "precision" of the Study 3 / PPL headline tables (G-FLAT 0.519 / 0.504,
+  G-HIER 0.536 / 0.532) is LEGAL = 1 − ILL (`p2_analyze.val_arrays`). The "precise" of this review and of the CGC diagnostic is
+  valid-reference precision (VREF). Numbers below are unchanged; only this label is added.
 
 **Code:** `study3/cgcdiag/review/` (`rcommon.py`, `r1_gradients.py`, `r2_definitions.py`, `r3_equivalence.py`, `r_combine.py`)
 and `branchintent/bi_readout_audit.py`.
