@@ -1,0 +1,13 @@
+== C0_s40 (ledger 0.0459 h) 15:15:51
+C0_s40 done {'setup': 4.0, 'G': 143.0, 'U': 4.8, 'W': 5.2, 'E': 73.9, 'total': 230.9}
+== C0_s41 (ledger 0.11 h) 15:19:47
+C0_s41 done {'setup': 3.7, 'G': 135.4, 'U': 4.5, 'W': 4.8, 'E': 70.2, 'total': 218.6}
+== SGSS_s40 (ledger 0.1707 h) 15:23:30
+SGSS_s40 done {'setup': 3.8, 'G': 135.4, 'U': 4.6, 'W': 4.9, 'E': 69.8, 'total': 218.4}
+== SGSS_s41 (ledger 0.2314 h) 15:27:13
+SGSS_s41 done {'setup': 3.6, 'G': 139.7, 'U': 4.6, 'W': 4.8, 'E': 73.5, 'total': 226.2}
+== LAT40SG_s40 (ledger 0.2942 h) 15:31:04
+LAT40SG_s40 done {'setup': 3.5, 'G': 138.1, 'U': 4.5, 'W': 0.0, 'E': 59.1, 'total': 205.2}
+== LAT40SG_s41 (ledger 0.3512 h) 15:34:34
+LAT40SG_s41 done {'setup': 3.6, 'G': 138.0, 'U': 4.5, 'W': 0.0, 'E': 59.9, 'total': 205.9}
+ALL DONE 15:38:05

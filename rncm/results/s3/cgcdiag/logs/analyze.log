@@ -1,0 +1,7 @@
+C0_s40 analyzed 356.8 s
+C0_s41 analyzed 293.5 s
+SGSS_s40 analyzed 301.8 s
+SGSS_s41 analyzed 337.6 s
+LAT40SG_s40 analyzed 267.8 s
+LAT40SG_s41 analyzed 306.7 s
+VERDICT: V-C: plan is used, but consequence score does not beat baselines; no reliable signal {"C0_s40": {"G1": false, "G2": true, "G3": false}, "C0_s41": {"G1": false, "G2": true, "G3": false}, "SGSS_s40": {"G1": false, "G2": true, "G3": false}, "SGSS_s41": {"G1": false, "G2": true, "G3": false}}

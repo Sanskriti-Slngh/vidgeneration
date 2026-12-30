@@ -2,7 +2,9 @@
 usage: python cgc_analyze.py [--profile]     (--profile: debug on runs/s3/cgcdiag/profile; output there, never results/)
 """
 import os, sys, json, time, argparse
-os.environ["CUDA_VISIBLE_DEVICES"] = "-1"
+# CPU only. CUDA_VISIBLE_DEVICES=-1 is NOT set: with it, this torch 2.9.1 build crashed (access violations at random
+# points in cdist / numpy, found 2026-12-29); with the GPU visible but never initialized the same code runs cleanly.
+# main() asserts at the end that CUDA was never initialized, i.e. no GPU was used.
 for _v in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
     os.environ.setdefault(_v, "2")
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -308,6 +310,8 @@ def main(profile):
                        "V-D: realizer ignores the plan" if not v["G2"] else
                        "V-C: plan is used, but consequence score does not beat baselines; no reliable signal")
     res["gates"], res["verdict"] = gates, verdict
+    assert not torch.cuda.is_initialized(), "the CPU stage must not use the GPU"
+    res["gpu_used_by_cpu_stage"] = False
     json.dump(res, open(os.path.join(out_dir, "cgcdiag_analysis.json"), "w"), indent=1)
     print("VERDICT:", verdict, json.dumps(gates), flush=True)
 
