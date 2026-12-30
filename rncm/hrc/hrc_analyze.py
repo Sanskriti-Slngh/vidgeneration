@@ -233,6 +233,13 @@ def analyze_seed(seed, ev, mid=False, prefix="HRC"):
     # ---------------- 3. realization
     out["realization"] = dict(ORACLE=lev(orc), gain_nats=lk["gain"], bound_nats=lk["bound"],
                               T2_flag=bool(lev(orc)["LEGAL"] < THR["t2_oracle_end"] or lk["gain"] <= 0))
+    lres = torch.load(os.path.join(d, "lik.pt"), weights_only=False)["res"]
+    if "rec_shuf_full" in lres:                     # descriptive (v2 approval): true vs shuffled vs no concepts, matched
+        out["realization"]["true_shuffled_none"] = dict(                   # randomness; nats per video, paired bootstrap
+            both_true_vs_shuffled=boot(lres["rec_shuf_full"], lres["rec_full"]), both_true_vs_none=boot(lres["rec_none"], lres["rec_full"]),
+            z1_true_vs_shuffled=boot(lres["rec_z1_shuf"], lres["rec_z1"]), z1_true_vs_none=boot(lres["rec_none"], lres["rec_z1"]),
+            z2_true_vs_shuffled=boot(lres["rec_z2_shuf"], lres["rec_z2"]), z2_true_vs_none=boot(lres["rec_none"], lres["rec_z2"]),
+            z2_given_z1=boot(lres["rec_z1"], lres["rec_full"]))
     # ---------------- 1. emergence
     cd = {k: load_pv(os.path.join(d, f"cond_{k}_pv.npz")) for k in
           ("FULL", "COARSE", "FINE", "NOPLAN", "RANDZ1", "RANDZ2", "FULL_K2", "RANDZ1_K2", "RANDZ2_K2", "SWAPZ1", "REGEN", "SWAPZ1_REGEN")}

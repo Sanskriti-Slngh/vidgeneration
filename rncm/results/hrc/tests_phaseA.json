@@ -97,7 +97,7 @@
    "active2": 16,
    "regen_code_agreement": 1.0
   },
-  "sec": 165.9
+  "sec": 111.9
  },
  "train_resume_equivalence_cpu": {
   "ok": true,
@@ -128,7 +128,7 @@
   },
   "sec": 1.0
  },
- "_at": "2026-12-30 12:48:47",
+ "_at": "2026-12-30 13:25:59",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -224,5 +224,26 @@
    "XB": false
   },
   "sec": 4.0
+ },
+ "shuffled_concepts_matched_randomness": {
+  "ok": true,
+  "result": {
+   "identical_videos_max_abs_gain_shuf": 0.0,
+   "different_videos_gain_shuf": [
+    0.012939453125,
+    0.0087890625,
+    -0.006103515625,
+    -0.0009765625
+   ]
+  },
+  "sec": 20.1
+ },
+ "midpoint_pause_and_resume_cpu": {
+  "ok": true,
+  "result": {
+   "paused_rc": 7,
+   "max_loss_dev_vs_uninterrupted": 9.5367431640625e-07
+  },
+  "sec": 73.1
  }
 }

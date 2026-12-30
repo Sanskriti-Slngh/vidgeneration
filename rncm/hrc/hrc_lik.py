@@ -10,6 +10,14 @@ lik_stats(model, ctx, codes, ids, seed) -> per-video arrays (nats per video unle
   ce_mask1 / ce_mask2                     CE (nats per slot) of the posterior draw under the within-level sampling prior
                                           p_mask with half of the level's slots visible (keyed); T7 compares with p_fac
   hit1 / hit2                             share of slots where p_fac's argmax equals the posterior draw
+  rec_shuf_full / rec_z1_shuf / rec_z2_shuf
+                                          (added 2026-12-30, v2 approval) the same L_ARDM with SHUFFLED posterior concepts:
+                                          the plan of another video of the batch (donor = the previous row, z1.roll(1)),
+                                          everything else matched (same context, same keyed masks, same target). Gains:
+                                          gain_shuf = rec_shuf_full - rec_full, gain1_shuf = rec_z1_shuf - rec_z1,
+                                          gain2_shuf = rec_z2_shuf - rec_z2 (> 0: the concepts carry information about
+                                          THIS video, not just a typical-code effect); gain1 = rec_none - rec_z1,
+                                          gain2 = rec_none - rec_z2, gain2_given_1 = rec_z1 - rec_full.
 All passes run in fp32 on CPU and fp16 autocast on CUDA (as sampling)."""
 import numpy as np
 import torch
@@ -56,6 +64,16 @@ def lik_stats(model, ctx, codes, ids, seed, n_masks=4):
     for name, h1, h2 in (("full", no1, no2), ("z1", no1, ~no2), ("z2", ~no1, no2), ("none", ~no1, ~no2)):
         out[f"rec_{name}"] = rec_ardm(model, ctx, codes, z1, z2, h1, h2, masks)
     out["gain"] = out["rec_none"] - out["rec_full"]
+    if B > 1:                                                              # shuffled concepts, matched randomness
+        s1, s2 = z1.roll(1, 0), z2.roll(1, 0)
+        for name, h1, h2 in (("shuf_full", no1, no2), ("z1_shuf", no1, ~no2), ("z2_shuf", ~no1, no2)):
+            out[f"rec_{name}"] = rec_ardm(model, ctx, codes, s1, s2, h1, h2, masks)
+        out["gain_shuf"] = out["rec_shuf_full"] - out["rec_full"]
+        out["gain1_shuf"] = out["rec_z1_shuf"] - out["rec_z1"]
+        out["gain2_shuf"] = out["rec_z2_shuf"] - out["rec_z2"]
+    out["gain1"] = out["rec_none"] - out["rec_z1"]
+    out["gain2"] = out["rec_none"] - out["rec_z2"]
+    out["gain2_given_1"] = out["rec_z1"] - out["rec_full"]
     logq1, logq2 = F.log_softmax(lq1, -1), F.log_softmax(lq2, -1)
     lp1, _ = HS.plan_logprobs(model, ctx, z1, z2, ~no1, ~no2)                 # p_fac(z1 | c)
     _, lp2 = HS.plan_logprobs(model, ctx, z1, z2, no1, ~no2)                  # p_fac(z2 | c, z1)

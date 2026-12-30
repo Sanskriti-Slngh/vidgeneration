@@ -13,6 +13,10 @@ Protections:
     stop rule) -> full checkpoint, exit 6. Wall limit --max_wall_h -> checkpoint, exit 4.
   - Non-finite loss -> RuntimeError (no silent skip). Every 100 steps a log row; every 500 steps lik_stats on 256 dev2
     contexts (T1 / T2b inputs); gen_120k.pt at half the schedule (midpoint checks, PROTOCOL_HRC.md §4.1).
+  - --pause_at_midpoint (v2, user 2026-12-30): right after gen_120k.pt -> full checkpoint, MIDPOINT_PAUSED marker, exit 7;
+    the orchestrator resumes the run only if the midpoint rule does not stop it (no training past the midpoint before
+    the decision). --extra_steps: additional preserved checkpoints + validations (v2: 1600, 1750, around the switch from
+    relaxed to hard slot inputs at 1,500). Each validation also writes its per-video arrays to val_step<N>.npz.
   - --device cpu: smoke runs only (no ledger, no approval, CUDA never initialized; asserted).
 usage: venv python rncm/hrc/hrc_train.py --name HRC_s40 --seed 40 [--device cpu --videos 200 --batch 4 ...]"""
 import argparse, contextlib, json, math, os, random, sys, time
@@ -50,17 +54,20 @@ def isolated(cuda):
 
 
 @torch.no_grad()
-def val_stats(model, vctx, vcodes):
+def val_stats(model, vctx, vcodes, save_to=None):
     model.eval()
     ids = torch.arange(len(vctx), device=vctx.device)
     parts = [HK.lik_stats(model, vctx[i:i + 64], vcodes[i:i + 64], ids[i:i + 64], SEED_VAL, n_masks=2) for i in range(0, len(vctx), 64)]
     res = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
     model.train()
+    if save_to:
+        np.savez_compressed(save_to, **res)
     s = HK.summarize(res)
-    keep = ("rec_full", "rec_z1", "rec_z2", "rec_none", "gain", "bound", "kl1_level", "kl2_level", "active1", "active2",
+    keep = ("rec_full", "rec_z1", "rec_z2", "rec_none", "gain", "bound", "rec_shuf_full", "rec_z1_shuf", "rec_z2_shuf",
+            "gain_shuf", "gain1_shuf", "gain2_shuf", "gain1", "gain2", "gain2_given_1", "active1_share", "active2_share", "kl1_level", "kl2_level", "active1", "active2",
             "kl2_given_c_level", "hit1", "hit2", "ce_fac1", "ce_fac2", "ce_mask1", "ce_mask2", "Hq1", "Hq2",
             "distinct_z1_codes", "distinct_z2_codes")
-    return {k: round(s[k], 4) if isinstance(s[k], float) else s[k] for k in keep}
+    return {k: round(s[k], 4) if isinstance(s[k], float) else s[k] for k in keep if k in s}
 
 
 def main(argv=None):
@@ -78,6 +85,8 @@ def main(argv=None):
     ap.add_argument("--val_every", type=int, default=VAL_EVERY)
     ap.add_argument("--profile_steps", type=int, default=0)
     ap.add_argument("--recipe", default="v1", choices=tuple(HL.RECIPES))
+    ap.add_argument("--pause_at_midpoint", action="store_true")
+    ap.add_argument("--extra_steps", default="", help="comma list: extra preserved checkpoints + validations")
     ap.add_argument("--warm_steps", type=int, default=None, help="override the recipe's warm-up length (CPU checks only)")
     a = ap.parse_args(argv)
     cuda = a.device == "cuda"
@@ -102,6 +111,7 @@ def main(argv=None):
     if a.warm_steps is not None and HL.RECIPES[a.recipe]["warm"] > 0:         # v1 has no warm-up: override ignored
         HL.RECIPES[a.recipe] = dict(HL.RECIPES[a.recipe], warm=a.warm_steps)
     shares = HL.RECIPES[a.recipe]["shares"]
+    extra = {int(t) for t in a.extra_steps.split(",") if t.strip()}
     if not a.profile_steps:
         json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
     step, sec0, comp, c = 0, 0.0, {"units": 0.0}, None
@@ -178,20 +188,25 @@ def main(argv=None):
             if job is not None:
                 job.tick(force=True)
             os._exit(3)
-        if step % a.ckpt_every == 0 and step < total:
+        if (step % a.ckpt_every == 0 or step in extra) and step < total:
             save_ckpt()
             torch.save(model.state_dict(), os.path.join(out, f"gen_step{step:05d}.pt"))     # preserved (user 2026-12-30)
             if a.max_wall_h and time.time() - t_start > a.max_wall_h * 3600:
                 print(f"wall limit {a.max_wall_h} h reached at step {step}: clean exit", flush=True)
                 finish(4)
-        if step % a.val_every == 0 or step == total:
+        if step % a.val_every == 0 or step == total or step in extra:
             with isolated(cuda):
-                e = dict(step=step, videos=videos, **val_stats(model, vctx, vcodes), units=comp["units"], sec=round(time.time() - t0, 1))
+                e = dict(step=step, videos=videos, **val_stats(model, vctx, vcodes, os.path.join(out, f"val_step{step:05d}.npz")),
+                         units=comp["units"], sec=round(time.time() - t0, 1))
             log.write(json.dumps(dict(eval=e)) + "\n"); log.flush()
             print(json.dumps(dict(eval=e)), flush=True)
         if videos - a.batch < a.videos // 2 <= videos:
             torch.save(model.state_dict(), os.path.join(out, f"gen_{a.videos // 2000}k.pt"))
             json.dump(dict(step=step, videos=videos, last_eval=e), open(os.path.join(out, "midpoint.json"), "w"), indent=1)
+            if a.pause_at_midpoint and step < total:
+                save_ckpt()
+                open(os.path.join(out, "MIDPOINT_PAUSED"), "w").write(f"paused at step {step} for the midpoint decision")
+                print(f"midpoint pause: checkpoint at step {step}; exit 7", flush=True); log.close(); finish(7)
         if step < total and pause_file and os.path.exists(pause_file):
             save_ckpt(); print(f"pause requested: checkpoint at step {step}; exit 5", flush=True); finish(5)
         if step < total and os.path.exists(stop_file):

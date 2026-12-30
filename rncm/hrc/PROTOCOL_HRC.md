@@ -378,3 +378,28 @@ Results: `results/hrc/v2_cpu_check.json`; logs `results/hrc/logs/cpu_collapse_ch
   - The data-dependence ratio v2/v1 is 16.1× at z¹ (pass) but only 1.17× at z² (fail, needs ≥ 10×). At this scale, v1's level 2 had not collapsed (Hq2 5.10, usage perplexity 148), so a ratio against v1 says little at that level. The criterion assumed v1 would collapse at both levels.
   - The criterion is not changed after the result.
 - **Also observed (descriptive).** v2's KL falls during the CPU run: KL1 0.56 → 0.09 → 0.03 and KL2 1.39 → 0.48 → 0.27 nats, with q close to uniform. Gain stays positive (0.066, 0.075, 0.058 nats vs v1 0.012, 0.000, −0.012). So v2 avoids v1's deterministic collapse, but at 300 CPU steps its posterior carries little information. The other collapse route (q ≈ p, high entropy) is not ruled out.
+
+### 10.2 Exploratory exception: the v2 rerun is approved despite (d) (user, 2026-12-30)
+The user approved one corrected v2 rerun at seeds 40 and 41, within the existing cumulative 8.0 GPU-h cap, as an **explicit exploratory exception**: the small CPU control did not reproduce v1's level-2 (fine-level) collapse, so criterion (d) could not be met at level 2.
+
+The following are preserved exactly as recorded: the failed v1 results (§10, `hrc_analysis_mid.json`, `hrc_analysis.json`, `results/hrc/diag/HRC_s*`) and the failed criterion (d) (§10.1, `v2_cpu_check.json`).
+
+Unchanged:
+- the midpoint T1/T2 thresholds and the architectural-superiority thresholds;
+- both fixes, exactly as specified in §10;
+- revision stays disabled, and all confirmation pools stay sealed.
+
+Added for this rerun (instrumentation only; the training objective is unchanged):
+1. **Operational midpoint stop.** Training pauses at step 3,750 (`hrc_train --pause_at_midpoint`, exit 7, resumable). It waits for the midpoint evaluation, the midpoint analysis and the diagnostics. It resumes only if the rule does not stop it (`hrc_run_phaseB.py --recipe v2`).
+2. **Diagnostics at steps 500, 1,500, 1,600, 1,750, 2,000 and 3,750.** Steps 1,600 and 1,750 get extra preserved checkpoints and validations, around the switch from relaxed to hard inputs at step 1,500. Training-log rows every 100 steps also record the batch Hq, KL and distinct codes through the switch.
+3. **Collapse type per level** (descriptive; `hrc_diag.py`), distinguishing:
+   - *single-code collapse:* usage perplexity < 2 and video dependence < 0.01;
+   - *high-entropy uninformative collapse:* many codes in use, but no video-specific information;
+   - *informative:* KL_level ≥ 0.5 nats **and** the true-vs-shuffled gain's 95% CI lower bound > 0;
+   - *partial:* anything else.
+4. **Per level, separately:** video dependence (total variation), active slots, entropy, KL, reconstruction-gradient magnitude into E and into M's slot embeddings, the level's own posterior gain, and its true-vs-shuffled gain.
+5. **True vs shuffled vs no concepts under matched randomness** (`hrc_lik`: rec_shuf_full, rec_z1_shuf, rec_z2_shuf).
+   - The shuffled concepts are the posterior plan of another video in the batch. Context, keyed masks and target are the same; only the concepts differ.
+   - This runs in every validation (per-video arrays in `val_step<N>.npz`), at the midpoint and in the final likelihood item. The final analysis reports it under `realization.true_shuffled_none`.
+   - High entropy or code usage alone is never counted as evidence of useful representations.
+6. **If both seeds fail the midpoint:** stop and diagnose. No further training modification is made automatically.

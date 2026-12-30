@@ -11,7 +11,10 @@ Before every GPU launch the ledger's live total must leave >= 0.25 h; the ledger
 usage: venv python rncm/hrc/hrc_run_phaseB.py [--recipe v2]   (logs: results/hrc/logs/phaseB_*.log)
 --recipe v2 (corrected rerun, conditionally approved 2026-12-30; PROTOCOL_HRC.md §10): arms HRCv2_s40 / HRCv2_s41,
 logs phaseB_HRCv2_*.log, status phaseB_status_HRCv2.json, analysis hrc_analysis_HRCv2[_mid].json; the v1 profile is
-reused (same per-step cost); the midpoint rule, thresholds and evaluation items are unchanged."""
+reused (same per-step cost); the midpoint rule, thresholds and evaluation items are unchanged.
+v2 also (user 2026-12-30): training PAUSES at the midpoint (hrc_train --pause_at_midpoint, exit 7) until the midpoint
+evaluation, analysis AND diagnostics (hrc_diag, steps 500, 1500, 1600, 1750, 2000, 3750) are finished; it resumes only
+if the rule does not stop it. Extra preserved checkpoints / validations at 1600 and 1750."""
 import argparse, json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -22,6 +25,8 @@ PROFILE_MAX_H = 3.0
 SEEDS = H.SEEDS
 STATUS = os.path.join(H.RES, "phaseB_status.json")
 PREFIX, TAG, RECIPE = "HRC", "", "v1"                 # set from --recipe in main()
+V2_TRAIN_ARGS = []
+DIAG_STEPS = "500,1500,1600,1750,2000,3750"
 DRYRUN_OK = os.path.join(H.RES, "DRYRUN_OK")          # written after dryrun_pipeline.py passes; gates every evaluation
 
 
@@ -47,7 +52,7 @@ def run(name, args):
 
 
 def main():
-    global PREFIX, TAG, RECIPE, STATUS
+    global PREFIX, TAG, RECIPE, STATUS, V2_TRAIN_ARGS
     ap = argparse.ArgumentParser()
     ap.add_argument("--recipe", default="v1", choices=("v1", "v2"))
     a = ap.parse_args()
@@ -55,6 +60,7 @@ def main():
     if RECIPE != "v1":
         PREFIX, TAG = "HRCv2", "HRCv2_"
         STATUS = os.path.join(H.RES, f"phaseB_status_{PREFIX}.json")
+        V2_TRAIN_ARGS = ["--pause_at_midpoint", "--extra_steps", "1600,1750"]
     import hrc_analyze as HA
     H.require_gpu_approval("Phase B orchestrator")
     # 1. profile
@@ -84,13 +90,15 @@ def main():
                     rc = None if tr[s] is None else tr[s].returncode
                     if rc == 6:
                         stage[s] = "stopped"; say("stopped at midpoint rule", seed=s); continue
+                    if rc == 7:
+                        stage[s] = "midpause"; say("paused at the midpoint for the decision", seed=s); continue
                     if rc not in (None, 0):
                         restarts[s] += 1
                         if restarts[s] > 2:
                             stage[s] = "failed"; say("training failed repeatedly", seed=s, rc=rc); continue
                         say("restarting training from checkpoint", seed=s, rc=rc)
                     tr[s] = launch(f"train_s{s}", [os.path.join(HERE, "hrc_train.py"), "--name", f"{PREFIX}_s{s}", "--seed", str(s),
-                                                   "--max_wall_h", "3.5", "--recipe", RECIPE])
+                                                   "--max_wall_h", "3.5", "--recipe", RECIPE] + V2_TRAIN_ARGS)
             # midpoint chain
             g120 = os.path.join(gen(s), "gen_120k.pt")
             if mid[s] == "wait" and os.path.exists(g120) and os.path.exists(DRYRUN_OK):
@@ -116,9 +124,22 @@ def main():
             r = json.load(open(os.path.join(H.RES, HA.analysis_name(PREFIX, True))))
             mid_decided = True
             say("midpoint analysis", midpoint_stop=r["midpoint_stop"])
+            if RECIPE != "v1":                                         # diagnostics finish before training resumes
+                for s in SEEDS:
+                    run(f"diag_s{s}", [os.path.join(HERE, "hrc_diag.py"), "--arm", f"{PREFIX}_s{s}", "--recipe", RECIPE, "--steps", DIAG_STEPS])
+                say("midpoint diagnostics written", files=[f"results/hrc/diag/{PREFIX}_s{s}_diag.json" for s in SEEDS])
             if r["midpoint_stop"]:
                 for s in SEEDS:
                     open(os.path.join(gen(s), "STOP"), "w").write("midpoint stop rule (T1/T2 at both seeds)")
+                    if stage[s] == "midpause":
+                        stage[s] = "stopped"; say("stopped at midpoint rule (paused run not resumed)", seed=s)
+            else:
+                for s in SEEDS:
+                    if stage[s] == "midpause":
+                        stage[s], tr[s] = "train", None; say("midpoint passed: resuming training", seed=s)
+        if any(stage[s] == "failed" for s in SEEDS) and all(stage[s] in ("done", "stopped", "failed", "midpause") for s in SEEDS) \
+                and not mid_decided:
+            say("a seed failed before the midpoint decision: stopping for review", stages=dict(stage)); break
         if all(stage[s] in ("done", "stopped", "failed") for s in SEEDS) and (mid_decided or any(stage[s] == "failed" for s in SEEDS)):
             break
         time.sleep(30)

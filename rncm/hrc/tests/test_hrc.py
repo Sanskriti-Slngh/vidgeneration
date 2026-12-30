@@ -525,6 +525,62 @@ def midpoint_gate_skips_stopped_runs():
         shutil.rmtree(tmp, ignore_errors=True)
 
 
+@test
+def shuffled_concepts_matched_randomness():
+    """true vs shuffled concepts differ ONLY in the concepts: if every row of the batch has the same context, codes,
+    key (hence posterior draw and masks), the shuffled reconstruction equals the true one exactly (same keyed masks per target); with
+    different videos it differs. Level gains are consistent with the rec terms."""
+    torch.manual_seed(9)
+    m = HM.HRCGen().eval()
+    n = 4
+    ctx1, codes1 = torch.randn(1, 64, 5, 8, 8), torch.randint(0, 1024, (1, 340))
+    # same id for every row: identical keyed posterior noise and masks (with distinct ids, identical videos get
+    # different posterior SAMPLES -- true vs shuffled then compares one draw of q(z|v_i) with one of q(z|v_j))
+    r_same = HK.lik_stats(m, ctx1.repeat(n, 1, 1, 1, 1), codes1.repeat(n, 1), torch.zeros(n, dtype=torch.long), 1, n_masks=2)
+    for k in ("gain_shuf", "gain1_shuf", "gain2_shuf"):
+        assert np.abs(r_same[k]).max() == 0.0, (k, r_same[k])
+    ctx, codes = torch.randn(n, 64, 5, 8, 8), torch.randint(0, 1024, (n, 340))
+    r = HK.lik_stats(m, ctx, codes, torch.arange(n), 1, n_masks=2)
+    assert np.abs(r["gain_shuf"]).max() > 0
+    assert np.allclose(r["gain1"], r["rec_none"] - r["rec_z1"]) and np.allclose(r["gain2_given_1"], r["rec_z1"] - r["rec_full"])
+    return dict(identical_videos_max_abs_gain_shuf=0.0, different_videos_gain_shuf=r["gain_shuf"].tolist())
+
+
+@test
+def midpoint_pause_and_resume_cpu():
+    """--pause_at_midpoint: exit 7 right after the midpoint checkpoint (marker written, resumable); the resumed run
+    finishes and follows the same data stream as an uninterrupted run; --extra_steps writes the extra checkpoint and the
+    per-video validation arrays without perturbing the data stream (validation RNG isolated)."""
+    d = tempfile.mkdtemp()
+    args = ["--seed", "39", "--device", "cpu", "--videos", "16", "--batch", "2", "--ckpt_every", "100", "--val_n", "4",
+            "--val_every", "1000", "--recipe", "v2", "--warm_steps", "2"]
+
+    def run(name, extra=(), rc=0):
+        env = dict(os.environ); env["RNCM_STEP_TRACE"] = os.path.join(d, name + ".jsonl")
+        r = subprocess.run([PY, os.path.join(HRC, "hrc_train.py"), "--name", name, "--out", os.path.join(d, name)] + args + list(extra),
+                           capture_output=True, text=True, env=env)
+        assert r.returncode == rc, (name, r.returncode, r.stdout[-1500:], r.stderr[-1500:])
+        return r
+    run("p", ["--pause_at_midpoint", "--extra_steps", "3"], rc=7)
+    pd = os.path.join(d, "p")
+    assert os.path.exists(os.path.join(pd, "MIDPOINT_PAUSED")) and os.path.exists(os.path.join(pd, "gen_0k.pt"))
+    assert os.path.exists(os.path.join(pd, "gen_step00003.pt")) and os.path.exists(os.path.join(pd, "val_step00003.npz"))
+    assert "gain1_shuf" in np.load(os.path.join(pd, "val_step00003.npz"))
+    assert not os.path.exists(os.path.join(pd, "gen.pt"))
+    r = run("p", ["--pause_at_midpoint", "--extra_steps", "3"])
+    assert "resumed at 4" in r.stdout and os.path.exists(os.path.join(pd, "gen.pt"))
+    run("q")
+    tp, tq = {}, {}
+    for f, t in (("p.jsonl", tp), ("q.jsonl", tq)):
+        for j in map(json.loads, open(os.path.join(d, f))):
+            t[j["step"]] = j
+    assert set(tp) == set(tq) == set(range(1, 9)) and all(tp[k]["data"] == tq[k]["data"] for k in tp)
+    lossdev = max(abs(tp[k]["loss"] - tq[k]["loss"]) for k in tp)
+    shutil.rmtree(d)
+    assert lossdev < 1e-3, lossdev
+    return dict(paused_rc=7, max_loss_dev_vs_uninterrupted=lossdev)
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")
