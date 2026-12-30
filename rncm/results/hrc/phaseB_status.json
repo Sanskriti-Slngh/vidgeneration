@@ -5,8 +5,47 @@
    "msg": "profile",
    "projected_h_240k": 0.6649211049079895,
    "max_mem_gb": 3.4842615127563477
+  },
+  {
+   "t": "2026-12-30 12:59:49",
+   "msg": "trained",
+   "seed": 40
+  },
+  {
+   "t": "2026-12-30 12:59:49",
+   "msg": "trained",
+   "seed": 41
+  },
+  {
+   "t": "2026-12-30 13:10:54",
+   "msg": "midpoint analysis",
+   "midpoint_stop": true
+  },
+  {
+   "t": "2026-12-30 13:12:24",
+   "msg": "evaluated",
+   "seed": 40
+  },
+  {
+   "t": "2026-12-30 13:12:24",
+   "msg": "evaluated",
+   "seed": 41
+  },
+  {
+   "t": "2026-12-30 13:12:30",
+   "msg": "Phase B complete",
+   "verdicts": {
+    "stopped_by_midpoint_rule": true,
+    "note": "T1 or T2 flagged at both seeds at the midpoint; no final evaluation (PROTOCOL_HRC.md \u00a74). See the midpoint analysis and results/hrc/diag."
+   }
   }
  ],
  "projected_h_240k": 0.6649211049079895,
- "max_mem_gb": 3.4842615127563477
+ "max_mem_gb": 3.4842615127563477,
+ "seed": 41,
+ "midpoint_stop": true,
+ "verdicts": {
+  "stopped_by_midpoint_rule": true,
+  "note": "T1 or T2 flagged at both seeds at the midpoint; no final evaluation (PROTOCOL_HRC.md \u00a74). See the midpoint analysis and results/hrc/diag."
+ }
 }

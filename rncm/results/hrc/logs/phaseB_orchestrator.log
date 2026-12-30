@@ -1,1 +1,7 @@
 11:57:18 profile {'projected_h_240k': 0.6649211049079895, 'max_mem_gb': 3.4842615127563477}
+12:59:49 trained {'seed': 40}
+12:59:49 trained {'seed': 41}
+13:10:54 midpoint analysis {'midpoint_stop': True}
+13:12:24 evaluated {'seed': 40}
+13:12:24 evaluated {'seed': 41}
+13:12:30 Phase B complete {'verdicts': {'stopped_by_midpoint_rule': True, 'note': 'T1 or T2 flagged at both seeds at the midpoint; no final evaluation (PROTOCOL_HRC.md §4). See the midpoint analysis and results/hrc/diag.'}}

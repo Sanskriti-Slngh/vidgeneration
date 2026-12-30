@@ -12,3 +12,18 @@ saved fwd2
 saved oracle
 saved cond
 saved fixc
+saved post
+saved lik
+saved curve
+scored fwd2
+saved mid
+saved lik_mid
+{
+ "generation_superiority_GO": false,
+ "representation_emergence": false,
+ "realization_T2_ok": true,
+ "split_seeds": false,
+ "revision_followup_eligible": false
+}
+true
+DRY RUN OK

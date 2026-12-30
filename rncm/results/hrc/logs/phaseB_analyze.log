@@ -1,0 +1,4 @@
+{
+ "stopped_by_midpoint_rule": true,
+ "note": "T1 or T2 flagged at both seeds at the midpoint; no final evaluation (PROTOCOL_HRC.md \u00a74). See the midpoint analysis and results/hrc/diag."
+}
