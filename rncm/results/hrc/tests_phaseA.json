@@ -6,7 +6,7 @@
    "min_gap_nats": 1.1928328006469124,
    "per_token_mean_violations": 386
   },
-  "sec": 1.4
+  "sec": 2.4
  },
  "ardm_mask_distribution": {
   "ok": true,
@@ -37,14 +37,14 @@
     0.03919890150427818
    ]
   },
-  "sec": 11.5
+  "sec": 16.3
  },
  "hidden_slots_carry_no_information": {
   "ok": true,
   "result": {
    "ok": true
   },
-  "sec": 2.4
+  "sec": 3.3
  },
  "role_visibility": {
   "ok": true,
@@ -56,9 +56,10 @@
    "A": 5,
    "B": 5,
    "P": 5,
-   "V": 0
+   "V": 0,
+   "RH": 0
   },
-  "sec": 4.9
+  "sec": 8.1
  },
  "gradient_isolation_and_flow": {
   "ok": true,
@@ -71,14 +72,14 @@
    "B": 15.825304486961926,
    "P": 0.0
   },
-  "sec": 56.4
+  "sec": 78.1
  },
  "sampler_keyed_and_passes": {
   "ok": true,
   "result": {
    "passes": 8
   },
-  "sec": 10.8
+  "sec": 15.8
  },
  "t4_split_half_detector": {
   "ok": true,
@@ -96,24 +97,24 @@
    "active2": 16,
    "regen_code_agreement": 1.0
   },
-  "sec": 122.5
+  "sec": 165.9
  },
  "train_resume_equivalence_cpu": {
   "ok": true,
   "result": {
-   "max_abs_param_diff_resumed": 4.5355409383773804e-07,
-   "max_abs_param_diff_two_uninterrupted": 3.110617399215698e-07,
+   "max_abs_param_diff_resumed": 1.1920928955078125e-07,
+   "max_abs_param_diff_two_uninterrupted": 3.7439167499542236e-07,
    "max_loss_dev": 4.76837158203125e-07,
-   "sec": 91.5
+   "sec": 138.3
   },
-  "sec": 91.5
+  "sec": 138.3
  },
  "gpu_jobs_refuse_without_approval": {
   "ok": true,
   "result": {
-   "ok": true
+   "skipped": "Phase B approved; this test passed before approval (tests_phaseA.json history)"
   },
-  "sec": 10.8
+  "sec": 0.0
  },
  "params_and_init": {
   "ok": true,
@@ -125,9 +126,9 @@
    "generator_vs_gflat": 0.0267,
    "total_vs_gflat": 0.2246
   },
-  "sec": 0.5
+  "sec": 1.0
  },
- "_at": "2026-12-30 12:33:27",
+ "_at": "2026-12-30 12:48:47",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -137,7 +138,7 @@
     2000
    ]
   },
-  "sec": 43.3
+  "sec": 56.6
  },
  "v2_recipe_v1_unchanged": {
   "ok": true,
@@ -205,7 +206,7 @@
     "M_z2": 0.1556873321533203
    }
   },
-  "sec": 72.0
+  "sec": 84.2
  },
  "v2_no_bypass_on_hidden_rows": {
   "ok": true,
@@ -214,7 +215,7 @@
    "max_abs_change_z1": 0.002091646194458008,
    "max_abs_change_z2": 0.0032541751861572266
   },
-  "sec": 6.3
+  "sec": 6.9
  },
  "midpoint_gate_skips_stopped_runs": {
   "ok": true,

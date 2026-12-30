@@ -366,3 +366,15 @@ The failure is in optimization, not architecture. Hard straight-through slot inp
 **Diagnostics.** Steps 500, 1,500 and 3,750 are reported separately for v1 and v2 (`hrc_diag.py`): entropy, code usage, gain, KL and gradient flow.
 
 **If v2 collapses again** (midpoint T1 at both seeds), the runs stop under the existing rule and the work returns for review. No further training modification is made without approval. Revision training is not started.
+
+### 10.1 Outcome of the CPU conditions (2026-12-30 12:50): rerun NOT launched; returned for review
+Results: `results/hrc/v2_cpu_check.json`; logs `results/hrc/logs/cpu_collapse_check_v{1,2}.log`, `tests_v2_full.log`.
+
+- **(a) no bypass: PASS.** Replacing every v code leaves the RH-row logits bit-identical; changing z¹ or z² changes them.
+- **(b) gradients reach both levels: PASS.** RH rows alone send gradient to E level 1, E level 2, M z¹ and M z², both during the warm-up and after it.
+- **(c) v1 bit-identical and all tests intact: PASS.** All 20 tests pass. `free_bits_split_gradients` first failed with KeyError('RH'), because its own shares dict lacks the new role. The fix treats a missing role as share 0 (`hrc_loss`); the test itself is unedited.
+- **(d) non-collapse at CPU scale: FAIL as written.**
+  - The per-validation part passes for v2: Hq ≈ 5.2 nats and ≥ 213 distinct codes at both levels, at steps 100, 200 and 300. v1 fails it, so the check discriminates.
+  - The data-dependence ratio v2/v1 is 16.1× at z¹ (pass) but only 1.17× at z² (fail, needs ≥ 10×). At this scale, v1's level 2 had not collapsed (Hq2 5.10, usage perplexity 148), so a ratio against v1 says little at that level. The criterion assumed v1 would collapse at both levels.
+  - The criterion is not changed after the result.
+- **Also observed (descriptive).** v2's KL falls during the CPU run: KL1 0.56 → 0.09 → 0.03 and KL2 1.39 → 0.48 → 0.27 nats, with q close to uniform. Gain stays positive (0.066, 0.075, 0.058 nats vs v1 0.012, 0.000, −0.012). So v2 avoids v1's deterministic collapse, but at 300 CPU steps its posterior carries little information. The other collapse route (q ≈ p, high entropy) is not ruled out.

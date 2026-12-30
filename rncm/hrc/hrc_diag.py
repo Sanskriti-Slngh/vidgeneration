@@ -71,7 +71,7 @@ def grad_flow(m, ctx, codes, recipe, step):
     groups = param_groups(m)
     out = {}
     for gname, roles in GROUPS_LOSS.items():
-        term = sum(HL.WEIGHTS[r] * T[r] for r in roles if shares[r] > 0) / HL.N
+        term = sum(HL.WEIGHTS[r] * T[r] for r in roles if shares.get(r, 0.0) > 0) / HL.N
         if not torch.is_tensor(term) or not term.requires_grad:
             continue
         row = {}

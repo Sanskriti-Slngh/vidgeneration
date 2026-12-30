@@ -1,0 +1,20 @@
+{
+ "criteria": "PROTOCOL_HRC.md \u00a710 (d)",
+ "data_dependence_ratio_v2_over_v1": {
+  "z1": 16.111043443785483,
+  "z2": 1.1656982121800554
+ },
+ "d_pass": false,
+ "d_discriminative": true,
+ "tests": {
+  "a": true,
+  "b": true,
+  "c1": true,
+  "c2": true
+ },
+ "all_tests_pass": true,
+ "failing_tests": [],
+ "conditions_met": false
+}
+v1 {"Hq1": 0.49606257677078247, "distinct_z1_codes": 32, "usage_perplexity_z1": 1.5646974982657686, "q1_data_dependence_tv": 0.0013671498745679855, "Hq2": 5.099630355834961, "distinct_z2_codes": 222, "usage_perplexity_z2": 147.88552626010022, "q2_data_dependence_tv": 0.019694767892360687, "distinct_z1_tuples": 28}
+v2 {"Hq1": 5.215371131896973, "distinct_z1_codes": 213, "usage_perplexity_z1": 178.35847901637297, "q1_data_dependence_tv": 0.02202621102333069, "Hq2": 5.212411403656006, "distinct_z2_codes": 236, "usage_perplexity_z2": 182.128743963123, "q2_data_dependence_tv": 0.02295815572142601, "distinct_z1_tuples": 64}

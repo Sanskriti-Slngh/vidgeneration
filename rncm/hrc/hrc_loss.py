@@ -61,7 +61,7 @@ VIS = dict(R=(True, True), R1=(True, False), R2=(False, True), R0=(False, False)
 
 def role_counts(B, shares=None):
     shares = shares or SHARES
-    raw = {r: shares[r] * B for r in ROLES}
+    raw = {r: shares.get(r, 0.0) * B for r in ROLES}                       # a role missing from shares has share 0
     n = {r: int(raw[r]) for r in ROLES}
     left = B - sum(n.values())
     for r in sorted(ROLES, key=lambda r: -(raw[r] - n[r]))[:left]:
@@ -207,7 +207,7 @@ def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False, 
     terms = dict(R=mean_of(rec, is_["R"]), R1=mean_of(rec, is_["R1"]), R2=mean_of(rec, is_["R2"]), R0=mean_of(rec, is_["R0"]),
                  RH=mean_of(rec, is_["RH"]),
                  A=t_a, B=t_b, P=mean_of(p_row, is_["P"]), V=mean_of(v_row, is_["V"]))
-    loss = sum(WEIGHTS[r] * terms[r] for r in ROLES if (shares or SHARES)[r] > 0) / N
+    loss = sum(WEIGHTS[r] * terms[r] for r in ROLES if (shares or SHARES).get(r, 0.0) > 0) / N
 
     with torch.no_grad():
         kl1 = (q1 * (logq1 - logp1)).sum(-1)[is_["A"]].sum(1).mean().item() if is_["A"].any() else float("nan")

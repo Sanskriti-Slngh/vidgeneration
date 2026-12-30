@@ -1,0 +1,27 @@
+PASS bound_ardm_exact_toy {"videos": 405, "min_gap_nats": 1.1928328006469124, "per_token_mean_violations": 386}
+PASS ardm_mask_distribution {"max_k_freq_dev": 0.0010866671800613403, "est": 20.998228073120117, "exact": 21.0}
+PASS kl_analytic_vs_mc {"analytic": 3.107372283935547, "monte_carlo": 3.10560941696167}
+FAIL free_bits_split_gradients KeyError('RH')
+PASS hidden_slots_carry_no_information {"ok": true}
+PASS role_visibility {"R": 11, "R1": 3, "R2": 2, "R0": 1, "A": 5, "B": 5, "P": 5, "V": 0, "RH": 0}
+PASS gradient_isolation_and_flow {"R": 0.07031596028423337, "R1": 0.024762226703614942, "R2": 0.03824474279136569, "R0": 0.0, "A": 9.715894314140314, "B": 15.825304486961926, "P": 0.0}
+PASS sampler_keyed_and_passes {"passes": 8}
+PASS t4_split_half_detector {"ignored": 0.0, "used": 2.0046063060124184, "raw_ignored": 1.256611055497113}
+saved cond
+saved fixc
+saved post
+saved lik
+PASS lik_and_eval_items_cpu {"active1": 8, "active2": 16, "regen_code_agreement": 1.0}
+PASS train_resume_equivalence_cpu {"max_abs_param_diff_resumed": 1.1920928955078125e-07, "max_abs_param_diff_two_uninterrupted": 3.7439167499542236e-07, "max_loss_dev": 4.76837158203125e-07, "sec": 138.3}
+saved curve
+saved visual
+PASS curve_visual_items_cpu {"pngs": 6, "steps": [1000, 2000]}
+PASS gpu_jobs_refuse_without_approval {"skipped": "Phase B approved; this test passed before approval (tests_phaseA.json history)"}
+PASS params_and_init {"total_M": 15.4731, "generator_M": 12.972, "encoder_M": 2.5012, "gflat_M": 12.635, "generator_vs_gflat": 0.0267, "total_vs_gflat": 0.2246}
+PASS v2_recipe_v1_unchanged {"v1_roles": {"R": 11, "R1": 3, "R2": 2, "R0": 1, "A": 5, "B": 5, "P": 5, "V": 0, "RH": 0}, "v2_roles": {"R": 8, "R1": 3, "R2": 2, "R0": 1, "A": 5, "B": 5, "P": 5, "V": 0, "RH": 3}}
+PASS v2_relaxed_warmup_rows {"taus": {"1": 1.0, "750": 0.6502334889926618, "1500": 0.30000000000000004, "1501": null}, "soft_row_max_mean": 0.266882061958313}
+PASS v2_hidden_rows_reach_both_levels {"warm_tau1.0": {"E_head1": 0.010368515730052744, "E_head2": 0.014405800303607634, "E_trunk": 0.0009103131740349471, "M_z1": 0.052178822457790375, "M_z2": 0.07963636517524719}, "warm_tau0.3": {"E_head1": 0.035878258981543176, "E_head2": 0.044720184751106055, "E_trunk": 0.002767983883479566, "M_z1": 
+PASS v2_no_bypass_on_hidden_rows {"max_abs_change_v_replaced": 0.0, "max_abs_change_z1": 0.002091646194458008, "max_abs_change_z2": 0.0032541751861572266}
+midpoint stop rule fired: final evaluation skipped XA_s40
+skipped (midpoint stop rule) XA_s40
+PASS midpoint_gate_skips_stopped_runs {"XA": true, "XB": false}
