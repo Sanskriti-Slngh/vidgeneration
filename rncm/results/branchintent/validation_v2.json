@@ -1,0 +1,191 @@
+{
+ "note": "corrected evaluator; validation.json (original, failed readout check) preserved unchanged",
+ "original_reproduced": {
+  "all_checks_identical": true,
+  "per_check": {
+   "sim_legal": true,
+   "sim_precision_near_095": true,
+   "static_low_precision": true,
+   "linear_illegal": true,
+   "straight_line_tunnels": true,
+   "mode_goal_low_coverage": true,
+   "mode_goal_precise": true,
+   "uniform_goal_miscalibrated": true,
+   "teleport_speed": true,
+   "double_exist": true,
+   "erased_static": true,
+   "blur_robust": true,
+   "noise_robust": true,
+   "readout_agreement": true
+  },
+  "readout_agreement_identical": true
+ },
+ "readout_name": "heading (net geodesic progress over frames 4..14; bi_metrics.goal_readout, unchanged)",
+ "heading_vs_dominant_intent": 0.8310546875,
+ "heading_vs_final_intent": 0.755615234375,
+ "heading_vs_initial_intent": 0.71484375,
+ "descriptive": {
+  "final_intent_agreement_identifiable": 0.9005322687957419,
+  "share_identifiable": 0.73388671875,
+  "final_intent_agreement_no_switch": 0.9314775160599572,
+  "final_intent_agreement_last_switch_final2": 0.21875
+ },
+ "generators": {
+  "SIM": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.960205078125,
+   "cov": 0.8217578125,
+   "goal_tv": 0.127451171875,
+   "unreadable": 0.0
+  },
+  "STATIC": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.1484375,
+   "cov": 0.035078125,
+   "goal_tv": 0.4379296875,
+   "unreadable": 0.0
+  },
+  "LINEAR": {
+   "ill": 0.63671875,
+   "exist": 0.0,
+   "wall": 0.62890625,
+   "tunnel": 0.63671875,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.2890625,
+   "cov": 0.0380078125,
+   "goal_tv": 0.67828125,
+   "unreadable": 0.11328125
+  },
+  "MODE_GOAL": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 1.0,
+   "cov": 0.5501171875,
+   "goal_tv": 0.42763671875000003,
+   "unreadable": 0.0
+  },
+  "UNIFORM_GOAL": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.925537109375,
+   "cov": 0.8213671874999999,
+   "goal_tv": 0.19927734375,
+   "unreadable": 0.0
+  },
+  "STRAIGHT_LINE": {
+   "ill": 0.347412109375,
+   "exist": 0.0,
+   "wall": 0.3388671875,
+   "tunnel": 0.347412109375,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.43701171875,
+   "cov": 0.3119140625,
+   "goal_tv": 0.22708007812500003,
+   "unreadable": 0.047119140625
+  },
+  "TELEPORT": {
+   "ill": 0.974365234375,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.4111328125,
+   "speed": 0.974365234375,
+   "static": 0.0,
+   "prec": 0.12744140625,
+   "cov": 0.3225390625,
+   "goal_tv": 0.127451171875,
+   "unreadable": 0.0
+  },
+  "DOUBLE_AGENT": {
+   "ill": 1.0,
+   "exist": 1.0,
+   "wall": 0.0,
+   "tunnel": 0.462646484375,
+   "speed": 0.976318359375,
+   "static": 1.0,
+   "prec": 0.003662109375,
+   "cov": 0.0003515625,
+   "goal_tv": 0.682041015625,
+   "unreadable": 0.0
+  },
+  "ERASED_ONE_WALL": {
+   "ill": 1.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 1.0,
+   "prec": 0.960205078125,
+   "cov": 0.8217578125,
+   "goal_tv": 0.127451171875,
+   "unreadable": 0.0
+  },
+  "SIM_BLUR": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.959716796875,
+   "cov": 0.8215625,
+   "goal_tv": 0.1276953125,
+   "unreadable": 0.0
+  },
+  "SIM_NOISE": {
+   "ill": 0.0,
+   "exist": 0.0,
+   "wall": 0.0,
+   "tunnel": 0.0,
+   "speed": 0.0,
+   "static": 0.0,
+   "prec": 0.960205078125,
+   "cov": 0.8217968750000001,
+   "goal_tv": 0.12736328125000002,
+   "unreadable": 0.0
+  }
+ },
+ "eps": 4.068526823367623,
+ "goal_tv_floor": 0.127451171875,
+ "checks_v2": {
+  "sim_legal": true,
+  "sim_precision_near_095": true,
+  "static_low_precision": true,
+  "linear_illegal": true,
+  "straight_line_tunnels": true,
+  "mode_goal_low_coverage": true,
+  "mode_goal_precise": true,
+  "uniform_goal_miscalibrated": true,
+  "teleport_speed": true,
+  "double_exist": true,
+  "erased_static": true,
+  "blur_robust": true,
+  "noise_robust": true,
+  "heading_readout_vs_dominant_intent": true
+ },
+ "replaced_check": {
+  "readout_agreement_final_intent": 0.755615234375,
+  "passed": false,
+  "status": "replaced: target not identifiable from frames (review item 4); preserved in validation.json"
+ },
+ "all_checks_pass_v2": true
+}

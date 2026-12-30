@@ -1,6 +1,18 @@
 # Proposal: Hierarchical Revisable Concepts (HRC), a rate-canonicalized concept hierarchy with any-level revision
 
-**Status:** proposal for review. Nothing in it has been trained or run on a GPU. Every stage in §6 needs your approval.
+**Status:** proposal for review.
+- No HRC training has been run.
+- Stage 0, the training-free test on G-FLAT, has been run under approval; see `study3/stage0/REPORT_STAGE0.md`.
+- Every training stage in §6 needs your approval.
+
+**Revision log.**
+- *2026-12-29 (after review):*
+  - §2.3 rewritten. The first draft's claim that the objective was "the variational bound" is withdrawn. It is replaced by a
+    derivation that separates the bound term from the auxiliary terms, and a per-token vs per-video scale error is fixed.
+  - Collapse, informativeness and hierarchy-emergence tests added (§3.5).
+  - The implementation plan is revised (§6).
+  - The Stage 0 result is incorporated.
+  - Terminology: "precision" in the Study 3 tables is LEGAL = 1 − ILL. VREF denotes valid-reference precision.
 **Companion review:** `rncm/study3/cgcdiag/REVIEW_CGCDIAG.md` holds the evidence: items 1–4 of the review request and the measurements behind each design choice.
 **Unchanged:** the V-C verdict of the CGC diagnostic stands, and CGC is not trained. confirm3, confirm2 and the Study 1 pool stay sealed. No closed ledger is written, and no earlier verdict changes.
 
@@ -62,45 +74,98 @@ The key facts, with their sources (the companion review gives the numbers):
    - So z¹ alone must support a coarse reconstruction, and z² adds refinement *on top of* z¹ rather than as a residual.
    - This answers design note 5 (F7): a change to z¹ does not redefine what z² slots mean.
 
-### 2.3 Training step (one observed future per context)
-Each batch element has one context c and its one observed future v. Draw z ~ q(· | c, v) by categorical sampling with a
-straight-through gradient (the PPL-4 SS selection). Then compute:
+### 2.3 Objective: what is a bound, what is not (revised 2026-12-29 after review)
 
-| term | M's input visibility | target | gradient into E? |
-|---|---|---|---|
-| L_real: realizer | c; z¹ visible (dropped w.p. 0.1); z² visible (dropped w.p. 0.5); v masked at rate t_v ~ cosine | v tokens | yes, straight-through |
-| L_rate¹: rate, coarse | c only; all of z¹ masked | analytic Σᵢ KL(q(z¹ᵢ \| c, v) ‖ M(z¹ᵢ \| c)) | **yes, exact (no straight-through)** |
-| L_rate²: rate, fine | c, sampled z¹; all of z² masked | analytic Σⱼ KL(q(z²ⱼ \| c, v, z¹) ‖ M(z²ⱼ \| c, z¹)) | **yes, exact** |
-| L_prior: within-level sampling prior | c; z¹ masked at rate t₁; z² masked at rate t₂ (independent cosine draws); coarser levels visible | soft sg(q) at masked slots | **no** (stop-gradient: F2) |
-| L_rev: coarse-given-fine | c, z², and v visible at rate 1 − t_v; z¹ masked at rate t₁ | soft sg(q(z¹)) | **no** |
+**Correction.** The first draft said that "β = 1, so the realizer and rate terms together form the variational bound". That was
+wrong in three ways, and it also hid a scale error:
+1. The realizer term was a masked cross-entropy at cosine-sampled rates, **averaged per masked token**. That is not
+   −log p(v | z, c), nor a bound on it.
+2. Nested dropout and free bits change the objective.
+3. The sampling prior is not the prior inside the bound.
+4. **Scale error.** The rate was a sum over slots (nats per video), while the realizer term was nats per token. At β = 1 the rate
+   would have been overweighted by roughly the number of masked tokens, a direct route to posterior collapse.
 
-- Loss: L_real + β · (L_rate¹ + L_rate²) + L_prior + L_rev.
-- **β and free bits are fixed before training, with no search.** β = 1, so the realizer and rate terms together form the
-  variational bound for this factorization. Free bits are 0.5 nats per slot, a standard value fixed now.
-- **Why the rate uses a factorized, context-only prior.**
-  - With every same-level slot hidden, the prior cannot use other slots of its level. The encoder therefore cannot lower its rate
-    by making slots mutually predictable, which was the PPL-3 shortcut (F2).
-  - Because Πᵢ M(z¹ᵢ | c) upper-bounds the cost of the joint, redundancy between slots is paid for twice. This drives slots toward
-    **conditional independence given (c, coarser levels)**, the condition under which sampling slots in parallel produces
-    combinations the posterior actually uses (the prior hole, F1).
-  - The masked within-level prior (L_prior) still models whatever dependence remains, but it never shapes the encoder.
-- **Effect-equivalent codes.** If codes a and b have the same effect on v, L_real is indifferent between them. The rate then
-  moves q's mass toward whichever of them the prior already predicts, or spreads it in line with the prior. The prior's soft target
-  sg(q) covers both, so predicting either is not penalized.
-  - This is canonicalization by rate instead of by an explicit equivalence model. The review's item 3 says the code equivalence that
-    actually occurs is metric-local (F5), and this handles that case.
-- **One future per context.**
-  - The objective is an ordinary variational bound. Its expectation over the data distribution is the expectation over valid
-    futures, so no multi-future data are needed.
-  - What one future cannot provide is the *expected gradient for that context*: a single sample has noise. Review item 1
-    measured this for the existing losses.
-    - Single-reference and expected gradients have cosine 0.25–0.55.
-    - Yet even the expected gradient is only weakly aligned with usefulness (ρ ≤ 0.29) and lowers 39–50% of useful plans.
-    - So one future per context is not the binding limitation; the objective's target is.
-  - HRC therefore does not try to recover a better per-plan credit from more futures. It changes what the prior must predict:
-    a rate-canonicalized, conditionally independent plan.
-  - Whether that works is exactly H-rate, and it is not assumed. Stage 2 measures it, and Stage 2 includes the same
-    finite-difference check as review item 1, applied to HRC's own losses (CPU, no extra GPU).
+The derivation below fixes the scale and labels every term.
+
+**Generative model (the object any bound refers to).**
+p_θ(v, z¹, z² | c) = p_fac(z¹ | c) · p_fac(z² | z¹, c) · p_θ(v | z, c), where:
+- p_fac(z¹ | c) = Πᵢ M_θ(z¹ᵢ | c): M with all of z¹, z² and v masked;
+- p_fac(z² | z¹, c) = Πⱼ M_θ(z²ⱼ | c, z¹): z¹ visible, z² and v masked;
+- p_θ(v | z, c) is the distribution of M's random-order unmasking sampler over v, with c and all of z visible.
+
+**Posterior.** q_φ(z | c, v) = Πᵢ q_φ(z¹ᵢ | c, v) · Πⱼ q_φ(z²ⱼ | c, v, z¹), factorized over slots within each level.
+
+**ELBO.** By Jensen and the chain rule of KL for this factorization:
+
+log p_θ(v | c) ≥ E_q[log p_θ(v | z, c)] − KL(q(z¹ | c, v) ‖ p_fac(z¹ | c)) − E_{q(z¹)}[KL(q(z² | c, v, z¹) ‖ p_fac(z² | z¹, c))]
+
+- Because q and p_fac both factorize over the slots of a level, each KL is an **exact** sum of per-slot categorical KLs,
+  Σᵢ Σ_k q_ik (log q_ik − log p_ik).
+- The second KL is estimated with one z¹ ~ q, which is unbiased.
+
+**The reconstruction term is intractable. Its usable form is the masked-diffusion bound** (absorbing-state masking; Shi et al.
+2024 "MD4", Sahoo et al. 2024 "MDLM"). With masking fraction t ~ U(0, 1), each token of v masked independently with probability
+t (linear schedule α_t = 1 − t):
+
+L_MD(v | z, c) = E_t E_mask [ (1/t) Σ_{i masked} −log M_θ(v_i | v_unmasked, z, c) ] ≥ −log p_θ^∞(v | z, c)
+
+- This bounds the likelihood of the continuous-time random-order unmasking process. The 4- and 8-pass samplers actually used
+  are discretizations of it, and their discrete-time bound is at least as large. Reported bound values carry that caveat.
+- L_MD is a **sum over tokens, in nats per video**. It is commensurate with the KL terms (nats per video). The per-token mean
+  of the first draft was not.
+
+**The bound term actually optimized:**
+
+L_bound = E_q[L_MD(v | z, c)] + KL¹ + E_q[KL²] ≥ −log p_θ(v | c), in nats per video, with β = 1.
+
+**Terms that are *not* part of the bound, stated as such:**
+
+| term | what it is | effect on the bound statement |
+|---|---|---|
+| free bits, λ = 0.5 nats per slot: KL_slot → max(λ, KL_slot) | relaxation against collapse | since max(λ, KL) ≥ KL, the relaxed loss is still ≥ L_bound ≥ −log p. It remains an **upper bound**, but its **minimizer is not the ELBO's**, because KL below λ is unpenalized. **Evaluation always reports L_bound with λ = 0.** |
+| nested dropout: realizer rows with z² hidden (share fixed below) | auxiliary reconstruction for the one-level model p(v \| z¹, c) | trains a different conditional. Not part of the full model's bound |
+| L_prior: CE(sg q, M) on rows with z¹ / z² masked at partial rates t₁, t₂ | distills the **within-level sampling prior** p_mask | not in any bound. **Samples come from p_mask, not p_fac**, so the bound describes the p_fac-model, and p_mask's quality is measured empirically. KL(q ‖ p_mask) and KL(q ‖ p_fac) are both reported |
+| L_rev: CE(sg q(z¹), M) on rows with z¹ partly masked and z², v partly visible | trains the coarse-given-fine conditional for revision | not in any bound; kept only if Stage 0 / Stage 2 support it |
+| straight-through gradient for z ~ q in E_q[L_MD] | gradient estimator | biased gradient; the objective value is unaffected. Fixed now, following the PPL-4 SS precedent. The rate gradient is exact |
+
+**Rows, one M pass each.** Compute per step matches G-FLAT's one pass per row, plus the encoder. Every row draws z ~ q, then
+takes one role. Each role's loss is divided by its share, so its expected weight is exactly the weight written above:
+
+| role | share | visible to M | loss | gradient into E |
+|---|---|---|---|---|
+| R: realizer, full plan | 0.35 | c, z¹, z²; v masked at t ~ U(0, 1) | (1/t)-weighted masked CE (part of L_MD) | yes (straight-through) |
+| R1: realizer, coarse plan only | 0.10 | c, z¹; z² hidden; v masked at t | (1/t)-weighted masked CE, auxiliary | yes (straight-through) |
+| A: rate and prior, coarse | 0.15 | c only (z¹, z², v all masked) | KL¹ with free bits. The same pass gives the t₁ = 1 prior rows | **yes, exact** |
+| B: rate and prior, fine | 0.15 | c, z¹ (z², v masked) | KL² with free bits | **yes, exact** |
+| P: within-level prior | 0.15 | c; z¹ masked at t₁, z² masked at t₂, independent U(0, 1); coarser level visible when the finer level is the target; v masked | CE(sg q, M) at masked slots | no |
+| V: coarse-given-fine | 0.10 | c, z², v visible at rate 1 − t_v; z¹ masked at t₁ | CE(sg q(z¹), M) | no |
+
+These shares, λ, K1 = 8, K2 = 16, C1 = C2 = 256 and the encoder size are **fixed before any training. There is no search.**
+
+**Why the rate uses a factorized prior that sees only the context and coarser levels.**
+- In roles A and B, every same-level slot is hidden. So the encoder cannot lower its rate by making the slots of a level
+  predictable from each other, which was the PPL-3 shortcut (F2).
+- p_fac charges redundancy between slots twice. That drives slots toward **conditional independence given (c, coarser levels)**,
+  which is the condition under which parallel sampling produces combinations the posterior actually uses (F1).
+- **KL² is conditioned on z¹.** Information in z² that z¹ already determines is predictable by p_fac(z² | z¹, c) and costs
+  little. Duplicating z¹'s content in z² is not free unless it is predictable. This is the mechanism meant to make z² a
+  *refinement* of z¹ rather than a copy. Whether that happens is tested (§3.5), not assumed. In A_ovr it did not happen: coarse
+  tokens are ignored once fine tokens are present (Stage 0-CPU).
+
+**Effect-equivalent codes.**
+- If codes a and b have the same effect on v, L_MD is indifferent between them. KL then moves q's mass toward whichever of them
+  p_fac predicts, or spreads it in proportion to p_fac.
+- The prior's soft target sg(q) covers both members, so predicting either is not penalized.
+- This is the standard behaviour of an ELBO with a learned prior. It is not a new mechanism, and it handles the metric-local
+  equivalence measured in review item 3 (F5).
+
+**One observed future per context.**
+- L_bound is an ordinary per-example bound. Its expectation over the data distribution averages over valid futures without
+  multi-future data.
+- Review item 1 showed that the existing losses are weakly aligned with usefulness *even in expectation over valid futures*
+  (ρ ≤ 0.29). So more futures per context would not fix them.
+- HRC changes what the prior must predict, not the per-plan credit. Whether that helps is H-rate, and it is measured.
+- The item-1 finite-difference check is rerun on HRC's own losses (CPU).
 
 ### 2.4 Inference
 1. **Ancestral, the default.** Sample z¹ with MaskGIT-style iterative unmasking (L_prior head), then z² given z¹, then v given z,
@@ -138,6 +203,25 @@ An effect-calibration term:
 L_eff = E_(i, a, b) [ ( ‖e_a − e_b‖² − κ · KL( M(v | z_{i←a}) ‖ M(v | z_{i←b}) ) )² ], with stop-gradient on the KL side.
 It is estimated on 2 random slot substitutions per batch, with κ fixed as the median ratio at initialization.
 It is not part of the main proposal: on the current evidence (F5) it would add cost with no expected benefit.
+
+### 3.5 Failure-mode tests (pre-specified; run at the midpoint checkpoint and the final checkpoint of every HRC run)
+
+All of these are computed on dev2 contexts 0–255 (held out from training) and both seeds, under fixed keys. Each test has a
+threshold fixed now. "Matched keys" means that every compared variant is realized with the same realization keys.
+
+| # | failure mode | measurement | flag (fixed now) | consequence |
+|---|---|---|---|---|
+| T1 | **posterior collapse** | per-slot KL(q_i ‖ p_fac,i) on held-out data, with λ = 0; active slot = mean KL > 0.1 nats | at either level, < 25% of slots active, or total level KL < 2 nats | at the midpoint, at both seeds: **stop the run** and report |
+| T2 | **loss of informative concepts** | (a) ORACLE: LEGAL / VREF when realizing the posterior plan of the true future. (b) posterior gain G = L_MD(v \| c, z hidden) − L_MD(v \| c, z ~ q), in nats per video | ORACLE LEGAL < 0.55 at the midpoint, or < 0.60 at the end; or G ≤ 0 | midpoint, both seeds: **stop**. End: report as a failure of H-rate |
+| T3 | **no emergent coarse level: z¹ carries little of the plan** | NOPLAN = realization with z fully hidden. ORACLE_z¹ = z¹ from q, z² hidden. ORACLE_full | (ORACLE_z¹ − NOPLAN) < 0.5 × (ORACLE_full − NOPLAN), in LEGAL | the hierarchy is reported as **not emergent**. Revision results are then uninterpretable as coarse-concept revision |
+| T4 | **a nominal coarse level: z¹ is ignored once z² is present** (the A_ovr pattern) | expected trajectory displacement under matched keys: D¹ = replace z¹ with a random plan, z² kept; D² = replace z² with a random plan, z¹ kept. Signed vectors are compared before magnitudes, with noise removed by split-half estimates (review item 3 method) | D¹ < 1.0 px per tracked position, or D¹ < 0.25 × D² | the coarse level is **nominal** |
+| T5 | **duplication instead of refinement** | the reduction in z²'s rate from conditioning on z¹: KL(q(z²) ‖ p_fac(z² \| c)) − KL(q(z²) ‖ p_fac(z² \| c, z¹)) (an extra role-B-style pass with z¹ hidden, evaluation only); and the share of z¹'s information recoverable from z² (a probe accuracy of z¹ from z² on held-out data) | reported, with no threshold. A z¹-from-z² probe accuracy above 0.9 indicates duplication | descriptive |
+| T6 | **the within-level shortcut returns** | the PPL-3 shortcut measures on p_mask: CE drop from m = 0 to m = 1 visible same-level slots, and context KL at m = 8 | CE drop more than 1 nat above SS's value at both seeds | reported as the shortcut returning |
+| T7 | **sampling prior vs bound prior** | KL(q ‖ p_mask) vs KL(q ‖ p_fac); PRIOR LEGAL with p_mask vs with p_fac (independent slot sampling) | none | descriptive. It shows whether the within-level prior is needed at all |
+
+- **A_ovr itself fails T4, which is why T4 is needed.** In Stage 0-CPU, replacing all 20 coarse tokens with random codes moved
+  decoded trajectories by about 0.2 px, while a decode from the coarse levels alone was about 11 px off.
+- A label such as "coarse-to-fine concept hierarchy" is earned only by passing T3 and T4.
 
 ## 4. How HRC differs from what has been run
 
