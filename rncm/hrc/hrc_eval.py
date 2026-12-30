@@ -18,6 +18,8 @@ Items (dev2 only; confirm pools sealed):
   lik      hrc_lik.lik_stats on dev2 0..1023 (4 keyed ARDM masks), plus the T6 shortcut measure
   cost     HRC parameters, FLOPs per training step and per generated sample, latency per 256-sample batch (G-FLAT's
            reference numbers are reused from Stage 0 / hrc_cost.py, not re-measured)
+  curve    PRIOR vs ORACLE LEGAL / VREF at every preserved checkpoint (every 1,000 steps and the final), contexts 0..255
+  visual   fix z1 / resample z2, fix z2 / swap z1, independent draws, oracle and truth (6 contexts; PNG grids on CPU)
   mid      midpoint check (gen_120k.pt): oracle + NOPLAN on 0..511, lik on 0..255 -> T1 / T2 inputs
 usage: venv python rncm/hrc/hrc_eval.py gen --arm HRC_s40 [--ckpt path] --items fwd2,oracle,...
        venv python rncm/hrc/hrc_eval.py score --arm HRC_s40
@@ -193,8 +195,9 @@ def item_lik(d, m, ctx, true, n=1024, name="lik"):
     ids = torch.arange(n, device=ctx.device)
     parts = []
     for i in range(0, n, 128):
-        r = HK.lik_stats(m, ctx[i:i + 128], true[i:i + 128], ids[i:i + 128], SEED_POST, n_masks=4)
-        r.update(shortcut(m, ctx[i:i + 128], true[i:i + 128], ids[i:i + 128]))
+        j = min(i + 128, n)                                                # n need not be a multiple of 128
+        r = HK.lik_stats(m, ctx[i:j], true[i:j], ids[i:j], SEED_POST, n_masks=4)
+        r.update(shortcut(m, ctx[i:j], true[i:j], ids[i:j]))
         parts.append(r)
     res = {k: np.concatenate([p[k] for p in parts]) for k in parts[0]}
     save(d, name, res=res, summary=HK.summarize(res))
@@ -262,8 +265,74 @@ def item_cost(d, m, ctx, tok):
     tick()
 
 
+N_CURVE, SEED_VIS, N_VIS, K_VIS = 256, 46_001, 6, 4
+
+
+@torch.no_grad()
+def item_curve(d, tok, arm, ctx, true, dev):
+    """sampled-plan (PRIOR) vs posterior-plan (ORACLE) quality through training: every preserved checkpoint at steps
+    1,000, 2,000, ..., plus the final one, on dev2 contexts 0..255 with the fwd2 / oracle keys."""
+    import glob
+    gd = os.path.join(H.RUNS, f"gen_{arm}")
+    paths = sorted(p for p in glob.glob(os.path.join(gd, "gen_step*.pt")) if int(p[-8:-3]) % 1000 == 0 or p.endswith("07500.pt"))
+    out = {}
+    ids = torch.arange(N_CURVE, device=dev)
+    x, t = ctx[:N_CURVE], true[:N_CURVE]
+    for p in paths:
+        step = int(p[-8:-3])
+        m = load_model(p, dev)
+        v, _, _ = batched(lambda i, j: HS.sample(m, x[i:j], ids[i:j], SEED_VAL, R_VAL), N_CURVE)
+        z1, z2, _, _ = batched(lambda i, j: HS.posterior_plan(m, x[i:j], t[i:j], ids[i:j], SEED_POST), N_CURVE)
+        vo = batched(lambda i, j: HS.realize(m, x[i:j], ids[i:j], R_VAL, z1[i:j], z2[i:j]), N_CURVE)
+        out[step] = dict(prior_det=decode_detect(tok, v)[0], oracle_det=decode_detect(tok, vo)[0])
+        tick()
+    save(d, "curve", steps=out, n=N_CURVE)
+
+
+@torch.no_grad()
+def item_visual(d, tok, m, ctx, true):
+    """visual comparisons on N_VIS contexts, every row realized with the SAME realization key:
+      fixz1   z1 = one prior draw, z2 resampled from p(z2 | c, z1) K_VIS times
+      fixz2   z2 = one prior draw (given its own z1), z1 replaced by K_VIS other prior draws (z2 held fixed; a direct
+              intervention: no z1 is drawn given z2, since the coarse-given-fine conditional is disabled)
+      indep   K_VIS independent ancestral draws
+      oracle  the posterior plan of the true future, and the true future itself"""
+    dev = ctx.device
+    x = ctx[:N_VIS]
+    ids = torch.arange(N_VIS, device=dev)
+    z1a, z2a = HS.prior_plan(m, x, ids, SEED_VIS)
+    rows = dict(fixz1=[], fixz2=[], indep=[])
+    for j in range(K_VIS):
+        z2j = HS.prior_plan(m, x, ids, SEED_VIS + 10 + j, z1_fixed=z1a)[1]
+        rows["fixz1"].append(HS.realize(m, x, ids, SEED_VIS + 99, z1a, z2j))
+        z1j = HS.prior_plan(m, x, ids, SEED_VIS + 20 + j)[0]
+        rows["fixz2"].append(HS.realize(m, x, ids, SEED_VIS + 99, z1j, z2a))
+        rows["indep"].append(HS.sample(m, x, ids, SEED_VIS + 30 + j, SEED_VIS + 99)[0])
+    z1o, z2o, _, _ = HS.posterior_plan(m, x, true[:N_VIS], ids, SEED_POST)
+    vo = HS.realize(m, x, ids, SEED_VIS + 99, z1o, z2o)
+    fr = {k: torch.stack([C.u8(C.decode(tok, v)) for v in vs], 1) for k, vs in rows.items()}     # N_VIS, K, 10, 64, 64
+    save(d, "visual", frames=fr, oracle=C.u8(C.decode(tok, vo)), truth=C.u8(C.dev2().frames[:N_VIS, 5:].float()),
+         context_last=C.u8(C.dev2().frames[:N_VIS, 4].float()))
+
+
+def render_visual(d):
+    """CPU: PNG grids (results/hrc/visual/<arm>_<mode>_ctx<i>.png): rows = truth, oracle, then the K_VIS variants;
+    columns = frames 5..14 (the last context frame first)."""
+    from PIL import Image
+    r = torch.load(os.path.join(d, "visual.pt"), weights_only=False)
+    arm = os.path.basename(d)
+    out = os.path.join(H.RES, "visual"); os.makedirs(out, exist_ok=True)
+    for mode, fr in r["frames"].items():
+        for i in range(fr.shape[0]):
+            rows = [r["truth"][i], r["oracle"][i]] + [fr[i, k] for k in range(fr.shape[1])]
+            ctxf = r["context_last"][i]
+            grid = np.concatenate([np.concatenate([ctxf.numpy()] + [f.numpy() for f in row], 1) for row in rows], 0)
+            Image.fromarray(grid.astype(np.uint8)).resize((grid.shape[1] * 2, grid.shape[0] * 2), Image.NEAREST).save(
+                os.path.join(out, f"{arm}_{mode}_ctx{i}.png"))
+
+
 # ------------------------------------------------------------------------------------------------------------ stages
-ITEMS = ("fwd2", "oracle", "cond", "fixc", "post", "lik", "cost", "mid")
+ITEMS = ("fwd2", "oracle", "cond", "fixc", "post", "lik", "cost", "curve", "visual", "mid")
 
 
 def stage_gen(a):
@@ -296,6 +365,10 @@ def stage_gen(a):
             item_lik(d, m, ctx, true)
         elif it == "cost":
             item_cost(d, m, ctx, tok)
+        elif it == "curve":
+            item_curve(d, tok, a.arm, ctx, true, dev)
+        elif it == "visual":
+            item_visual(d, tok, m, ctx, true)
         elif it == "mid":                                   # midpoint: run with --ckpt gen_120k.pt and a *_mid arm name
             item_cond(d, tok, m, ctx, true, n=N_COND, conds=("FULL", "NOPLAN"))
             item_lik(d, m, ctx, true, n=256, name="lik_mid")
@@ -377,6 +450,14 @@ def stage_score(a):
             n, K = det.shape[:2]
             idx = np.repeat(np.arange(n), K)
             score_det(os.path.join(d, f"fixc_{key}_pv.npz"), det.reshape(n * K, 10, 2, 2), ev, idx)
+    p = os.path.join(d, "curve.pt")
+    if os.path.exists(p):
+        r = torch.load(p, weights_only=False)
+        for step, v in r["steps"].items():
+            for k in ("prior", "oracle"):
+                score_det(os.path.join(d, f"curve_{step:05d}_{k}_pv.npz"), v[f"{k}_det"], ev, np.arange(r["n"]))
+    if os.path.exists(os.path.join(d, "visual.pt")):
+        render_visual(d)
     open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
     assert not torch.cuda.is_initialized()
 
@@ -400,7 +481,7 @@ def main():
     ap.add_argument("stage", choices=("gen", "score", "basevref"))
     ap.add_argument("--arm", default="")
     ap.add_argument("--ckpt", default=None)
-    ap.add_argument("--items", default="fwd2,oracle,cond,fixc,post,lik,cost")
+    ap.add_argument("--items", default="fwd2,oracle,cond,fixc,post,lik,cost,curve,visual")
     a = ap.parse_args()
     dict(gen=stage_gen, score=stage_score, basevref=stage_basevref)[a.stage](a)
 

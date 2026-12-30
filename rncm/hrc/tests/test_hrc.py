@@ -343,8 +343,47 @@ def train_resume_equivalence_cpu():
 
 
 @test
+def curve_visual_items_cpu():
+    """curve (every preserved checkpoint) and visual (fix z1 / fix z2 / independent) run on CPU with stubbed decode and
+    detection; the PNG renderer and the analysis helpers (property influence, curve, optimization) run."""
+    import hrc_eval as HE, hrc_analyze as HA
+    torch.manual_seed(9)
+    d = tempfile.mkdtemp()
+    runs0, res0 = H.RUNS, H.RES
+    H.RUNS, H.RES = d, d
+    try:
+        gd = os.path.join(d, "gen_T"); os.makedirs(gd)
+        m = HM.HRCGen().eval()
+        for st in (1000, 2000):
+            torch.save(m.state_dict(), os.path.join(gd, f"gen_step{st:05d}.pt"))
+        n = 4
+        HE.N_CURVE, HE.N_VIS, HE.K_VIS = n, 2, 2
+        HE.decode_detect = lambda tok, v: (torch.rand(len(v), 10, 2, 2) * 64, torch.zeros(len(v), 10, 64, 64, dtype=torch.uint8))
+        HE.C.decode = lambda tok, v, **k: torch.rand(len(v), 10, 64, 64)
+        ctx, codes = torch.randn(n, 64, 5, 8, 8), torch.randint(0, 1024, (n, 340))
+        ed = os.path.join(d, "eval_T"); os.makedirs(ed)
+        HE.item_curve(ed, None, "T", ctx, codes, torch.device("cpu"))
+        c = torch.load(os.path.join(ed, "curve.pt"), weights_only=False)
+        assert sorted(c["steps"]) == [1000, 2000]
+        HE.item_visual(ed, None, m, ctx, codes)
+        HE.render_visual(ed)
+        pngs = os.listdir(os.path.join(d, "visual"))
+        assert len(pngs) == 3 * 2
+        rng = np.random.default_rng(0)
+        tp = {k: rng.normal(0, 3, (8, 11, 2, 2)) for k in ("FULL", "FULL_K2", "SWAPZ1", "REGEN", "SWAPZ1_REGEN", "RANDZ1", "RANDZ2")}
+        cd = {k: dict(idn=rng.random(8)) for k in tp}
+        pi = HA.property_influence(cd, tp)
+        assert set(pi) == {"motion", "spatial", "identity_idn_failure"}
+    finally:
+        H.RUNS, H.RES = runs0, res0
+        shutil.rmtree(d)
+    return dict(pngs=len(pngs), steps=sorted(c["steps"]))
+
+
+@test
 def gpu_jobs_refuse_without_approval():
-    assert not os.path.exists(H.APPROVAL), "Phase B marker exists: these tests assume Phase B is not yet approved"
+    if os.path.exists(H.APPROVAL):                    # Phase B approved (2026-12-30): verified before approval (log)
+        return dict(skipped="Phase B approved; this test passed before approval (tests_phaseA.json history)")
     r = subprocess.run([PY, os.path.join(HRC, "hrc_train.py"), "--name", "x", "--seed", "40"], capture_output=True, text=True)
     assert r.returncode != 0 and "refused" in (r.stdout + r.stderr)
     r2 = subprocess.run([PY, os.path.join(HRC, "hrc_eval.py"), "gen", "--arm", "x"], capture_output=True, text=True)

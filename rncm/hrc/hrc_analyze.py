@@ -68,6 +68,58 @@ def r2(Y, P, groups):
     return float(np.mean(out))
 
 
+def props(tp):
+    """per-video properties from tracked positions (n, 11, 2, 2): mean velocity and final position."""
+    tp = np.asarray(tp, float)
+    return dict(motion=(tp[:, -1] - tp[:, 0]) / 10, spatial=tp[:, -1])
+
+
+def property_influence(cd, tp):
+    """effect of changing z1 on each property: DIRECT (z1 swapped, z2 held: SWAPZ1 vs FULL), TOTAL (z1 swapped and z2
+    regenerated given it: SWAPZ1_REGEN vs REGEN), and the realization-key noise floor (FULL vs FULL_K2); identity as the
+    IDN failure rate of each condition; randomized levels (RANDZ1 / RANDZ2 vs FULL) for comparison."""
+    P = {k: props(v) for k, v in tp.items()}
+    d = lambda a, b, q: float(np.linalg.norm(P[a][q] - P[b][q], axis=-1).mean())
+    out = {}
+    for q in ("motion", "spatial"):
+        out[q] = dict(key_noise=d("FULL", "FULL_K2", q), direct_z1=d("FULL", "SWAPZ1", q), total_z1=d("REGEN", "SWAPZ1_REGEN", q),
+                      random_z1=d("FULL", "RANDZ1", q), random_z2=d("FULL", "RANDZ2", q))
+        out[q]["indirect_share_of_total"] = (out[q]["total_z1"] - out[q]["direct_z1"]) / max(out[q]["total_z1"], 1e-9)
+    out["identity_idn_failure"] = {k: float(np.nanmean(v["idn"])) for k, v in cd.items() if "idn" in v}
+    return out
+
+
+def curve_block(d):
+    import glob
+    rows = []
+    for p in sorted(glob.glob(os.path.join(d, "curve_*_prior_pv.npz"))):
+        step = int(os.path.basename(p).split("_")[1])
+        pr, orc = load_pv(p), load_pv(p.replace("_prior_", "_oracle_"))
+        rows.append(dict(step=step, PRIOR=lev(pr), ORACLE=lev(orc), gap_LEGAL=lev(orc)["LEGAL"] - lev(pr)["LEGAL"],
+                         gap_VREF=lev(orc)["VREF"] - lev(pr)["VREF"]))
+    return rows
+
+
+def optimization_block(arm):
+    """training curves (log.jsonl): finite losses, loss decrease, the realizer terms, rates and validation trends."""
+    p = os.path.join(H.RUNS, f"gen_{arm}", "log.jsonl")
+    if not os.path.exists(p):
+        return None
+    tr, va = [], []
+    for line in open(p):
+        j = json.loads(line)
+        (va if "eval" in j else tr).append(j.get("eval", j))
+    first, last = tr[:5], tr[-5:]
+    m = lambda rows, k: float(np.nanmean([r[k] for r in rows if k in r]))
+    out = dict(steps_logged=len(tr), loss_first=m(first, "loss"), loss_last=m(last, "loss"),
+               rec_R_first=m(first, "rec_R"), rec_R_last=m(last, "rec_R"), rec_R0_last=m(last, "rec_R0"),
+               gnorm_last=m(last, "gnorm"), all_finite=bool(all(np.isfinite(r["loss"]) for r in tr)),
+               val=[{k: v[k] for k in ("step", "rec_full", "rec_none", "gain", "kl1_level", "kl2_level", "active1", "active2",
+                                        "hit1", "hit2") if k in v} for v in va])
+    out["loss_decreased"] = out["loss_last"] < out["loss_first"]
+    return out
+
+
 # ------------------------------------------------------------------------------------------------ blocks
 def load_pv(p):
     return dict(np.load(p)) if os.path.exists(p) else None
@@ -210,7 +262,7 @@ def analyze_seed(seed, ev, mid=False):
                 T3_flag=bool(t3_flag), T3=dict(coarse_gain=coarse - nop, full_gain=full - nop),
                 T4_flag=bool(t4_flag), T4=dict(D1_px=D1, D2_px=D2, raw_D1_px=raw_disp(tp["FULL"], tp["RANDZ1"]),
                                                raw_D2_px=raw_disp(tp["FULL"], tp["RANDZ2"])),
-                bypass=bypass, influence=infl, fix_coarse=fixc_block(d), probes=pr,
+                bypass=bypass, influence=infl, influence_by_property=property_influence(cd, tp), fix_coarse=fixc_block(d), probes=pr,
                 T5_flag_descriptive=bool(pr["t5_z1_from_z2_acc"] > THR["t5_dup"]),
                 rate_reduction_z2_by_z1=lk["rate_reduction_z2_by_z1"])
     emer["pass"] = not (emer["T1_flag"] or emer["T3_flag"] or emer["T4_flag"])
@@ -224,18 +276,24 @@ def analyze_seed(seed, ev, mid=False):
         rates_nats=dict(kl1=lk["kl1_level"], kl2=lk["kl2_level"]), hit=dict(z1=lk["hit1"], z2=lk["hit2"]),
         T7=dict(ce_fac1=lk["ce_fac1"], ce_mask1=lk["ce_mask1"], ce_fac2=lk["ce_fac2"], ce_mask2=lk["ce_mask2"]),
         T6=dict(ce_drop_m0_m1=drop, SS_reference=ss, flag=bool(max(drop.values()) > ss + THR["t6_excess"])))
-    # ---------------- mechanism diagnosis
+    out["predictability"]["curve"] = curve_block(d)
+    out["optimization"] = optimization_block(arm)
+    # ---------------- mechanism diagnosis (categories: optimization, posterior collapse, predictability, conceptual
+    # organization, realization)
     diag = []
+    opt = out["optimization"]
+    if opt is not None and (not opt["all_finite"] or not opt["loss_decreased"]):
+        diag.append("optimization (non-finite or non-decreasing training loss)")
     if emer["T1_flag"]:
         diag.append("posterior collapse (T1)")
     if out["realization"]["T2_flag"]:
-        diag.append("concepts not informative enough for realization (T2)")
+        diag.append("realization: concepts not informative enough, or the realizer does not use them (T2)")
     if not out["realization"]["T2_flag"] and not sup["primary_pass_vs_GHIER"] and out["predictability"]["prior_oracle_gap"] > THR["margin"]:
-        diag.append("prior bottleneck: posterior plans realize well, sampled plans do not (predictability)")
+        diag.append("predictability: posterior plans realize well, sampled plans do not (prior bottleneck)")
     if emer["T3_flag"] or emer["T4_flag"]:
-        diag.append("no emergent non-nominal coarse level (T3/T4)" + (" with fine-level bypass" if bypass["flag"] else ""))
+        diag.append("conceptual organization: no emergent non-nominal coarse level (T3/T4)" + (" with fine-level bypass" if bypass["flag"] else ""))
     if out["predictability"]["T6"]["flag"]:
-        diag.append("within-level shortcut returned (T6)")
+        diag.append("predictability: within-level shortcut returned (T6)")
     out["diagnosis"] = diag or ["no mechanism failure flagged"]
     out["revision_followup_eligible"] = bool(emer["pass"])
     return out

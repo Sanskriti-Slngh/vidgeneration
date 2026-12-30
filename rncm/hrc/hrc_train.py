@@ -5,6 +5,8 @@ Step: hrc_loss.step_loss (one M forward of 684 tokens per row + one E forward).
 
 Protections:
   - GPU runs refuse to start without runs/hrc/PHASE_B_APPROVED and open a Job on HRC's own ledger (cap 8.0).
+  - Every --ckpt_every steps: gen_step<N>.pt (model, kept) and the resumable ckpt.pt (kept at the end as
+    ckpt_last_resumable.pt); training curves in log.jsonl.
   - Resumable: ckpt.pt every --ckpt_every steps with model, optimizer, scheduler, scaler, step, compute and every RNG
     stream (rngstate); a resumed run follows the same sequence as an uninterrupted one (tested on CPU).
   - Pause: if RNCM_PAUSE_FILE exists after a step -> full checkpoint, exit 5. Stop: if gen_<name>/STOP exists (midpoint
@@ -75,6 +77,8 @@ def main(argv=None):
     ap.add_argument("--val_n", type=int, default=N_VAL)
     ap.add_argument("--val_every", type=int, default=VAL_EVERY)
     ap.add_argument("--profile_steps", type=int, default=0)
+    ap.add_argument("--recipe", default="v1", choices=tuple(HL.RECIPES))
+    ap.add_argument("--warm_steps", type=int, default=None, help="override the recipe's warm-up length (CPU checks only)")
     a = ap.parse_args(argv)
     cuda = a.device == "cuda"
     dev = torch.device(a.device)
@@ -94,7 +98,10 @@ def main(argv=None):
     scaler = torch.amp.GradScaler(enabled=cuda)
     cfg = dict(vars(a), out=out, total_steps=total, data_stream=1000 * a.seed, tok_path=C.tok_path("A_ovr"),
                params=HM.param_report(model), shares=HL.SHARES, weights=HL.WEIGHTS, free_bits=HL.LAMBDA, corrupt=HL.CORRUPT,
-               K1=HM.K1, K2=HM.K2, C1=HM.C1, C2=HM.C2, threads=H.THREADS)
+               K1=HM.K1, K2=HM.K2, C1=HM.C1, C2=HM.C2, threads=H.THREADS, recipe_spec=HL.RECIPES[a.recipe])
+    if a.warm_steps is not None and HL.RECIPES[a.recipe]["warm"] > 0:         # v1 has no warm-up: override ignored
+        HL.RECIPES[a.recipe] = dict(HL.RECIPES[a.recipe], warm=a.warm_steps)
+    shares = HL.RECIPES[a.recipe]["shares"]
     if not a.profile_steps:
         json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
     step, sec0, comp, c = 0, 0.0, {"units": 0.0}, None
@@ -134,7 +141,9 @@ def main(argv=None):
         ts = time.time()
         codes, ctx = C.encode(tok, src.single(a.batch), bs=a.batch, dev=a.device)
         with ac():
-            loss, st = HL.step_loss(model, ctx, codes, compute=comp)
+            tau = HL.tau_at(a.recipe, step)
+            loss, st = HL.step_loss(model, ctx, codes, compute=comp, shares=shares, tau=tau)
+            st["tau"] = tau
         if not torch.isfinite(loss):
             raise RuntimeError(f"non-finite loss at step {step}")
         opt.zero_grad(set_to_none=True)
@@ -171,6 +180,7 @@ def main(argv=None):
             os._exit(3)
         if step % a.ckpt_every == 0 and step < total:
             save_ckpt()
+            torch.save(model.state_dict(), os.path.join(out, f"gen_step{step:05d}.pt"))     # preserved (user 2026-12-30)
             if a.max_wall_h and time.time() - t_start > a.max_wall_h * 3600:
                 print(f"wall limit {a.max_wall_h} h reached at step {step}: clean exit", flush=True)
                 finish(4)
@@ -187,9 +197,10 @@ def main(argv=None):
         if step < total and os.path.exists(stop_file):
             save_ckpt(); print(f"STOP file present: checkpoint at step {step}; exit 6", flush=True); finish(6)
     torch.save(model.state_dict(), os.path.join(out, "gen.pt"))
+    torch.save(model.state_dict(), os.path.join(out, f"gen_step{step:05d}.pt"))
     json.dump(dict(final_eval=e, compute_units=comp["units"]), open(os.path.join(out, "final_eval.json"), "w"), indent=1)
     if os.path.exists(ck):
-        os.remove(ck)
+        os.replace(ck, os.path.join(out, "ckpt_last_resumable.pt"))                       # preserved, not deleted
     finish()
 
 

@@ -40,9 +40,18 @@ import hrc_common as H  # noqa: F401
 import models as Mo
 import hrc_model as HM
 
-ROLES = ("R", "R1", "R2", "R0", "A", "B", "P", "V")
-SHARES = dict(R=0.35, R1=0.10, R2=0.05, R0=0.05, A=0.15, B=0.15, P=0.15, V=0.0)
-WEIGHTS = dict(R=1.0, R1=0.25, R2=0.10, R0=0.10, A=1.0, B=1.0, P=1.0, V=1.0)
+ROLES = ("R", "R1", "R2", "R0", "A", "B", "P", "V", "RH")
+SHARES = dict(R=0.35, R1=0.10, R2=0.05, R0=0.05, A=0.15, B=0.15, P=0.15, V=0.0, RH=0.0)
+WEIGHTS = dict(R=1.0, R1=0.25, R2=0.10, R0=0.10, A=1.0, B=1.0, P=1.0, V=1.0, RH=0.25)
+# Recipe v2 (2026-12-30, after the v1 runs collapsed at step 500: q deterministic and data-independent, prior hit ~1, gain
+# <= 0; PROTOCOL_HRC.md §10). Two changes, both from earlier fixes in this codebase, nothing else:
+#  (1) relaxed warm-up: for the first WARM steps the slot inputs are Gumbel-softmax rows (temperature annealed linearly
+#      TAU0 -> TAU1) instead of hard straight-through draws, so E gets an unbiased gradient while M does not yet use z
+#      (the latent_gen.LatVQ continuous warm-up of 2026-12-26 addressed the same collapse);
+#  (2) role RH (share 0.10 taken from R, weight 0.25, auxiliary): v ENTIRELY hidden, z visible, so M must predict the
+#      whole video from (c, z) (the PPL plan arms hid all of v in half of their realizer rows).
+SHARES_V2 = dict(SHARES, R=0.25, RH=0.10)
+RECIPES = dict(v1=dict(shares=SHARES, warm=0), v2=dict(shares=SHARES_V2, warm=1500, tau0=1.0, tau1=0.3))
 LAMBDA = 0.5
 CORRUPT = 0.1
 N = Mo.N_TOK
@@ -88,7 +97,21 @@ def cat_kl(q, logq, logp):
     return (q * (logq - logp)).sum(-1)
 
 
-def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False):
+def relaxed_rows(logits, tau):
+    """Gumbel-softmax rows (soft, differentiable) and their argmax ids."""
+    y = F.gumbel_softmax(logits.float(), tau=tau, hard=False)
+    return y, y.argmax(-1)
+
+
+def tau_at(recipe, step):
+    """None after the warm-up (hard straight-through draws), else the annealed temperature."""
+    R = RECIPES[recipe]
+    if step is None or R["warm"] <= 0 or step > R["warm"]:
+        return None
+    return R["tau0"] + (R["tau1"] - R["tau0"]) * (step - 1) / max(1, R["warm"] - 1)
+
+
+def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False, tau=None):
     """one training batch -> loss, stats (floats). compute: accumulates forward-pass units (1 = one M forward of the batch
     at 684 tokens; E's forward and every backward are counted separately in hrc_cost, not here)."""
     B, dev = codes.shape[0], codes.device
@@ -99,17 +122,23 @@ def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False):
     mem, csum = model.post.memory(ctx, codes)
     lq1 = model.post.logits1(mem, csum).float()
     logq1 = F.log_softmax(lq1, -1); q1 = logq1.exp()
-    z1 = gumbel_draw(lq1)
-    z1_st = st_rows(q1, z1, HM.C1)
+    if tau is None:
+        z1 = gumbel_draw(lq1)
+        z1_st = st_rows(q1, z1, HM.C1)
+    else:                                                                  # recipe v2 warm-up: relaxed rows
+        z1_st, z1 = relaxed_rows(lq1, tau)
     lq2 = model.post.logits2(mem, csum, z1_st).float()
     logq2 = F.log_softmax(lq2, -1); q2 = logq2.exp()
-    z2 = gumbel_draw(lq2)
-    z2_st = st_rows(q2, z2, HM.C2)
+    if tau is None:
+        z2 = gumbel_draw(lq2)
+        z2_st = st_rows(q2, z2, HM.C2)
+    else:
+        z2_st, z2 = relaxed_rows(lq2, tau)
 
     # ---- visibility per role
     v_mask = ardm_mask(B, N, dev)
-    rec_rows = is_["R"] | is_["R1"] | is_["R2"] | is_["R0"]
-    plan_rows = is_["A"] | is_["B"] | is_["P"]
+    rec_rows = is_["R"] | is_["R1"] | is_["R2"] | is_["R0"] | is_["RH"]
+    plan_rows = is_["A"] | is_["B"] | is_["P"] | is_["RH"]                # RH: v entirely hidden
     v_mask = torch.where(plan_rows[:, None], torch.ones_like(v_mask), v_mask)
     tv = torch.rand(B, device=dev)                                         # role V: v hidden at rate t
     v_mask = torch.where(is_["V"][:, None], torch.rand(B, N, device=dev) < tv[:, None], v_mask)
@@ -125,8 +154,8 @@ def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False):
             out = torch.where(sel[:, None], {"h": all_h, "v": no_h, "m": ardm}[val], out)
         return out
     pl1, pl2 = ("P", ~lvl2), ("P", lvl2)
-    z1_hid = pick({"R": "v", "R1": "v", "R2": "h", "R0": "h", "A": "h", "B": "v", pl1: "m", pl2: "v", "V": "m"}, allh1, noh1, m1)
-    z2_hid = pick({"R": "v", "R1": "h", "R2": "v", "R0": "h", "A": "h", "B": "h", pl1: "h", pl2: "m", "V": "v"}, allh2, noh2, m2)
+    z1_hid = pick({"R": "v", "R1": "v", "R2": "h", "R0": "h", "A": "h", "B": "v", pl1: "m", pl2: "v", "V": "m", "RH": "v"}, allh1, noh1, m1)
+    z2_hid = pick({"R": "v", "R1": "h", "R2": "v", "R0": "h", "A": "h", "B": "h", pl1: "h", pl2: "m", "V": "v", "RH": "v"}, allh2, noh2, m2)
 
     # ---- slot inputs: straight-through where E is trained through them (R-type rows); detached for B, P and V, so no
     # prior-fitting gradient ever reaches E (test free_bits_split_gradients; the PPL-3 lesson). In B, E's rate gradient
@@ -176,6 +205,7 @@ def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False):
     def mean_of(x, sel):
         return x[sel].mean() if sel.any() else x.sum() * 0
     terms = dict(R=mean_of(rec, is_["R"]), R1=mean_of(rec, is_["R1"]), R2=mean_of(rec, is_["R2"]), R0=mean_of(rec, is_["R0"]),
+                 RH=mean_of(rec, is_["RH"]),
                  A=t_a, B=t_b, P=mean_of(p_row, is_["P"]), V=mean_of(v_row, is_["V"]))
     loss = sum(WEIGHTS[r] * terms[r] for r in ROLES if (shares or SHARES)[r] > 0) / N
 
@@ -183,7 +213,7 @@ def step_loss(model, ctx, codes, compute=None, shares=None, return_parts=False):
         kl1 = (q1 * (logq1 - logp1)).sum(-1)[is_["A"]].sum(1).mean().item() if is_["A"].any() else float("nan")
         kl2 = (q2 * (logq2 - logp2)).sum(-1)[is_["B"]].sum(1).mean().item() if is_["B"].any() else float("nan")
         st = dict(rec_R=terms["R"].item() / N, rec_R1=terms["R1"].item() / N, rec_R2=terms["R2"].item() / N,
-                  rec_R0=terms["R0"].item() / N, kl1=kl1, kl2=kl2, prior_P=terms["P"].item(),
+                  rec_R0=terms["R0"].item() / N, rec_RH=terms["RH"].item() / N, kl1=kl1, kl2=kl2, prior_P=terms["P"].item(),
                   active1=int((ps1 > 0.1).sum()), active2=int((ps2 > 0.1).sum()),
                   Hq1=float(-(q1 * logq1).sum(-1).mean()), Hq2=float(-(q2 * logq2).sum(-1).mean()),
                   distinct_z1=int(torch.unique(z1).numel()), distinct_z2=int(torch.unique(z2).numel()))

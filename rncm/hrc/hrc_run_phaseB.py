@@ -5,6 +5,7 @@
   3. midpoint: as soon as a seed's gen_120k.pt exists -> eval 'mid' on it (GPU) -> score (CPU) -> when both seeds are
      scored: hrc_analyze --mid; if T1 or T2 flags at BOTH seeds -> write STOP files (runs stop at their next step).
   4. end: per seed eval items fwd2, oracle, cond, fixc, post, lik, cost (GPU) -> score (CPU); then hrc_analyze.
+  Evaluations (midpoint and final) wait until results/hrc/DRYRUN_OK exists (the CPU dry run passed).
   Compute-matched baselines (hrc_baseline_cm.py) are NOT launched here: PROTOCOL_HRC.md §5 makes them conditional.
 Before every GPU launch the ledger's live total must leave >= 0.25 h; the ledger itself raises at the cap.
 usage: venv python rncm/hrc/hrc_run_phaseB.py   (logs: results/hrc/logs/phaseB_*.log)"""
@@ -17,6 +18,7 @@ LOG = os.path.join(H.RES, "logs"); os.makedirs(LOG, exist_ok=True)
 PROFILE_MAX_H = 3.0
 SEEDS = H.SEEDS
 STATUS = os.path.join(H.RES, "phaseB_status.json")
+DRYRUN_OK = os.path.join(H.RES, "DRYRUN_OK")          # written after dryrun_pipeline.py passes; gates every evaluation
 
 
 def say(msg, **kw):
@@ -77,7 +79,7 @@ def main():
                     tr[s] = launch(f"train_s{s}", [os.path.join(HERE, "hrc_train.py"), "--name", f"HRC_s{s}", "--seed", str(s), "--max_wall_h", "3.5"])
             # midpoint chain
             g120 = os.path.join(gen(s), "gen_120k.pt")
-            if mid[s] == "wait" and os.path.exists(g120):
+            if mid[s] == "wait" and os.path.exists(g120) and os.path.exists(DRYRUN_OK):
                 procs[("mid", s)] = launch(f"mid_s{s}", [os.path.join(HERE, "hrc_eval.py"), "gen", "--arm", f"HRC_s{s}_mid", "--ckpt", g120, "--items", "mid"])
                 mid[s] = "eval"
             elif mid[s] == "eval" and procs[("mid", s)].poll() is not None:
@@ -86,7 +88,9 @@ def main():
             elif mid[s] == "score" and procs[("mids", s)].poll() is not None:
                 mid[s] = "done"
             # end chain
-            if stage[s] == "eval" and ("ev", s) not in procs:
+            if stage[s] == "eval" and ("ev", s) not in procs and not os.path.exists(DRYRUN_OK):
+                pass                                                   # evaluation waits for the CPU dry run to pass
+            elif stage[s] == "eval" and ("ev", s) not in procs:
                 procs[("ev", s)] = launch(f"eval_s{s}", [os.path.join(HERE, "hrc_eval.py"), "gen", "--arm", f"HRC_s{s}"])
             elif stage[s] == "eval" and procs[("ev", s)].poll() is not None:
                 procs[("sc", s)] = launch(f"score_s{s}", [os.path.join(HERE, "hrc_eval.py"), "score", "--arm", f"HRC_s{s}"])

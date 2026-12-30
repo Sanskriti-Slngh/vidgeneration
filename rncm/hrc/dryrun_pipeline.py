@@ -54,6 +54,8 @@ def main():
                         det_indep=fake(HE.N_FIX, 3.0, HE.K_FIX).view(HE.N_FIX, HE.K_FIX, 10, 2, 2))
                 HE.item_post(d, m, ctx, true, tok)
                 HE.item_lik(d, m, ctx, true, n=128)
+                HE.save(d, "curve", steps={st: dict(prior_det=fake(HE.N_CURVE, sp), oracle_det=fake(HE.N_CURVE, 1.5))
+                                           for st, sp in ((1000, 4.0), (4000, 3.0), (7500, 2.5))}, n=HE.N_CURVE)
             HE.stage_score(type("A", (), dict(arm=arm))())
     sys.argv = [sys.argv[0]]
     HA.main()
@@ -61,6 +63,7 @@ def main():
     HA.main()
     H.RES = res_real
     assert not torch.cuda.is_initialized()
+    open(os.path.join(H.RES, "DRYRUN_OK"), "w").write("dry run passed")
     print("DRY RUN OK", flush=True)
 
 
