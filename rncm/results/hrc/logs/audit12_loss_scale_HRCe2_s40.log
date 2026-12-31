@@ -1,0 +1,5 @@
+trained ardm {'per_row_mean_estimator': 802.6185302734375, 'pooled_estimator': 857.1419495848592, 'mean_mask_fraction': 0.5027745962142944} 370 s
+trained cosine {'per_row_mean_estimator': 881.77685546875, 'pooled_estimator': 941.9875281656068, 'mean_mask_fraction': 0.6493062973022461} 726 s
+init ardm {'per_row_mean_estimator': 2414.765625, 'pooled_estimator': 2415.1856728463517, 'mean_mask_fraction': 0.5027745962142944} 1101 s
+init cosine {'per_row_mean_estimator': 2415.34716796875, 'pooled_estimator': 2415.333256842687, 'mean_mask_fraction': 0.6493062973022461} 1487 s
+wrote

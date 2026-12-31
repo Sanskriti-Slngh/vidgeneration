@@ -759,6 +759,70 @@ def exp12_probe_stats_cpu():
     return dict(noise_p=noise["ordered"]["p_perm"], info_p=info["ordered"]["p_perm"])
 
 
+@test
+def audit12_rank_stats_cpu():
+    """audit Part 1.1: average ranks equal a brute-force tie-averaged ranking; with no ties Spearman equals the
+    argsort version; with ties the argsort version is biased (toy: 1.000 vs 0.949)."""
+    import numpy as np
+    import hrc_audit12 as AU
+    import hrc_analyze_exp12 as X
+    rng = np.random.default_rng(0)
+    brute = lambda x: np.array([(x < v).sum() + ((x == v).sum() - 1) / 2 for v in x])
+    for _ in range(200):
+        x = rng.integers(0, 5, rng.integers(2, 40)).astype(float)
+        assert np.allclose(AU.avg_rank(x), brute(x))
+    a, b = rng.normal(size=500), rng.normal(size=500)
+    assert abs(AU.spearman_avg(a, b) - X.spearman(a, b)) < 1e-12
+    x, y = np.array([1, 1, 2, 2, 3.]), np.arange(5.)
+    assert abs(AU.spearman_avg(x, y) - 0.9486832980505138) < 1e-12 and X.spearman(x, y) > 0.999
+    return dict(tied_toy_avg=AU.spearman_avg(x, y), tied_toy_argsort=X.spearman(x, y))
+
+
+@test
+def audit12_info_mismatch_decomposition_cpu():
+    """audit Part 3: mean_k KL(q_k || p) = sum_slots [I_slot + KL(qbar_slot || p_slot)] exactly for factorized q and p;
+    the InfoNCE / leave-one-out bracket gives I = 0 for identical posteriors and I = log K for distinct deterministic
+    posteriors (lower bound exact, upper bound >= lower)."""
+    import numpy as np
+    import hrc_audit12 as AU
+    rng = np.random.default_rng(1)
+    K, S, Cc = 16, 8, 6
+    q = rng.dirichlet(np.ones(Cc), (K, S)); p = rng.dirichlet(np.ones(Cc), S)
+    lq, lp = np.log(q), np.log(p)
+    lhs = AU.kl_cat(q, lq, lp[None]).sum(-1).mean()
+    qb = q.mean(0)
+    rhs = AU.kl_cat(q, lq, np.log(qb)[None]).mean(0).sum() + AU.kl_cat(qb, np.log(qb), lp).sum()
+    assert abs(lhs - rhs) < 1e-10, (lhs, rhs)
+    same = np.repeat(q[:1], K, 0)
+    lo, hi = AU.mi_bracket(np.log(same), rng)
+    assert abs(lo) < 1e-9 and abs(hi) < 1e-9
+    det = np.full((K, 2, K), 1e-12); det[np.arange(K), 0, np.arange(K)] = 1; det[:, 1, 0] = 1
+    det /= det.sum(-1, keepdims=True)
+    lo, hi = AU.mi_bracket(np.log(det), rng)
+    assert abs(lo - np.log(K)) < 1e-6 and hi >= lo - 1e-9, (lo, hi)
+    return dict(identity_err=float(abs(lhs - rhs)), det_lo=lo, det_hi=hi, logK=float(np.log(K)))
+
+
+@test
+def audit12_trajectory_targets_cpu():
+    """audit Part 1.5: contact time, displacement before / after the first contact, direction changes and
+    intermediate positions on a hand-built trajectory; batch shapes (n, refs, ...)."""
+    import numpy as np
+    import hrc_traj_probe as T
+    tr = np.zeros((1, 11, 2, 2)); x = [0]
+    for d in [2, 2, 2, -1, -1, -1, -1, -1, -1, -1]:
+        x.append(x[-1] + d)
+    tr[0, :, 0, 0] = x; tr[0, :, 1, 1] = np.arange(11)
+    v0 = np.array([[[2, 0], [0, 1]]], float)
+    o = T.traj_targets(tr, v0)
+    assert o["contact_time"].tolist() == [[3, 10]] and o["n_direction_changes"].tolist() == [[1, 0]]
+    assert o["vel_before_contact"].tolist() == [[2, 0, 0, 1]] and o["vel_after_contact"].tolist() == [[-1, 0, 0, 1]]
+    assert o["mid_positions"].tolist() == [[6, 0, 0, 3, 3, 0, 0, 6]]
+    o2 = T.traj_targets(np.repeat(tr[:, None], 3, 1), np.repeat(v0[:, None], 3, 1))
+    assert o2["contact_time"].shape == (1, 3, 2)
+    return dict(ok=True)
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

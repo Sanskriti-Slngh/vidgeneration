@@ -1,0 +1,18 @@
+{
+ "label": "EXPLORATORY CPU audit (post hoc; PROTOCOL_HRC.md \u00a712.11); no verdict depends on it",
+ "arm": "HRCe2_s40",
+ "ckpt": "runs\\hrc\\gen_HRCe2_s40\\gen.pt",
+ "n_main": 512,
+ "n_ver": 128,
+ "n_edit": 256,
+ "n_p3": 256,
+ "masks": "hrc_lik.ardm_masks_keyed(ids, SEED_POST, 4) (lik's masks); edits/ablations masks 0..1",
+ "strat_donor_share": 0.681640625,
+ "seconds": 4754,
+ "threads": 8,
+ "verification_mean_abs_diff": {
+  "FULL": 68.89192962646484,
+  "Z1": 77.47146606445312,
+  "NONE": 80.57608032226562
+ }
+}
