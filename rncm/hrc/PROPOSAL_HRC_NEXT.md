@@ -671,6 +671,15 @@ v ~ p(v|c,z1,z2)                  # 4 M passes
     and it respects multiple valid futures.
 - **If readout 1 fails, B stops here.**
 
+**B-opp outcome (2026-12-31; PROTOCOL_HRC.md §13.6): GO_B_learn = false. B-learn is not proposed.**
+- Scorer-selected coarse edits beat the unedited plan (s41 LEGAL and VREF; s40 VREF only), but not fine-only
+  regeneration (LEGAL −0.016 / +0.002) or whole-plan resampling.
+- With the same keys, an edited coarse slot leaves 88–95% of the regenerated fine slots unchanged. The E2 checkpoints'
+  top-down coupling is too weak for a coarse edit to matter on its own.
+- The best achievable selector found is plan-likelihood reranking of whole plans: +0.065 / +0.102 LEGAL, at an
+  identity cost and 5.5× the generator passes. That is a compute control any future revision method must beat, not
+  revision.
+
 **B-pilot: a training-free achievable proxy** (optional, about 0.1 GPU-h, run concurrently with B-opp). Analysis by
 synthesis:
 1. realize v̂ from ẑ;

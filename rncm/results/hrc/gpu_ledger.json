@@ -288,8 +288,24 @@
    "t1": 1798713720.8882544,
    "hours": 0.0065,
    "done": true
+  },
+  {
+   "label": "HRC B-opp HRCe2_s40",
+   "start": "2026-12-31 13:19:28",
+   "t0": 1798751968.864365,
+   "t1": 1798752343.084841,
+   "hours": 0.104,
+   "done": true
+  },
+  {
+   "label": "HRC B-opp HRCe2_s41",
+   "start": "2026-12-31 13:25:48",
+   "t0": 1798752348.3513777,
+   "t1": 1798752729.9676347,
+   "hours": 0.106,
+   "done": true
   }
  ],
- "total_h": 7.6357,
+ "total_h": 7.8456,
  "cap_note": "8.0 until 2026-12-30; raised to 16.0 by user approval (results/hrc/budget_approval_16h.txt)"
 }

@@ -1,0 +1,5 @@
+I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_bopp.py:312: RuntimeWarning: Mean of empty slice
+  DET_px=np.nanmean(fr["det_px"], 1), S=((1 - fr["ill"]) + fr["vref"] - 1e-3 * np.minimum(fr["vref_dist"], 100)).mean(1))
+I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_bopp.py:315: RuntimeWarning: Mean of empty slice
+  out["IDN"] = np.nanmean(fr["idn"].astype(np.float64), 1)
+wrote I:\tiyavideoproj\vidgeneration\rncm\results\hrc\bopp\bopp.json

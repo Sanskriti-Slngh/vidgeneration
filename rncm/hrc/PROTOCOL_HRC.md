@@ -948,3 +948,70 @@ No threshold above is changed after results.
 - **Cap:** the ledger cap stays 16.0 h (7.64 h used before §13).
 - **CPU scoring:** about 20–30 videos/s per process.
 
+### 13.6 Outcome (2026-12-31; written after the results; rules applied as preregistered)
+
+`results/hrc/bopp/bopp.json`. GPU: 354 s and 361 s of generation. Ledger: 7.64 → 7.85 h (0.21 h). Every value below is
+s40 / s41, a paired mean difference on the fresh realizations with its 95% CI, over 256 contexts.
+
+**§13.3 decision: GO_B_learn = false. B stops here, as PROPOSAL §5.6 says.**
+
+| contrast | LEGAL s40 | LEGAL s41 | VREF s40 | VREF s41 |
+|---|---|---|---|---|
+| EDIT.ORACLE − FINE.ORACLE | −0.016 [−0.049, 0.017] | +0.002 [−0.029, 0.034] | −0.006 [−0.037, 0.023] | +0.007 [−0.023, 0.036] |
+| EDIT.ORACLE − BASE | +0.039 [−0.002, 0.079] | **+0.057** [0.018, 0.097] | **+0.057** [0.021, 0.092] | **+0.052** [0.022, 0.083] |
+| EDIT.ORACLE − WHOLE.ORACLE (not gating) | −0.023 [−0.066, 0.019] | −0.012 [−0.050, 0.028] | −0.035 [−0.072, 0.000] | −0.016 [−0.053, 0.021] |
+| FINE.ORACLE − BASE | **+0.055** | **+0.055** | **+0.062** | **+0.045** |
+| WHOLE.ORACLE − BASE | **+0.062** | **+0.068** | **+0.092** | **+0.067** |
+
+Bold means the CI excludes 0.
+
+**Readout 1.**
+- Picking the best of 8 candidates with the consequence scorer improves fresh outcomes by about 0.04–0.07 LEGAL.
+- Coarse edits give no more than fine-only regeneration with the same keys and budget, and whole-plan resampling
+  gives slightly more.
+- **Selection inflation is large.** The selected draw has LEGAL 0.81–0.86, but its fresh realizations have
+  0.42–0.50. Most of what the scorer "finds" in one draw is realization luck.
+- **Mechanism:** with the same z² keys, an edited z¹ slot leaves 88% / 95% of the regenerated z² slots unchanged.
+  Top-down coupling is too weak for a coarse edit to propagate, so a coarse edit acts mostly as a fine resample.
+- A video generated from an edited plan encodes back to its own z¹ less often: 6.06 of 8 slots for EDIT against 6.82
+  for BASE at s40, and 4.21 against 4.40 at s41. The edited slot is often not expressed in the video.
+
+**Readout 2 (not gating).** Model-internal selection without the scorer:
+- EDIT.PLAN − BASE: LEGAL **+0.047 / +0.052**, VREF +0.021 / +0.031 (n.s.).
+- EDIT.CONS − BASE: LEGAL +0.016 / **+0.046**.
+- EDIT.RAND − BASE: LEGAL +0.031 / +0.021 (n.s.).
+- PLAN − RAND: +0.016 / +0.031 (n.s.).
+- The captured shares are undefined or very wide, because the oracle edit's own margin over RAND is small.
+- **The strongest achievable selector** was plan-likelihood reranking of 8 whole prior plans (WHOLE.PLAN − BASE):
+  LEGAL **+0.065 / +0.102**, VREF **+0.050 / +0.039**. Its cost is identity: IDN −0.032 / **−0.077**. This is
+  reranking, not revision, and at 44 generator passes per context against 8 it is not compute-matched.
+
+**Validity, identity, trajectory, diversity:**
+- Scorer-selected arms lower IDN slightly (−0.02 to −0.05; significant only for WHOLE.ORACLE at s40) and lower
+  VREF_dist (trajectory error) by 0.18–0.33.
+- COV4 is unchanged or slightly higher (+0.012 to +0.027), so selection did not reduce coverage.
+- Coarse-edit pools are a little more diverse than fine-only pools (final-position variance 126 / 119 against
+  115 / 110) and less diverse than whole-plan pools (140 / 149).
+
+**Revision success / harm** (fresh mean s against BASE): EDIT.ORACLE improves 59% of contexts and harms 41%, at both
+seeds. EDIT.PLAN improves 53% / 57%.
+
+**REGEN matched control (§13.4):**
+
+| | s40 | s41 |
+|---|---|---|
+| REGEN_RERUN − Z1_Z2PRIOR, LEGAL | −0.002 [−0.049, 0.045] | **+0.076** [0.029, 0.123] |
+| Z1_Z2PRIOR − COARSE, LEGAL | +0.043 [−0.004, 0.088] | +0.016 [−0.031, 0.061] |
+| Z1_Z2PRIOR − RANDZ2, LEGAL | **+0.088** | **+0.082** |
+| rule outcome | "inconclusive" (REGEN does not beat COARSE) | "coarse-to-fine organization contributes" |
+
+- REGEN_RERUN reproduces cond's REGEN exactly (100% of detections equal).
+- **Caveat on the s41 label:** Z1_Z2PRIOR pairs z1* with a z² generated for a *different* z¹, the prior's own. The s41
+  effect therefore shows that a fine plan consistent with the coarse plan generates more legal videos than an
+  inconsistent one. That is a form of coarse-to-fine dependence, but not necessarily information about the true
+  future: the likelihood factorial in §12.11 found no true-future advantage for the informed z².
+- At s40, REGEN behaves like a plausible filler.
+- **The §12.9 T3 verdict (fails at both seeds) is unchanged.**
+
+No threshold was changed. Everything here is exploratory.
+
