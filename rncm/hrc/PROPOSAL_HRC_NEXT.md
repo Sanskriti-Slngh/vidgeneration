@@ -639,10 +639,37 @@ v ~ p(v|c,z1,z2)                  # 4 M passes
 - Size: 256 contexts × 2 seeds × (1 + 4 × 8 candidates + 4 × 4 re-realizations) ≈ 25 k videos. That is about
   5 min GPU per seed, but about 50 min of CPU scoring per seed (the scorer handles about 4 videos/s per process).
   Two CPU processes run in parallel.
-- **Decision:** revision is worth learning only if coarse single-slot edits beat (ii) and (iii) after re-realization,
-  in LEGAL and VREF, with paired CIs at both seeds. This uses no posterior, so it is a consequence oracle rather than a
-  posterior oracle, and it respects multiple valid futures.
-- **If B-opp fails, B stops here.**
+- **Three readouts, kept separate** (added 2026-12-31 at the user's request). Each answers a different question.
+  1. **Opportunity in actual outcomes (scorer-selected).** The best edit is chosen with the scorer s(v; c), which
+     uses the context's valid reference futures. It is evaluated only on the 4 fresh re-realizations, never on the
+     draws used to select it. This shows that better coarse plans exist *and* that the model's own regeneration and
+     realization turn them into better videos. It does **not** show that the model can find them, because selection
+     used the scorer.
+  2. **Findable without the scorer or the true future (model-selected).** The same 8 edit candidates per context are
+     ranked by model-internal signals only, then re-realized with the same 4 fresh keys:
+     - (a) the model's own plan likelihood of the edited plan (coarse plus regenerated fine);
+     - (b) plan–outcome consistency: agreement of argmax q(z¹ | c, v̂) with the edited z¹, where v̂ is the
+       candidate's first realization (analysis by synthesis, as in B-pilot);
+     - (c) a uniformly random edit, the floor.
+     The share of the oracle gain captured is (2 − 2c) / (1 − 2c).
+  3. **Oracle score alone, for contrast.** The change in true-future likelihood of the posterior-anchored edit
+     (§1.7). This is the "better concepts exist" evidence, and it is reported but never used as proof of
+     improvement.
+- **Extra cost of readout 2:** plan-likelihood scoring takes about 1 pass per candidate. The E pass is negligible.
+  Re-realizing 2 more selected edits adds 256 × 4 × 2 videos per seed. In total, about +0.05 GPU-h and +10 min of CPU
+  scoring per seed.
+- **Decision:**
+  - **Opportunity exists:** revision is worth learning (B-learn) only if readout 1 beats (ii) and (iii) at equal
+    realization budgets, in LEGAL and VREF, with paired CIs at both seeds.
+  - **Readout 2 does not gate B-learn.** A learned mechanism is meant to find what simple signals miss. But it is
+    reported with B-learn's result:
+    - if (a) or (b) already capture most of the oracle gain, the learned mechanism must beat that selector, not only
+      the controls;
+    - if neither beats the random floor, B-learn must show that its gain comes from learning, not from extra
+      sampling.
+  - B-opp uses no posterior anywhere in readouts 1–2, so it is a consequence oracle rather than a posterior oracle,
+    and it respects multiple valid futures.
+- **If readout 1 fails, B stops here.**
 
 **B-pilot: a training-free achievable proxy** (optional, about 0.1 GPU-h, run concurrently with B-opp). Analysis by
 synthesis:
@@ -805,7 +832,7 @@ tokens". The defence is empirical, not rhetorical. The claim survives only if:
 | 0. CPU audit (this document) | 0 | — | done |
 | A. HRC-P, 2 seeds, 14,118 steps + §12 eval items (curve2 at 6 checkpoints only) | 2.2 train + 0.6 eval | B-opp, B-pilot, G-FLAT-CM | approval |
 | A-CM. G-FLAT-CM (25.3 PF, 14,917 steps), 2 seeds + fwd2 eval | ≈ +0.9 extra when concurrent with A (≈ 2.1 alone) | A | approval |
-| B-opp (+ B-pilot), inference on E2 checkpoints | 0.3 (≈ 0 extra when concurrent with A training) | A | approval |
+| B-opp (+ B-pilot; readouts 1–3), inference on E2 checkpoints | 0.35 (≈ 0 extra when concurrent with A training) | A | approval |
 | B-data (offline consequence data from the A checkpoint) | 0.4 | — | A done, B-opp positive |
 | B-learn, R and C fine-tunes, 2 seeds × 2,000 steps + eval with all controls | 0.9 + 0.5 | — | B-data |
 | optional: A factorial (cosine + per-row mean; uniform + pooled), 2 seeds | 2.8 each pair | — | only if A's result needs attribution |
