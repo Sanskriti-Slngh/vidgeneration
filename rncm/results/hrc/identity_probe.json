@@ -1,0 +1,200 @@
+{
+ "label": "EXPLORATORY post-hoc diagnostic (CPU only); no preregistered result or threshold is changed",
+ "n": 2048,
+ "probe": "dual ridge, 2-fold by context parity, alpha=1.0 (as hrc_analyze.probes)",
+ "chance": {
+  "ordered": 0.12255859375,
+  "unordered": 0.2109375
+ },
+ "controls": {
+  "glyph_pixels": {
+   "ordered": 0.7490234375,
+   "unordered": 0.7060546875
+  },
+  "context_pooled_mean": {
+   "ordered": 0.396728515625,
+   "unordered": 0.6328125
+  },
+  "context_full": {
+   "ordered": 0.2685546875,
+   "unordered": 0.53369140625
+  },
+  "future_codes_bag": {
+   "ordered": 0.23974609375,
+   "unordered": 0.423095703125
+  }
+ },
+ "seeds": {
+  "s40": {
+   "soft_q": {
+    "z1": {
+     "ordered": 0.133056640625,
+     "unordered": 0.244384765625
+    },
+    "z2": {
+     "ordered": 0.128173828125,
+     "unordered": 0.23486328125
+    },
+    "both": {
+     "ordered": 0.139404296875,
+     "unordered": 0.25537109375
+    }
+   },
+   "argmax_onehot": {
+    "z1": {
+     "ordered": 0.115234375,
+     "unordered": 0.213623046875
+    },
+    "z2": {
+     "ordered": 0.107177734375,
+     "unordered": 0.187255859375
+    },
+    "both": {
+     "ordered": 0.113037109375,
+     "unordered": 0.187744140625
+    }
+   },
+   "knn_hamming": {
+    "z1": {
+     "ordered": 0.107666015625,
+     "unordered": 0.21240234375
+    },
+    "z2": {
+     "ordered": 0.108154296875,
+     "unordered": 0.18798828125
+    },
+    "both": {
+     "ordered": 0.110595703125,
+     "unordered": 0.197265625
+    }
+   },
+   "with_context": {
+    "pooled_context": {
+     "ordered": 0.396728515625,
+     "unordered": 0.6328125
+    },
+    "pooled_context+both_q": {
+     "ordered": 0.372802734375,
+     "unordered": 0.605224609375
+    }
+   },
+   "code_usage": {
+    "z1_distinct_tuples": 1340,
+    "z1_distinct_codes_per_slot": [
+     30,
+     25,
+     30,
+     24,
+     26,
+     23,
+     27,
+     25
+    ],
+    "z2_distinct_codes_per_slot": [
+     97,
+     82,
+     86,
+     94,
+     79,
+     97,
+     90,
+     95,
+     74,
+     101,
+     78,
+     78,
+     110,
+     80,
+     92,
+     88
+    ]
+   }
+  },
+  "s41": {
+   "soft_q": {
+    "z1": {
+     "ordered": 0.132080078125,
+     "unordered": 0.229248046875
+    },
+    "z2": {
+     "ordered": 0.125,
+     "unordered": 0.210205078125
+    },
+    "both": {
+     "ordered": 0.1376953125,
+     "unordered": 0.227783203125
+    }
+   },
+   "argmax_onehot": {
+    "z1": {
+     "ordered": 0.09765625,
+     "unordered": 0.2041015625
+    },
+    "z2": {
+     "ordered": 0.10205078125,
+     "unordered": 0.206298828125
+    },
+    "both": {
+     "ordered": 0.107666015625,
+     "unordered": 0.207763671875
+    }
+   },
+   "knn_hamming": {
+    "z1": {
+     "ordered": 0.1025390625,
+     "unordered": 0.2001953125
+    },
+    "z2": {
+     "ordered": 0.111572265625,
+     "unordered": 0.203857421875
+    },
+    "both": {
+     "ordered": 0.096435546875,
+     "unordered": 0.185791015625
+    }
+   },
+   "with_context": {
+    "pooled_context": {
+     "ordered": 0.396728515625,
+     "unordered": 0.6328125
+    },
+    "pooled_context+both_q": {
+     "ordered": 0.36865234375,
+     "unordered": 0.59814453125
+    }
+   },
+   "code_usage": {
+    "z1_distinct_tuples": 1718,
+    "z1_distinct_codes_per_slot": [
+     21,
+     19,
+     19,
+     19,
+     20,
+     23,
+     23,
+     23
+    ],
+    "z2_distinct_codes_per_slot": [
+     38,
+     27,
+     30,
+     30,
+     32,
+     33,
+     30,
+     32,
+     42,
+     23,
+     28,
+     24,
+     35,
+     35,
+     27,
+     35
+    ]
+   }
+  }
+ },
+ "seconds": 221
+}
