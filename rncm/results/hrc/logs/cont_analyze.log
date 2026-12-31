@@ -1,0 +1,9 @@
+{
+ "A_representation_two_useful_distinct_levels": false,
+ "B_prior_concepts_useful_vs_none": true,
+ "C_concepts_help_realization": true,
+ "C_T2_end_ok": false,
+ "D_superiority_vs_GHIER_primary_rule": false,
+ "D_superiority_vs_GFLAT_same_rule": false,
+ "preregistered_status": "HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc"
+}

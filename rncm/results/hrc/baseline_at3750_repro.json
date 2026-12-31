@@ -1,0 +1,22 @@
+{
+ "at": "2026-12-30 16:14:23",
+ "n": 256,
+ "result": {
+  "GFLAT_s40": {
+   "code_agreement": 1.0,
+   "videos_identical": 1.0
+  },
+  "GFLAT_s41": {
+   "code_agreement": 1.0,
+   "videos_identical": 1.0
+  },
+  "GHIER_s40": {
+   "code_agreement": 1.0,
+   "videos_identical": 1.0
+  },
+  "GHIER_s41": {
+   "code_agreement": 1.0,
+   "videos_identical": 1.0
+  }
+ }
+}

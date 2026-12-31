@@ -1,0 +1,7 @@
+16:13:45 exploratory continuation started {'original_midpoint_stop': True}
+16:49:16 step-3,750 comparison and early curves generated 
+16:59:16 trained to 7,500 {'seed': 40}
+16:59:16 trained to 7,500 {'seed': 41}
+17:49:17 evaluated {'seed': 40}
+17:49:17 evaluated {'seed': 41}
+17:49:55 exploratory continuation complete {'answers': {'A_representation_two_useful_distinct_levels': False, 'B_prior_concepts_useful_vs_none': True, 'C_concepts_help_realization': True, 'C_T2_end_ok': False, 'D_superiority_vs_GHIER_primary_rule': False, 'D_superiority_vs_GFLAT_same_rule': False, 'preregistered_status': 'HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc'}}

@@ -546,3 +546,74 @@ Reported with: the probes (what each level encodes), the fix-coarse / resample-f
   - training, about 0.5 h union (3,750 steps at about 0.45 s/step, both seeds concurrently);
   - evaluations, about 1 h (final items, 18 curve checkpoints, the step-3,750 arms and the passes diagnostic).
 - The ledger refuses any launch that would leave less than 0.25 h.
+
+### 11.6 Outcome (2026-12-30 17:50; EXPLORATORY, post hoc; the preregistered T2 midpoint failure stands)
+Files:
+- `results/hrc/hrc_analysis_HRCv2x.json`;
+- `results/hrc/diag/HRCv2x_s4{0,1}_diag.json`;
+- `results/hrc/baseline_at3750_repro.json` (all four baselines reproduce their existing fwd2 samples exactly: 256 / 256 identical videos);
+- `results/hrc/audit_continuation.json`;
+- visual grids in `results/hrc/visual/HRCv2x_*`.
+
+GPU ledger total: 2.54 of 8.0 h.
+
+| question (rule in §11.4) | s40 | s41 |
+|---|---|---|
+| A. two useful, distinct levels | **no** (T3: coarse gain 0.035 vs full 0.129 LEGAL) | **yes** (preregistered emergence passes) |
+| B. prior concepts beat no concepts | yes: +0.072 LEGAL [0.029, 0.115], +0.111 VREF | yes: +0.107 LEGAL [0.064, 0.148], +0.137 VREF |
+| C1. posterior concepts beat no concepts | yes: +0.129 LEGAL, +0.197 VREF | yes: +0.127 LEGAL, +0.176 VREF |
+| C2. T2 at end (ORACLE LEGAL ≥ 0.60) | **no** (0.374) | **no** (0.362) |
+| D. HRC PRIOR vs G-HIER (primary rule) | **no**: −0.209 LEGAL, −0.147 VREF | **no**: −0.218 LEGAL, −0.142 VREF |
+| D. HRC PRIOR vs G-FLAT | **no**: −0.193 LEGAL, −0.137 VREF | **no**: −0.191 LEGAL, −0.116 VREF |
+
+All D intervals exclude 0. Matched inference compute: 8 generator passes per sample for each model.
+
+**Representation (lik, 1,024 contexts; nats per video, 95% CIs).**
+
+| gain | s40 | s41 |
+|---|---|---|
+| z¹ true vs shuffled | +14.9 | +18.3 |
+| z² true vs shuffled | +13.7 | +14.0 |
+| z¹ alone vs none | +4.8 | +7.1 |
+| z² alone vs none | +4.8 | +4.5 |
+| z² given z¹ | +6.0 | +3.8 |
+
+- All CIs are above 0.
+- Not flagged at either seed: T1, T4, T5 and bypass.
+- Every level is *informative* at every diagnosed step from 1,500 to 7,500.
+- Code diversity keeps narrowing, though no slot collapses. From step 4,000 to 7,500, distinct codes fell from 56 to 24 (z¹) and 164 to 105 (z²) at s40, and from 31 to 18 (z¹) and 86 to 46 (z²) at s41. All slots stayed active; z² had 15 of 16 at s41.
+- Probes: both levels add spatial information over the context (R² +0.24 to +0.31). Neither encodes identity, which stays at chance.
+
+**Predictability.**
+- Prior concepts deliver 56% (s40) and 85% (s41) of the posterior concepts' LEGAL benefit.
+- The ORACLE − PRIOR gap is +0.047 / +0.048 LEGAL.
+- Prior hit rate: z¹ 0.55 / 0.47, z² 0.45 / 0.73. T6 is not flagged.
+
+**Realization.**
+- Posterior concepts help, but the realizer stays far below the baselines' sample quality (ORACLE LEGAL 0.36–0.37 vs the baselines' 0.50–0.54).
+- *Passes diagnostic (not compute-matched):* 8 realization passes do not help. PRIOR changes by −0.012 / −0.003 LEGAL and ORACLE by −0.027 / −0.017.
+- Per §11.4, the weak no-concept performance (NOPLAN 0.26 / 0.21 LEGAL) is not taken as evidence of a realization failure.
+
+**Step-3,750 comparison (descriptive; same protocol, contexts and keys).**
+
+| model | LEGAL s40 / s41 | VREF s40 / s41 |
+|---|---|---|
+| G-FLAT | 0.350 / 0.326 | 0.588 / 0.562 |
+| G-HIER | 0.431 / 0.392 | 0.670 / 0.625 |
+| HRC PRIOR | 0.214 / 0.200 | 0.438 / 0.409 |
+| HRC ORACLE | 0.248 / 0.219 | 0.507 / 0.486 |
+
+- No baseline reaches the 0.55 midpoint threshold at step 3,750.
+- HRC still trails both baselines at that step: by 0.13–0.22 LEGAL, CIs excluding 0.
+
+**Learning curves (`curve2`).**
+- All curves rise through step 7,500.
+- HRC at step 7,500 (ORACLE LEGAL 0.36 / 0.34, PRIOR 0.34 / 0.31) is about where G-FLAT / G-HIER were at step 3,750.
+- PRIOR COV / ceiling rises from 0.36 (step 3,750) to 0.54 / 0.53.
+- Identity failure falls from 0.82–0.88 to 0.65–0.74.
+
+**Reading.**
+- In this exploratory continuation, HRC learns informative, predictable concepts at both levels. At s41 they are also hierarchically distinct.
+- Converting concepts into valid videos is the limiting stage. Ordinary HRC generation does not outperform G-FLAT or G-HIER at matched inference compute.
+- None of this reverses the preregistered midpoint failure.
+- Compute-matched training controls (G-FLAT with HRC's ARDM objective and masking; 7,924-step baselines) were not trained and need approval.

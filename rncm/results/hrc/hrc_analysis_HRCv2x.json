@@ -1,0 +1,4273 @@
+{
+ "EXPLORATORY": true,
+ "label": "EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result.",
+ "protocol": "PROTOCOL_HRC.md \u00a711",
+ "thresholds": {
+  "margin": 0.03,
+  "t1_active_share": 0.25,
+  "t1_level_kl": 2.0,
+  "t2_oracle_mid": 0.55,
+  "t2_oracle_end": 0.6,
+  "t3_ratio": 0.5,
+  "t4_min_px": 1.0,
+  "t4_ratio": 0.25,
+  "t5_dup": 0.9,
+  "t6_excess": 1.0,
+  "bypass_tol": 0.02,
+  "ridge_alpha": 1.0
+ },
+ "prefix": "HRCv2x",
+ "original_preregistered_midpoint": {
+  "file": "hrc_analysis_HRCv2_mid.json",
+  "analysis": {
+   "thresholds": {
+    "margin": 0.03,
+    "t1_active_share": 0.25,
+    "t1_level_kl": 2.0,
+    "t2_oracle_mid": 0.55,
+    "t2_oracle_end": 0.6,
+    "t3_ratio": 0.5,
+    "t4_min_px": 1.0,
+    "t4_ratio": 0.25,
+    "t5_dup": 0.9,
+    "t6_excess": 1.0,
+    "bypass_tol": 0.02,
+    "ridge_alpha": 1.0
+   },
+   "prefix": "HRCv2",
+   "per_seed": {
+    "s40": {
+     "arm": "HRCv2_s40",
+     "oracle": {
+      "LEGAL": 0.2578125,
+      "VREF": 0.484375,
+      "IDN": 0.8225469728601252,
+      "DET_px": 3.3878962993621826
+     },
+     "noplan": {
+      "LEGAL": 0.154296875,
+      "VREF": 0.333984375,
+      "IDN": 0.8697394789579158,
+      "DET_px": 3.944486618041992
+     },
+     "lik": {
+      "rec_full": 1215.92041015625,
+      "rec_z1": 1219.40234375,
+      "rec_z2": 1221.7977294921875,
+      "rec_none": 1224.1917724609375,
+      "gain": 8.271323204040527,
+      "rec_shuf_full": 1241.361328125,
+      "rec_z1_shuf": 1233.9632568359375,
+      "rec_z2_shuf": 1233.272705078125,
+      "gain_shuf": 25.440895080566406,
+      "gain1_shuf": 14.560994148254395,
+      "gain2_shuf": 11.47509765625,
+      "gain1": 4.789532661437988,
+      "gain2": 2.394010305404663,
+      "gain2_given_1": 3.4817910194396973,
+      "bound": 1224.786376953125,
+      "hit1": 0.515625,
+      "hit2": 0.295166015625,
+      "ce_fac1": 1.6411948204040527,
+      "ce_fac2": 3.0693283081054688,
+      "ce_mask1": 1.3369427919387817,
+      "ce_mask2": 2.86392879486084,
+      "Hq1": 1.155500054359436,
+      "Hq2": 2.7611942291259766,
+      "ce_m0_l1": 1.6379117965698242,
+      "ce_m1_l1": 1.5209063291549683,
+      "ce_m0_l2": 3.0747311115264893,
+      "ce_m1_l2": 2.9901199340820312,
+      "kl1_level": 3.6408915519714355,
+      "active1": 8,
+      "active1_share": 1.0,
+      "kl2_level": 5.225076675415039,
+      "active2": 16,
+      "active2_share": 1.0,
+      "kl2_given_c_level": 5.33880615234375,
+      "rate_reduction_z2_by_z1": 0.11372947692871094,
+      "distinct_z1_tuples": 207,
+      "distinct_z1_codes": 58,
+      "distinct_z2_codes": 165
+     },
+     "T1_flag": false,
+     "T2_flag": true,
+     "flagged": true
+    },
+    "s41": {
+     "arm": "HRCv2_s41",
+     "oracle": {
+      "LEGAL": 0.228515625,
+      "VREF": 0.501953125,
+      "IDN": 0.8346774193548387,
+      "DET_px": 3.3738577365875244
+     },
+     "noplan": {
+      "LEGAL": 0.1640625,
+      "VREF": 0.337890625,
+      "IDN": 0.8548707753479126,
+      "DET_px": 3.907041549682617
+     },
+     "lik": {
+      "rec_full": 1204.41015625,
+      "rec_z1": 1208.2041015625,
+      "rec_z2": 1210.466552734375,
+      "rec_none": 1214.1923828125,
+      "gain": 9.782236099243164,
+      "rec_shuf_full": 1230.68896484375,
+      "rec_z1_shuf": 1223.440673828125,
+      "rec_z2_shuf": 1223.870361328125,
+      "gain_shuf": 26.278762817382812,
+      "gain1_shuf": 15.236682891845703,
+      "gain2_shuf": 13.403779983520508,
+      "gain1": 5.988420486450195,
+      "gain2": 3.7259340286254883,
+      "gain2_given_1": 3.793815851211548,
+      "bound": 1212.8447265625,
+      "hit1": 0.34814453125,
+      "hit2": 0.630859375,
+      "ce_fac1": 2.075735092163086,
+      "ce_fac2": 1.5771920680999756,
+      "ce_mask1": 1.8692938089370728,
+      "ce_mask2": 1.409416913986206,
+      "Hq1": 1.6616222858428955,
+      "Hq2": 1.275456428527832,
+      "ce_m0_l1": 2.0706138610839844,
+      "ce_m1_l1": 1.9829788208007812,
+      "ce_m0_l2": 1.5783687829971313,
+      "ce_m1_l2": 1.5261236429214478,
+      "kl1_level": 3.637809991836548,
+      "active1": 8,
+      "active1_share": 1.0,
+      "kl2_level": 4.796745300292969,
+      "active2": 16,
+      "active2_share": 1.0,
+      "kl2_given_c_level": 6.246164321899414,
+      "rate_reduction_z2_by_z1": 1.4494190216064453,
+      "distinct_z1_tuples": 255,
+      "distinct_z1_codes": 27,
+      "distinct_z2_codes": 89
+     },
+     "T1_flag": false,
+     "T2_flag": true,
+     "flagged": true
+    }
+   },
+   "midpoint_stop": true
+  }
+ },
+ "per_seed": {
+  "s40": {
+   "arm": "HRCv2x_s40",
+   "superiority": {
+    "levels": {
+     "HRC_PRIOR": {
+      "LEGAL": 0.326171875,
+      "VREF": 0.5693359375,
+      "IDN": null,
+      "DET_px": 2.8393654823303223
+     },
+     "COV_over_ceiling": 0.5647618123605317,
+     "GHIER": {
+      "LEGAL": 0.53564453125,
+      "VREF": 0.71630859375,
+      "IDN": null,
+      "DET_px": 2.0497570037841797
+     },
+     "GFLAT": {
+      "LEGAL": 0.51904296875,
+      "VREF": 0.70654296875,
+      "IDN": null,
+      "DET_px": 2.121358871459961
+     }
+    },
+    "diffs": {
+     "GHIER": {
+      "LEGAL": {
+       "est": -0.20947265625,
+       "ci95": [
+        -0.23583984375,
+        -0.18212890625
+       ],
+       "ci90": [
+        -0.23095703125,
+        -0.1875
+       ],
+       "n": 2048
+      },
+      "VREF": {
+       "est": -0.14697265625,
+       "ci95": [
+        -0.17139892578125,
+        -0.12158203125
+       ],
+       "ci90": [
+        -0.16796875,
+        -0.12548828125
+       ],
+       "n": 2048
+      }
+     },
+     "GFLAT": {
+      "LEGAL": {
+       "est": -0.19287109375,
+       "ci95": [
+        -0.21923828125,
+        -0.16697998046875018
+       ],
+       "ci90": [
+        -0.21484375,
+        -0.1708984375
+       ],
+       "n": 2048
+      },
+      "VREF": {
+       "est": -0.13720703125,
+       "ci95": [
+        -0.16259765625,
+        -0.11181640625
+       ],
+       "ci90": [
+        -0.158203125,
+        -0.1162109375
+       ],
+       "n": 2048
+      }
+     }
+    },
+    "primary_pass_vs_GHIER": false,
+    "same_rule_vs_GFLAT": false
+   },
+   "realization": {
+    "ORACLE": {
+     "LEGAL": 0.37353515625,
+     "VREF": 0.638671875,
+     "IDN": 0.6737004632012352,
+     "DET_px": 2.7030155658721924
+    },
+    "gain_nats": 10.801097869873047,
+    "bound_nats": 1039.7371826171875,
+    "T2_flag": true,
+    "true_shuffled_none": {
+     "both_true_vs_shuffled": {
+      "est": 28.543107867240906,
+      "ci95": [
+       25.537495782971384,
+       31.711369404196738
+      ],
+      "ci90": [
+       25.998319950699806,
+       31.187733003497122
+      ],
+      "n": 1024
+     },
+     "both_true_vs_none": {
+      "est": 10.801097095012665,
+      "ci95": [
+       9.4244889870286,
+       12.266159383952617
+      ],
+      "ci90": [
+       9.634662020206452,
+       12.037542125582695
+      ],
+      "n": 1024
+     },
+     "z1_true_vs_shuffled": {
+      "est": 14.86141288280487,
+      "ci95": [
+       12.785932950675488,
+       16.990381658077236
+      ],
+      "ci90": [
+       13.127859383821487,
+       16.656225645542143
+      ],
+      "n": 1024
+     },
+     "z1_true_vs_none": {
+      "est": 4.8101202845573425,
+      "ci95": [
+       3.8534606814384462,
+       5.815422169864178
+      ],
+      "ci90": [
+       4.008176517486572,
+       5.646621221303938
+      ],
+      "n": 1024
+     },
+     "z2_true_vs_shuffled": {
+      "est": 13.686568140983582,
+      "ci95": [
+       11.76284342557192,
+       15.729422099888325
+      ],
+      "ci90": [
+       12.056045317649842,
+       15.38878353536129
+      ],
+      "n": 1024
+     },
+     "z2_true_vs_none": {
+      "est": 4.79960036277771,
+      "ci95": [
+       3.857536678016186,
+       5.797016142308712
+      ],
+      "ci90": [
+       4.005673485994339,
+       5.629931899905205
+      ],
+      "n": 1024
+     },
+     "z2_given_z1": {
+      "est": 5.990976810455322,
+      "ci95": [
+       5.042327974736691,
+       7.018863572180271
+      ],
+      "ci90": [
+       5.173481532931328,
+       6.8512207657098765
+      ],
+      "n": 1024
+     }
+    }
+   },
+   "emergence": {
+    "conditions": {
+     "FULL": {
+      "LEGAL": 0.38671875,
+      "VREF": 0.662109375,
+      "IDN": 0.6687370600414079,
+      "DET_px": 2.7736687660217285
+     },
+     "COARSE": {
+      "LEGAL": 0.29296875,
+      "VREF": 0.548828125,
+      "IDN": 0.709349593495935,
+      "DET_px": 2.9860281944274902
+     },
+     "FINE": {
+      "LEGAL": 0.322265625,
+      "VREF": 0.53125,
+      "IDN": 0.7454909819639278,
+      "DET_px": 2.9548113346099854
+     },
+     "NOPLAN": {
+      "LEGAL": 0.2578125,
+      "VREF": 0.46484375,
+      "IDN": 0.7737373737373737,
+      "DET_px": 3.1201181411743164
+     },
+     "RANDZ1": {
+      "LEGAL": 0.294921875,
+      "VREF": 0.53515625,
+      "IDN": 0.8503937007874016,
+      "DET_px": 2.982452869415283
+     },
+     "RANDZ2": {
+      "LEGAL": 0.2890625,
+      "VREF": 0.544921875,
+      "IDN": 0.7329317269076305,
+      "DET_px": 3.05214786529541
+     },
+     "FULL_K2": {
+      "LEGAL": 0.380859375,
+      "VREF": 0.662109375,
+      "IDN": 0.6645833333333333,
+      "DET_px": 2.7242698669433594
+     },
+     "RANDZ1_K2": {
+      "LEGAL": 0.275390625,
+      "VREF": 0.529296875,
+      "IDN": 0.8490196078431372,
+      "DET_px": 2.9968605041503906
+     },
+     "RANDZ2_K2": {
+      "LEGAL": 0.26171875,
+      "VREF": 0.552734375,
+      "IDN": 0.7661290322580645,
+      "DET_px": 2.991973638534546
+     },
+     "SWAPZ1": {
+      "LEGAL": 0.251953125,
+      "VREF": 0.484375,
+      "IDN": 0.721881390593047,
+      "DET_px": 3.3115813732147217
+     },
+     "REGEN": {
+      "LEGAL": 0.34375,
+      "VREF": 0.6015625,
+      "IDN": 0.6795918367346939,
+      "DET_px": 2.8459882736206055
+     },
+     "SWAPZ1_REGEN": {
+      "LEGAL": 0.255859375,
+      "VREF": 0.45703125,
+      "IDN": 0.7398373983739838,
+      "DET_px": 3.4018568992614746
+     }
+    },
+    "T1_flag": false,
+    "T1": {
+     "active1_share": 1.0,
+     "active2_share": 1.0,
+     "kl1_level": 3.2310304641723633,
+     "kl2_level": 4.808130741119385
+    },
+    "T3_flag": true,
+    "T3": {
+     "coarse_gain": 0.03515625,
+     "full_gain": 0.12890625
+    },
+    "T4_flag": false,
+    "T4": {
+     "D1_px": 5.51117908428723,
+     "D2_px": 4.604443186730238,
+     "raw_D1_px": 4.771973028742282,
+     "raw_D2_px": 3.8601914218937714
+    },
+    "bypass": {
+     "FINE_minus_FULL_LEGAL": -0.064453125,
+     "FINE_minus_FULL_VREF": -0.130859375,
+     "disp_FINE_vs_FULL_px": 4.422691513706788,
+     "flag": false
+    },
+    "influence": {
+     "key_noise_px": 4.096272266094806,
+     "direct_z1_swap_px": 5.362844895264845,
+     "total_z1_swap_with_regen_px": 5.660355921979954,
+     "z2_regen_code_agreement_under_z1_swap": 0.9180908203125,
+     "kl_p_z2_swap_z1_nats_per_slot": 0.018147295340895653,
+     "kl_p_z2_given_z1_vs_hidden_nats_per_slot": 0.013173469342291355
+    },
+    "influence_by_property": {
+     "motion": {
+      "key_noise": 0.7441556159737729,
+      "direct_z1": 0.9635649944197962,
+      "total_z1": 1.0344467568370685,
+      "random_z1": 0.8614329511758501,
+      "random_z2": 0.7605179643881788,
+      "indirect_share_of_total": 0.0685214216669797
+     },
+     "spatial": {
+      "key_noise": 7.441556159737728,
+      "direct_z1": 9.635649944197962,
+      "total_z1": 10.344467568370687,
+      "random_z1": 8.6143295117585,
+      "random_z2": 7.605179643881787,
+      "indirect_share_of_total": 0.06852142166697987
+     },
+     "identity_idn_failure": {
+      "FULL": 0.6687370600414079,
+      "COARSE": 0.709349593495935,
+      "FINE": 0.7454909819639278,
+      "NOPLAN": 0.7737373737373737,
+      "RANDZ1": 0.8503937007874016,
+      "RANDZ2": 0.7329317269076305,
+      "FULL_K2": 0.6645833333333333,
+      "RANDZ1_K2": 0.8490196078431372,
+      "RANDZ2_K2": 0.7661290322580645,
+      "SWAPZ1": 0.721881390593047,
+      "REGEN": 0.6795918367346939,
+      "SWAPZ1_REGEN": 0.7398373983739838
+     }
+    },
+    "fix_coarse": {
+     "fixed_z1": {
+      "var_final": 105.87818283826567,
+      "var_velocity": 1.0587818283826569,
+      "pair_traj_dist": 5.110303212826002,
+      "LEGAL": 0.2919921875,
+      "VREF": 0.5634765625
+     },
+     "independent": {
+      "var_final": 136.43478875392103,
+      "var_velocity": 1.3643478875392105,
+      "pair_traj_dist": 5.946995071998824,
+      "LEGAL": 0.298828125,
+      "VREF": 0.57568359375
+     },
+     "ratio_var_final": 0.7760350846383586,
+     "ratio_var_velocity": 0.7760350846383585,
+     "ratio_pair_traj_dist": 0.8593084660331484
+    },
+    "probes": {
+     "motion": {
+      "context_only": 0.5610551867207856,
+      "z1": 0.09202267914935058,
+      "context+z1": 0.6708179399559525,
+      "gain_over_context_z1": 0.10976275323516693,
+      "z2": 0.14929807544262552,
+      "context+z2": 0.6877244724466389,
+      "gain_over_context_z2": 0.12666928572585334,
+      "both": 0.22427182719544808,
+      "context+both": 0.7287530853419225,
+      "gain_over_context_both": 0.16769789862113693
+     },
+     "spatial": {
+      "context_only": 0.044988298309705965,
+      "z1": 0.2444535995061311,
+      "context+z1": 0.28381952885972217,
+      "gain_over_context_z1": 0.2388312305500162,
+      "z2": 0.28304750352156016,
+      "context+z2": 0.3206492599572411,
+      "gain_over_context_z2": 0.2756609616475351,
+      "both": 0.37751267271858924,
+      "context+both": 0.40990427459979895,
+      "gain_over_context_both": 0.364915976290093
+     },
+     "identity": {
+      "z1": 0.133056640625,
+      "z2": 0.128173828125,
+      "both": 0.139404296875,
+      "chance_majority": 0.1259765625
+     },
+     "uncertainty": {
+      "z1": 0.10518685360001706,
+      "z2": 0.12266672729930406,
+      "both": 0.15277993179086613
+     },
+     "t5_z1_from_z2_acc": 0.57476806640625,
+     "t5_z1_majority": 0.48101806640625
+    },
+    "T5_flag_descriptive": false,
+    "rate_reduction_z2_by_z1": 0.21370506286621094,
+    "pass": false
+   },
+   "predictability": {
+    "PRIOR_LEGAL": 0.326171875,
+    "ORACLE_LEGAL": 0.37353515625,
+    "prior_oracle_gap": 0.04736328125,
+    "rates_nats": {
+     "kl1": 3.2310304641723633,
+     "kl2": 4.808130741119385
+    },
+    "hit": {
+     "z1": 0.5523681640625,
+     "z2": 0.4534912109375
+    },
+    "T7": {
+     "ce_fac1": 1.4521009922027588,
+     "ce_mask1": 1.221325397491455,
+     "ce_fac2": 2.2363529205322266,
+     "ce_mask2": 2.049745559692383
+    },
+    "T6": {
+     "ce_drop_m0_m1": {
+      "l1": 0.10720252990722656,
+      "l2": 0.07027530670166016
+     },
+     "SS_reference": 0.29944324493408203,
+     "flag": false
+    },
+    "curve": []
+   },
+   "optimization": {
+    "steps_logged": 76,
+    "loss_first": 11.69496,
+    "loss_last": 5.6928,
+    "rec_R_first": 6.748689108455882,
+    "rec_R_last": 3.2192505600873162,
+    "rec_R0_last": 3.3012719726562496,
+    "gnorm_last": 4.3413,
+    "all_finite": true,
+    "val": [
+     {
+      "step": 500,
+      "rec_full": 2167.6299,
+      "rec_none": 2167.1548,
+      "gain": -0.4751,
+      "kl1_level": 0.7809,
+      "kl2_level": 0.5004,
+      "active1": 4,
+      "active2": 0,
+      "hit1": 0.585,
+      "hit2": 0.2295
+     },
+     {
+      "step": 1000,
+      "rec_full": 1745.6431,
+      "rec_none": 1749.0602,
+      "gain": 3.417,
+      "kl1_level": 2.9749,
+      "kl2_level": 4.0388,
+      "active1": 8,
+      "active2": 15,
+      "hit1": 0.2158,
+      "hit2": 0.144
+     },
+     {
+      "step": 1500,
+      "rec_full": 1594.0994,
+      "rec_none": 1597.7045,
+      "gain": 3.6051,
+      "kl1_level": 4.5605,
+      "kl2_level": 4.4407,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.3013,
+      "hit2": 0.1665
+     },
+     {
+      "step": 1600,
+      "rec_full": 1580.0582,
+      "rec_none": 1590.67,
+      "gain": 10.6118,
+      "kl1_level": 4.5562,
+      "kl2_level": 6.6159,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.2866,
+      "hit2": 0.218
+     },
+     {
+      "step": 1750,
+      "rec_full": 1521.6953,
+      "rec_none": 1529.5226,
+      "gain": 7.8273,
+      "kl1_level": 4.0067,
+      "kl2_level": 4.5553,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.3438,
+      "hit2": 0.2271
+     },
+     {
+      "step": 2000,
+      "rec_full": 1470.0424,
+      "rec_none": 1476.0682,
+      "gain": 6.026,
+      "kl1_level": 4.4976,
+      "kl2_level": 4.5268,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.3364,
+      "hit2": 0.3159
+     },
+     {
+      "step": 2500,
+      "rec_full": 1373.7029,
+      "rec_none": 1380.3132,
+      "gain": 6.6103,
+      "kl1_level": 3.7255,
+      "kl2_level": 5.2283,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.4624,
+      "hit2": 0.3833
+     },
+     {
+      "step": 3000,
+      "rec_full": 1307.917,
+      "rec_none": 1315.7826,
+      "gain": 7.8657,
+      "kl1_level": 4.1097,
+      "kl2_level": 5.3802,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.481,
+      "hit2": 0.3064
+     },
+     {
+      "step": 3500,
+      "rec_full": 1248.5338,
+      "rec_none": 1254.7527,
+      "gain": 6.2189,
+      "kl1_level": 3.893,
+      "kl2_level": 4.683,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.4824,
+      "hit2": 0.2939
+     },
+     {
+      "step": 4000,
+      "rec_full": 1192.3646,
+      "rec_none": 1200.0773,
+      "gain": 7.7127,
+      "kl1_level": 3.519,
+      "kl2_level": 4.7714,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.5728,
+      "hit2": 0.3645
+     },
+     {
+      "step": 4500,
+      "rec_full": 1145.8813,
+      "rec_none": 1152.5885,
+      "gain": 6.7073,
+      "kl1_level": 3.6451,
+      "kl2_level": 4.8185,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.5249,
+      "hit2": 0.3748
+     },
+     {
+      "step": 5000,
+      "rec_full": 1102.2812,
+      "rec_none": 1110.6647,
+      "gain": 8.3833,
+      "kl1_level": 3.3163,
+      "kl2_level": 6.062,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.543,
+      "hit2": 0.416
+     },
+     {
+      "step": 5500,
+      "rec_full": 1075.3462,
+      "rec_none": 1083.7611,
+      "gain": 8.415,
+      "kl1_level": 3.4634,
+      "kl2_level": 5.0169,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.5493,
+      "hit2": 0.4268
+     },
+     {
+      "step": 6000,
+      "rec_full": 1055.9886,
+      "rec_none": 1063.7371,
+      "gain": 7.7484,
+      "kl1_level": 3.3636,
+      "kl2_level": 4.4874,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.5459,
+      "hit2": 0.4556
+     },
+     {
+      "step": 6500,
+      "rec_full": 1039.9844,
+      "rec_none": 1048.2926,
+      "gain": 8.3082,
+      "kl1_level": 3.4505,
+      "kl2_level": 5.0082,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.543,
+      "hit2": 0.4795
+     },
+     {
+      "step": 7000,
+      "rec_full": 1033.3103,
+      "rec_none": 1042.1609,
+      "gain": 8.8507,
+      "kl1_level": 3.4974,
+      "kl2_level": 4.9615,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.5591,
+      "hit2": 0.4802
+     },
+     {
+      "step": 7500,
+      "rec_full": 1031.7812,
+      "rec_none": 1040.3722,
+      "gain": 8.5911,
+      "kl1_level": 3.4943,
+      "kl2_level": 4.8878,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.5532,
+      "hit2": 0.4829
+     }
+    ],
+    "loss_decreased": true
+   },
+   "diagnosis": [
+    "realization: concepts not informative enough, or the realizer does not use them (T2)",
+    "conceptual organization: no emergent non-nominal coarse level (T3/T4)"
+   ],
+   "revision_followup_eligible": false,
+   "exploratory": {
+    "label": "EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result.",
+    "A_representation": {
+     "question": "Did the model discover two genuinely useful and distinct concept levels?",
+     "answer_yes": false,
+     "useful_z1_alone": true,
+     "useful_z2_alone": true,
+     "z2_adds_beyond_z1": true,
+     "distinct_levels": false,
+     "preregistered_emergence_pass": false,
+     "flags": {
+      "T1": false,
+      "T3": true,
+      "T4": false,
+      "T5_descriptive": false,
+      "bypass": false
+     },
+     "evidence": {
+      "true_shuffled_none": {
+       "both_true_vs_shuffled": {
+        "est": 28.543107867240906,
+        "ci95": [
+         25.537495782971384,
+         31.711369404196738
+        ],
+        "ci90": [
+         25.998319950699806,
+         31.187733003497122
+        ],
+        "n": 1024
+       },
+       "both_true_vs_none": {
+        "est": 10.801097095012665,
+        "ci95": [
+         9.4244889870286,
+         12.266159383952617
+        ],
+        "ci90": [
+         9.634662020206452,
+         12.037542125582695
+        ],
+        "n": 1024
+       },
+       "z1_true_vs_shuffled": {
+        "est": 14.86141288280487,
+        "ci95": [
+         12.785932950675488,
+         16.990381658077236
+        ],
+        "ci90": [
+         13.127859383821487,
+         16.656225645542143
+        ],
+        "n": 1024
+       },
+       "z1_true_vs_none": {
+        "est": 4.8101202845573425,
+        "ci95": [
+         3.8534606814384462,
+         5.815422169864178
+        ],
+        "ci90": [
+         4.008176517486572,
+         5.646621221303938
+        ],
+        "n": 1024
+       },
+       "z2_true_vs_shuffled": {
+        "est": 13.686568140983582,
+        "ci95": [
+         11.76284342557192,
+         15.729422099888325
+        ],
+        "ci90": [
+         12.056045317649842,
+         15.38878353536129
+        ],
+        "n": 1024
+       },
+       "z2_true_vs_none": {
+        "est": 4.79960036277771,
+        "ci95": [
+         3.857536678016186,
+         5.797016142308712
+        ],
+        "ci90": [
+         4.005673485994339,
+         5.629931899905205
+        ],
+        "n": 1024
+       },
+       "z2_given_z1": {
+        "est": 5.990976810455322,
+        "ci95": [
+         5.042327974736691,
+         7.018863572180271
+        ],
+        "ci90": [
+         5.173481532931328,
+         6.8512207657098765
+        ],
+        "n": 1024
+       }
+      },
+      "T3": {
+       "coarse_gain": 0.03515625,
+       "full_gain": 0.12890625
+      },
+      "T4": {
+       "D1_px": 5.51117908428723,
+       "D2_px": 4.604443186730238,
+       "raw_D1_px": 4.771973028742282,
+       "raw_D2_px": 3.8601914218937714
+      },
+      "probes": {
+       "motion": {
+        "context_only": 0.5610551867207856,
+        "z1": 0.09202267914935058,
+        "context+z1": 0.6708179399559525,
+        "gain_over_context_z1": 0.10976275323516693,
+        "z2": 0.14929807544262552,
+        "context+z2": 0.6877244724466389,
+        "gain_over_context_z2": 0.12666928572585334,
+        "both": 0.22427182719544808,
+        "context+both": 0.7287530853419225,
+        "gain_over_context_both": 0.16769789862113693
+       },
+       "spatial": {
+        "context_only": 0.044988298309705965,
+        "z1": 0.2444535995061311,
+        "context+z1": 0.28381952885972217,
+        "gain_over_context_z1": 0.2388312305500162,
+        "z2": 0.28304750352156016,
+        "context+z2": 0.3206492599572411,
+        "gain_over_context_z2": 0.2756609616475351,
+        "both": 0.37751267271858924,
+        "context+both": 0.40990427459979895,
+        "gain_over_context_both": 0.364915976290093
+       },
+       "identity": {
+        "z1": 0.133056640625,
+        "z2": 0.128173828125,
+        "both": 0.139404296875,
+        "chance_majority": 0.1259765625
+       },
+       "uncertainty": {
+        "z1": 0.10518685360001706,
+        "z2": 0.12266672729930406,
+        "both": 0.15277993179086613
+       },
+       "t5_z1_from_z2_acc": 0.57476806640625,
+       "t5_z1_majority": 0.48101806640625
+      },
+      "fix_coarse": {
+       "fixed_z1": {
+        "var_final": 105.87818283826567,
+        "var_velocity": 1.0587818283826569,
+        "pair_traj_dist": 5.110303212826002,
+        "LEGAL": 0.2919921875,
+        "VREF": 0.5634765625
+       },
+       "independent": {
+        "var_final": 136.43478875392103,
+        "var_velocity": 1.3643478875392105,
+        "pair_traj_dist": 5.946995071998824,
+        "LEGAL": 0.298828125,
+        "VREF": 0.57568359375
+       },
+       "ratio_var_final": 0.7760350846383586,
+       "ratio_var_velocity": 0.7760350846383585,
+       "ratio_pair_traj_dist": 0.8593084660331484
+      },
+      "influence": {
+       "key_noise_px": 4.096272266094806,
+       "direct_z1_swap_px": 5.362844895264845,
+       "total_z1_swap_with_regen_px": 5.660355921979954,
+       "z2_regen_code_agreement_under_z1_swap": 0.9180908203125,
+       "kl_p_z2_swap_z1_nats_per_slot": 0.018147295340895653,
+       "kl_p_z2_given_z1_vs_hidden_nats_per_slot": 0.013173469342291355
+      }
+     }
+    },
+    "B_predictability": {
+     "question": "Can the prior independently generate useful concepts from the observed context?",
+     "PRIOR_minus_NOPLAN": {
+      "LEGAL": {
+       "est": 0.072265625,
+       "ci95": [
+        0.029296875,
+        0.115234375
+       ],
+       "ci90": [
+        0.037109375,
+        0.107421875
+       ],
+       "n": 512
+      },
+      "VREF": {
+       "est": 0.111328125,
+       "ci95": [
+        0.064453125,
+        0.158203125
+       ],
+       "ci90": [
+        0.072265625,
+        0.150390625
+       ],
+       "n": 512
+      },
+      "n": 512
+     },
+     "ORACLE_minus_PRIOR": {
+      "LEGAL": {
+       "est": 0.04736328125,
+       "ci95": [
+        0.02294921875,
+        0.072265625
+       ],
+       "ci90": [
+        0.02685546875,
+        0.06787109375
+       ],
+       "n": 2048
+      },
+      "VREF": {
+       "est": 0.0693359375,
+       "ci95": [
+        0.04443359375,
+        0.0947265625
+       ],
+       "ci90": [
+        0.04833984375,
+        0.09033203125
+       ],
+       "n": 2048
+      }
+     },
+     "PRIOR": {
+      "LEGAL": 0.326171875,
+      "VREF": 0.5693359375,
+      "IDN": null,
+      "DET_px": 2.8393654823303223
+     },
+     "ORACLE": {
+      "LEGAL": 0.37353515625,
+      "VREF": 0.638671875,
+      "IDN": 0.6737004632012352,
+      "DET_px": 2.7030155658721924
+     },
+     "hit": {
+      "z1": 0.5523681640625,
+      "z2": 0.4534912109375
+     },
+     "T6": {
+      "ce_drop_m0_m1": {
+       "l1": 0.10720252990722656,
+       "l2": 0.07027530670166016
+      },
+      "SS_reference": 0.29944324493408203,
+      "flag": false
+     },
+     "T7": {
+      "ce_fac1": 1.4521009922027588,
+      "ce_mask1": 1.221325397491455,
+      "ce_fac2": 2.2363529205322266,
+      "ce_mask2": 2.049745559692383
+     },
+     "answer_yes": true,
+     "share_of_oracle_benefit_LEGAL": 0.5606060606060606
+    },
+    "C_realization": {
+     "question": "Can the generator translate informative concepts into physically valid videos?",
+     "ORACLE": {
+      "LEGAL": 0.37353515625,
+      "VREF": 0.638671875,
+      "IDN": 0.6737004632012352,
+      "DET_px": 2.7030155658721924
+     },
+     "NOPLAN_0_511": {
+      "LEGAL": 0.2578125,
+      "VREF": 0.46484375,
+      "IDN": 0.7737373737373737,
+      "DET_px": 3.1201181411743164
+     },
+     "FULL_0_511": {
+      "LEGAL": 0.38671875,
+      "VREF": 0.662109375,
+      "IDN": 0.6687370600414079,
+      "DET_px": 2.7736687660217285
+     },
+     "ORACLE_minus_NOPLAN": {
+      "LEGAL": {
+       "est": 0.12890625,
+       "ci95": [
+        0.083984375,
+        0.173828125
+       ],
+       "ci90": [
+        0.091796875,
+        0.166015625
+       ],
+       "n": 512
+      },
+      "VREF": {
+       "est": 0.197265625,
+       "ci95": [
+        0.146484375,
+        0.24609375
+       ],
+       "ci90": [
+        0.15625,
+        0.23828125
+       ],
+       "n": 512
+      },
+      "n": 512
+     },
+     "T2_end_flag": true,
+     "T2_end_threshold": 0.6,
+     "gain_nats": 10.801097869873047,
+     "passes_diagnostic": {
+      "label": "DIAGNOSTIC: 8 vs 4 video-realization passes, concept draw fixed; NOT a compute-matched comparison (8 realization passes = 12 generator passes per sample vs G-FLAT's 8)",
+      "PRIOR4": {
+       "LEGAL": 0.326171875,
+       "VREF": 0.5693359375,
+       "IDN": null,
+       "DET_px": 2.8393654823303223
+      },
+      "PRIOR8": {
+       "LEGAL": 0.314453125,
+       "VREF": 0.5654296875,
+       "IDN": 0.7228177641653905,
+       "DET_px": 2.8877317905426025
+      },
+      "ORACLE4": {
+       "LEGAL": 0.37353515625,
+       "VREF": 0.638671875,
+       "IDN": 0.6737004632012352,
+       "DET_px": 2.7030155658721924
+      },
+      "ORACLE8": {
+       "LEGAL": 0.3466796875,
+       "VREF": 0.61181640625,
+       "IDN": 0.7055811571940604,
+       "DET_px": 2.7571983337402344
+      },
+      "PRIOR8_minus_PRIOR4": {
+       "LEGAL": {
+        "est": -0.01171875,
+        "ci95": [
+         -0.0341796875,
+         0.0107421875
+        ],
+        "ci90": [
+         -0.03076171875,
+         0.00732421875
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.00390625,
+        "ci95": [
+         -0.02685546875,
+         0.01904296875
+        ],
+        "ci90": [
+         -0.0234375,
+         0.015625
+        ],
+        "n": 2048
+       }
+      },
+      "ORACLE8_minus_ORACLE4": {
+       "LEGAL": {
+        "est": -0.02685546875,
+        "ci95": [
+         -0.0498046875,
+         -0.0029296875
+        ],
+        "ci90": [
+         -0.04638671875,
+         -0.0068359375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.02685546875,
+        "ci95": [
+         -0.04932861328124999,
+         -0.00439453125
+        ],
+        "ci90": [
+         -0.0458984375,
+         -0.0078125
+        ],
+        "n": 2048
+       }
+      }
+     },
+     "caveat": "HRC trains its realizer with no concepts on only the R0 share of rows (0.05, weight 0.10) and generates video in 4 passes (G-FLAT: 8); poor no-concept HRC performance is therefore NOT evidence of a realization failure",
+     "concepts_help_realization": true,
+     "answer_yes_T2_end": false
+    },
+    "D_architecture": {
+     "question": "Does ordinary HRC generation outperform G-FLAT and G-HIER under matched inference compute?",
+     "answer_yes_vs_GHIER_primary": false,
+     "answer_yes_vs_GFLAT": false,
+     "levels": {
+      "HRC_PRIOR": {
+       "LEGAL": 0.326171875,
+       "VREF": 0.5693359375,
+       "IDN": null,
+       "DET_px": 2.8393654823303223
+      },
+      "COV_over_ceiling": 0.5647618123605317,
+      "GHIER": {
+       "LEGAL": 0.53564453125,
+       "VREF": 0.71630859375,
+       "IDN": null,
+       "DET_px": 2.0497570037841797
+      },
+      "GFLAT": {
+       "LEGAL": 0.51904296875,
+       "VREF": 0.70654296875,
+       "IDN": null,
+       "DET_px": 2.121358871459961
+      }
+     },
+     "diffs": {
+      "GHIER": {
+       "LEGAL": {
+        "est": -0.20947265625,
+        "ci95": [
+         -0.23583984375,
+         -0.18212890625
+        ],
+        "ci90": [
+         -0.23095703125,
+         -0.1875
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.14697265625,
+        "ci95": [
+         -0.17139892578125,
+         -0.12158203125
+        ],
+        "ci90": [
+         -0.16796875,
+         -0.12548828125
+        ],
+        "n": 2048
+       }
+      },
+      "GFLAT": {
+       "LEGAL": {
+        "est": -0.19287109375,
+        "ci95": [
+         -0.21923828125,
+         -0.16697998046875018
+        ],
+        "ci90": [
+         -0.21484375,
+         -0.1708984375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.13720703125,
+        "ci95": [
+         -0.16259765625,
+         -0.11181640625
+        ],
+        "ci90": [
+         -0.158203125,
+         -0.1162109375
+        ],
+        "n": 2048
+       }
+      }
+     },
+     "compute": {
+      "passes_per_sample": {
+       "HRC": 8,
+       "GFLAT": 8,
+       "GHIER": 8
+      },
+      "inference_GFLOPs_per_sample": {
+       "HRC": 147.8,
+       "GFLAT": 141.4
+      },
+      "note": "matched in generator passes (8 each); HRC uses 4.5% more FLOPs per sample (684 vs 660 tokens)"
+     },
+     "compute_matched_training_controls": "not trained (approval required): G-FLAT with HRC's ARDM objective and masking; G-FLAT / G-HIER for 7,924 steps (training-FLOP match)"
+    },
+    "curves": [
+     {
+      "step": 500,
+      "PRIOR": {
+       "LEGAL": 0.0,
+       "VREF": 0.0,
+       "IDN": 0.900398406374502,
+       "DET_px": 13.660956382751465
+      },
+      "ORACLE": {
+       "LEGAL": 0.0,
+       "VREF": 0.0,
+       "IDN": 0.8924302788844621,
+       "DET_px": 13.62524700164795
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0,
+       "VREF": 0.0,
+       "IDN": 0.8995983935742972,
+       "DET_px": 13.771848678588867
+      },
+      "PRIOR_COV_over_ceiling": 0.0,
+      "PRIOR_COV": 0.0,
+      "representation": {
+       "gain": -0.4751,
+       "gain1": -0.1788,
+       "gain2": -0.2911,
+       "gain2_given_1": -0.2963,
+       "gain_shuf": -0.0044,
+       "gain1_shuf": -0.0057,
+       "gain2_shuf": 0.0,
+       "kl1_level": 0.7809,
+       "kl2_level": 0.5004,
+       "active1": 4,
+       "active2": 0,
+       "active1_share": 0.5,
+       "active2_share": 0.0,
+       "hit1": 0.585,
+       "hit2": 0.2295,
+       "Hq1": 2.6619,
+       "Hq2": 4.272,
+       "distinct_z1_codes": 193,
+       "distinct_z2_codes": 244
+      }
+     },
+     {
+      "step": 1000,
+      "PRIOR": {
+       "LEGAL": 0.01171875,
+       "VREF": 0.0390625,
+       "IDN": 0.9676113360323887,
+       "DET_px": 7.017043590545654
+      },
+      "ORACLE": {
+       "LEGAL": 0.0234375,
+       "VREF": 0.046875,
+       "IDN": 0.9718875502008032,
+       "DET_px": 6.803070068359375
+      },
+      "NOPLAN": {
+       "LEGAL": 0.015625,
+       "VREF": 0.0390625,
+       "IDN": 0.9760956175298805,
+       "DET_px": 7.078824996948242
+      },
+      "PRIOR_COV_over_ceiling": 0.03805413887799137,
+      "PRIOR_COV": 0.02444556451612903,
+      "representation": {
+       "gain": 3.417,
+       "gain1": 3.4909,
+       "gain2": 0.2467,
+       "gain2_given_1": -0.0739,
+       "gain_shuf": 8.4119,
+       "gain1_shuf": 7.7502,
+       "gain2_shuf": 0.9079,
+       "kl1_level": 2.9749,
+       "kl2_level": 4.0388,
+       "active1": 8,
+       "active2": 15,
+       "active1_share": 1.0,
+       "active2_share": 0.9375,
+       "hit1": 0.2158,
+       "hit2": 0.144,
+       "Hq1": 3.8397,
+       "Hq2": 4.5882,
+       "distinct_z1_codes": 233,
+       "distinct_z2_codes": 255
+      }
+     },
+     {
+      "step": 1500,
+      "PRIOR": {
+       "LEGAL": 0.0703125,
+       "VREF": 0.19140625,
+       "IDN": 0.9880952380952381,
+       "DET_px": 5.388986587524414
+      },
+      "ORACLE": {
+       "LEGAL": 0.078125,
+       "VREF": 0.22265625,
+       "IDN": 0.97165991902834,
+       "DET_px": 4.794740676879883
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0390625,
+       "VREF": 0.1640625,
+       "IDN": 0.9803921568627451,
+       "DET_px": 5.277309894561768
+      },
+      "PRIOR_COV_over_ceiling": 0.14829344841114164,
+      "PRIOR_COV": 0.09526209677419355,
+      "representation": {
+       "gain": 3.6051,
+       "gain1": 2.8134,
+       "gain2": -0.4984,
+       "gain2_given_1": 0.7917,
+       "gain_shuf": 20.7308,
+       "gain1_shuf": 11.6958,
+       "gain2_shuf": 9.1034,
+       "kl1_level": 4.5605,
+       "kl2_level": 4.4407,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.3013,
+       "hit2": 0.1665,
+       "Hq1": 3.1674,
+       "Hq2": 4.1837,
+       "distinct_z1_codes": 216,
+       "distinct_z2_codes": 253
+      }
+     },
+     {
+      "step": 1600,
+      "PRIOR": {
+       "LEGAL": 0.0625,
+       "VREF": 0.18359375,
+       "IDN": 0.9322033898305084,
+       "DET_px": 5.571842193603516
+      },
+      "ORACLE": {
+       "LEGAL": 0.1015625,
+       "VREF": 0.265625,
+       "IDN": 0.9159663865546218,
+       "DET_px": 4.79280948638916
+      },
+      "NOPLAN": {
+       "LEGAL": 0.04296875,
+       "VREF": 0.1484375,
+       "IDN": 0.9380165289256198,
+       "DET_px": 5.568161964416504
+      },
+      "PRIOR_COV_over_ceiling": 0.14633189486072973,
+      "PRIOR_COV": 0.09400201612903226,
+      "representation": {
+       "gain": 10.6118,
+       "gain1": 6.5459,
+       "gain2": 3.2373,
+       "gain2_given_1": 4.0659,
+       "gain_shuf": 20.6713,
+       "gain1_shuf": 12.9539,
+       "gain2_shuf": 7.565,
+       "kl1_level": 4.5562,
+       "kl2_level": 6.6159,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.2866,
+       "hit2": 0.218,
+       "Hq1": 3.2556,
+       "Hq2": 3.7995,
+       "distinct_z1_codes": 214,
+       "distinct_z2_codes": 250
+      }
+     },
+     {
+      "step": 1750,
+      "PRIOR": {
+       "LEGAL": 0.0703125,
+       "VREF": 0.203125,
+       "IDN": 0.9404761904761905,
+       "DET_px": 5.159298419952393
+      },
+      "ORACLE": {
+       "LEGAL": 0.09375,
+       "VREF": 0.23046875,
+       "IDN": 0.9637096774193549,
+       "DET_px": 4.684680938720703
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0390625,
+       "VREF": 0.11328125,
+       "IDN": 0.9921875,
+       "DET_px": 5.561591148376465
+      },
+      "PRIOR_COV_over_ceiling": 0.18046292663789723,
+      "PRIOR_COV": 0.1159274193548387,
+      "representation": {
+       "gain": 7.8273,
+       "gain1": 3.5673,
+       "gain2": 3.4588,
+       "gain2_given_1": 4.26,
+       "gain_shuf": 17.3871,
+       "gain1_shuf": 7.4996,
+       "gain2_shuf": 10.4042,
+       "kl1_level": 4.0067,
+       "kl2_level": 4.5553,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.3438,
+       "hit2": 0.2271,
+       "Hq1": 3.0031,
+       "Hq2": 3.6811,
+       "distinct_z1_codes": 187,
+       "distinct_z2_codes": 240
+      }
+     },
+     {
+      "step": 2000,
+      "PRIOR": {
+       "LEGAL": 0.09765625,
+       "VREF": 0.1953125,
+       "IDN": 0.96,
+       "DET_px": 4.696376800537109
+      },
+      "ORACLE": {
+       "LEGAL": 0.109375,
+       "VREF": 0.33984375,
+       "IDN": 0.9518072289156626,
+       "DET_px": 4.251365661621094
+      },
+      "NOPLAN": {
+       "LEGAL": 0.06640625,
+       "VREF": 0.16796875,
+       "IDN": 0.968,
+       "DET_px": 4.805295467376709
+      },
+      "PRIOR_COV_over_ceiling": 0.2020400156924284,
+      "PRIOR_COV": 0.1297883064516129,
+      "representation": {
+       "gain": 6.026,
+       "gain1": 4.5641,
+       "gain2": 0.8838,
+       "gain2_given_1": 1.4618,
+       "gain_shuf": 15.8348,
+       "gain1_shuf": 6.611,
+       "gain2_shuf": 9.1658,
+       "kl1_level": 4.4976,
+       "kl2_level": 4.5268,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.3364,
+       "hit2": 0.3159,
+       "Hq1": 2.6782,
+       "Hq2": 3.3654,
+       "distinct_z1_codes": 179,
+       "distinct_z2_codes": 243
+      }
+     },
+     {
+      "step": 2500,
+      "PRIOR": {
+       "LEGAL": 0.140625,
+       "VREF": 0.3671875,
+       "IDN": 0.9190283400809717,
+       "DET_px": 4.132501602172852
+      },
+      "ORACLE": {
+       "LEGAL": 0.17578125,
+       "VREF": 0.3671875,
+       "IDN": 0.8911290322580645,
+       "DET_px": 3.716879367828369
+      },
+      "NOPLAN": {
+       "LEGAL": 0.09375,
+       "VREF": 0.25390625,
+       "IDN": 0.9206349206349206,
+       "DET_px": 4.40097188949585
+      },
+      "PRIOR_COV_over_ceiling": 0.29070223617104746,
+      "PRIOR_COV": 0.18674395161290322,
+      "representation": {
+       "gain": 6.6103,
+       "gain1": 2.1531,
+       "gain2": 3.7087,
+       "gain2_given_1": 4.4572,
+       "gain_shuf": 17.2755,
+       "gain1_shuf": 5.6964,
+       "gain2_shuf": 11.2603,
+       "kl1_level": 3.7255,
+       "kl2_level": 5.2283,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.4624,
+       "hit2": 0.3833,
+       "Hq1": 2.0263,
+       "Hq2": 2.6394,
+       "distinct_z1_codes": 133,
+       "distinct_z2_codes": 195
+      }
+     },
+     {
+      "step": 3000,
+      "PRIOR": {
+       "LEGAL": 0.140625,
+       "VREF": 0.34765625,
+       "IDN": 0.9288537549407114,
+       "DET_px": 4.157155990600586
+      },
+      "ORACLE": {
+       "LEGAL": 0.16796875,
+       "VREF": 0.3984375,
+       "IDN": 0.9047619047619048,
+       "DET_px": 3.6915442943573
+      },
+      "NOPLAN": {
+       "LEGAL": 0.10546875,
+       "VREF": 0.2578125,
+       "IDN": 0.9444444444444444,
+       "DET_px": 4.4428606033325195
+      },
+      "PRIOR_COV_over_ceiling": 0.27540211847783447,
+      "PRIOR_COV": 0.17691532258064516,
+      "representation": {
+       "gain": 7.8657,
+       "gain1": 4.1087,
+       "gain2": 2.546,
+       "gain2_given_1": 3.7571,
+       "gain_shuf": 20.8593,
+       "gain1_shuf": 7.8987,
+       "gain2_shuf": 13.0399,
+       "kl1_level": 4.1097,
+       "kl2_level": 5.3802,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.481,
+       "hit2": 0.3064,
+       "Hq1": 1.5275,
+       "Hq2": 2.9194,
+       "distinct_z1_codes": 93,
+       "distinct_z2_codes": 194
+      }
+     },
+     {
+      "step": 3500,
+      "PRIOR": {
+       "LEGAL": 0.1640625,
+       "VREF": 0.3046875,
+       "IDN": 0.9246031746031746,
+       "DET_px": 3.9624640941619873
+      },
+      "ORACLE": {
+       "LEGAL": 0.19921875,
+       "VREF": 0.3359375,
+       "IDN": 0.8685258964143426,
+       "DET_px": 3.6809256076812744
+      },
+      "NOPLAN": {
+       "LEGAL": 0.109375,
+       "VREF": 0.21484375,
+       "IDN": 0.9098039215686274,
+       "DET_px": 4.161086559295654
+      },
+      "PRIOR_COV_over_ceiling": 0.29384072185170657,
+      "PRIOR_COV": 0.18876008064516128,
+      "representation": {
+       "gain": 6.2189,
+       "gain1": 2.2041,
+       "gain2": 3.2612,
+       "gain2_given_1": 4.0147,
+       "gain_shuf": 17.2135,
+       "gain1_shuf": 7.2607,
+       "gain2_shuf": 10.0687,
+       "kl1_level": 3.893,
+       "kl2_level": 4.683,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.4824,
+       "hit2": 0.2939,
+       "Hq1": 1.3501,
+       "Hq2": 2.9243,
+       "distinct_z1_codes": 80,
+       "distinct_z2_codes": 173
+      }
+     },
+     {
+      "step": 3750,
+      "PRIOR": {
+       "LEGAL": 0.23046875,
+       "VREF": 0.42578125,
+       "IDN": 0.897119341563786,
+       "DET_px": 3.6916215419769287
+      },
+      "ORACLE": {
+       "LEGAL": 0.25390625,
+       "VREF": 0.4375,
+       "IDN": 0.819327731092437,
+       "DET_px": 3.4324750900268555
+      },
+      "NOPLAN": {
+       "LEGAL": 0.12109375,
+       "VREF": 0.328125,
+       "IDN": 0.876984126984127,
+       "DET_px": 4.015894412994385
+      },
+      "PRIOR_COV_over_ceiling": 0.36092585327579446,
+      "PRIOR_COV": 0.2318548387096774,
+      "representation": null
+     },
+     {
+      "step": 4000,
+      "PRIOR": {
+       "LEGAL": 0.17578125,
+       "VREF": 0.4296875,
+       "IDN": 0.7387755102040816,
+       "DET_px": 3.7740190029144287
+      },
+      "ORACLE": {
+       "LEGAL": 0.1953125,
+       "VREF": 0.484375,
+       "IDN": 0.8155737704918032,
+       "DET_px": 3.442599058151245
+      },
+      "NOPLAN": {
+       "LEGAL": 0.11328125,
+       "VREF": 0.25,
+       "IDN": 0.8611111111111112,
+       "DET_px": 4.079745769500732
+      },
+      "PRIOR_COV_over_ceiling": 0.34405649274225186,
+      "PRIOR_COV": 0.2210181451612903,
+      "representation": {
+       "gain": 7.7127,
+       "gain1": 4.0336,
+       "gain2": 2.4433,
+       "gain2_given_1": 3.6791,
+       "gain_shuf": 24.4305,
+       "gain1_shuf": 11.209,
+       "gain2_shuf": 13.8691,
+       "kl1_level": 3.519,
+       "kl2_level": 4.7714,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.5728,
+       "hit2": 0.3645,
+       "Hq1": 1.0271,
+       "Hq2": 2.6812,
+       "distinct_z1_codes": 52,
+       "distinct_z2_codes": 162
+      }
+     },
+     {
+      "step": 4500,
+      "PRIOR": {
+       "LEGAL": 0.23046875,
+       "VREF": 0.53125,
+       "IDN": 0.7740585774058577,
+       "DET_px": 3.4650774002075195
+      },
+      "ORACLE": {
+       "LEGAL": 0.265625,
+       "VREF": 0.5234375,
+       "IDN": 0.7627118644067796,
+       "DET_px": 3.14695143699646
+      },
+      "NOPLAN": {
+       "LEGAL": 0.1796875,
+       "VREF": 0.421875,
+       "IDN": 0.8089430894308943,
+       "DET_px": 3.6411609649658203
+      },
+      "PRIOR_COV_over_ceiling": 0.4319340918007062,
+      "PRIOR_COV": 0.2774697580645161,
+      "representation": {
+       "gain": 6.7073,
+       "gain1": 3.6242,
+       "gain2": 1.7182,
+       "gain2_given_1": 3.0831,
+       "gain_shuf": 23.0932,
+       "gain1_shuf": 10.6595,
+       "gain2_shuf": 13.1958,
+       "kl1_level": 3.6451,
+       "kl2_level": 4.8185,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.5249,
+       "hit2": 0.3748,
+       "Hq1": 1.0753,
+       "Hq2": 2.5076,
+       "distinct_z1_codes": 39,
+       "distinct_z2_codes": 146
+      }
+     },
+     {
+      "step": 5000,
+      "PRIOR": {
+       "LEGAL": 0.234375,
+       "VREF": 0.5078125,
+       "IDN": 0.7782258064516129,
+       "DET_px": 3.36660099029541
+      },
+      "ORACLE": {
+       "LEGAL": 0.265625,
+       "VREF": 0.54296875,
+       "IDN": 0.7408906882591093,
+       "DET_px": 3.064167022705078
+      },
+      "NOPLAN": {
+       "LEGAL": 0.1796875,
+       "VREF": 0.37109375,
+       "IDN": 0.8152610441767069,
+       "DET_px": 3.657879114151001
+      },
+      "PRIOR_COV_over_ceiling": 0.4244801883091409,
+      "PRIOR_COV": 0.27268145161290325,
+      "representation": {
+       "gain": 8.3833,
+       "gain1": 4.0038,
+       "gain2": 3.5241,
+       "gain2_given_1": 4.3795,
+       "gain_shuf": 24.1679,
+       "gain1_shuf": 9.2357,
+       "gain2_shuf": 16.1389,
+       "kl1_level": 3.3163,
+       "kl2_level": 6.062,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.543,
+       "hit2": 0.416,
+       "Hq1": 1.1164,
+       "Hq2": 2.2292,
+       "distinct_z1_codes": 34,
+       "distinct_z2_codes": 132
+      }
+     },
+     {
+      "step": 5500,
+      "PRIOR": {
+       "LEGAL": 0.27734375,
+       "VREF": 0.56640625,
+       "IDN": 0.7764227642276422,
+       "DET_px": 3.150219440460205
+      },
+      "ORACLE": {
+       "LEGAL": 0.28125,
+       "VREF": 0.5546875,
+       "IDN": 0.7580645161290323,
+       "DET_px": 2.992616891860962
+      },
+      "NOPLAN": {
+       "LEGAL": 0.19140625,
+       "VREF": 0.42578125,
+       "IDN": 0.8300395256916996,
+       "DET_px": 3.3348422050476074
+      },
+      "PRIOR_COV_over_ceiling": 0.45468811298548456,
+      "PRIOR_COV": 0.2920866935483871,
+      "representation": {
+       "gain": 8.415,
+       "gain1": 3.7691,
+       "gain2": 3.2862,
+       "gain2_given_1": 4.646,
+       "gain_shuf": 23.6649,
+       "gain1_shuf": 10.8952,
+       "gain2_shuf": 12.8579,
+       "kl1_level": 3.4634,
+       "kl2_level": 5.0169,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.5493,
+       "hit2": 0.4268,
+       "Hq1": 1.0614,
+       "Hq2": 2.1505,
+       "distinct_z1_codes": 30,
+       "distinct_z2_codes": 124
+      }
+     },
+     {
+      "step": 6000,
+      "PRIOR": {
+       "LEGAL": 0.30859375,
+       "VREF": 0.5703125,
+       "IDN": 0.7692307692307693,
+       "DET_px": 3.0948495864868164
+      },
+      "ORACLE": {
+       "LEGAL": 0.3671875,
+       "VREF": 0.59375,
+       "IDN": 0.7217741935483871,
+       "DET_px": 2.889646053314209
+      },
+      "NOPLAN": {
+       "LEGAL": 0.25,
+       "VREF": 0.44140625,
+       "IDN": 0.8253968253968254,
+       "DET_px": 3.2388296127319336
+      },
+      "PRIOR_COV_over_ceiling": 0.48214986269125154,
+      "PRIOR_COV": 0.3097278225806452,
+      "representation": {
+       "gain": 7.7484,
+       "gain1": 3.7206,
+       "gain2": 2.7891,
+       "gain2_given_1": 4.0279,
+       "gain_shuf": 22.5171,
+       "gain1_shuf": 9.8124,
+       "gain2_shuf": 12.3156,
+       "kl1_level": 3.3636,
+       "kl2_level": 4.4874,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.5459,
+       "hit2": 0.4556,
+       "Hq1": 1.0592,
+       "Hq2": 2.0597,
+       "distinct_z1_codes": 27,
+       "distinct_z2_codes": 115
+      }
+     },
+     {
+      "step": 6500,
+      "PRIOR": {
+       "LEGAL": 0.3125,
+       "VREF": 0.5390625,
+       "IDN": 0.7530364372469636,
+       "DET_px": 3.0668318271636963
+      },
+      "ORACLE": {
+       "LEGAL": 0.33984375,
+       "VREF": 0.5625,
+       "IDN": 0.720164609053498,
+       "DET_px": 2.9301838874816895
+      },
+      "NOPLAN": {
+       "LEGAL": 0.19921875,
+       "VREF": 0.4140625,
+       "IDN": 0.8433734939759037,
+       "DET_px": 3.2959043979644775
+      },
+      "PRIOR_COV_over_ceiling": 0.4990192232247941,
+      "PRIOR_COV": 0.32056451612903225,
+      "representation": {
+       "gain": 8.3082,
+       "gain1": 3.6049,
+       "gain2": 3.1077,
+       "gain2_given_1": 4.7033,
+       "gain_shuf": 24.2868,
+       "gain1_shuf": 11.0631,
+       "gain2_shuf": 12.9388,
+       "kl1_level": 3.4505,
+       "kl2_level": 5.0082,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.543,
+       "hit2": 0.4795,
+       "Hq1": 1.0261,
+       "Hq2": 1.8907,
+       "distinct_z1_codes": 27,
+       "distinct_z2_codes": 109
+      }
+     },
+     {
+      "step": 7000,
+      "PRIOR": {
+       "LEGAL": 0.34765625,
+       "VREF": 0.56640625,
+       "IDN": 0.7276422764227642,
+       "DET_px": 2.963167667388916
+      },
+      "ORACLE": {
+       "LEGAL": 0.328125,
+       "VREF": 0.58203125,
+       "IDN": 0.6544715447154471,
+       "DET_px": 2.8594305515289307
+      },
+      "NOPLAN": {
+       "LEGAL": 0.23828125,
+       "VREF": 0.4921875,
+       "IDN": 0.7935222672064778,
+       "DET_px": 3.2398574352264404
+      },
+      "PRIOR_COV_over_ceiling": 0.5323656335817968,
+      "PRIOR_COV": 0.3419858870967742,
+      "representation": {
+       "gain": 8.8507,
+       "gain1": 4.129,
+       "gain2": 3.2501,
+       "gain2_given_1": 4.7216,
+       "gain_shuf": 24.3681,
+       "gain1_shuf": 10.8895,
+       "gain2_shuf": 13.1802,
+       "kl1_level": 3.4974,
+       "kl2_level": 4.9615,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.5591,
+       "hit2": 0.4802,
+       "Hq1": 0.9852,
+       "Hq2": 1.874,
+       "distinct_z1_codes": 26,
+       "distinct_z2_codes": 108
+      }
+     },
+     {
+      "step": 7500,
+      "PRIOR": {
+       "LEGAL": 0.3359375,
+       "VREF": 0.5859375,
+       "IDN": 0.7379032258064516,
+       "DET_px": 2.954636573791504
+      },
+      "ORACLE": {
+       "LEGAL": 0.35546875,
+       "VREF": 0.59375,
+       "IDN": 0.6735537190082644,
+       "DET_px": 2.8278722763061523
+      },
+      "NOPLAN": {
+       "LEGAL": 0.25390625,
+       "VREF": 0.47265625,
+       "IDN": 0.784,
+       "DET_px": 3.2136528491973877
+      },
+      "PRIOR_COV_over_ceiling": 0.5374656728128678,
+      "PRIOR_COV": 0.34526209677419356,
+      "representation": {
+       "gain": 8.5911,
+       "gain1": 3.9229,
+       "gain2": 3.1734,
+       "gain2_given_1": 4.6682,
+       "gain_shuf": 24.2994,
+       "gain1_shuf": 11.0284,
+       "gain2_shuf": 12.978,
+       "kl1_level": 3.4943,
+       "kl2_level": 4.8878,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.5532,
+       "hit2": 0.4829,
+       "Hq1": 0.9961,
+       "Hq2": 1.882,
+       "distinct_z1_codes": 26,
+       "distinct_z2_codes": 108
+      }
+     }
+    ],
+    "at_step_3750": {
+     "levels": {
+      "HRC_PRIOR_3750": {
+       "LEGAL": 0.21435546875,
+       "VREF": 0.43798828125,
+       "IDN": 0.863265306122449,
+       "DET_px": 3.603330612182617,
+       "COV_over_ceiling": 0.3941010963422916
+      },
+      "HRC_ORACLE_3750": {
+       "LEGAL": 0.248046875,
+       "VREF": 0.50732421875,
+       "IDN": 0.8219106957424714,
+       "DET_px": 3.323321580886841
+      },
+      "GFLAT_3750": {
+       "LEGAL": 0.35009765625,
+       "VREF": 0.58837890625,
+       "IDN": 0.6165221825599184,
+       "DET_px": 2.8005456924438477,
+       "COV_over_ceiling": 0.5707771417483264
+      },
+      "GFLAT_final": {
+       "LEGAL": 0.51904296875,
+       "VREF": 0.70654296875,
+       "IDN": null,
+       "DET_px": 2.121358871459961
+      },
+      "GHIER_3750": {
+       "LEGAL": 0.43115234375,
+       "VREF": 0.67041015625,
+       "IDN": 0.6747547754259163,
+       "DET_px": 2.46103835105896,
+       "COV_over_ceiling": 0.6472300378383623
+      },
+      "GHIER_final": {
+       "LEGAL": 0.53564453125,
+       "VREF": 0.71630859375,
+       "IDN": null,
+       "DET_px": 2.0497570037841797
+      }
+     },
+     "diffs": {
+      "HRC_PRIOR_3750_minus_GFLAT_3750": {
+       "LEGAL": {
+        "est": -0.1357421875,
+        "ci95": [
+         -0.16015625,
+         -0.11083984375
+        ],
+        "ci90": [
+         -0.15625,
+         -0.11474609375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.150390625,
+        "ci95": [
+         -0.17724609375,
+         -0.12353515625
+        ],
+        "ci90": [
+         -0.1728515625,
+         -0.12744140625
+        ],
+        "n": 2048
+       }
+      },
+      "HRC_ORACLE_3750_minus_GFLAT_3750": {
+       "LEGAL": {
+        "est": -0.10205078125,
+        "ci95": [
+         -0.12744140625,
+         -0.07666015625
+        ],
+        "ci90": [
+         -0.12353515625,
+         -0.08056640625
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.0810546875,
+        "ci95": [
+         -0.10841064453124999,
+         -0.05322265625
+        ],
+        "ci90": [
+         -0.1044921875,
+         -0.0576171875
+        ],
+        "n": 2048
+       }
+      },
+      "HRC_PRIOR_3750_minus_GHIER_3750": {
+       "LEGAL": {
+        "est": -0.216796875,
+        "ci95": [
+         -0.24169921875,
+         -0.19189453125
+        ],
+        "ci90": [
+         -0.23779296875,
+         -0.19580078125
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.232421875,
+        "ci95": [
+         -0.259765625,
+         -0.20556640625
+        ],
+        "ci90": [
+         -0.2548828125,
+         -0.20947265625
+        ],
+        "n": 2048
+       }
+      },
+      "HRC_ORACLE_3750_minus_GHIER_3750": {
+       "LEGAL": {
+        "est": -0.18310546875,
+        "ci95": [
+         -0.208984375,
+         -0.1572265625
+        ],
+        "ci90": [
+         -0.20458984375,
+         -0.16162109375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.1630859375,
+        "ci95": [
+         -0.18994140625,
+         -0.13621826171875018
+        ],
+        "ci90": [
+         -0.185546875,
+         -0.140625
+        ],
+        "n": 2048
+       }
+      }
+     },
+     "note": "the preregistered T2 midpoint threshold (ORACLE LEGAL 0.55) is compared here, descriptively only, with what the baselines reach at the same step; the threshold and the T2 failure are unchanged"
+    }
+   }
+  },
+  "s41": {
+   "arm": "HRCv2x_s41",
+   "superiority": {
+    "levels": {
+     "HRC_PRIOR": {
+      "LEGAL": 0.3134765625,
+      "VREF": 0.58056640625,
+      "IDN": null,
+      "DET_px": 2.8645505905151367
+     },
+     "COV_over_ceiling": 0.5713592703987581,
+     "GHIER": {
+      "LEGAL": 0.53173828125,
+      "VREF": 0.72216796875,
+      "IDN": null,
+      "DET_px": 2.003225803375244
+     },
+     "GFLAT": {
+      "LEGAL": 0.50439453125,
+      "VREF": 0.69677734375,
+      "IDN": null,
+      "DET_px": 2.085115671157837
+     }
+    },
+    "diffs": {
+     "GHIER": {
+      "LEGAL": {
+       "est": -0.21826171875,
+       "ci95": [
+        -0.24462890625,
+        -0.19140625
+       ],
+       "ci90": [
+        -0.240234375,
+        -0.1953125
+       ],
+       "n": 2048
+      },
+      "VREF": {
+       "est": -0.1416015625,
+       "ci95": [
+        -0.166015625,
+        -0.11669921875
+       ],
+       "ci90": [
+        -0.162109375,
+        -0.12060546875
+       ],
+       "n": 2048
+      }
+     },
+     "GFLAT": {
+      "LEGAL": {
+       "est": -0.19091796875,
+       "ci95": [
+        -0.21728515625,
+        -0.166015625
+       ],
+       "ci90": [
+        -0.212890625,
+        -0.16943359375
+       ],
+       "n": 2048
+      },
+      "VREF": {
+       "est": -0.1162109375,
+       "ci95": [
+        -0.14111328125,
+        -0.0908203125
+       ],
+       "ci90": [
+        -0.13671875,
+        -0.09521484375
+       ],
+       "n": 2048
+      }
+     }
+    },
+    "primary_pass_vs_GHIER": false,
+    "same_rule_vs_GFLAT": false
+   },
+   "realization": {
+    "ORACLE": {
+     "LEGAL": 0.36181640625,
+     "VREF": 0.64111328125,
+     "IDN": 0.6560738083034341,
+     "DET_px": 2.673041820526123
+    },
+    "gain_nats": 10.937700271606445,
+    "bound_nats": 1021.5669555664062,
+    "T2_flag": true,
+    "true_shuffled_none": {
+     "both_true_vs_shuffled": {
+      "est": 30.230601131916046,
+      "ci95": [
+       26.918178752064705,
+       33.78926607221365
+      ],
+      "ci90": [
+       27.449103170633315,
+       33.139387267827985
+      ],
+      "n": 1024
+     },
+     "both_true_vs_none": {
+      "est": 10.937700927257538,
+      "ci95": [
+       9.479904352128505,
+       12.470060950517652
+      ],
+      "ci90": [
+       9.733623653650284,
+       12.198770242929458
+      ],
+      "n": 1024
+     },
+     "z1_true_vs_shuffled": {
+      "est": 18.251861214637756,
+      "ci95": [
+       15.822608403861523,
+       20.805546393990515
+      ],
+      "ci90": [
+       16.22806059420109,
+       20.368488386273384
+      ],
+      "n": 1024
+     },
+     "z1_true_vs_none": {
+      "est": 7.125123858451843,
+      "ci95": [
+       6.007895967364311,
+       8.316053111851215
+      ],
+      "ci90": [
+       6.170591026544571,
+       8.134905457496641
+      ],
+      "n": 1024
+     },
+     "z2_true_vs_shuffled": {
+      "est": 13.952563285827637,
+      "ci95": [
+       11.909466262161732,
+       16.12099786400795
+      ],
+      "ci90": [
+       12.2251528352499,
+       15.726053723692894
+      ],
+      "n": 1024
+     },
+     "z2_true_vs_none": {
+      "est": 4.451263248920441,
+      "ci95": [
+       3.5621238127350807,
+       5.379541096091271
+      ],
+      "ci90": [
+       3.697490379214287,
+       5.227187767624854
+      ],
+      "n": 1024
+     },
+     "z2_given_z1": {
+      "est": 3.8125770688056946,
+      "ci95": [
+       3.1167273789644243,
+       4.548919226229191
+      ],
+      "ci90": [
+       3.2287455022335054,
+       4.424280521273611
+      ],
+      "n": 1024
+     }
+    }
+   },
+   "emergence": {
+    "conditions": {
+     "FULL": {
+      "LEGAL": 0.337890625,
+      "VREF": 0.634765625,
+      "IDN": 0.6476578411405295,
+      "DET_px": 2.669302225112915
+     },
+     "COARSE": {
+      "LEGAL": 0.296875,
+      "VREF": 0.59375,
+      "IDN": 0.6680244399185336,
+      "DET_px": 2.868028163909912
+     },
+     "FINE": {
+      "LEGAL": 0.2890625,
+      "VREF": 0.552734375,
+      "IDN": 0.71,
+      "DET_px": 2.8890531063079834
+     },
+     "NOPLAN": {
+      "LEGAL": 0.2109375,
+      "VREF": 0.458984375,
+      "IDN": 0.716024340770791,
+      "DET_px": 3.056421995162964
+     },
+     "RANDZ1": {
+      "LEGAL": 0.263671875,
+      "VREF": 0.517578125,
+      "IDN": 0.7663366336633664,
+      "DET_px": 3.032428741455078
+     },
+     "RANDZ2": {
+      "LEGAL": 0.28125,
+      "VREF": 0.55078125,
+      "IDN": 0.7062374245472837,
+      "DET_px": 2.996339797973633
+     },
+     "FULL_K2": {
+      "LEGAL": 0.337890625,
+      "VREF": 0.640625,
+      "IDN": 0.6522633744855967,
+      "DET_px": 2.6613638401031494
+     },
+     "RANDZ1_K2": {
+      "LEGAL": 0.263671875,
+      "VREF": 0.53515625,
+      "IDN": 0.7712031558185405,
+      "DET_px": 2.9584643840789795
+     },
+     "RANDZ2_K2": {
+      "LEGAL": 0.2890625,
+      "VREF": 0.5703125,
+      "IDN": 0.6754563894523327,
+      "DET_px": 2.9631240367889404
+     },
+     "SWAPZ1": {
+      "LEGAL": 0.267578125,
+      "VREF": 0.494140625,
+      "IDN": 0.693089430894309,
+      "DET_px": 3.24741792678833
+     },
+     "REGEN": {
+      "LEGAL": 0.357421875,
+      "VREF": 0.62890625,
+      "IDN": 0.6721311475409836,
+      "DET_px": 2.7921829223632812
+     },
+     "SWAPZ1_REGEN": {
+      "LEGAL": 0.2578125,
+      "VREF": 0.4765625,
+      "IDN": 0.7024291497975709,
+      "DET_px": 3.5086464881896973
+     }
+    },
+    "T1_flag": false,
+    "T1": {
+     "active1_share": 1.0,
+     "active2_share": 0.9375,
+     "kl1_level": 3.588189125061035,
+     "kl2_level": 3.423734664916992
+    },
+    "T3_flag": false,
+    "T3": {
+     "coarse_gain": 0.0859375,
+     "full_gain": 0.126953125
+    },
+    "T4_flag": false,
+    "T4": {
+     "D1_px": 5.585228501429109,
+     "D2_px": 5.187600023156846,
+     "raw_D1_px": 4.977094984516663,
+     "raw_D2_px": 4.521291995445667
+    },
+    "bypass": {
+     "FINE_minus_FULL_LEGAL": -0.048828125,
+     "FINE_minus_FULL_VREF": -0.08203125,
+     "disp_FINE_vs_FULL_px": 4.614731967139822,
+     "flag": false
+    },
+    "influence": {
+     "key_noise_px": 4.04293583196865,
+     "direct_z1_swap_px": 5.683476137432491,
+     "total_z1_swap_with_regen_px": 6.685540227625704,
+     "z2_regen_code_agreement_under_z1_swap": 0.828369140625,
+     "kl_p_z2_swap_z1_nats_per_slot": 0.13711415231227875,
+     "kl_p_z2_given_z1_vs_hidden_nats_per_slot": 0.07466799020767212
+    },
+    "influence_by_property": {
+     "motion": {
+      "key_noise": 0.7409591386950365,
+      "direct_z1": 1.0856653369019955,
+      "total_z1": 1.2441660893854358,
+      "random_z1": 0.9245929231503142,
+      "random_z2": 0.8597195832312008,
+      "indirect_share_of_total": 0.12739517162192776
+     },
+     "spatial": {
+      "key_noise": 7.409591386950365,
+      "direct_z1": 10.856653369019954,
+      "total_z1": 12.441660893854358,
+      "random_z1": 9.24592923150314,
+      "random_z2": 8.597195832312007,
+      "indirect_share_of_total": 0.12739517162192787
+     },
+     "identity_idn_failure": {
+      "FULL": 0.6476578411405295,
+      "COARSE": 0.6680244399185336,
+      "FINE": 0.71,
+      "NOPLAN": 0.716024340770791,
+      "RANDZ1": 0.7663366336633664,
+      "RANDZ2": 0.7062374245472837,
+      "FULL_K2": 0.6522633744855967,
+      "RANDZ1_K2": 0.7712031558185405,
+      "RANDZ2_K2": 0.6754563894523327,
+      "SWAPZ1": 0.693089430894309,
+      "REGEN": 0.6721311475409836,
+      "SWAPZ1_REGEN": 0.7024291497975709
+     }
+    },
+    "fix_coarse": {
+     "fixed_z1": {
+      "var_final": 100.22228768946181,
+      "var_velocity": 1.0022228768946182,
+      "pair_traj_dist": 4.955830948781238,
+      "LEGAL": 0.2998046875,
+      "VREF": 0.55859375
+     },
+     "independent": {
+      "var_final": 149.5078655014837,
+      "var_velocity": 1.4950786550148372,
+      "pair_traj_dist": 6.312504476368607,
+      "LEGAL": 0.29443359375,
+      "VREF": 0.5654296875
+     },
+     "ratio_var_final": 0.6703479268685514,
+     "ratio_var_velocity": 0.6703479268685514,
+     "ratio_pair_traj_dist": 0.7850815737769072
+    },
+    "probes": {
+     "motion": {
+      "context_only": 0.5610551867207856,
+      "z1": 0.1670909411083285,
+      "context+z1": 0.704554482037217,
+      "gain_over_context_z1": 0.14349929531643146,
+      "z2": 0.1003054713277523,
+      "context+z2": 0.6699337869549133,
+      "gain_over_context_z2": 0.10887860023412776,
+      "both": 0.22157632390333654,
+      "context+both": 0.7255145692269293,
+      "gain_over_context_both": 0.16445938250614367
+     },
+     "spatial": {
+      "context_only": 0.044988298309705965,
+      "z1": 0.32091233206029146,
+      "context+z1": 0.35724506853758964,
+      "gain_over_context_z1": 0.3122567702278837,
+      "z2": 0.24689031746906126,
+      "context+z2": 0.2818495528353596,
+      "gain_over_context_z2": 0.23686125452565365,
+      "both": 0.37160653471454047,
+      "context+both": 0.4028367072349519,
+      "gain_over_context_both": 0.35784840892524594
+     },
+     "identity": {
+      "z1": 0.132080078125,
+      "z2": 0.125,
+      "both": 0.1376953125,
+      "chance_majority": 0.1259765625
+     },
+     "uncertainty": {
+      "z1": 0.1438470878337938,
+      "z2": 0.1032368488491337,
+      "both": 0.15294874570937517
+     },
+     "t5_z1_from_z2_acc": 0.48468017578125,
+     "t5_z1_majority": 0.38348388671875
+    },
+    "T5_flag_descriptive": false,
+    "rate_reduction_z2_by_z1": 1.1369695663452148,
+    "pass": true
+   },
+   "predictability": {
+    "PRIOR_LEGAL": 0.3134765625,
+    "ORACLE_LEGAL": 0.36181640625,
+    "prior_oracle_gap": 0.04833984375,
+    "rates_nats": {
+     "kl1": 3.588189125061035,
+     "kl2": 3.423734664916992
+    },
+    "hit": {
+     "z1": 0.47265625,
+     "z2": 0.74969482421875
+    },
+    "T7": {
+     "ce_fac1": 1.6150299310684204,
+     "ce_mask1": 1.4106138944625854,
+     "ce_fac2": 0.9639188647270203,
+     "ce_mask2": 0.84914231300354
+    },
+    "T6": {
+     "ce_drop_m0_m1": {
+      "l1": 0.08881819248199463,
+      "l2": 0.025198280811309814
+     },
+     "SS_reference": 0.2592325210571289,
+     "flag": false
+    },
+    "curve": []
+   },
+   "optimization": {
+    "steps_logged": 76,
+    "loss_first": 11.685080000000001,
+    "loss_last": 5.47818,
+    "rec_R_first": 6.757115981158089,
+    "rec_R_last": 3.0057090849034926,
+    "rec_R0_last": 3.0357551125919118,
+    "gnorm_last": 4.08912,
+    "all_finite": true,
+    "val": [
+     {
+      "step": 500,
+      "rec_full": 2129.7024,
+      "rec_none": 2133.8291,
+      "gain": 4.1265,
+      "kl1_level": 2.166,
+      "kl2_level": 0.2159,
+      "active1": 8,
+      "active2": 0,
+      "hit1": 0.3584,
+      "hit2": 0.1929
+     },
+     {
+      "step": 1000,
+      "rec_full": 1722.5245,
+      "rec_none": 1725.4978,
+      "gain": 2.9732,
+      "kl1_level": 3.0789,
+      "kl2_level": 3.9686,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.0986,
+      "hit2": 0.4788
+     },
+     {
+      "step": 1500,
+      "rec_full": 1564.9578,
+      "rec_none": 1575.7361,
+      "gain": 10.7783,
+      "kl1_level": 5.0348,
+      "kl2_level": 3.8175,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.1904,
+      "hit2": 0.363
+     },
+     {
+      "step": 1600,
+      "rec_full": 1544.3745,
+      "rec_none": 1549.8401,
+      "gain": 5.4658,
+      "kl1_level": 3.7518,
+      "kl2_level": 5.5714,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.1299,
+      "hit2": 0.3767
+     },
+     {
+      "step": 1750,
+      "rec_full": 1521.1985,
+      "rec_none": 1527.472,
+      "gain": 6.2736,
+      "kl1_level": 3.938,
+      "kl2_level": 3.7514,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.1973,
+      "hit2": 0.429
+     },
+     {
+      "step": 2000,
+      "rec_full": 1468.051,
+      "rec_none": 1469.9595,
+      "gain": 1.9085,
+      "kl1_level": 3.9448,
+      "kl2_level": 5.9724,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.2607,
+      "hit2": 0.491
+     },
+     {
+      "step": 2500,
+      "rec_full": 1379.0054,
+      "rec_none": 1382.7979,
+      "gain": 3.7925,
+      "kl1_level": 3.8326,
+      "kl2_level": 4.2708,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.2739,
+      "hit2": 0.5635
+     },
+     {
+      "step": 3000,
+      "rec_full": 1298.6929,
+      "rec_none": 1306.5635,
+      "gain": 7.8707,
+      "kl1_level": 4.2008,
+      "kl2_level": 3.9925,
+      "active1": 8,
+      "active2": 15,
+      "hit1": 0.3032,
+      "hit2": 0.5681
+     },
+     {
+      "step": 3500,
+      "rec_full": 1223.6299,
+      "rec_none": 1230.8218,
+      "gain": 7.192,
+      "kl1_level": 3.8026,
+      "kl2_level": 3.773,
+      "active1": 8,
+      "active2": 15,
+      "hit1": 0.3311,
+      "hit2": 0.5732
+     },
+     {
+      "step": 4000,
+      "rec_full": 1170.6193,
+      "rec_none": 1174.826,
+      "gain": 4.2067,
+      "kl1_level": 3.8826,
+      "kl2_level": 4.2755,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.3301,
+      "hit2": 0.5701
+     },
+     {
+      "step": 4500,
+      "rec_full": 1124.8979,
+      "rec_none": 1132.9406,
+      "gain": 8.0427,
+      "kl1_level": 3.8736,
+      "kl2_level": 3.8509,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.4204,
+      "hit2": 0.6479
+     },
+     {
+      "step": 5000,
+      "rec_full": 1089.2964,
+      "rec_none": 1095.9912,
+      "gain": 6.6948,
+      "kl1_level": 4.037,
+      "kl2_level": 4.2215,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.4185,
+      "hit2": 0.6692
+     },
+     {
+      "step": 5500,
+      "rec_full": 1062.1428,
+      "rec_none": 1069.9252,
+      "gain": 7.7823,
+      "kl1_level": 3.7527,
+      "kl2_level": 4.2128,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.4434,
+      "hit2": 0.668
+     },
+     {
+      "step": 6000,
+      "rec_full": 1039.407,
+      "rec_none": 1047.6482,
+      "gain": 8.2413,
+      "kl1_level": 3.9349,
+      "kl2_level": 3.9198,
+      "active1": 8,
+      "active2": 16,
+      "hit1": 0.459,
+      "hit2": 0.6895
+     },
+     {
+      "step": 6500,
+      "rec_full": 1025.4277,
+      "rec_none": 1033.5122,
+      "gain": 8.0844,
+      "kl1_level": 3.8695,
+      "kl2_level": 3.7908,
+      "active1": 8,
+      "active2": 15,
+      "hit1": 0.4556,
+      "hit2": 0.7178
+     },
+     {
+      "step": 7000,
+      "rec_full": 1017.3794,
+      "rec_none": 1026.0885,
+      "gain": 8.7091,
+      "kl1_level": 3.8505,
+      "kl2_level": 3.667,
+      "active1": 8,
+      "active2": 15,
+      "hit1": 0.4692,
+      "hit2": 0.7319
+     },
+     {
+      "step": 7500,
+      "rec_full": 1015.2981,
+      "rec_none": 1023.7366,
+      "gain": 8.4384,
+      "kl1_level": 3.8416,
+      "kl2_level": 3.677,
+      "active1": 8,
+      "active2": 15,
+      "hit1": 0.4658,
+      "hit2": 0.7339
+     }
+    ],
+    "loss_decreased": true
+   },
+   "diagnosis": [
+    "realization: concepts not informative enough, or the realizer does not use them (T2)"
+   ],
+   "revision_followup_eligible": true,
+   "exploratory": {
+    "label": "EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result.",
+    "A_representation": {
+     "question": "Did the model discover two genuinely useful and distinct concept levels?",
+     "answer_yes": true,
+     "useful_z1_alone": true,
+     "useful_z2_alone": true,
+     "z2_adds_beyond_z1": true,
+     "distinct_levels": true,
+     "preregistered_emergence_pass": true,
+     "flags": {
+      "T1": false,
+      "T3": false,
+      "T4": false,
+      "T5_descriptive": false,
+      "bypass": false
+     },
+     "evidence": {
+      "true_shuffled_none": {
+       "both_true_vs_shuffled": {
+        "est": 30.230601131916046,
+        "ci95": [
+         26.918178752064705,
+         33.78926607221365
+        ],
+        "ci90": [
+         27.449103170633315,
+         33.139387267827985
+        ],
+        "n": 1024
+       },
+       "both_true_vs_none": {
+        "est": 10.937700927257538,
+        "ci95": [
+         9.479904352128505,
+         12.470060950517652
+        ],
+        "ci90": [
+         9.733623653650284,
+         12.198770242929458
+        ],
+        "n": 1024
+       },
+       "z1_true_vs_shuffled": {
+        "est": 18.251861214637756,
+        "ci95": [
+         15.822608403861523,
+         20.805546393990515
+        ],
+        "ci90": [
+         16.22806059420109,
+         20.368488386273384
+        ],
+        "n": 1024
+       },
+       "z1_true_vs_none": {
+        "est": 7.125123858451843,
+        "ci95": [
+         6.007895967364311,
+         8.316053111851215
+        ],
+        "ci90": [
+         6.170591026544571,
+         8.134905457496641
+        ],
+        "n": 1024
+       },
+       "z2_true_vs_shuffled": {
+        "est": 13.952563285827637,
+        "ci95": [
+         11.909466262161732,
+         16.12099786400795
+        ],
+        "ci90": [
+         12.2251528352499,
+         15.726053723692894
+        ],
+        "n": 1024
+       },
+       "z2_true_vs_none": {
+        "est": 4.451263248920441,
+        "ci95": [
+         3.5621238127350807,
+         5.379541096091271
+        ],
+        "ci90": [
+         3.697490379214287,
+         5.227187767624854
+        ],
+        "n": 1024
+       },
+       "z2_given_z1": {
+        "est": 3.8125770688056946,
+        "ci95": [
+         3.1167273789644243,
+         4.548919226229191
+        ],
+        "ci90": [
+         3.2287455022335054,
+         4.424280521273611
+        ],
+        "n": 1024
+       }
+      },
+      "T3": {
+       "coarse_gain": 0.0859375,
+       "full_gain": 0.126953125
+      },
+      "T4": {
+       "D1_px": 5.585228501429109,
+       "D2_px": 5.187600023156846,
+       "raw_D1_px": 4.977094984516663,
+       "raw_D2_px": 4.521291995445667
+      },
+      "probes": {
+       "motion": {
+        "context_only": 0.5610551867207856,
+        "z1": 0.1670909411083285,
+        "context+z1": 0.704554482037217,
+        "gain_over_context_z1": 0.14349929531643146,
+        "z2": 0.1003054713277523,
+        "context+z2": 0.6699337869549133,
+        "gain_over_context_z2": 0.10887860023412776,
+        "both": 0.22157632390333654,
+        "context+both": 0.7255145692269293,
+        "gain_over_context_both": 0.16445938250614367
+       },
+       "spatial": {
+        "context_only": 0.044988298309705965,
+        "z1": 0.32091233206029146,
+        "context+z1": 0.35724506853758964,
+        "gain_over_context_z1": 0.3122567702278837,
+        "z2": 0.24689031746906126,
+        "context+z2": 0.2818495528353596,
+        "gain_over_context_z2": 0.23686125452565365,
+        "both": 0.37160653471454047,
+        "context+both": 0.4028367072349519,
+        "gain_over_context_both": 0.35784840892524594
+       },
+       "identity": {
+        "z1": 0.132080078125,
+        "z2": 0.125,
+        "both": 0.1376953125,
+        "chance_majority": 0.1259765625
+       },
+       "uncertainty": {
+        "z1": 0.1438470878337938,
+        "z2": 0.1032368488491337,
+        "both": 0.15294874570937517
+       },
+       "t5_z1_from_z2_acc": 0.48468017578125,
+       "t5_z1_majority": 0.38348388671875
+      },
+      "fix_coarse": {
+       "fixed_z1": {
+        "var_final": 100.22228768946181,
+        "var_velocity": 1.0022228768946182,
+        "pair_traj_dist": 4.955830948781238,
+        "LEGAL": 0.2998046875,
+        "VREF": 0.55859375
+       },
+       "independent": {
+        "var_final": 149.5078655014837,
+        "var_velocity": 1.4950786550148372,
+        "pair_traj_dist": 6.312504476368607,
+        "LEGAL": 0.29443359375,
+        "VREF": 0.5654296875
+       },
+       "ratio_var_final": 0.6703479268685514,
+       "ratio_var_velocity": 0.6703479268685514,
+       "ratio_pair_traj_dist": 0.7850815737769072
+      },
+      "influence": {
+       "key_noise_px": 4.04293583196865,
+       "direct_z1_swap_px": 5.683476137432491,
+       "total_z1_swap_with_regen_px": 6.685540227625704,
+       "z2_regen_code_agreement_under_z1_swap": 0.828369140625,
+       "kl_p_z2_swap_z1_nats_per_slot": 0.13711415231227875,
+       "kl_p_z2_given_z1_vs_hidden_nats_per_slot": 0.07466799020767212
+      }
+     }
+    },
+    "B_predictability": {
+     "question": "Can the prior independently generate useful concepts from the observed context?",
+     "PRIOR_minus_NOPLAN": {
+      "LEGAL": {
+       "est": 0.107421875,
+       "ci95": [
+        0.064453125,
+        0.1484375
+       ],
+       "ci90": [
+        0.072265625,
+        0.142578125
+       ],
+       "n": 512
+      },
+      "VREF": {
+       "est": 0.13671875,
+       "ci95": [
+        0.087890625,
+        0.185546875
+       ],
+       "ci90": [
+        0.095703125,
+        0.177734375
+       ],
+       "n": 512
+      },
+      "n": 512
+     },
+     "ORACLE_minus_PRIOR": {
+      "LEGAL": {
+       "est": 0.04833984375,
+       "ci95": [
+        0.0244140625,
+        0.072265625
+       ],
+       "ci90": [
+        0.0283203125,
+        0.06787109375
+       ],
+       "n": 2048
+      },
+      "VREF": {
+       "est": 0.060546875,
+       "ci95": [
+        0.0361328125,
+        0.08447265625
+       ],
+       "ci90": [
+        0.0400390625,
+        0.0810546875
+       ],
+       "n": 2048
+      }
+     },
+     "PRIOR": {
+      "LEGAL": 0.3134765625,
+      "VREF": 0.58056640625,
+      "IDN": null,
+      "DET_px": 2.8645505905151367
+     },
+     "ORACLE": {
+      "LEGAL": 0.36181640625,
+      "VREF": 0.64111328125,
+      "IDN": 0.6560738083034341,
+      "DET_px": 2.673041820526123
+     },
+     "hit": {
+      "z1": 0.47265625,
+      "z2": 0.74969482421875
+     },
+     "T6": {
+      "ce_drop_m0_m1": {
+       "l1": 0.08881819248199463,
+       "l2": 0.025198280811309814
+      },
+      "SS_reference": 0.2592325210571289,
+      "flag": false
+     },
+     "T7": {
+      "ce_fac1": 1.6150299310684204,
+      "ce_mask1": 1.4106138944625854,
+      "ce_fac2": 0.9639188647270203,
+      "ce_mask2": 0.84914231300354
+     },
+     "answer_yes": true,
+     "share_of_oracle_benefit_LEGAL": 0.8461538461538461
+    },
+    "C_realization": {
+     "question": "Can the generator translate informative concepts into physically valid videos?",
+     "ORACLE": {
+      "LEGAL": 0.36181640625,
+      "VREF": 0.64111328125,
+      "IDN": 0.6560738083034341,
+      "DET_px": 2.673041820526123
+     },
+     "NOPLAN_0_511": {
+      "LEGAL": 0.2109375,
+      "VREF": 0.458984375,
+      "IDN": 0.716024340770791,
+      "DET_px": 3.056421995162964
+     },
+     "FULL_0_511": {
+      "LEGAL": 0.337890625,
+      "VREF": 0.634765625,
+      "IDN": 0.6476578411405295,
+      "DET_px": 2.669302225112915
+     },
+     "ORACLE_minus_NOPLAN": {
+      "LEGAL": {
+       "est": 0.126953125,
+       "ci95": [
+        0.08203125,
+        0.173828125
+       ],
+       "ci90": [
+        0.087890625,
+        0.166015625
+       ],
+       "n": 512
+      },
+      "VREF": {
+       "est": 0.17578125,
+       "ci95": [
+        0.12890625,
+        0.224609375
+       ],
+       "ci90": [
+        0.13671875,
+        0.216796875
+       ],
+       "n": 512
+      },
+      "n": 512
+     },
+     "T2_end_flag": true,
+     "T2_end_threshold": 0.6,
+     "gain_nats": 10.937700271606445,
+     "passes_diagnostic": {
+      "label": "DIAGNOSTIC: 8 vs 4 video-realization passes, concept draw fixed; NOT a compute-matched comparison (8 realization passes = 12 generator passes per sample vs G-FLAT's 8)",
+      "PRIOR4": {
+       "LEGAL": 0.3134765625,
+       "VREF": 0.58056640625,
+       "IDN": null,
+       "DET_px": 2.8645505905151367
+      },
+      "PRIOR8": {
+       "LEGAL": 0.31005859375,
+       "VREF": 0.5576171875,
+       "IDN": 0.6857142857142857,
+       "DET_px": 2.922564744949341
+      },
+      "ORACLE4": {
+       "LEGAL": 0.36181640625,
+       "VREF": 0.64111328125,
+       "IDN": 0.6560738083034341,
+       "DET_px": 2.673041820526123
+      },
+      "ORACLE8": {
+       "LEGAL": 0.34521484375,
+       "VREF": 0.6298828125,
+       "IDN": 0.6652998462327012,
+       "DET_px": 2.7212491035461426
+      },
+      "PRIOR8_minus_PRIOR4": {
+       "LEGAL": {
+        "est": -0.00341796875,
+        "ci95": [
+         -0.025390625,
+         0.0185546875
+        ],
+        "ci90": [
+         -0.02197265625,
+         0.01513671875
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.02294921875,
+        "ci95": [
+         -0.044921875,
+         -0.00048828125
+        ],
+        "ci90": [
+         -0.04150390625,
+         -0.00439453125
+        ],
+        "n": 2048
+       }
+      },
+      "ORACLE8_minus_ORACLE4": {
+       "LEGAL": {
+        "est": -0.0166015625,
+        "ci95": [
+         -0.0400390625,
+         0.005859375
+        ],
+        "ci90": [
+         -0.0361328125,
+         0.00244140625
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.01123046875,
+        "ci95": [
+         -0.033203125,
+         0.01123046875
+        ],
+        "ci90": [
+         -0.0302734375,
+         0.00732421875
+        ],
+        "n": 2048
+       }
+      }
+     },
+     "caveat": "HRC trains its realizer with no concepts on only the R0 share of rows (0.05, weight 0.10) and generates video in 4 passes (G-FLAT: 8); poor no-concept HRC performance is therefore NOT evidence of a realization failure",
+     "concepts_help_realization": true,
+     "answer_yes_T2_end": false
+    },
+    "D_architecture": {
+     "question": "Does ordinary HRC generation outperform G-FLAT and G-HIER under matched inference compute?",
+     "answer_yes_vs_GHIER_primary": false,
+     "answer_yes_vs_GFLAT": false,
+     "levels": {
+      "HRC_PRIOR": {
+       "LEGAL": 0.3134765625,
+       "VREF": 0.58056640625,
+       "IDN": null,
+       "DET_px": 2.8645505905151367
+      },
+      "COV_over_ceiling": 0.5713592703987581,
+      "GHIER": {
+       "LEGAL": 0.53173828125,
+       "VREF": 0.72216796875,
+       "IDN": null,
+       "DET_px": 2.003225803375244
+      },
+      "GFLAT": {
+       "LEGAL": 0.50439453125,
+       "VREF": 0.69677734375,
+       "IDN": null,
+       "DET_px": 2.085115671157837
+      }
+     },
+     "diffs": {
+      "GHIER": {
+       "LEGAL": {
+        "est": -0.21826171875,
+        "ci95": [
+         -0.24462890625,
+         -0.19140625
+        ],
+        "ci90": [
+         -0.240234375,
+         -0.1953125
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.1416015625,
+        "ci95": [
+         -0.166015625,
+         -0.11669921875
+        ],
+        "ci90": [
+         -0.162109375,
+         -0.12060546875
+        ],
+        "n": 2048
+       }
+      },
+      "GFLAT": {
+       "LEGAL": {
+        "est": -0.19091796875,
+        "ci95": [
+         -0.21728515625,
+         -0.166015625
+        ],
+        "ci90": [
+         -0.212890625,
+         -0.16943359375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.1162109375,
+        "ci95": [
+         -0.14111328125,
+         -0.0908203125
+        ],
+        "ci90": [
+         -0.13671875,
+         -0.09521484375
+        ],
+        "n": 2048
+       }
+      }
+     },
+     "compute": {
+      "passes_per_sample": {
+       "HRC": 8,
+       "GFLAT": 8,
+       "GHIER": 8
+      },
+      "inference_GFLOPs_per_sample": {
+       "HRC": 147.8,
+       "GFLAT": 141.4
+      },
+      "note": "matched in generator passes (8 each); HRC uses 4.5% more FLOPs per sample (684 vs 660 tokens)"
+     },
+     "compute_matched_training_controls": "not trained (approval required): G-FLAT with HRC's ARDM objective and masking; G-FLAT / G-HIER for 7,924 steps (training-FLOP match)"
+    },
+    "curves": [
+     {
+      "step": 500,
+      "PRIOR": {
+       "LEGAL": 0.0,
+       "VREF": 0.0,
+       "IDN": 0.8729508196721312,
+       "DET_px": 13.42648696899414
+      },
+      "ORACLE": {
+       "LEGAL": 0.0,
+       "VREF": 0.0,
+       "IDN": 0.8663967611336032,
+       "DET_px": 13.454109191894531
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0,
+       "VREF": 0.0,
+       "IDN": 0.8714859437751004,
+       "DET_px": 13.928791999816895
+      },
+      "PRIOR_COV_over_ceiling": 0.0,
+      "PRIOR_COV": 0.0,
+      "representation": {
+       "gain": 4.1265,
+       "gain1": 3.2565,
+       "gain2": 1.109,
+       "gain2_given_1": 0.8701,
+       "gain_shuf": 0.1617,
+       "gain1_shuf": 0.1622,
+       "gain2_shuf": 0.0044,
+       "kl1_level": 2.166,
+       "kl2_level": 0.2159,
+       "active1": 8,
+       "active2": 0,
+       "active1_share": 1.0,
+       "active2_share": 0.0,
+       "hit1": 0.3584,
+       "hit2": 0.1929,
+       "Hq1": 3.2756,
+       "Hq2": 4.4443,
+       "distinct_z1_codes": 216,
+       "distinct_z2_codes": 244
+      }
+     },
+     {
+      "step": 1000,
+      "PRIOR": {
+       "LEGAL": 0.00390625,
+       "VREF": 0.04296875,
+       "IDN": 0.9598393574297188,
+       "DET_px": 6.748998165130615
+      },
+      "ORACLE": {
+       "LEGAL": 0.0234375,
+       "VREF": 0.08984375,
+       "IDN": 0.9635627530364372,
+       "DET_px": 6.224454879760742
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0078125,
+       "VREF": 0.02734375,
+       "IDN": 0.967741935483871,
+       "DET_px": 7.127825736999512
+      },
+      "PRIOR_COV_over_ceiling": 0.08748528834837191,
+      "PRIOR_COV": 0.05619959677419355,
+      "representation": {
+       "gain": 2.9732,
+       "gain1": 0.4968,
+       "gain2": 0.6031,
+       "gain2_given_1": 2.4765,
+       "gain_shuf": 7.9469,
+       "gain1_shuf": 6.0151,
+       "gain2_shuf": 1.2948,
+       "kl1_level": 3.0789,
+       "kl2_level": 3.9686,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.0986,
+       "hit2": 0.4788,
+       "Hq1": 3.801,
+       "Hq2": 2.5417,
+       "distinct_z1_codes": 202,
+       "distinct_z2_codes": 214
+      }
+     },
+     {
+      "step": 1500,
+      "PRIOR": {
+       "LEGAL": 0.0546875,
+       "VREF": 0.18359375,
+       "IDN": 0.9061224489795918,
+       "DET_px": 5.385504245758057
+      },
+      "ORACLE": {
+       "LEGAL": 0.0703125,
+       "VREF": 0.234375,
+       "IDN": 0.9227642276422764,
+       "DET_px": 4.7151360511779785
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0390625,
+       "VREF": 0.13671875,
+       "IDN": 0.9475806451612904,
+       "DET_px": 5.421157360076904
+      },
+      "PRIOR_COV_over_ceiling": 0.1596704590035308,
+      "PRIOR_COV": 0.10257056451612903,
+      "representation": {
+       "gain": 10.7783,
+       "gain1": 5.8438,
+       "gain2": 4.1232,
+       "gain2_given_1": 4.9346,
+       "gain_shuf": 18.7244,
+       "gain1_shuf": 13.0097,
+       "gain2_shuf": 7.8212,
+       "kl1_level": 5.0348,
+       "kl2_level": 3.8175,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.1904,
+       "hit2": 0.363,
+       "Hq1": 2.961,
+       "Hq2": 3.0735,
+       "distinct_z1_codes": 179,
+       "distinct_z2_codes": 210
+      }
+     },
+     {
+      "step": 1600,
+      "PRIOR": {
+       "LEGAL": 0.0625,
+       "VREF": 0.12109375,
+       "IDN": 0.9641434262948207,
+       "DET_px": 5.659683704376221
+      },
+      "ORACLE": {
+       "LEGAL": 0.09375,
+       "VREF": 0.2265625,
+       "IDN": 0.9601593625498008,
+       "DET_px": 4.813756942749023
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0546875,
+       "VREF": 0.11328125,
+       "IDN": 0.9603174603174603,
+       "DET_px": 5.404465675354004
+      },
+      "PRIOR_COV_over_ceiling": 0.07493134562573558,
+      "PRIOR_COV": 0.04813508064516129,
+      "representation": {
+       "gain": 5.4658,
+       "gain1": 3.3214,
+       "gain2": 0.9274,
+       "gain2_given_1": 2.1443,
+       "gain_shuf": 13.771,
+       "gain1_shuf": 7.1656,
+       "gain2_shuf": 7.8902,
+       "kl1_level": 3.7518,
+       "kl2_level": 5.5714,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.1299,
+       "hit2": 0.3767,
+       "Hq1": 3.4284,
+       "Hq2": 2.8592,
+       "distinct_z1_codes": 182,
+       "distinct_z2_codes": 205
+      }
+     },
+     {
+      "step": 1750,
+      "PRIOR": {
+       "LEGAL": 0.05078125,
+       "VREF": 0.140625,
+       "IDN": 0.9090909090909091,
+       "DET_px": 5.471229076385498
+      },
+      "ORACLE": {
+       "LEGAL": 0.0703125,
+       "VREF": 0.21875,
+       "IDN": 0.9098712446351931,
+       "DET_px": 4.728597164154053
+      },
+      "NOPLAN": {
+       "LEGAL": 0.04296875,
+       "VREF": 0.14453125,
+       "IDN": 0.9344262295081968,
+       "DET_px": 5.512996673583984
+      },
+      "PRIOR_COV_over_ceiling": 0.15143193409180072,
+      "PRIOR_COV": 0.09727822580645161,
+      "representation": {
+       "gain": 6.2736,
+       "gain1": 3.7203,
+       "gain2": 2.1608,
+       "gain2_given_1": 2.5534,
+       "gain_shuf": 16.6332,
+       "gain1_shuf": 10.5507,
+       "gain2_shuf": 7.9045,
+       "kl1_level": 3.938,
+       "kl2_level": 3.7514,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.1973,
+       "hit2": 0.429,
+       "Hq1": 3.0498,
+       "Hq2": 2.8504,
+       "distinct_z1_codes": 153,
+       "distinct_z2_codes": 200
+      }
+     },
+     {
+      "step": 2000,
+      "PRIOR": {
+       "LEGAL": 0.09375,
+       "VREF": 0.18359375,
+       "IDN": 0.952191235059761,
+       "DET_px": 4.816848278045654
+      },
+      "ORACLE": {
+       "LEGAL": 0.125,
+       "VREF": 0.234375,
+       "IDN": 0.926829268292683,
+       "DET_px": 4.226502895355225
+      },
+      "NOPLAN": {
+       "LEGAL": 0.0703125,
+       "VREF": 0.16015625,
+       "IDN": 0.9642857142857143,
+       "DET_px": 5.045865535736084
+      },
+      "PRIOR_COV_over_ceiling": 0.2106708513142409,
+      "PRIOR_COV": 0.1353326612903226,
+      "representation": {
+       "gain": 1.9085,
+       "gain1": 4.3501,
+       "gain2": -3.9527,
+       "gain2_given_1": -2.4417,
+       "gain_shuf": 16.5994,
+       "gain1_shuf": 10.3106,
+       "gain2_shuf": 7.8071,
+       "kl1_level": 3.9448,
+       "kl2_level": 5.9724,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.2607,
+       "hit2": 0.491,
+       "Hq1": 2.6708,
+       "Hq2": 2.1694,
+       "distinct_z1_codes": 115,
+       "distinct_z2_codes": 181
+      }
+     },
+     {
+      "step": 2500,
+      "PRIOR": {
+       "LEGAL": 0.15625,
+       "VREF": 0.36328125,
+       "IDN": 0.9109311740890689,
+       "DET_px": 4.303742408752441
+      },
+      "ORACLE": {
+       "LEGAL": 0.1953125,
+       "VREF": 0.40625,
+       "IDN": 0.8770491803278688,
+       "DET_px": 3.829151153564453
+      },
+      "NOPLAN": {
+       "LEGAL": 0.1171875,
+       "VREF": 0.25390625,
+       "IDN": 0.9285714285714286,
+       "DET_px": 4.414766788482666
+      },
+      "PRIOR_COV_over_ceiling": 0.31306394664574344,
+      "PRIOR_COV": 0.20110887096774194,
+      "representation": {
+       "gain": 3.7925,
+       "gain1": -0.0533,
+       "gain2": 2.1047,
+       "gain2_given_1": 3.8459,
+       "gain_shuf": 15.4804,
+       "gain1_shuf": 8.287,
+       "gain2_shuf": 7.8078,
+       "kl1_level": 3.8326,
+       "kl2_level": 4.2708,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.2739,
+       "hit2": 0.5635,
+       "Hq1": 2.3526,
+       "Hq2": 1.8537,
+       "distinct_z1_codes": 89,
+       "distinct_z2_codes": 143
+      }
+     },
+     {
+      "step": 3000,
+      "PRIOR": {
+       "LEGAL": 0.1796875,
+       "VREF": 0.296875,
+       "IDN": 0.8791666666666667,
+       "DET_px": 4.522763729095459
+      },
+      "ORACLE": {
+       "LEGAL": 0.17578125,
+       "VREF": 0.4140625,
+       "IDN": 0.8143459915611815,
+       "DET_px": 3.6902365684509277
+      },
+      "NOPLAN": {
+       "LEGAL": 0.15625,
+       "VREF": 0.28125,
+       "IDN": 0.8699186991869918,
+       "DET_px": 4.344305038452148
+      },
+      "PRIOR_COV_over_ceiling": 0.2836406433895646,
+      "PRIOR_COV": 0.1822076612903226,
+      "representation": {
+       "gain": 7.8707,
+       "gain1": 2.4857,
+       "gain2": 5.2975,
+       "gain2_given_1": 5.385,
+       "gain_shuf": 18.5819,
+       "gain1_shuf": 10.2932,
+       "gain2_shuf": 9.3903,
+       "kl1_level": 4.2008,
+       "kl2_level": 3.9925,
+       "active1": 8,
+       "active2": 15,
+       "active1_share": 1.0,
+       "active2_share": 0.9375,
+       "hit1": 0.3032,
+       "hit2": 0.5681,
+       "Hq1": 1.9389,
+       "Hq2": 1.7824,
+       "distinct_z1_codes": 52,
+       "distinct_z2_codes": 121
+      }
+     },
+     {
+      "step": 3500,
+      "PRIOR": {
+       "LEGAL": 0.140625,
+       "VREF": 0.37109375,
+       "IDN": 0.8809523809523809,
+       "DET_px": 3.998438596725464
+      },
+      "ORACLE": {
+       "LEGAL": 0.19921875,
+       "VREF": 0.4375,
+       "IDN": 0.8647540983606558,
+       "DET_px": 3.522597074508667
+      },
+      "NOPLAN": {
+       "LEGAL": 0.109375,
+       "VREF": 0.23828125,
+       "IDN": 0.888,
+       "DET_px": 4.1689772605896
+      },
+      "PRIOR_COV_over_ceiling": 0.39113377795213816,
+      "PRIOR_COV": 0.2512600806451613,
+      "representation": {
+       "gain": 7.192,
+       "gain1": 4.2992,
+       "gain2": 2.5813,
+       "gain2_given_1": 2.8928,
+       "gain_shuf": 22.7445,
+       "gain1_shuf": 11.7918,
+       "gain2_shuf": 11.6392,
+       "kl1_level": 3.8026,
+       "kl2_level": 3.773,
+       "active1": 8,
+       "active2": 15,
+       "active1_share": 1.0,
+       "active2_share": 0.9375,
+       "hit1": 0.3311,
+       "hit2": 0.5732,
+       "Hq1": 1.7787,
+       "Hq2": 1.6622,
+       "distinct_z1_codes": 38,
+       "distinct_z2_codes": 97
+      }
+     },
+     {
+      "step": 3750,
+      "PRIOR": {
+       "LEGAL": 0.20703125,
+       "VREF": 0.37109375,
+       "IDN": 0.8821138211382114,
+       "DET_px": 3.8302299976348877
+      },
+      "ORACLE": {
+       "LEGAL": 0.23046875,
+       "VREF": 0.4765625,
+       "IDN": 0.8408163265306122,
+       "DET_px": 3.388277053833008
+      },
+      "NOPLAN": {
+       "LEGAL": 0.16796875,
+       "VREF": 0.3359375,
+       "IDN": 0.8531746031746031,
+       "DET_px": 3.991354465484619
+      },
+      "PRIOR_COV_over_ceiling": 0.3640643389564535,
+      "PRIOR_COV": 0.23387096774193547,
+      "representation": null
+     },
+     {
+      "step": 4000,
+      "PRIOR": {
+       "LEGAL": 0.2734375,
+       "VREF": 0.4609375,
+       "IDN": 0.8065843621399177,
+       "DET_px": 3.5795345306396484
+      },
+      "ORACLE": {
+       "LEGAL": 0.26171875,
+       "VREF": 0.4921875,
+       "IDN": 0.7708333333333334,
+       "DET_px": 3.303832530975342
+      },
+      "NOPLAN": {
+       "LEGAL": 0.15625,
+       "VREF": 0.35546875,
+       "IDN": 0.8346774193548387,
+       "DET_px": 3.6502773761749268
+      },
+      "PRIOR_COV_over_ceiling": 0.44723420949391923,
+      "PRIOR_COV": 0.2872983870967742,
+      "representation": {
+       "gain": 4.2067,
+       "gain1": 2.9288,
+       "gain2": 0.6768,
+       "gain2_given_1": 1.2779,
+       "gain_shuf": 20.5277,
+       "gain1_shuf": 12.4479,
+       "gain2_shuf": 8.709,
+       "kl1_level": 3.8826,
+       "kl2_level": 4.2755,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.3301,
+       "hit2": 0.5701,
+       "Hq1": 1.6224,
+       "Hq2": 1.5612,
+       "distinct_z1_codes": 30,
+       "distinct_z2_codes": 77
+      }
+     },
+     {
+      "step": 4500,
+      "PRIOR": {
+       "LEGAL": 0.25390625,
+       "VREF": 0.5,
+       "IDN": 0.776,
+       "DET_px": 3.414849042892456
+      },
+      "ORACLE": {
+       "LEGAL": 0.30078125,
+       "VREF": 0.5703125,
+       "IDN": 0.7692307692307693,
+       "DET_px": 3.1121199131011963
+      },
+      "NOPLAN": {
+       "LEGAL": 0.1875,
+       "VREF": 0.4140625,
+       "IDN": 0.8690476190476191,
+       "DET_px": 3.655071973800659
+      },
+      "PRIOR_COV_over_ceiling": 0.4597881522165555,
+      "PRIOR_COV": 0.29536290322580644,
+      "representation": {
+       "gain": 8.0427,
+       "gain1": 4.8932,
+       "gain2": 3.8326,
+       "gain2_given_1": 3.1495,
+       "gain_shuf": 20.4588,
+       "gain1_shuf": 11.9448,
+       "gain2_shuf": 10.0567,
+       "kl1_level": 3.8736,
+       "kl2_level": 3.8509,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.4204,
+       "hit2": 0.6479,
+       "Hq1": 1.3851,
+       "Hq2": 1.1839,
+       "distinct_z1_codes": 26,
+       "distinct_z2_codes": 66
+      }
+     },
+     {
+      "step": 5000,
+      "PRIOR": {
+       "LEGAL": 0.21875,
+       "VREF": 0.41015625,
+       "IDN": 0.7773279352226721,
+       "DET_px": 3.644679307937622
+      },
+      "ORACLE": {
+       "LEGAL": 0.21875,
+       "VREF": 0.5390625,
+       "IDN": 0.7327935222672065,
+       "DET_px": 3.0822997093200684
+      },
+      "NOPLAN": {
+       "LEGAL": 0.18359375,
+       "VREF": 0.3984375,
+       "IDN": 0.7991967871485943,
+       "DET_px": 3.5397684574127197
+      },
+      "PRIOR_COV_over_ceiling": 0.43546488819144763,
+      "PRIOR_COV": 0.27973790322580644,
+      "representation": {
+       "gain": 6.6948,
+       "gain1": 4.8697,
+       "gain2": 1.9667,
+       "gain2_given_1": 1.8251,
+       "gain_shuf": 20.5255,
+       "gain1_shuf": 11.5485,
+       "gain2_shuf": 10.4243,
+       "kl1_level": 4.037,
+       "kl2_level": 4.2215,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.4185,
+       "hit2": 0.6692,
+       "Hq1": 1.2937,
+       "Hq2": 1.0297,
+       "distinct_z1_codes": 24,
+       "distinct_z2_codes": 55
+      }
+     },
+     {
+      "step": 5500,
+      "PRIOR": {
+       "LEGAL": 0.28515625,
+       "VREF": 0.60546875,
+       "IDN": 0.6375,
+       "DET_px": 3.1215202808380127
+      },
+      "ORACLE": {
+       "LEGAL": 0.33203125,
+       "VREF": 0.65625,
+       "IDN": 0.6337448559670782,
+       "DET_px": 2.8364768028259277
+      },
+      "NOPLAN": {
+       "LEGAL": 0.23046875,
+       "VREF": 0.45703125,
+       "IDN": 0.7206477732793523,
+       "DET_px": 3.2775299549102783
+      },
+      "PRIOR_COV_over_ceiling": 0.5194193801490781,
+      "PRIOR_COV": 0.3336693548387097,
+      "representation": {
+       "gain": 7.7823,
+       "gain1": 5.3811,
+       "gain2": 2.4706,
+       "gain2_given_1": 2.4012,
+       "gain_shuf": 23.9393,
+       "gain1_shuf": 13.4521,
+       "gain2_shuf": 11.862,
+       "kl1_level": 3.7527,
+       "kl2_level": 4.2128,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.4434,
+       "hit2": 0.668,
+       "Hq1": 1.2414,
+       "Hq2": 1.0198,
+       "distinct_z1_codes": 23,
+       "distinct_z2_codes": 53
+      }
+     },
+     {
+      "step": 6000,
+      "PRIOR": {
+       "LEGAL": 0.28125,
+       "VREF": 0.5234375,
+       "IDN": 0.7768924302788844,
+       "DET_px": 3.055739641189575
+      },
+      "ORACLE": {
+       "LEGAL": 0.30859375,
+       "VREF": 0.6171875,
+       "IDN": 0.7211155378486056,
+       "DET_px": 2.772991180419922
+      },
+      "NOPLAN": {
+       "LEGAL": 0.203125,
+       "VREF": 0.4140625,
+       "IDN": 0.756,
+       "DET_px": 3.2502737045288086
+      },
+      "PRIOR_COV_over_ceiling": 0.5531581012161633,
+      "PRIOR_COV": 0.3553427419354839,
+      "representation": {
+       "gain": 8.2413,
+       "gain1": 6.1155,
+       "gain2": 2.4377,
+       "gain2_given_1": 2.1258,
+       "gain_shuf": 25.4664,
+       "gain1_shuf": 14.9774,
+       "gain2_shuf": 12.0109,
+       "kl1_level": 3.9349,
+       "kl2_level": 3.9198,
+       "active1": 8,
+       "active2": 16,
+       "active1_share": 1.0,
+       "active2_share": 1.0,
+       "hit1": 0.459,
+       "hit2": 0.6895,
+       "Hq1": 1.1594,
+       "Hq2": 0.9203,
+       "distinct_z1_codes": 21,
+       "distinct_z2_codes": 50
+      }
+     },
+     {
+      "step": 6500,
+      "PRIOR": {
+       "LEGAL": 0.296875,
+       "VREF": 0.54296875,
+       "IDN": 0.6544715447154471,
+       "DET_px": 3.0598113536834717
+      },
+      "ORACLE": {
+       "LEGAL": 0.35546875,
+       "VREF": 0.6328125,
+       "IDN": 0.6090534979423868,
+       "DET_px": 2.8180978298187256
+      },
+      "NOPLAN": {
+       "LEGAL": 0.21875,
+       "VREF": 0.45703125,
+       "IDN": 0.7479338842975206,
+       "DET_px": 3.183880567550659
+      },
+      "PRIOR_COV_over_ceiling": 0.5378579835229502,
+      "PRIOR_COV": 0.3455141129032258,
+      "representation": {
+       "gain": 8.0844,
+       "gain1": 5.9058,
+       "gain2": 2.5971,
+       "gain2_given_1": 2.1786,
+       "gain_shuf": 23.4813,
+       "gain1_shuf": 14.1895,
+       "gain2_shuf": 10.7497,
+       "kl1_level": 3.8695,
+       "kl2_level": 3.7908,
+       "active1": 8,
+       "active2": 15,
+       "active1_share": 1.0,
+       "active2_share": 0.9375,
+       "hit1": 0.4556,
+       "hit2": 0.7178,
+       "Hq1": 1.1498,
+       "Hq2": 0.7969,
+       "distinct_z1_codes": 20,
+       "distinct_z2_codes": 47
+      }
+     },
+     {
+      "step": 7000,
+      "PRIOR": {
+       "LEGAL": 0.30859375,
+       "VREF": 0.57421875,
+       "IDN": 0.6530612244897959,
+       "DET_px": 2.951321840286255
+      },
+      "ORACLE": {
+       "LEGAL": 0.35546875,
+       "VREF": 0.63671875,
+       "IDN": 0.6188524590163934,
+       "DET_px": 2.7324299812316895
+      },
+      "NOPLAN": {
+       "LEGAL": 0.20703125,
+       "VREF": 0.484375,
+       "IDN": 0.710204081632653,
+       "DET_px": 3.125776767730713
+      },
+      "PRIOR_COV_over_ceiling": 0.5527657905060809,
+      "PRIOR_COV": 0.3550907258064516,
+      "representation": {
+       "gain": 8.7091,
+       "gain1": 6.268,
+       "gain2": 2.8444,
+       "gain2_given_1": 2.4411,
+       "gain_shuf": 25.6552,
+       "gain1_shuf": 15.7127,
+       "gain2_shuf": 11.4339,
+       "kl1_level": 3.8505,
+       "kl2_level": 3.667,
+       "active1": 8,
+       "active2": 15,
+       "active1_share": 1.0,
+       "active2_share": 0.9375,
+       "hit1": 0.4692,
+       "hit2": 0.7319,
+       "Hq1": 1.1257,
+       "Hq2": 0.7676,
+       "distinct_z1_codes": 18,
+       "distinct_z2_codes": 45
+      }
+     },
+     {
+      "step": 7500,
+      "PRIOR": {
+       "LEGAL": 0.3125,
+       "VREF": 0.58203125,
+       "IDN": 0.6842105263157895,
+       "DET_px": 2.9888312816619873
+      },
+      "ORACLE": {
+       "LEGAL": 0.3359375,
+       "VREF": 0.65625,
+       "IDN": 0.6571428571428571,
+       "DET_px": 2.696488857269287
+      },
+      "NOPLAN": {
+       "LEGAL": 0.2109375,
+       "VREF": 0.4609375,
+       "IDN": 0.7125506072874493,
+       "DET_px": 3.1317453384399414
+      },
+      "PRIOR_COV_over_ceiling": 0.5307963907414673,
+      "PRIOR_COV": 0.3409778225806452,
+      "representation": {
+       "gain": 8.4384,
+       "gain1": 6.3311,
+       "gain2": 2.3859,
+       "gain2_given_1": 2.1073,
+       "gain_shuf": 25.226,
+       "gain1_shuf": 15.5498,
+       "gain2_shuf": 11.0303,
+       "kl1_level": 3.8416,
+       "kl2_level": 3.677,
+       "active1": 8,
+       "active2": 15,
+       "active1_share": 1.0,
+       "active2_share": 0.9375,
+       "hit1": 0.4658,
+       "hit2": 0.7339,
+       "Hq1": 1.1289,
+       "Hq2": 0.7577,
+       "distinct_z1_codes": 19,
+       "distinct_z2_codes": 44
+      }
+     }
+    ],
+    "at_step_3750": {
+     "levels": {
+      "HRC_PRIOR_3750": {
+       "LEGAL": 0.19970703125,
+       "VREF": 0.4091796875,
+       "IDN": 0.8567826525466465,
+       "DET_px": 3.659562349319458,
+       "COV_over_ceiling": 0.3904142815562239
+      },
+      "HRC_ORACLE_3750": {
+       "LEGAL": 0.21875,
+       "VREF": 0.486328125,
+       "IDN": 0.8479355488418933,
+       "DET_px": 3.37845516204834
+      },
+      "GFLAT_3750": {
+       "LEGAL": 0.32568359375,
+       "VREF": 0.56201171875,
+       "IDN": 0.6831022085259374,
+       "DET_px": 2.787534475326538,
+       "COV_over_ceiling": 0.568545648588338
+      },
+      "GFLAT_final": {
+       "LEGAL": 0.50439453125,
+       "VREF": 0.69677734375,
+       "IDN": null,
+       "DET_px": 2.085115671157837
+      },
+      "GHIER_3750": {
+       "LEGAL": 0.39208984375,
+       "VREF": 0.62548828125,
+       "IDN": 0.6714801444043321,
+       "DET_px": 2.6377222537994385,
+       "COV_over_ceiling": 0.5940622877655961
+      },
+      "GHIER_final": {
+       "LEGAL": 0.53173828125,
+       "VREF": 0.72216796875,
+       "IDN": null,
+       "DET_px": 2.003225803375244
+      }
+     },
+     "diffs": {
+      "HRC_PRIOR_3750_minus_GFLAT_3750": {
+       "LEGAL": {
+        "est": -0.1259765625,
+        "ci95": [
+         -0.150390625,
+         -0.1015625
+        ],
+        "ci90": [
+         -0.146484375,
+         -0.10546875
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.15283203125,
+        "ci95": [
+         -0.18018798828125,
+         -0.1259765625
+        ],
+        "ci90": [
+         -0.17626953125,
+         -0.13037109375
+        ],
+        "n": 2048
+       }
+      },
+      "HRC_ORACLE_3750_minus_GFLAT_3750": {
+       "LEGAL": {
+        "est": -0.10693359375,
+        "ci95": [
+         -0.13232421875,
+         -0.08251953125
+        ],
+        "ci90": [
+         -0.1279296875,
+         -0.0859375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.07568359375,
+        "ci95": [
+         -0.103515625,
+         -0.04833984375
+        ],
+        "ci90": [
+         -0.0986328125,
+         -0.052734375
+        ],
+        "n": 2048
+       }
+      },
+      "HRC_PRIOR_3750_minus_GHIER_3750": {
+       "LEGAL": {
+        "est": -0.1923828125,
+        "ci95": [
+         -0.216796875,
+         -0.16748046875
+        ],
+        "ci90": [
+         -0.212890625,
+         -0.17138671875
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.21630859375,
+        "ci95": [
+         -0.24365234375,
+         -0.18896484375
+        ],
+        "ci90": [
+         -0.23876953125,
+         -0.19384765625
+        ],
+        "n": 2048
+       }
+      },
+      "HRC_ORACLE_3750_minus_GHIER_3750": {
+       "LEGAL": {
+        "est": -0.17333984375,
+        "ci95": [
+         -0.1982421875,
+         -0.1484375
+        ],
+        "ci90": [
+         -0.1943359375,
+         -0.15234375
+        ],
+        "n": 2048
+       },
+       "VREF": {
+        "est": -0.13916015625,
+        "ci95": [
+         -0.166015625,
+         -0.11279296875
+        ],
+        "ci90": [
+         -0.16162109375,
+         -0.1171875
+        ],
+        "n": 2048
+       }
+      }
+     },
+     "note": "the preregistered T2 midpoint threshold (ORACLE LEGAL 0.55) is compared here, descriptively only, with what the baselines reach at the same step; the threshold and the T2 failure are unchanged"
+    }
+   }
+  }
+ },
+ "answers_exploratory": {
+  "A_representation_two_useful_distinct_levels": false,
+  "B_prior_concepts_useful_vs_none": true,
+  "C_concepts_help_realization": true,
+  "C_T2_end_ok": false,
+  "D_superiority_vs_GHIER_primary_rule": false,
+  "D_superiority_vs_GFLAT_same_rule": false,
+  "preregistered_status": "HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc"
+ }
+}

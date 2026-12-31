@@ -72,7 +72,87 @@
    "t1": 1798669626.6648753,
    "hours": 0.0157,
    "done": true
+  },
+  {
+   "label": "HRC train HRCv2_s41",
+   "start": "2026-12-30 16:13:48",
+   "t0": 1798676028.9210782,
+   "t1": 1798678738.801093,
+   "hours": 0.7527,
+   "done": true
+  },
+  {
+   "label": "HRC train HRCv2_s40",
+   "start": "2026-12-30 16:13:49",
+   "t0": 1798676029.0361245,
+   "t1": 1798678737.80545,
+   "hours": 0.7524,
+   "done": true
+  },
+  {
+   "label": "HRC baseline step-3750 eval repro",
+   "start": "2026-12-30 16:13:49",
+   "t0": 1798676029.0391245,
+   "t1": 1798676063.911778,
+   "hours": 0.0097,
+   "done": true
+  },
+  {
+   "label": "HRC baseline step-3750 eval",
+   "start": "2026-12-30 16:14:48",
+   "t0": 1798676088.783564,
+   "t1": 1798676654.2809196,
+   "hours": 0.1571,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCv2x_s40_at3750 fwd2,oracle",
+   "start": "2026-12-30 16:24:19",
+   "t0": 1798676659.200579,
+   "t1": 1798676849.645994,
+   "hours": 0.0529,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCv2x_s41_at3750 fwd2,oracle",
+   "start": "2026-12-30 16:27:49",
+   "t0": 1798676869.0459409,
+   "t1": 1798677052.66345,
+   "hours": 0.051,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCv2x_s40 curve2",
+   "start": "2026-12-30 16:31:19",
+   "t0": 1798677079.0868635,
+   "t1": 1798677577.201327,
+   "hours": 0.1384,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCv2x_s41 curve2",
+   "start": "2026-12-30 16:39:49",
+   "t0": 1798677589.3929753,
+   "t1": 1798678129.3784564,
+   "hours": 0.15,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCv2x_s41 fwd2,oracle,cond,fixc,post,lik,cost,visual,curve2,passes8",
+   "start": "2026-12-30 16:59:19",
+   "t0": 1798678759.7473369,
+   "t1": 1798679449.5085297,
+   "hours": 0.1916,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCv2x_s40 fwd2,oracle,cond,fixc,post,lik,cost,visual,curve2,passes8",
+   "start": "2026-12-30 16:59:19",
+   "t0": 1798678759.7473369,
+   "t1": 1798679473.327074,
+   "hours": 0.1982,
+   "done": true
   }
  ],
- "total_h": 1.5875
+ "total_h": 2.5384
 }

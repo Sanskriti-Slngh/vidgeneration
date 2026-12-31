@@ -1,0 +1,58 @@
+{
+ "events": [
+  {
+   "t": "2026-12-30 16:13:45",
+   "msg": "exploratory continuation started",
+   "original_midpoint_stop": true
+  },
+  {
+   "t": "2026-12-30 16:49:16",
+   "msg": "step-3,750 comparison and early curves generated"
+  },
+  {
+   "t": "2026-12-30 16:59:16",
+   "msg": "trained to 7,500",
+   "seed": 40
+  },
+  {
+   "t": "2026-12-30 16:59:16",
+   "msg": "trained to 7,500",
+   "seed": 41
+  },
+  {
+   "t": "2026-12-30 17:49:17",
+   "msg": "evaluated",
+   "seed": 40
+  },
+  {
+   "t": "2026-12-30 17:49:17",
+   "msg": "evaluated",
+   "seed": 41
+  },
+  {
+   "t": "2026-12-30 17:49:55",
+   "msg": "exploratory continuation complete",
+   "answers": {
+    "A_representation_two_useful_distinct_levels": false,
+    "B_prior_concepts_useful_vs_none": true,
+    "C_concepts_help_realization": true,
+    "C_T2_end_ok": false,
+    "D_superiority_vs_GHIER_primary_rule": false,
+    "D_superiority_vs_GFLAT_same_rule": false,
+    "preregistered_status": "HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc"
+   }
+  }
+ ],
+ "label": "EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result.",
+ "original_midpoint_stop": true,
+ "seed": 41,
+ "answers": {
+  "A_representation_two_useful_distinct_levels": false,
+  "B_prior_concepts_useful_vs_none": true,
+  "C_concepts_help_realization": true,
+  "C_T2_end_ok": false,
+  "D_superiority_vs_GHIER_primary_rule": false,
+  "D_superiority_vs_GFLAT_same_rule": false,
+  "preregistered_status": "HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc"
+ }
+}

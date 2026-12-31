@@ -1,0 +1,17 @@
+midpoint gate: exploratory continuation: EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result. (PROTOCOL_HRC.md §11); preregistered midpoint verdict of HRCv2 preserved
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+saved curve2_00500
+saved curve2_01000
+saved curve2_01500
+saved curve2_01600
+saved curve2_01750
+saved curve2_02000
+saved curve2_02500
+saved curve2_03000
+saved curve2_03500
+saved curve2_03750
+saved curve2_04000
+saved curve2_04500
+saved curve2_05000
+saved curve2_05500
