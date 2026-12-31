@@ -1,0 +1,214 @@
+{
+ "label": "EXPLORATORY post-hoc trajectory probes (audit Part 1.5; PROTOCOL_HRC.md \u00a712.11); EXPLORATORY, not confirmatory; permutation counts per run in n_perm",
+ "arm": "HRCe2_s40",
+ "n": 2048,
+ "targets_dims": {
+  "mid_positions": 8,
+  "contact_time": 2,
+  "any_contact": 2,
+  "n_direction_changes": 2,
+  "vel_before_contact": 4,
+  "vel_after_contact": 4,
+  "final_position": 4,
+  "motion": 4
+ },
+ "target_stats": {
+  "mid_positions": {
+   "mean": [
+    15.694,
+    15.735,
+    15.263,
+    15.234,
+    15.766,
+    15.781,
+    15.305,
+    14.982
+   ]
+  },
+  "contact_time": {
+   "mean": [
+    3.539,
+    3.625
+   ]
+  },
+  "any_contact": {
+   "mean": [
+    0.875,
+    0.874
+   ]
+  },
+  "n_direction_changes": {
+   "mean": [
+    2.51,
+    2.466
+   ]
+  },
+  "vel_before_contact": {
+   "mean": [
+    0.028,
+    0.016,
+    -0.053,
+    0.042
+   ]
+  },
+  "vel_after_contact": {
+   "mean": [
+    0.043,
+    0.042,
+    0.015,
+    -0.054
+   ]
+  },
+  "final_position": {
+   "mean": [
+    15.452,
+    15.838,
+    15.485,
+    15.189
+   ]
+  },
+  "motion": {
+   "mean": [
+    0.0,
+    0.016,
+    0.029,
+    -0.01
+   ]
+  }
+ },
+ "share_with_future_contact": 0.87451171875,
+ "results": {
+  "lin/deterministic/onehot_both": {
+   "mid_positions": {
+    "context_only": 0.6053973956054328,
+    "context_plus_z": 0.7189256163333237,
+    "gain": 0.11352822072789093,
+    "ci95": [
+     0.1050859697783453,
+     0.12202245225974852
+    ],
+    "p_perm": 0.001,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": 0.114
+   },
+   "contact_time": {
+    "context_only": -0.018866845323926018,
+    "context_plus_z": -0.08654389269654872,
+    "gain": -0.0676770473726227,
+    "ci95": [
+     -0.091180894875285,
+     -0.044372225168688766
+    ],
+    "p_perm": 0.003,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": -0.068
+   },
+   "any_contact": {
+    "context_only": -0.006618498384009408,
+    "context_plus_z": -0.0721633360600884,
+    "gain": -0.06554483767607899,
+    "ci95": [
+     -0.08688768345415368,
+     -0.04429237341619122
+    ],
+    "p_perm": 0.003,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": -0.066
+   },
+   "n_direction_changes": {
+    "context_only": -0.011327023887182541,
+    "context_plus_z": -0.055964990590073094,
+    "gain": -0.04463796670289055,
+    "ci95": [
+     -0.06976435004043963,
+     -0.021467008175886374
+    ],
+    "p_perm": 0.001,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": -0.045
+   },
+   "vel_before_contact": {
+    "context_only": 0.9999999710391532,
+    "context_plus_z": 0.9999999575726404,
+    "gain": -1.3466512793769425e-08,
+    "ci95": [
+     -1.4245724547223838e-08,
+     -1.2674887797659018e-08
+    ],
+    "p_perm": 1.0,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": -0.0
+   },
+   "vel_after_contact": {
+    "context_only": 0.3376990342460152,
+    "context_plus_z": 0.35123863855263343,
+    "gain": 0.013539604306618214,
+    "ci95": [
+     0.0016054672471595768,
+     0.02581636422000709
+    ],
+    "p_perm": 0.001,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": 0.014
+   },
+   "final_position": {
+    "context_only": 0.04498829830990547,
+    "context_plus_z": 0.36019393886733386,
+    "gain": 0.3152056405574284,
+    "ci95": [
+     0.29631089129274996,
+     0.3341810984491138
+    ],
+    "p_perm": 0.001,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": 0.315
+   },
+   "motion": {
+    "context_only": 0.5610551867206133,
+    "context_plus_z": 0.705935895963934,
+    "gain": 0.14488070924332075,
+    "ci95": [
+     0.1353976262764687,
+     0.15507970781352626
+    ],
+    "p_perm": 0.001,
+    "n_perm": 1000,
+    "p_resolution": 0.000999000999000999,
+    "null_mean": null,
+    "null_95": null,
+    "p_source": "carried over from the stopped 1,000-permutation run's log (rounded to 3 dp)",
+    "gain_logged": 0.145
+   }
+  }
+ },
+ "nperm_default": 200,
+ "seconds": 143
+}

@@ -986,6 +986,77 @@
     "gain1": 3.1199774742126465,
     "gain1_shuf": 7.568729877471924,
     "info_per_nat_rate": 4.182677232996156
+   },
+   "slot_ablation_final": {
+    "note": "L(z1* with slot k hidden, z2 hidden) - L(z1*, z2 hidden), nats/video, 256 contexts, masks 0..1: the unique contribution of slot k (> 0: the slot helps)",
+    "per_slot": {
+     "0": {
+      "est": 0.11346149444580078,
+      "ci95": [
+       0.025870496034622194,
+       0.1987703263759613
+      ],
+      "n": 256
+     },
+     "1": {
+      "est": 0.16554558277130127,
+      "ci95": [
+       -0.045530036091804504,
+       0.4293708264827727
+      ],
+      "n": 256
+     },
+     "2": {
+      "est": 0.06010711193084717,
+      "ci95": [
+       -0.005226343870162964,
+       0.12732057571411132
+      ],
+      "n": 256
+     },
+     "3": {
+      "est": 0.2043910026550293,
+      "ci95": [
+       -0.10808898210525512,
+       0.5255015254020691
+      ],
+      "n": 256
+     },
+     "4": {
+      "est": 0.38873016834259033,
+      "ci95": [
+       -0.08442433774471284,
+       0.8552539825439452
+      ],
+      "n": 256
+     },
+     "5": {
+      "est": 0.07887017726898193,
+      "ci95": [
+       0.0013424098491668706,
+       0.16012799441814424
+      ],
+      "n": 256
+     },
+     "6": {
+      "est": -0.10685610771179199,
+      "ci95": [
+       -0.6246552973985672,
+       0.22235788106918328
+      ],
+      "n": 256
+     },
+     "7": {
+      "est": 0.08472049236297607,
+      "ci95": [
+       -0.03658406436443329,
+       0.20583230555057516
+      ],
+      "n": 256
+     }
+    },
+    "share_of_largest": 0.3547371186478476,
+    "slots_with_ci_above_0": 2
    }
   },
   "s41": {
@@ -1274,13 +1345,244 @@
     "gain1": 4.841198921203613,
     "gain1_shuf": 14.707515716552734,
     "info_per_nat_rate": 4.58922148275919
+   },
+   "slot_ablation_final": {
+    "note": "L(z1* with slot k hidden, z2 hidden) - L(z1*, z2 hidden), nats/video, 256 contexts, masks 0..1: the unique contribution of slot k (> 0: the slot helps)",
+    "per_slot": {
+     "0": {
+      "est": -0.17216241359710693,
+      "ci95": [
+       -0.4362185686826706,
+       0.10133758187293995
+      ],
+      "n": 256
+     },
+     "1": {
+      "est": -0.11759650707244873,
+      "ci95": [
+       -0.34179041981697084,
+       0.10818317830562584
+      ],
+      "n": 256
+     },
+     "2": {
+      "est": 0.3972233533859253,
+      "ci95": [
+       0.07070870101451873,
+       0.7146228283643721
+      ],
+      "n": 256
+     },
+     "3": {
+      "est": -0.16021478176116943,
+      "ci95": [
+       -0.4604568511247635,
+       0.1508123785257339
+      ],
+      "n": 256
+     },
+     "4": {
+      "est": -0.05475151538848877,
+      "ci95": [
+       -0.34010139405727385,
+       0.23961743414402
+      ],
+      "n": 256
+     },
+     "5": {
+      "est": -0.13771510124206543,
+      "ci95": [
+       -0.3951814711093903,
+       0.12298061847686759
+      ],
+      "n": 256
+     },
+     "6": {
+      "est": 0.1541832685470581,
+      "ci95": [
+       -0.20205097198486327,
+       0.4961543232202527
+      ],
+      "n": 256
+     },
+     "7": {
+      "est": 0.12864303588867188,
+      "ci95": [
+       -0.13466442823410035,
+       0.4043470025062561
+      ],
+      "n": 256
+     }
+    },
+    "share_of_largest": 0.5841093349834434,
+    "slots_with_ci_above_0": 1
    }
   }
  },
  "q2_shuffle": {
   "discrepancy": "PROTOCOL_HRC.md \u00a712.9 Q2 says 'gain2_given_1 compared against its shuffled control'. hrc_analyze_exp12.organization implements share_fine_adds_nothing = mean(gain2_given_1 <= 0), i.e. against HIDING z2, and the yes-rule uses rho(U, gain2_given_1). hrc_lik never computes (true z1, shuffled z2): its shuffles are (z1 shuffled, z2 hidden), (z1 hidden, z2 shuffled) and both shuffled. The discrepancy is confirmed; the original Q2 answer stands as computed.",
-  "s40": "lik audit missing",
-  "s41": "lik audit missing"
+  "s40": {
+   "n": 512,
+   "strat_donor_share": 0.681640625,
+   "gain2_given_1_hide": {
+    "est": 7.7346121072769165,
+    "ci95": [
+     6.0411478072404865,
+     9.496147218346596
+    ],
+    "n": 512
+   },
+   "gain2_vs_donor_z2": {
+    "est": 24.50566577911377,
+    "ci95": [
+     20.13450677394867,
+     29.605679830908773
+    ],
+    "n": 512
+   },
+   "gain2_vs_matched_z1_donor_z2": {
+    "est": 22.62625672960691,
+    "ci95": [
+     17.90980726968935,
+     27.675938196920036
+    ],
+    "n": 349
+   },
+   "donor_minus_hidden": {
+    "est": 16.771053671836853,
+    "ci95": [
+     12.921935990452766,
+     21.2624216735363
+    ],
+    "n": 512,
+    "excludes_0": true
+   },
+   "random_minus_hidden": {
+    "est": 1.2739815711975098,
+    "ci95": [
+     0.41912412345409394,
+     2.0977779030799866
+    ],
+    "n": 512,
+    "excludes_0": true
+   },
+   "share_fine_adds_nothing_hide": 0.251953125,
+   "share_fine_adds_nothing_vs_donor": 0.224609375,
+   "share_fine_adds_nothing_vs_matched_donor": 0.2177650429799427,
+   "rho_U_gain_vs_donor": {
+    "rho": 0.02386111042022685,
+    "ci95": [
+     -0.060603754342352274,
+     0.11122920756840766
+    ],
+    "p_perm": 0.2987012987012987
+   },
+   "rho_U_gain_hide": {
+    "rho": 0.11228477262607608,
+    "ci95": [
+     0.027077299400522562,
+     0.1966903679910943
+    ],
+    "p_perm": 0.004995004995004995
+   },
+   "rho_U_gain_vs_matched_donor": {
+    "rho": -0.027407861961434743,
+    "ci95": [
+     -0.13440798678296387,
+     0.07621862330923265
+    ],
+    "p_perm": 0.6913086913086913
+   },
+   "verification": {
+    "mean_abs_diff_vs_lik": {
+     "FULL": 68.89192962646484,
+     "Z1": 77.47146606445312,
+     "NONE": 80.57608032226562
+    },
+    "z1_codes_equal_share": 1.0
+   }
+  },
+  "s41": {
+   "n": 512,
+   "strat_donor_share": 0.3671875,
+   "gain2_given_1_hide": {
+    "est": 6.851651906967163,
+    "ci95": [
+     5.288021585345268,
+     8.457893019914627
+    ],
+    "n": 512
+   },
+   "gain2_vs_donor_z2": {
+    "est": 20.779134452342987,
+    "ci95": [
+     17.000838515162467,
+     24.67594858556986
+    ],
+    "n": 512
+   },
+   "gain2_vs_matched_z1_donor_z2": {
+    "est": 21.6881295062126,
+    "ci95": [
+     15.709050491008352,
+     28.850636315853038
+    ],
+    "n": 188
+   },
+   "donor_minus_hidden": {
+    "est": 13.927482545375824,
+    "ci95": [
+     10.808710999786854,
+     17.064610451459885
+    ],
+    "n": 512,
+    "excludes_0": true
+   },
+   "random_minus_hidden": {
+    "est": 3.7140913009643555,
+    "ci95": [
+     2.5128691375255583,
+     5.0182746082544325
+    ],
+    "n": 512,
+    "excludes_0": true
+   },
+   "share_fine_adds_nothing_hide": 0.310546875,
+   "share_fine_adds_nothing_vs_donor": 0.259765625,
+   "share_fine_adds_nothing_vs_matched_donor": 0.26595744680851063,
+   "rho_U_gain_vs_donor": {
+    "rho": 0.010468785033196839,
+    "ci95": [
+     -0.07761166395367389,
+     0.10108716458036303
+    ],
+    "p_perm": 0.4035964035964036
+   },
+   "rho_U_gain_hide": {
+    "rho": -0.0015028082827427422,
+    "ci95": [
+     -0.08831873338618208,
+     0.08508341478759282
+    ],
+    "p_perm": 0.5274725274725275
+   },
+   "rho_U_gain_vs_matched_donor": {
+    "rho": 0.043107714202192,
+    "ci95": [
+     -0.1078358183711851,
+     0.18463904631410505
+    ],
+    "p_perm": 0.24975024975024976
+   },
+   "verification": {
+    "mean_abs_diff_vs_lik": {
+     "FULL": 64.3202896118164,
+     "Z1": 70.86897277832031,
+     "NONE": 76.97865295410156
+    },
+    "z1_codes_equal_share": 1.0
+   }
+  }
  },
  "regen": {
   "s40": {
@@ -1976,6 +2278,102 @@
      "ratio_var_final": 0.787193500403182,
      "ratio_var_velocity": 0.7871935004031817,
      "ratio_pair_traj_dist": 0.8733595684703472
+    }
+   },
+   "likelihood_factorial": {
+    "note": "nats per video of the TRUE future (ARDM estimate; lower = better), 512 contexts, lik's keyed masks; a - b < 0 means a explains the true future better",
+    "means": {
+     "FULL": 806.4220581054688,
+     "Z1": 814.1566772460938,
+     "NONE": 817.449462890625,
+     "Z1_Z2REGEN": 818.3202514648438,
+     "Z1_Z2PRIOR": 819.0362548828125,
+     "Z1_Z2RAND": 815.4306640625,
+     "Z1_Z2DONOR": 830.927734375,
+     "H_Z2REGEN": 820.9088745117188,
+     "H_Z2PRIOR": 822.52783203125,
+     "PRIOR": 824.7865600585938,
+     "PRIOR_H2": 818.583251953125
+    },
+    "coarse_to_fine_info": {
+     "desc": "H_Z2REGEN - H_Z2PRIOR: z1* reaching the decoder ONLY through generated z2",
+     "est": -1.618957757949829,
+     "ci95": [
+      -4.080449977517128,
+      0.7565786153078063
+     ],
+     "n": 512,
+     "excludes_0": false
+    },
+    "informed_z2_given_z1": {
+     "desc": "Z1_Z2REGEN - Z1_Z2PRIOR: z2 generated from z1* vs a plausible z2 not informed by z1*, z1* visible in both",
+     "est": -0.7159721255302429,
+     "ci95": [
+      -3.0627189368009566,
+      1.6892657920718186
+     ],
+     "n": 512,
+     "excludes_0": false
+    },
+    "fill_effect_plausible": {
+     "desc": "Z1_Z2PRIOR - Z1: adding a plausible but uninformed z2 vs hiding z2",
+     "est": 4.879587531089783,
+     "ci95": [
+      3.1099929213523865,
+      6.819393724203108
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "fill_effect_random": {
+     "desc": "Z1_Z2RAND - Z1: uniform random z2 vs hidden",
+     "est": 1.2739815711975098,
+     "ci95": [
+      0.41912412345409394,
+      2.0977779030799866
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "direct_z1_given_regen_z2": {
+     "desc": "Z1_Z2REGEN - H_Z2REGEN: making z1* visible on top of REGEN z2",
+     "est": -2.5885647535324097,
+     "ci95": [
+      -3.652504763007164,
+      -1.566803866624833
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "regen_vs_coarse": {
+     "desc": "Z1_Z2REGEN - Z1",
+     "est": 4.16361540555954,
+     "ci95": [
+      2.40912761837244,
+      5.996342559158802
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "full_vs_regen": {
+     "desc": "FULL - Z1_Z2REGEN",
+     "est": -11.898227512836456,
+     "ci95": [
+      -14.452444767951965,
+      -9.529103398323063
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "regen_vs_prior": {
+     "desc": "Z1_Z2REGEN - PRIOR",
+     "est": -6.466297805309296,
+     "ci95": [
+      -9.428966882824898,
+      -3.579444316029549
+     ],
+     "n": 512,
+     "excludes_0": true
     }
    }
   },
@@ -2673,6 +3071,102 @@
      "ratio_var_velocity": 0.7200670321300889,
      "ratio_pair_traj_dist": 0.8230448937803091
     }
+   },
+   "likelihood_factorial": {
+    "note": "nats per video of the TRUE future (ARDM estimate; lower = better), 512 contexts, lik's keyed masks; a - b < 0 means a explains the true future better",
+    "means": {
+     "FULL": 840.3592529296875,
+     "Z1": 847.2108764648438,
+     "NONE": 852.4094848632812,
+     "Z1_Z2REGEN": 849.62451171875,
+     "Z1_Z2PRIOR": 850.3450927734375,
+     "Z1_Z2RAND": 850.9249267578125,
+     "Z1_Z2DONOR": 861.1383666992188,
+     "H_Z2REGEN": 852.9613037109375,
+     "H_Z2PRIOR": 855.4072875976562,
+     "PRIOR": 858.631591796875,
+     "PRIOR_H2": 855.0261840820312
+    },
+    "coarse_to_fine_info": {
+     "desc": "H_Z2REGEN - H_Z2PRIOR: z1* reaching the decoder ONLY through generated z2",
+     "est": -2.4459697008132935,
+     "ci95": [
+      -4.654477703571319,
+      -0.16064262390136763
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "informed_z2_given_z1": {
+     "desc": "Z1_Z2REGEN - Z1_Z2PRIOR: z2 generated from z1* vs a plausible z2 not informed by z1*, z1* visible in both",
+     "est": -0.720592737197876,
+     "ci95": [
+      -2.7167362540960314,
+      1.3001884698867796
+     ],
+     "n": 512,
+     "excludes_0": false
+    },
+    "fill_effect_plausible": {
+     "desc": "Z1_Z2PRIOR - Z1: adding a plausible but uninformed z2 vs hiding z2",
+     "est": 3.1341824531555176,
+     "ci95": [
+      1.5617339551448821,
+      4.851857954263686
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "fill_effect_random": {
+     "desc": "Z1_Z2RAND - Z1: uniform random z2 vs hidden",
+     "est": 3.7140913009643555,
+     "ci95": [
+      2.5128691375255583,
+      5.0182746082544325
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "direct_z1_given_regen_z2": {
+     "desc": "Z1_Z2REGEN - H_Z2REGEN: making z1* visible on top of REGEN z2",
+     "est": -3.336811065673828,
+     "ci95": [
+      -4.515563595294952,
+      -2.1546069920063027
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "regen_vs_coarse": {
+     "desc": "Z1_Z2REGEN - Z1",
+     "est": 2.4135897159576416,
+     "ci95": [
+      0.8534066259860993,
+      4.08804056942463
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "full_vs_regen": {
+     "desc": "FULL - Z1_Z2REGEN",
+     "est": -9.265241622924805,
+     "ci95": [
+      -11.560747084021568,
+      -7.081127440929413
+     ],
+     "n": 512,
+     "excludes_0": true
+    },
+    "regen_vs_prior": {
+     "desc": "Z1_Z2REGEN - PRIOR",
+     "est": -9.007092475891113,
+     "ci95": [
+      -11.923132234811783,
+      -6.155381003022194
+     ],
+     "n": 512,
+     "excludes_0": true
+    }
    }
   }
  },
@@ -2743,6 +3237,115 @@
      ],
      "p_perm": 0.000999000999000999
     }
+   },
+   "valid_futures": {
+    "n_contexts": 256,
+    "level1": {
+     "KL": 1.7055757315695863,
+     "I_slot": 1.3307429045726005,
+     "M_slot": 0.374829891465247,
+     "I_lo": 0.6513587972579028,
+     "I_hi": 0.8353569240361692,
+     "mismatch_joint_bracket": [
+      0.8702188075334173,
+      1.0542169343116838
+     ],
+     "rho_U_KL": {
+      "rho": 0.41304630827797345,
+      "ci95": [
+       0.3135429807875794,
+       0.5056380746848952
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_slot": {
+      "rho": 0.5423828346000971,
+      "ci95": [
+       0.4454660135293587,
+       0.6309927977809097
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_M_slot": {
+      "rho": -0.1426649385722851,
+      "ci95": [
+       -0.2730870753747076,
+       -0.014527617891783674
+      ],
+      "p_perm": 0.991008991008991
+     },
+     "rho_U_I_lo": {
+      "rho": 0.5527428605221396,
+      "ci95": [
+       0.4576833585771577,
+       0.6393266179174972
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_hi": {
+      "rho": 0.5954082282536992,
+      "ci95": [
+       0.5082426466087664,
+       0.6760736733632661
+      ],
+      "p_perm": 0.000999000999000999
+     }
+    },
+    "level2_within_z1_strata": {
+     "KL": 6.575482117129233,
+     "I_slot": 4.200644644432047,
+     "M_slot": 2.374809573723818,
+     "I_lo": 1.1798160447253345,
+     "I_hi": 6.193176933201855,
+     "mismatch_joint_bracket": [
+      0.3823051839273774,
+      5.395666072403898
+     ],
+     "rho_U_KL": {
+      "rho": 0.6628788298709765,
+      "ci95": [
+       0.5744123521651608,
+       0.7311961693126962
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_slot": {
+      "rho": 0.6487328797441774,
+      "ci95": [
+       0.5618130255589349,
+       0.7240456694320537
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_M_slot": {
+      "rho": 0.11082422980890116,
+      "ci95": [
+       -0.014124953800313091,
+       0.23482991337385944
+      ],
+      "p_perm": 0.04795204795204795
+     },
+     "rho_U_I_lo": {
+      "rho": 0.5307246532703317,
+      "ci95": [
+       0.4316096286580743,
+       0.6166212187239423
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_hi": {
+      "rho": 0.6818871498010338,
+      "ci95": [
+       0.5909913776465677,
+       0.7611409524547224
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "contexts_with_strata": 243,
+     "share_futures_in_strata": 0.526123046875,
+     "KL_singleton_mean": 6.601724759805961
+    },
+    "log16": 2.772588722239781
    }
   },
   "s41": {
@@ -2804,12 +3407,259 @@
      ],
      "p_perm": 0.000999000999000999
     }
+   },
+   "valid_futures": {
+    "n_contexts": 256,
+    "level1": {
+     "KL": 3.1635555423765798,
+     "I_slot": 2.474443978084495,
+     "M_slot": 0.6891034077705276,
+     "I_lo": 1.0835772075268133,
+     "I_hi": 1.4306146175974104,
+     "mismatch_joint_bracket": [
+      1.7329409247791692,
+      2.0799783348497662
+     ],
+     "rho_U_KL": {
+      "rho": 0.5703307283346984,
+      "ci95": [
+       0.4745046633653156,
+       0.6514104372246293
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_slot": {
+      "rho": 0.725872026106694,
+      "ci95": [
+       0.6483912620170971,
+       0.7872271074767396
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_M_slot": {
+      "rho": -0.40883119969204446,
+      "ci95": [
+       -0.5095254551153919,
+       -0.3030793192740752
+      ],
+      "p_perm": 1.0
+     },
+     "rho_U_I_lo": {
+      "rho": 0.8493940915947744,
+      "ci95": [
+       0.8091148916931978,
+       0.8787389391462902
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_hi": {
+      "rho": 0.8583564724842518,
+      "ci95": [
+       0.8208538162363787,
+       0.8855665924461045
+      ],
+      "p_perm": 0.000999000999000999
+     }
+    },
+    "level2_within_z1_strata": {
+     "KL": 5.549964539206375,
+     "I_slot": 2.2482642528838386,
+     "M_slot": 3.3016841239284624,
+     "I_lo": 0.6311244769653798,
+     "I_hi": 6.66393920113703,
+     "mismatch_joint_bracket": [
+      -1.1139746619306545,
+      4.918840062240995
+     ],
+     "rho_U_KL": {
+      "rho": 0.502540444356868,
+      "ci95": [
+       0.3595289807678087,
+       0.6290267751754092
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_slot": {
+      "rho": 0.47008477689947153,
+      "ci95": [
+       0.33135291342283507,
+       0.5983432014404481
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_M_slot": {
+      "rho": 0.20540625641308324,
+      "ci95": [
+       0.035420672898405496,
+       0.3607507603384136
+      ],
+      "p_perm": 0.011988011988011988
+     },
+     "rho_U_I_lo": {
+      "rho": 0.3816729979092577,
+      "ci95": [
+       0.2236463779761533,
+       0.5342423256323983
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "rho_U_I_hi": {
+      "rho": 0.5770465212009245,
+      "ci95": [
+       0.4527579669678464,
+       0.680881597154048
+      ],
+      "p_perm": 0.000999000999000999
+     },
+     "contexts_with_strata": 136,
+     "share_futures_in_strata": 0.138916015625,
+     "KL_singleton_mean": 6.035119177893205
+    },
+    "log16": 2.772588722239781
    }
   }
  },
  "revision": {
   "note": "privileged ORACLE evidence: every edit uses the posterior z1* of the TRUE future and is scored by the likelihood of that one future; it shows that an opportunity exists, not that it can be found at inference.",
-  "s40": "lik audit missing",
-  "s41": "lik audit missing"
+  "s40": {
+   "share_slots_prior_differs": 0.26611328125,
+   "contexts_with_any_difference": 0.7890625,
+   "single_edit_delta": {
+    "est": -3.366791331439937,
+    "ci95": [
+     -4.3938193616954555,
+     -2.4405587054611346
+    ],
+    "n": 545
+   },
+   "share_single_edits_improving": 0.7009174311926606,
+   "share_single_edits_harmful": 0.29908256880733947,
+   "best_single_edit_delta": {
+    "est": -4.602671859287979,
+    "ci95": [
+     -6.608209232292554,
+     -3.062410324398837
+    ],
+    "n": 202
+   },
+   "all_slots_to_posterior_delta": {
+    "est": -6.8441798144047805,
+    "ci95": [
+     -10.921812669357452,
+     -3.706153495713037
+    ],
+    "n": 202
+   },
+   "sum_of_single_edits_vs_all": {
+    "est": -2.2394898669554455,
+    "ci95": [
+     -3.6616437402102027,
+     -1.2060440894400724
+    ],
+    "n": 202,
+    "excludes_0": true
+   },
+   "coarse_given_fine": {
+    "note": "M's p(z1 | c, z2) was never trained (role V share 0); NLL of z1* (nats per slot) and argmax hit rate",
+    "fac": 0.688656747341156,
+    "given_z2post": 0.6849833726882935,
+    "given_z2regen": 0.6570827960968018,
+    "given_z2prior": 0.7908300161361694,
+    "hit": {
+     "fac": 0.80322265625,
+     "given_z2post": 0.80908203125,
+     "given_z2regen": 0.828125,
+     "given_z2prior": 0.77783203125
+    },
+    "z2post_minus_fac": {
+     "est": -0.003673365163649578,
+     "ci95": [
+      -0.029739378662861783,
+      0.022129442333027768
+     ],
+     "n": 512,
+     "excludes_0": false
+    },
+    "prior_z1_nll_given_prior_z2_minus_fac": {
+     "est": 0.026292860891317105,
+     "ci95": [
+      0.008202730967195749,
+      0.043715510020354016
+     ],
+     "n": 512,
+     "excludes_0": true
+    }
+   }
+  },
+  "s41": {
+   "share_slots_prior_differs": 0.64111328125,
+   "contexts_with_any_difference": 0.984375,
+   "single_edit_delta": {
+    "est": -2.8878523862189405,
+    "ci95": [
+     -3.4873129334053914,
+     -2.360553822804296
+    ],
+    "n": 1313
+   },
+   "share_single_edits_improving": 0.6580350342726581,
+   "share_single_edits_harmful": 0.341964965727342,
+   "best_single_edit_delta": {
+    "est": -5.030463324652778,
+    "ci95": [
+     -6.620439856392997,
+     -3.6807658967517685
+    ],
+    "n": 252
+   },
+   "all_slots_to_posterior_delta": {
+    "est": -7.902703058151972,
+    "ci95": [
+     -12.224603901212179,
+     -4.239989904373411
+    ],
+    "n": 252
+   },
+   "sum_of_single_edits_vs_all": {
+    "est": -7.143924652584015,
+    "ci95": [
+     -10.566224546281118,
+     -4.408360275389657
+    ],
+    "n": 252,
+    "excludes_0": true
+   },
+   "coarse_given_fine": {
+    "note": "M's p(z1 | c, z2) was never trained (role V share 0); NLL of z1* (nats per slot) and argmax hit rate",
+    "fac": 1.1768139600753784,
+    "given_z2post": 1.1826239824295044,
+    "given_z2regen": 1.147221565246582,
+    "given_z2prior": 1.2733516693115234,
+    "hit": {
+     "fac": 0.4775390625,
+     "given_z2post": 0.488525390625,
+     "given_z2regen": 0.50244140625,
+     "given_z2prior": 0.4560546875
+    },
+    "z2post_minus_fac": {
+     "est": 0.005810038011986762,
+     "ci95": [
+      -0.021995321888607578,
+      0.03213122097695303
+     ],
+     "n": 512,
+     "excludes_0": false
+    },
+    "prior_z1_nll_given_prior_z2_minus_fac": {
+     "est": 0.013079461641609669,
+     "ci95": [
+      -0.0050555318914121015,
+      0.03159531710334702
+     ],
+     "n": 512,
+     "excludes_0": false
+    }
+   }
+  }
  }
 }

@@ -768,6 +768,7 @@ E2 PRIOR at step 14,118 (240 k direct video rows), Δ (paired bootstrap 95% CI),
   - E2 − G-HIER: LEGAL −0.104 / −0.070, VREF −0.069 / −0.056.
 - Compute: E2 used 25.3 training PFLOPs against 12.7 for each baseline (counted per row; E2's 32 rows per step include 15 that are not video reconstruction). At about 12.7 PFLOPs, E2 (step 7,059, mid-schedule) has LEGAL 0.32 / 0.33 on contexts 0–255, against G-FLAT final 0.51 / 0.46. Exposure matching therefore did **not** match compute. The compute question remains open (E3).
 - Schedule effect at step 7,500 (256 contexts, E2 − HRCv2x): PRIOR LEGAL −0.027 / −0.066 and VREF −0.051 / −0.070, with CIs including or touching 0. This is expected, since E2 is mid-cosine at 7,500.
+  - *[Erratum, 2026-12-31, see §12.11: s41 PRIOR VREF −0.070 has CI [−0.137, −0.004], which excludes 0. The sentence above is kept as originally written.]*
 - Oracle (posterior codes from the true future): LEGAL 0.539 / 0.519, VREF 0.743 / 0.731, which is level with G-HIER. The remaining E2 deficit is in the prior plan, not in realization.
 
 *B. Is the objective responsible? **Objective hurts*** (LEGAL and VREF, both seeds, every CI upper bound < 0).
@@ -829,3 +830,27 @@ E2 PRIOR at step 14,118 (240 k direct video rows), Δ (paired bootstrap 95% CI),
 - Improving its own organizational strategy: not demonstrated.
 
 *Prediction check:* before the results, the prediction was "narrowed, not closed: about −0.05 to −0.10 against G-HIER, roughly level with or a little below G-FLAT". The outcome is consistent with it.
+
+### 12.11 Post-§12 CPU audit and erratum (2026-12-31; exploratory; no verdict changes)
+
+This audit was requested after commit 5769a9f. It is CPU only and post hoc. Full results and the next proposal are in
+`hrc/PROPOSAL_HRC_NEXT.md` §1–§3; the numbers are in `results/hrc/audit12/`.
+
+- **Erratum (§12.10, schedule effect):** "CIs including or touching 0" is wrong for s41 PRIOR VREF at step 7,500:
+  −0.070 [−0.137, −0.004], which excludes 0. s41 PRIOR LEGAL −0.066 touches 0 (upper bound 0.000). The s40 effects
+  include 0. No verdict depends on the schedule effect.
+- **Spearman:** recomputed with average ranks. Only the fully tied `rho_U_active_fine_slots` moves (s40 0.418 →
+  0.458; s41 0.387 → 0.397). Q2 "no" and Q3 "yes" stand. The original analysis (`exp12_analysis.json`) is
+  unmodified.
+- **Q2 control:** the text of §12.9 says "shuffled control", but the code compares against hiding z². A z²-shuffle
+  with z¹ fixed (shared masks) gives larger gains (24.5 / 20.8 nats against 7.7 / 6.9) and no correlation with U
+  (ρ 0.02 / 0.01). The answer "no" is robust to the choice of control. The original Q2 answer stands as computed.
+- **T1 at s40 final** (kl1 1.81 < 2) is reported as a failed gate. It is a partial slot collapse (3 of 8 slots put
+  more than 90% of their mass on one code) with rising information per nat (2.69 → 4.18). §12.9 C ("s40
+  strengthens") is unchanged.
+- **REGEN:** the T3 verdict is unchanged. A likelihood factorial shows that a z² generated from z¹* is not better
+  than a plausible uninformed z² (−0.7 nats, CIs include 0), and that about 60% of z¹*'s effect is direct. REGEN is
+  therefore not evidence of a learned hierarchy.
+- **Trajectory probes:** these are exploratory. The first run used 1,000 permutations; the remaining runs use 200
+  (p resolution ≈ 0.005), with user approval (2026-12-31).
+- confirm2, confirm3 and the Study 1 pool remain sealed. No preregistered threshold was changed.

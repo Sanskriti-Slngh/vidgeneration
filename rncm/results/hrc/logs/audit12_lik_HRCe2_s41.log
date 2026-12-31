@@ -1,0 +1,19 @@
+[    138s] encoded (2048, 340)
+[    147s] deterministic codes
+[    917s] verification {'FULL': 64.3202896118164, 'Z1': 70.86897277832031, 'NONE': 76.97865295410156}
+[   2186s] FULL 840.3592529296875
+[   3315s] Z1 847.2108764648438
+[   4437s] NONE 852.4094848632812
+[   5676s] Z1_Z2DONOR 861.1383666992188
+[   6747s] Z1_Z2STRAT 848.3228759765625
+[   7750s] Z1_Z2RAND 850.9249267578125
+[   8514s] Z1_Z2REGEN 849.62451171875
+[   8859s] Z1_Z2PRIOR 850.3450927734375
+[   9155s] H_Z2REGEN 852.9613037109375
+[   9444s] H_Z2PRIOR 855.4072875976562
+[   9731s] PRIOR 858.631591796875
+[  10010s] PRIOR_H2 855.0261840820312
+[  10905s] edits and ablations
+[  11024s] coarse-given-fine
+[  11277s] part 3 priors
+[  11282s] wrote {'label': 'EXPLORATORY CPU audit (post hoc; PROTOCOL_HRC.md §12.11); no verdict depends on it', 'arm': 'HRCe2_s41', 'ckpt': 'runs\\hrc\\gen_HRCe2_s41\\gen.pt', 'n_main': 512, 'n_ver': 128, 'n_edit': 256, 'n_p3': 256, 'masks': "hrc_lik.ardm_masks_keyed(ids, SEED_POST, 4) (lik's masks); edits/ablations masks 0..1", 'strat_donor_share': 0.3671875, 'seconds': 11282, 'threads': 8, 'verification_mean_abs_diff': {'FULL': 64.3202896118164, 'Z1': 70.86897277832031, 'NONE': 76.97865295410156}}

@@ -14,7 +14,374 @@ The analyses are post hoc and exploratory. They change no preregistered verdict:
 
 Every GPU experiment in §4–§8 needs approval before launch.
 
-<!-- RESULTS_SECTIONS -->
+## 1. Audit of commit 5769a9f (Part 1)
+
+All values are reported as s40 / s41 unless a seed is named. Intervals are 95% paired bootstrap CIs. p-values are
+one-sided permutation tests.
+
+### 1.1 Spearman with average ranks (corrected analysis; the original is preserved)
+
+- **What changed:** `hrc_analyze_exp12.spearman` ranked with `argsort(argsort(x))`, which gives tied values distinct,
+  order-dependent ranks. `hrc_audit12.py` recomputes every Q2 / Q3 correlation with average ranks (scipy `rankdata`
+  "average"). It keeps the original estimator side by side and uses the same bootstrap and permutation draw order.
+- **What moved:** only the variable that is entirely tied, `rho_U_active_fine_slots` (an integer count). It goes from
+  0.418 to 0.458 at s40 final, and from 0.387 to 0.397 at s41 final. Every other ρ, CI and p is unchanged at 3
+  decimals: U has 1,004 distinct values out of 1,024, and the other variables are continuous.
+- **Verdicts:** Q2 stays "no" and Q3 stays "yes" for HRCv2x, E2 at step 7,059 and E2 final, at both seeds.
+- **Test:** `tests/test_hrc.py::audit12_rank_stats_cpu`. On a tied toy example, average ranks give 0.9487 and the
+  argsort ranks give 1.0.
+
+### 1.2 Q2: the shuffled-control discrepancy, and shuffling z² with z¹ fixed
+
+**The discrepancy is confirmed.**
+- §12.9 describes Q2 as "gain2_given_1 compared against its shuffled control".
+- The code (`hrc_analyze_exp12.organization`) compares against **hiding** z²: share_fine_adds_nothing =
+  mean(gain2_given_1 ≤ 0).
+- `hrc_lik` never computes (true z¹, shuffled z²). The original Q2 answer stands as computed and is not re-scored.
+
+**New measurement** (`hrc_audit_lik.py`, 512 contexts, nats per video of the true future, the same 4 keyed masks for
+every condition):
+- The true z¹* is visible in every condition. z² is either the posterior z²*, hidden, or shuffled, with matched mask
+  randomness across conditions.
+- There are two shuffles:
+  - *donor*: z² taken from another context (roll by 1);
+  - *matched donor*: z² from another context with an identical z¹* tuple. Such a donor exists for 68% / 37% of
+    contexts.
+
+| contrast (nats; > 0 means the true z² helps) | s40 | s41 |
+|---|---|---|
+| true z² vs hidden (the code's control) | 7.7 [6.0, 9.5] | 6.9 [5.3, 8.5] |
+| true z² vs donor z² | 24.5 [20.1, 29.6] | 20.8 [17.0, 24.7] |
+| true z² vs matched-donor z² | 22.6 [17.9, 27.7] | 21.7 [15.7, 28.9] |
+| donor z² − hidden (cost of a wrong z²) | +16.8 [12.9, 21.3] | +13.9 [10.8, 17.1] |
+| uniform-random z² − hidden | +1.3 [0.4, 2.1] | +3.7 [2.5, 5.0] |
+
+| share where z² adds nothing | hide | donor | matched donor |
+|---|---|---|---|
+| s40 | 0.25 | 0.23 | 0.22 |
+| s41 | 0.31 | 0.26 | 0.27 |
+
+| ρ(U, gain) | hide | donor | matched donor |
+|---|---|---|---|
+| s40 | 0.11 (p 0.005) | 0.02 (p 0.30) | −0.03 (p 0.69) |
+| s41 | −0.00 (p 0.53) | 0.01 (p 0.40) | 0.04 (p 0.25) |
+
+**Reading:**
+- Hiding and shuffling measure different things. A *wrong* fine plan is actively harmful, costing 14–17 nats more
+  than no fine plan. So the true z²'s gain is three times larger against a shuffle than against hiding.
+- A uniformly random z² costs much less than a donor z². The decoder treats an incoherent z² as weak evidence, and a
+  coherent but wrong one as strong evidence.
+- Under either control, the gain from z² does not grow with the context's uncertainty U. The small positive ρ at s40
+  with hiding disappears under the shuffle. **Q2 "no" is robust to the choice of control.**
+
+**Limitation:** the masks are generated per device (`keyed` uses `torch.Generator(device)`), so CPU masks differ from
+the GPU masks in `lik.pt`. Means agree with `lik.pt` and token codes are equal (100% of z¹ codes; argmax agreement
+99.8%), but per-video values differ (mean |Δ| 64–81 nats). Every contrast above is within one CPU job with shared
+masks.
+
+### 1.3 Erratum: the schedule-effect statement in §12.10
+
+- §12.10 says the step-7,500 schedule effects (E2 − HRCv2x) had "CIs including or touching 0".
+- That is wrong for s41 PRIOR VREF: −0.070 [−0.137, −0.004]. That CI **excludes 0**.
+- s41 PRIOR LEGAL is −0.066 with CI upper bound 0.000, which touches 0.
+- The s40 effects (LEGAL −0.027 [−0.094, 0.043], VREF −0.051 [−0.117, 0.016]) include 0.
+- Corrected statement: at s41, E2 at step 7,500 is significantly below HRCv2x at 7,500 on PRIOR VREF. Every other
+  schedule effect includes or touches 0. This is still expected mid-cosine, and no verdict depends on it.
+- The erratum is recorded in PROTOCOL_HRC.md §12.11. The text of §12.10 is annotated, not rewritten.
+
+### 1.4 The final s40 T1 failure, and what the shrinking vocabulary is
+
+**s40 fails T1 at the final checkpoint:** kl1 = 1.81 < 2.0 (T1 flags when either level's KL falls below its floor).
+This is reported as a failed gate. It does not change C's "s40 strengthens", which §12.9 defines on T3 and the
+ablations, not on T1.
+
+**Diagnostic trajectory at s40, steps 1,500 to 14,118:**
+
+| measure | step 1,500 | step 14,118 |
+|---|---|---|
+| distinct z¹ codes in use | 131 | 20 |
+| distinct z¹ tuples | 201 | 102 |
+| posterior entropy Hq1 (nats) | 1.75 | 0.45 |
+| kl1 (nats) | 2.52 | 1.66 |
+| z¹ prior hit rate | 0.54 | 0.81 |
+| z¹ true-vs-shuffled gain (nats) | 3.6 | 7.4 |
+
+Over the same steps, the code vocabulary shrinks, the posterior sharpens, the prior predicts z¹ better, and z¹
+becomes *more* useful to the decoder.
+
+**Free bits:** all 8 z¹ slots are below λ = 0.5 nats per slot at both seeds and both checkpoints. E therefore gets
+**no rate gradient on z¹** from the KL term; its z¹ is shaped only by reconstruction and the predictability
+objectives.
+
+**Final checkpoints, 1,024 dev2 videos:**
+
+| | s40 | s41 |
+|---|---|---|
+| distinct z¹ codes / tuples | 28 / 345 | 5 / 686 |
+| slots with > 90% of their mass on one code | 3 (slots 0, 2, 5) | 0 (top-code share 0.29–0.46) |
+| z¹ information per nat of rate (step 7,059 → final) | 2.69 → 4.18 | 3.31 → 4.59 |
+| slots whose unique contribution has CI > 0 (ablation: hide one slot, z² hidden) | 2 (slots 0 and 5, 0.11 and 0.08 nats) | 1 (slot 2, 0.40 nats) |
+| T1 | **fails** (kl1 1.81) | passes (kl1 3.21) |
+
+**Reading:**
+- **s40 is a partial collapse that coexists with useful compression.** Three slots are nearly constant, yet the
+  information per nat rises, and z¹'s total effect on the true future's likelihood stays large (Z1 vs NONE: 3.3
+  nats).
+- **s41 is productive combinatorial compression.** It uses only 5 codes, but its slots are balanced and it forms 686
+  distinct tuples, i.e. information carried by combinations of slots.
+- **Both seeds' slots are largely redundant.** Each slot's unique contribution is ≤ 0.4 nats, against a 3–5 nat
+  total for z¹.
+- **Detection rule going forward:** report T1 and the per-slot dominant-code share together. A T1 failure with
+  rising information per nat is not a dead level, but it does mean fewer independent coarse decisions.
+
+### 1.5 Independent trajectory probes (exploratory; results pending)
+
+D's two targets were near duplicates. Motion = (final − frame-4 position) / 10, and the frame-4 position was a
+context feature, so D effectively tested **one** target, final position.
+
+`hrc_traj_probe.py` probes 2,048 dev2 contexts for these targets:
+- intermediate positions (frames 7 and 10);
+- first-contact time (first change of a digit's per-frame displacement, i.e. a wall bounce);
+- whether any contact occurs;
+- the number of direction changes;
+- the velocity before and after the first contact;
+- D's two targets, for comparison.
+
+**Two context baselines:**
+- **lin:** D's linear simulator context.
+- **lin+bayes:** lin plus E[target | c], the mean over the 64 valid reference futures. This is a Monte Carlo
+  Bayes-optimal context-only predictor. A gain over it is information about *this* future, not a linearization of
+  context information. The bounce geometry makes the future non-linear in the context.
+
+**Positive controls:**
+- the true future's 340 tokens;
+- the target plus Gaussian noise of equal variance.
+
+**Permutation counts:** the first run (lin, deterministic one-hot) used 1,000 permutations, giving p resolution
+1/1001 ≈ 0.001. The remaining runs use 200 permutations (resolution 1/201 ≈ 0.005), with user approval
+(2026-12-31), because a 1,000-permutation run took about 2.8 h under CPU contention. The first run's p-values are
+carried over verbatim from its log. All of these results are exploratory.
+
+**Completed so far (s40, lin baseline, one-hot):**
+
+| target | gain in R² over lin |
+|---|---|
+| intermediate positions | +0.114 (p 0.001) |
+| motion | +0.145 (p 0.001) |
+| final position | +0.315 (p 0.001) |
+| velocity after contact | +0.014 (p 0.001) |
+| velocity before contact | −0.000 (p 1.0) |
+| contact time | −0.068 |
+| any contact | −0.066 |
+| direction changes | −0.045 |
+
+Negative gains mean adding the codes made the ridge fit worse.
+
+<!-- TRAJ_RESULTS -->
+
+The lin+bayes rows, which decide whether these gains are future-specific, are pending.
+
+### 1.6 Loss scale of pooled-cosine vs ARDM reconstruction (Direction A evidence)
+
+`hrc_loss_scale_cpu.py`: 256 dev2 videos × 8 masks, on the trained E2 s40 generator and on a fresh initialization
+(seed 40).
+
+| | pooled-cosine | ARDM | ratio |
+|---|---|---|---|
+| at initialization | (equal) | (equal) | 1.000 |
+| trained E2 s40 | 942 nats per video | 803 | 1.174 |
+
+- The two weightings integrate to the same total weight over mask levels, which the 1.000 at initialization confirms.
+- After training, pooled-cosine is 17% larger. Its weight w(x) = x/√(1−x²) concentrates on high mask fractions, and
+  per-token CE rises from 2.04 at 0–10% masked to 3.15 at 90–100%.
+- For Direction A, the reconstruction term would therefore weigh about 1.17× more against the concept objectives at
+  E2's operating point. §4.4 monitors this rather than rescaling.
+
+### 1.7 B1 evidence from existing checkpoints (oracle opportunity; not achievable improvement)
+
+Every number here uses the posterior z¹* of the TRUE future, scored by the likelihood of that one future. It shows
+that an opportunity exists. It does not show that the opportunity can be found at inference.
+
+| | s40 | s41 |
+|---|---|---|
+| share of z¹ slots where the prior plan differs from z¹* | 0.27 | 0.64 |
+| contexts with any differing slot | 0.79 | 0.98 |
+| replace one differing slot with its z¹* value (z² hidden; nats; < 0 better) | −3.4 [−4.4, −2.4] | −2.9 [−3.5, −2.4] |
+| share of single edits that improve / harm | 0.70 / 0.30 | 0.66 / 0.34 |
+| best single edit per context | −4.6 [−6.6, −3.1] | −5.0 [−6.6, −3.7] |
+| replace all differing slots | −6.8 [−10.9, −3.7] | −7.9 [−12.2, −4.2] |
+| (sum of single edits) − (all at once) | −2.2 [−3.7, −1.2] | −7.1 [−10.6, −4.4] |
+| p(z¹* \| c, z²*) − p_fac(z¹* \| c), NLL per slot (untrained role V) | −0.004 [−0.030, 0.022] | +0.006 [−0.022, 0.032] |
+| coarse hit rate: factorized / given z²* | 0.80 / 0.81 | 0.48 / 0.49 |
+
+**Reading:**
+1. **Coarse edits toward the truth help, but are not safe.** Even oracle single-slot edits harm the true-future
+   likelihood a third of the time. Edits interact: the sum of single edits overstates the joint edit, strongly at
+   s41. A revision mechanism must therefore score whole edited plans, not slots independently.
+2. **Fine concepts currently carry no usable information about coarse ones.** M's coarse-given-fine conditional is no
+   better than the factorized coarse prior, even when it is given the true future's z²*. Role V was never trained,
+   so this is expected. It means **upward information flow must be trained (B2)**. It cannot be read out of the
+   current model.
+3. Whether revising coarse and regenerating fine beats resampling fine alone, and the effects on validity, identity,
+   trajectory and diversity, **cannot be answered from saved results**. These need generation, which is what B-opp
+   (§5.6) is designed to measure.
+
+## 2. What REGEN shows (Part 2)
+
+**Definitions:**
+- **REGEN:** the true future's z¹*, then z² regenerated by the prior given (c, z¹*), then video.
+- **FULL:** z¹* and z²*.
+- **COARSE:** z¹*, z² hidden.
+- **FINE:** z²*, z¹ hidden.
+- **PRIOR:** the ordinary prior plan.
+- **NOPLAN:** both levels hidden.
+- **SWAPZ1_REGEN:** another context's z¹*, then regenerated z².
+
+All on 512 contexts, one sample each, paired.
+
+### 2.1 Paired generation contrasts
+
+| contrast | LEGAL s40 | LEGAL s41 | VREF s40 | VREF s41 |
+|---|---|---|---|---|
+| REGEN − NOPLAN | **+0.088** [0.039, 0.137] | **+0.129** [0.080, 0.180] | **+0.084** | **+0.105** |
+| REGEN − COARSE | +0.041 [−0.006, 0.088] | **+0.092** [0.045, 0.141] | +0.037 | +0.020 |
+| REGEN − SWAPZ1_REGEN | **+0.080** [0.037, 0.119] | **+0.150** [0.104, 0.197] | **+0.107** | **+0.098** |
+| REGEN − PRIOR | +0.004 [−0.047, 0.053] | **+0.051** [0.004, 0.100] | −0.002 | +0.035 [−0.006, 0.076] |
+| FULL − REGEN | +0.049 [−0.004, 0.100] | +0.020 [−0.025, 0.064] | +0.020 | +0.033 |
+
+Bold means the CI excludes 0.
+
+**Other metrics:**
+- **Identity (IDN):** no contrast differs, except REGEN − NOPLAN at s41 (−0.068 [−0.121, −0.021]; planning costs a
+  little identity).
+- **Trajectory error on the undetermined part (privileged; uses the true future):**
+  - REGEN beats PRIOR by −1.07 / −1.68 px and SWAPZ1_REGEN by −1.66 / −2.35 px.
+  - FULL beats REGEN by −2.80 / −2.10 px.
+  - REGEN − COARSE is +0.28 / +0.21 px (CIs include 0).
+- **Diversity:** REGEN has one sample per context, so its diversity is **not measurable** from saved results. The
+  closest available is the prior with z¹ fixed and z² resampled. Its spread of final positions is 0.79 / 0.72 of
+  independent prior samples, so fixing the coarse plan removes about a quarter of the outcome variance.
+
+**Share of the FULL − NOPLAN LEGAL gap recovered:**
+
+| | s40 | s41 |
+|---|---|---|
+| REGEN | 0.64 | 0.87 |
+| PRIOR | 0.61 | 0.53 |
+| FINE | 0.56 | 0.51 |
+| COARSE | 0.34 | 0.25 |
+| SWAPZ1_REGEN | ≈ 0 | ≈ 0 |
+
+### 2.2 Mechanism: coarse-to-fine organization, direct coarse effects, or plausible filler?
+
+The generation contrasts cannot separate these, because REGEN changes both "which z²" and "whether any z² is shown".
+A likelihood factorial on the true future (512 contexts, shared masks; nats; < 0 means better) can:
+
+| contrast | what it isolates | s40 | s41 |
+|---|---|---|---|
+| z¹*+REGEN z² − z¹*+prior-plan z² | is a z² generated *from z¹** better than a plausible z² not informed by z¹*? | −0.72 [−3.06, 1.69] | −0.72 [−2.72, 1.30] |
+| z¹ hidden: REGEN z² − prior-plan z² | z¹*'s effect reaching the video **only through** generated z² | −1.6 [−4.1, 0.8] | **−2.4** [−4.7, −0.2] |
+| z¹* visible − hidden, REGEN z² fixed | z¹*'s **direct** effect | **−2.6** [−3.7, −1.6] | **−3.3** [−4.5, −2.2] |
+| z¹*+prior-plan z² − z¹*, z² hidden | cost of filling z² with a plausible uninformed plan | **+4.9** [3.1, 6.8] | **+3.1** [1.6, 4.9] |
+| z¹*+uniform-random z² − z¹*, z² hidden | cost of filling z² with random tokens | **+1.3** [0.4, 2.1] | **+3.7** [2.5, 5.0] |
+| z¹*+REGEN z² − z¹*, z² hidden (REGEN vs COARSE) | | **+4.2** [2.4, 6.0] | **+2.4** [0.9, 4.1] |
+| FULL − z¹*+REGEN z² | | **−11.9** | **−9.3** |
+| z¹*+REGEN z² − PRIOR | | **−6.5** | **−9.0** |
+
+**Plan-space coupling:**
+- When z¹ is swapped, 79% / 81% of regenerated z² slots stay equal, even in contexts where the swap changes z¹.
+- The prior over z² moves only 0.12 / 0.10 nats per slot.
+
+**Reading:**
+1. **Top-down coarse-to-fine information is small.** A z² generated from z¹* is not detectably better than a plausible
+   z² from an unrelated plan (−0.7 nats at both seeds, CIs include 0). In the REGEN pipeline, z¹*'s total effect is
+   −4.2 / −5.8 nats. Of that, the channel z¹* → z² → video is −1.6 / −2.4 nats (38% / 42%), and the CI excludes 0 only
+   at s41.
+2. **Most of the coarse plan's effect is direct** (about 60%). Showing z¹* to the video decoder is worth 2.6–3.3 nats
+   on top of the regenerated z².
+3. **In true-future likelihood, any non-posterior z² costs fit,** whether REGEN, plausible or random. Yet REGEN beats
+   COARSE in *generation* LEGAL, significantly at s41. The generation benefit of filling z² is therefore not explained
+   by information about this future. It is consistent with **supplying a complete, in-distribution plan**: the
+   decoder generates more legal videos when conditioned on some coherent fine plan than when the fine slots are
+   hidden.
+4. **REGEN does not prove a hierarchy.** Its advantages are best explained by direct effects of the coarse codes plus
+   a "plausible filler" effect, with a small coarse-to-fine component that is significant at s41 only.
+   **The T3 verdict (fails at both seeds) is unchanged.**
+
+**Matched generation control (proposed; GPU, about 0.05 union h for both seeds; needs approval):** generate video from
+"z¹* + z² from an independent prior plan of the same context" (Z1_Z2PRIOR) and "z¹* + uniform-random z²", on the same
+512 contexts and keys as REGEN.
+- If REGEN − Z1_Z2PRIOR has a LEGAL CI including 0 while REGEN − COARSE stays positive, the REGEN generation gain is a
+  filler effect.
+- A coarse-to-fine organization requires REGEN > Z1_Z2PRIOR.
+
+## 3. What the fine KL–uncertainty correlation reflects (Part 3)
+
+### 3.1 True videos (stored, average ranks)
+
+| ρ with context uncertainty U | s40 | s41 |
+|---|---|---|
+| KL² | 0.47 | 0.46 |
+| sampled CE(q², p²) | 0.42 | 0.26 |
+| posterior entropy H(q²) | 0.09 | 0.00 |
+| prior hit rate | −0.35 | −0.26 |
+| decoding gain of z² (vs hidden) | 0.08 | 0.03 (n.s.) |
+| decoding gain of z² (vs shuffled) | 0.04 (n.s.) | 0.04 (n.s.) |
+
+KL² rises with U through the cross-entropy term (the prior's surprise), not through posterior entropy. The decoding
+value of z² does not rise with U.
+
+### 3.2 Valid-future decomposition (16 simulator futures per context, 256 contexts)
+
+For each context c, with q_k the posterior for future k and q̄ the average of q_k over the 16 futures, the following
+identity holds exactly per slot:
+
+mean_k KL(q_k ‖ p) = I(z; future | c) + KL(q̄ ‖ p)
+
+- **I** is information: how much the posterior differs *across valid futures*.
+- **M** is mismatch: how far the average posterior sits from the prior.
+
+Joint information over slots is bracketed by InfoNCE (lower) and leave-one-out (upper) estimators. Level 2 is
+computed within groups of futures that share an identical sampled z¹ tuple, so that the prior p(z² | c, z¹) is
+common.
+
+| | s40 L1 | s41 L1 | s40 L2 \| z¹ | s41 L2 \| z¹ |
+|---|---|---|---|---|
+| mean KL | 1.71 | 3.16 | 6.58 | 5.55 |
+| per-slot information ΣI | 1.33 | 2.47 | 4.20 | 2.25 |
+| per-slot mismatch ΣM | 0.38 | 0.69 | 2.38 | 3.30 |
+| joint information bracket [lower, upper] | [0.65, 0.84] | [1.08, 1.43] | [1.18, 6.19] | [0.63, 6.66] |
+| ρ(U, KL) | 0.41 | 0.57 | 0.66 | 0.50 |
+| ρ(U, ΣI) | 0.54 | 0.73 | 0.65 | 0.47 |
+| ρ(U, ΣM) | −0.14 | −0.41 | +0.11 (p 0.048) | +0.21 (p 0.012) |
+| ρ(U, joint information, lower / upper) | 0.55 / 0.60 | 0.85 / 0.86 | 0.53 / 0.68 | 0.38 / 0.58 |
+| share of futures in a group of ≥ 2 | — | — | 0.53 | 0.14 |
+
+**Reading:**
+1. **Coarse level:** the KL–U correlation reflects **information about which valid future occurs**. Information rises
+   with U (ρ up to 0.86 for the joint bounds at s41), while prior mismatch *falls* with U.
+2. **Fine level:** it reflects **both**. Information carries most of the correlation (ρ 0.65 / 0.47). Mismatch is a
+   smaller, positive contribution (ρ 0.11 / 0.21), and mismatch is a larger share of the fine KL at s41 (3.3 of 5.6
+   nats).
+3. **Information is not usefulness.** The fine posterior distinguishes futures more where U is high, but the
+   decoder's gain from z² does not grow with U (§1.2, §3.1). So the fine level encodes more about uncertain futures
+   without the decoder using that extra information.
+4. **Per-slot redundancy:** at level 1, ΣI exceeds the joint upper bound (1.33 vs 0.84; 2.47 vs 1.43). The slots
+   carry overlapping information, consistent with §1.4.
+
+**Estimator assumptions and limitations:**
+- q is the amortized posterior encoder, an approximation of the true posterior.
+- p is p_fac, the factorized prior used in the logged KL, not the sampling prior.
+- The 16 futures stand in for p(v | c). Every information estimate is capped at log 16 = 2.77 nats, and the InfoNCE
+  lower bound cannot exceed it. Information above 2.77 nats is invisible, so fine-level information is
+  **underestimated**, and the level-2 brackets are very wide.
+- Because q factorizes over slots given v, ΣI ≥ joint information and ΣM ≤ joint mismatch.
+- Level 2 uses only futures in z¹ groups of size ≥ 2: 53% of futures at s40 and only 14% at s41. The s41 level-2
+  estimates come from a selected subset of contexts with low coarse diversity and may not generalize.
+- The sampling of z inside the bounds is Monte Carlo (S = 256 per estimate). The posteriors for each future are
+  exact.
+- `tests/test_hrc.py::audit12_info_mismatch_decomposition_cpu` checks the identity (error 0) and shows the bounds'
+  looseness on a toy case (deterministic posteriors: lower bound log 16 = 2.77, upper bound 27.6).
 
 ## 4. Direction A: HRC with G-FLAT's reconstruction weighting (HRC-P)
 
@@ -477,8 +844,9 @@ tokens". The defence is empirical, not rhetorical. The claim survives only if:
 
 **Honest current position:**
 - The generator is not yet competitive, and the learned hierarchy is not established (T3 fails at both seeds).
-- The REGEN evidence (§2) is weaker than it first appeared: most of REGEN's gain is available from the ordinary prior
-  plan.
+- The REGEN evidence (§2) is weaker than it first appeared. At s40, REGEN equals the ordinary prior plan, and at s41 it
+  is +0.05 LEGAL above it. In true-future likelihood, a z² generated from z¹* is not better than a plausible z² not
+  informed by z¹*, and about 60% of the coarse plan's effect is direct.
 - Upward revision is plausible but unproven, and B-opp is designed to falsify it cheaply.
 
 ## 10. Approvals requested (nothing launched)
@@ -486,5 +854,7 @@ tokens". The defence is empirical, not rhetorical. The claim survives only if:
 1. **Direction A** (HRC-P, 2 seeds) **with A-CM** (G-FLAT-CM, 2 seeds) **and B-opp / B-pilot**, run concurrently:
    about 3.7 union GPU-h. The rules in §4.5 and §5.6 would be preregistered in PROTOCOL_HRC.md §13 before launch.
 2. **Conditional on B-opp:** B-data and B-learn, about 1.8 GPU-h.
-3. Not requested now: the RL controller (§5.8), G-HIER-CM, the A factorial, a second domain.
+3. **Small, independent of A and B:** the REGEN matched generation control (§2.2; Z1_Z2PRIOR and z¹* + random z²,
+   512 contexts × 2 seeds), about 0.05 union GPU-h. It can run concurrently with item 1.
+4. Not requested now: the RL controller (§5.8), G-HIER-CM, the A factorial, a second domain.
 
