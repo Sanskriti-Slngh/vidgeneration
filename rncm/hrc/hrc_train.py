@@ -106,6 +106,7 @@ def main(argv=None):
     job = None
     if cuda:
         H.require_gpu_approval(f"training {a.name}")
+        H.require_experiment_approval(a.name)                               # §12 arms (HRCe2) need EXP12_APPROVED
         job = C.ledger.Job(f"HRC {'profile ' if a.profile_steps else ''}train {a.name}", mem_gib=C.MEM_TRAIN)
     torch.manual_seed(a.seed)
     tok = C.load_tok("A_ovr", dev=a.device)
@@ -118,7 +119,8 @@ def main(argv=None):
     cfg = dict(vars(a), out=out, total_steps=total, data_stream=1000 * a.seed, tok_path=C.tok_path("A_ovr"),
                params=HM.param_report(model), shares=dict(HL.RECIPES[a.recipe]["shares"]), weights=HL.WEIGHTS,
                free_bits=HL.LAMBDA, corrupt=HL.CORRUPT, K1=HM.K1, K2=HM.K2, C1=HM.C1, C2=HM.C2, threads=H.THREADS,
-               recipe_spec=HL.RECIPES[a.recipe])
+               recipe_spec=HL.RECIPES[a.recipe],
+               experiment_label=(H.EXPERIMENTS.get(H.split_arm(a.name)[0]) or {}).get("label"))
     if a.warm_steps is not None and HL.RECIPES[a.recipe]["warm"] > 0:         # v1 has no warm-up: override ignored
         HL.RECIPES[a.recipe] = dict(HL.RECIPES[a.recipe], warm=a.warm_steps)
     shares = HL.RECIPES[a.recipe]["shares"]

@@ -1,5 +1,5 @@
 {
- "cap_h": 8.0,
+ "cap_h": 16.0,
  "jobs": [
   {
    "label": "HRC profile train HRC_profile",
@@ -154,5 +154,6 @@
    "done": true
   }
  ],
- "total_h": 2.5384
+ "total_h": 2.5384,
+ "cap_note": "8.0 until 2026-12-30; raised to 16.0 by user approval (results/hrc/budget_approval_16h.txt)"
 }

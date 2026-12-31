@@ -1,0 +1,8 @@
+User approval, 2026-12-30 (verbatim core):
+"I approve raising the cumulative HRC GPU cap from 8 to 16 ledger hours and running experiment 2 followed by experiment 1
+at seeds 40 and 41. Defer experiment 3 until we see these results. Do not permanently remove it, because compute-matched
+comparisons will be essential if HRC becomes competitive."
+"Proceed autonomously through both experiments, evaluation, analysis, documentation and pushing results within the
+16-hour cumulative cap. Do not launch additional architecture variants or experiment 3 without approval."
+Ledger: results/hrc/gpu_ledger.json, union GPU-hours; 2.54 h used when the cap was raised (8.0 -> 16.0).
+Protocol: PROTOCOL_HRC.md section 12 (preregistered before launch).

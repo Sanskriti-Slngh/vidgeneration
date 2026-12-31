@@ -617,3 +617,100 @@ All D intervals exclude 0. Matched inference compute: 8 generator passes per sam
 - Converting concepts into valid videos is the limiting stage. Ordinary HRC generation does not outperform G-FLAT or G-HIER at matched inference compute.
 - None of this reverses the preregistered midpoint failure.
 - Compute-matched training controls (G-FLAT with HRC's ARDM objective and masking; 7,924-step baselines) were not trained and need approval.
+
+## 12. Exploratory follow-up experiments E2 and E1 (user approval 2026-12-30; preregistered here before either is launched)
+
+**12.0 Status.** Exploratory. These experiments come after the HRCv2x results (§11.6), so they are post hoc with respect to Phase B.
+- Every earlier verdict stands: the preregistered T2 midpoint failure of HRCv2 (§10), and every §11 result and label.
+- Experiment 3 (G-FLAT / G-HIER at matched total training compute, 7,924 steps) is **deferred, not removed**. It will be needed if HRC becomes competitive, and it is not run without a new approval.
+- No other architecture variant is trained. The §4 and §11.4 thresholds are unchanged. confirm3, confirm2 and the Study 1 pool stay sealed.
+
+**12.1 Budget.**
+- The cap is 16.0 union GPU-hours in `results/hrc/gpu_ledger.json`: 8.0 until this approval, with 2.54 h used when it was raised. The approval record is `results/hrc/budget_approval_16h.txt`.
+- Order: E2 training (both seeds concurrently), then E1 training (both seeds concurrently). E2 evaluation may overlap E1 training.
+- A GPU job is not launched with less than 0.25 h of room. If the budget runs short, evaluation is reduced, in this order: (i) intermediate `post`/probe checkpoints beyond 3,750 / 7,059 / final; (ii) curve checkpoints, thinned to every 1,000 steps. Training length is never reduced.
+
+**12.2 Exposure accounting.**
+- `role_counts(32, SHARES_V2)` gives R 8, R1 3, R2 2, R0 1, RH 3, A 5, B 5, P 5 (verified 2026-12-30). That is **17 direct video-reconstruction rows per step**: rows whose loss is a reconstruction of v.
+- G-FLAT / G-HIER: 32 per step × 7,500 = 240,000. HRCv2x at 7,500 steps: 127,500.
+- Matched exposure: ceil(240,000 / 17) = **14,118 steps**, which gives 240,006 rows.
+
+**12.3 E2: fresh HRC v2 at matched video exposure** (arm `HRCe2_s<seed>`, seeds 40 and 41).
+- Command: `hrc_train.py --name HRCe2_s<seed> --seed <seed> --recipe v2 --videos 451776`. Since 451,776 = 14,118 × 32, `total` = 14,118.
+- Unchanged:
+  - the architecture (HRCGen + PostEnc);
+  - recipe v2: shares, loss weights, free bits 0.5, corruption 0.1, P / A / B roles;
+  - the optimizer: AdamW 4e-4, betas (0.9, 0.95), wd 0.01, clip 1, fp16 with GradScaler;
+  - batch 32, torch seed = seed, data stream `Source(1000·seed)`, tokenizer A_ovr.
+- **Learning-rate schedule:** linear warm-up over 2% of the total steps, cosine to 0 at the last step. This is the recipe's rule, unchanged. Warm-up is **282 steps** (150 in the 7,500-step runs) and the cosine ends at step **14,118**.
+- **Relaxed (Gumbel-softmax) warm-up:** the recipe constant is kept, not rescaled: **1,500 steps**, τ annealed linearly 1.0 → 0.3, then hard straight-through draws. Its purpose is to prevent early collapse, which depends on the early steps, not on the total length.
+- No midpoint pause or stop rule. A STOP file would only be an operational halt.
+- Preserved checkpoints:
+  - every 500 steps;
+  - step 3,750 (step-matched to the earlier comparisons);
+  - step 7,059 (120,003 direct video rows, exposure-matched to the baselines' step-3,750 checkpoints);
+  - the final step 14,118.
+- Note: E2 at step 7,500 is not HRCv2x at step 7,500. Both have the same exposure, but E2 is at an earlier phase of a longer LR schedule. The comparison is reported as a schedule effect.
+
+**12.4 E1: G-FLAT with HRC's reconstruction objective and mask distribution** (arm `GFLATardm_s<seed>`, seeds 40 and 41).
+- **Unchanged from G-FLAT** (`study3/train_gen3.py --arm flat`):
+  - the network `Mo.AOGen` (660 tokens, 12.635 M), initialized from torch seed = seed;
+  - data stream `Source(1000·seed)` and tokenizer A_ovr;
+  - 7,500 steps of 32, AdamW 4e-4, betas (0.9, 0.95), wd 0.01, 2% warm-up (150 steps) then cosine, clip 1, fp16;
+  - 10% visible-code corruption.
+- Every row is a direct video row: 32 per step, 240,000 in total, the same exposure as G-FLAT.
+- **Changed: only the mask distribution and the loss estimator.** They are set to those of HRC's video rows, with no concepts:
+  - The 32 rows take HRC's video roles in HRC's video proportions: `role_counts(32, {R .25, R1 .10, R2 .05, R0 .05, RH .10} / 0.55)` = R 14, R1 6, R2 3, R0 3, RH 6.
+  - Rows R / R1 / R2 / R0: k ~ U{1..340} positions hidden uniformly at random (`hrc_loss.ardm_mask`). Rows RH: all 340 hidden.
+  - Per-row loss: the mean cross-entropy over that row's hidden positions, i.e. L_ARDM / N, the N/k-weighted ARDM estimator.
+  - Batch loss: Σ_r W_r · mean over role r's rows, with W from `hrc_loss.WEIGHTS` (R 1.0, R1 0.25, R2 0.10, R0 0.10, RH 0.25). This is exactly the realizer part of `hrc_loss.step_loss` divided by N.
+  - The expected loss therefore equals HRC's realizer objective with the concepts removed, whatever the row counts. Without concepts, the R / R1 / R2 / R0 rows differ only in weight.
+- G-FLAT's objective, for comparison: cosine-distributed k (`flat_masks`), with cross-entropy pooled over all masked tokens of the batch.
+- Preserved checkpoints: every 500 steps, `gen_120k.pt` at step 3,750, and the final step 7,500.
+- E1 tests the objective without concepts. It cannot test an interaction between the objective and concept conditioning; this limitation is stated with the result.
+
+**12.5 Evaluation.** Metrics, contexts, keys and sample counts are those already in use.
+- **E2, learning curves.** `curve2` runs at every preserved checkpoint on contexts 0..255, giving LEGAL, VREF, IDN, COV / ceiling and DET_px. Conditions: PRIOR (fwd2-protocol plans), ORACLE (posterior) and NOPLAN, plus COV from 64 × 16 PRIOR draws.
+- **E2, concept information and emergence.** `hrc_diag` runs at steps 1,500, 3,750, 7,059, 7,500, 10,000, 12,500 and 14,118. It reports true / shuffled / none per level, z² given z¹, active slots, code diversity, video dependence and collapse typing.
+- **E2, information placement (question D).** `post` runs at steps 3,750, 7,059 and 14,118, followed by the corrected probe set of §12.8.
+- **E2, final.** `fwd2, oracle, cond, fixc, post, lik, cost, visual` at step 14,118, as for HRCv2x. `passes8` is omitted because it addresses no question here.
+- **E1.** The Study 3 fwd2 protocol (`study3/eval3.py` std: 2,048 dev2 contexts with keys 41_001 / 41_501, COV 256 × 16 with keys 41_002 / 41_502, the 8-pass sampler of the G-FLAT arm). It runs at the final step and at step 3,750: the code path of `hrc_baseline_mid.py`, reproduction-checked there. Curves run at every 500-step checkpoint on contexts 0..255 with the same keys, plus COV 64 × 16.
+- **Baselines.** The existing final and step-3,750 evaluations of G-FLAT and G-HIER are reused, not retrained.
+
+**12.6 Curve axes.** Every curve is reported against four axes:
+- optimizer steps;
+- direct video-reconstruction rows: 17 per step for HRC, 32 per step for E1, G-FLAT and G-HIER;
+- total training FLOPs: per-row training GFLOPs from `results/hrc/cost_cpu.json` (HRC 56.005, G-FLAT network 53.008) × 32 rows × steps;
+- measured GPU time: the training log's wall seconds. This is on a shared GPU, so it is reported as measured, with that caveat.
+
+**12.7 Research questions and decision rules** (fixed now).
+Δ means model − baseline in LEGAL and VREF. It is computed under the fwd2 protocol on 2,048 contexts with a paired bootstrap 95% CI (as in §11), at each seed.
+
+- **A. Does matching video-reconstruction exposure close the gap?** E2 PRIOR at step 14,118 is compared with G-FLAT and G-HIER final; all three have 240,000 direct video rows.
+  - *closed*: Δ ≥ −0.03 (point estimate) in LEGAL and VREF against both baselines at both seeds. *superior* additionally requires the original primary rule against G-HIER: ≥ +0.03 with CI > 0 in LEGAL and VREF at both seeds.
+  - *narrowed*: not closed, but the gap to G-HIER shrinks by ≥ 50% relative to HRCv2x at 7,500 in both metrics at both seeds. The HRCv2x gaps are LEGAL −0.209 / −0.218 and VREF −0.147 / −0.142.
+  - Otherwise: *not closed*.
+  - Secondary comparisons: E2 at step 7,059 against the baselines at step 3,750 (120 k rows each), and E2 at step 7,500 against HRCv2x at 7,500 (the schedule effect).
+- **B. Is HRC's reconstruction objective responsible for the gap?** Δ_obj = E1 − G-FLAT final.
+  - *objective hurts*: Δ_obj ≤ −0.03 with the CI upper bound < 0, in LEGAL or VREF, with the same sign at both seeds.
+  - *objective helps*: Δ_obj ≥ +0.03 with CI > 0 in both metrics at both seeds.
+  - *not responsible*: |Δ_obj| < 0.03 in both metrics at both seeds.
+  - Otherwise: *inconclusive*.
+  - Also reported: the share of HRCv2x's gap to G-FLAT accounted for, (G-FLAT − E1) / (G-FLAT − HRCv2x PRIOR), per metric and seed.
+- **C. Does longer training strengthen or weaken the learned hierarchy?** E2, per seed, comparing step 7,059 with step 14,118. The quantities are from `hrc_diag` and `lik`: z¹ true − shuffled, z² true − shuffled, z² given z¹, and the §4 emergence tests T3 / T4.
+  - *strengthens*: none of the three gains falls by more than 5% (relative), at least one rises by ≥ 10%, and no T3 / T4 test goes from pass to fail.
+  - *weakens*: any of the three gains falls by > 20% (relative), or T3 / T4 goes from pass to fail.
+  - Otherwise: *stable / mixed*.
+  - Code diversity (distinct codes per level) and active slots are reported alongside.
+- **D. Does the model keep future-specific information in the concepts while relying on the context for already-observed information?** Posterior codes at steps 3,750, 7,059 and 14,118, probed with the §12.8 method: ridge, 2-fold by context parity, 1,000 label permutations.
+  - Future-specific targets: motion (final − initial position) / 10 and final position. Measure: R² gain of context + z over context alone.
+  - Observed information: digit identity, which is constant and visible in the context. Measures: identity accuracy from z alone, and the identity gain of pooled context + z over pooled context.
+  - *yes*: both future-specific gains are significant (permutation p < 0.01) at both seeds, AND the identity-beyond-context gain is not significant (p ≥ 0.01) at both seeds.
+  - *no, future information missing*: a future-specific gain is not significant.
+  - *no, observed information duplicated*: the identity-beyond-context gain is significant.
+  - Identity accuracy from z alone is reported with its CI and permutation p. No claim of zero identity information is made unless the evidence supports it.
+
+**12.8 Identity-probe correction** (CPU; independent of GPU training; v1 results preserved).
+- `post.pt`'s `z1` / `z2` are keyed **Gumbel draws** from q (`hrc_sample.posterior_plan`), not argmax codes. In `identity_probe.json` (v1) the conditions `argmax_onehot` and `knn_hamming` are therefore relabelled *sampled-code one-hot* and *sampled-code kNN* (verified in `posterior_plan`: `kd.gumbel` with tags TAG_Q1 / TAG_Q2). The saved soft `q2` is conditioned on the sampled z¹, so v1's `soft_q` for z² and for both levels is labelled *soft q, z² given sampled z¹*.
+- v2 (`identity_probe_v2.json`) adds deterministic codes: z¹ = argmax q1, and z² = argmax of q(z² | c, v, z¹ = argmax z¹), recomputed on the CPU with the posterior encoder.
+- For every probe, v2 reports a bootstrap 95% CI over contexts and a permutation test against chance (1,000 permutations of labels across contexts; the probe is refit on every permutation).

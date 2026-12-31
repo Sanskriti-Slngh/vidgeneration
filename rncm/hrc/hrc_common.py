@@ -2,7 +2,8 @@
 
 Importing this module imports study3/s3common (paths, pools, tokenizer helpers; it points the GPU ledger at the CLOSED
 Study 3 ledger), then RE-POINTS the ledger, the crash log and the environment at HRC's own ledger:
-results/hrc/gpu_ledger.json, cap CAP_H (Phase B: 8.0 union GPU-hours, pending approval). The closed ledgers (Study 3,
+results/hrc/gpu_ledger.json, cap CAP_H (Phase B: 8.0 union GPU-hours; raised to 16.0 by the user on 2026-12-30 for
+experiments E1 / E2 of PROTOCOL_HRC.md §12, record results/hrc/budget_approval_16h.txt). The closed ledgers (Study 3,
 F2, PPL-2/3/4, CGC diagnostic, Stage 0) are never written by HRC code.
 
 Compute protection: every GPU job of this package calls require_gpu_approval() before it opens a ledger Job. It refuses
@@ -28,7 +29,7 @@ RES = os.path.join(RNCM, "results", "hrc")
 RUNS = os.path.join(RNCM, "runs", "hrc")
 os.makedirs(RES, exist_ok=True); os.makedirs(RUNS, exist_ok=True)
 LEDGER = os.path.join(RES, "gpu_ledger.json")
-CAP_H = 8.0
+CAP_H = 16.0                                   # 8.0 until 2026-12-30; raised by user approval (PROTOCOL_HRC.md §12)
 os.environ["RNCM_LEDGER"] = LEDGER
 os.environ["RNCM_LEDGER_CAP"] = str(CAP_H)
 os.environ["RNCM_CRASH_LOG"] = os.path.join(RES, "cpu_crash_log.jsonl")
@@ -52,6 +53,26 @@ CONTINUATIONS = {
                    label="EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their "
                          "preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result."),
 }
+
+# PROTOCOL_HRC.md §12 (user approval 2026-12-30): exploratory follow-up experiments, each behind its own marker
+EXPERIMENTS = {
+    "HRCe2": dict(approval=os.path.join(RUNS, "EXP12_APPROVED"), protocol="PROTOCOL_HRC.md §12 (E2)",
+                  label="EXPLORATORY follow-up E2 (user approval 2026-12-30): fresh HRC v2 trained to matched direct "
+                        "video-reconstruction exposure (14,118 steps). Not a preregistered Phase B result."),
+    "GFLATardm": dict(approval=os.path.join(RUNS, "EXP12_APPROVED"), protocol="PROTOCOL_HRC.md §12 (E1)",
+                      label="EXPLORATORY follow-up E1 (user approval 2026-12-30): G-FLAT architecture trained with HRC's "
+                            "video-reconstruction objective and mask distribution. Not a preregistered Phase B result."),
+}
+
+
+def require_experiment_approval(arm):
+    pre = split_arm(arm)[0]
+    e = EXPERIMENTS.get(pre)
+    if e is None:
+        return None
+    if not os.path.exists(e["approval"]):
+        raise SystemExit(f"refused: {arm} belongs to {e['protocol']} and {e['approval']} is missing")
+    return e
 
 
 def split_arm(arm):
