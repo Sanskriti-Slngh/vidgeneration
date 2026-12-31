@@ -823,6 +823,95 @@ def audit12_trajectory_targets_cpu():
     return dict(ok=True)
 
 
+@test
+def bopp_candidates_cpu():
+    """B-opp (PROTOCOL_HRC.md §13): EDIT_j differs from the base plan exactly at coarse slot j, to a code other than the
+    base code (the most probable alternative under p_fac); FINE keeps z1; WHOLE is an ordinary prior plan; keyed draws
+    do not depend on batch composition; generator pass count."""
+    import hrc_bopp as B
+    torch.manual_seed(3)
+    m = HM.HRCGen().eval()
+    x = torch.randn(3, 64, 5, 8, 8); ids = torch.tensor([4, 5, 6])
+    z1b, z2b = HS.prior_plan(m, x, ids, 41_001)
+    c0 = HS.CALLS.m
+    cand, lp1f = B.candidates(m, x, ids, z1b, z2b)
+    passes = HS.CALLS.m - c0
+    assert passes == 1 + B.K * (2 + 2 + 4), passes
+    z1e = cand["EDIT"][0]
+    for j in range(B.K):
+        diff = (z1e[:, j] != z1b)
+        assert diff[:, j].all() and not diff[:, [s_ for s_ in range(B.K) if s_ != j]].any()
+        alt = lp1f[:, j].clone(); alt[torch.arange(3), z1b[:, j]] = float("-inf")
+        assert torch.equal(z1e[:, j, j], alt.argmax(-1))
+    assert torch.equal(cand["FINE"][0], z1b[:, None].expand_as(cand["FINE"][0]))
+    assert torch.equal(cand["REAL"][1], z2b[:, None].expand_as(cand["REAL"][1]))
+    w1, w2 = HS.prior_plan(m, x, ids, B.SEED_W + 2)
+    assert torch.equal(cand["WHOLE"][0][:, 2], w1) and torch.equal(cand["WHOLE"][1][:, 2], w2)
+    c1, _ = B.candidates(m, x[1:2], ids[1:2], z1b[1:2], z2b[1:2])
+    for cat in B.CATS:
+        assert torch.equal(c1[cat][0], cand[cat][0][1:2]) and torch.equal(c1[cat][1], cand[cat][1][1:2])
+    return dict(passes=passes)
+
+
+@test
+def bopp_fresh_realizations_independent_of_selection_cpu():
+    """every candidate's fresh realizations are a function of (plan, fresh key) only, fixed before any selection; REAL's
+    fresh realizations are the base plan's (BASE); consistency counts lie in [0, K1]; shapes; detections are stored
+    with their own videos (decode / detect stubbed: the real detector needs CUDA)."""
+    import hrc_bopp as B
+    import hrc_eval as HE
+    torch.manual_seed(5)
+    m = HM.HRCGen().eval()
+    x = torch.randn(2, 64, 5, 8, 8); ids = torch.tensor([0, 1])
+    z1b, z2b = HS.prior_plan(m, x, ids, 41_001)
+    real = HE.decode_detect                    # evalmetrics.detect runs its locator on CUDA: stub it (CPU-only test)
+    HE.decode_detect = lambda tok, v: (v[:, :40].float().view(-1, 10, 2, 2), torch.zeros(len(v), 10, 64, 64, dtype=torch.uint8))
+    try:
+        rec = B.generate(m, None, x, ids, z1b, z2b, k=2, r=2)
+    finally:
+        HE.decode_detect = real
+    assert torch.equal(rec["EDIT"]["fresh_det"][:, 1, 1].reshape(2, -1), rec["EDIT"]["fresh_codes"][:, 1, 1, :40].float())
+    for cat in ("EDIT", "FINE", "WHOLE"):
+        assert rec[cat]["fresh_codes"].shape == (2, 2, 2, Mo.N_TOK) and rec[cat]["fresh_det"].shape == (2, 2, 2, 10, 2, 2)
+        z1, z2 = rec[cat]["z1"][:, 1], rec[cat]["z2"][:, 1]
+        v = HS.realize(m, x, ids, B.R_FRESH + 1, z1, z2)
+        assert torch.equal(v.short(), rec[cat]["fresh_codes"][:, 1, 1])
+        vs = HS.realize(m, x, ids, B.R_SEL + 1, z1, z2)
+        assert torch.equal(vs.short(), rec[cat]["sel_codes"][:, 1])
+    vb = HS.realize(m, x, ids, B.R_FRESH + 0, z1b, z2b)
+    assert torch.equal(vb.short(), rec["BASE"]["fresh_codes"][:, 0])
+    assert "fresh_codes" not in rec["REAL"]
+    for cat in B.CATS:
+        c = rec[cat]["cons"]
+        assert c.min() >= 0 and c.max() <= HM.K1 and rec[cat]["plan_score"].shape == (2, 2)
+    return dict(ok=True)
+
+
+@test
+def bopp_selectors_and_decision_cpu():
+    """selectors: ORACLE = argmax of the selection score; CONS ties broken by PLAN; RAND keyed; coverage; the §13
+    decision rule on synthetic results."""
+    import hrc_bopp as B
+    rec = {"EDIT": dict(plan_score=torch.tensor([[0.0, 2.0, 1.0], [5.0, 1.0, 1.0]]),
+                        cons=torch.tensor([[3, 3, 1], [2, 4, 4]]))}
+    assert B.choose(rec, "EDIT", "ORACLE", np.array([[0.1, 0.5, 0.2], [2.0, 0.0, 1.0]])).tolist() == [1, 0]
+    assert B.choose(rec, "EDIT", "PLAN").tolist() == [1, 0]
+    assert B.choose(rec, "EDIT", "CONS").tolist() == [1, 1]
+    r1, r2 = B.choose(rec, "EDIT", "RAND"), B.choose(rec, "EDIT", "RAND")
+    assert np.array_equal(r1, r2)
+    pv = dict(ill=np.array([0.0, 1.0]), vref=np.array([1.0, 1.0]), vref_dist=np.array([2.0, 500.0]))
+    assert np.allclose(B.sel_score(pv), [2 - 0.002, 1 - 0.1])
+    refs = np.zeros((1, 64, 11, 2, 2)); refs[0, 32:] = 100.0
+    tr = np.zeros((1, 2, 11, 2, 2))
+    assert np.allclose(B.coverage(tr, refs, 1.0), [0.5])
+    good = dict(est=0.05, ci95=[0.01, 0.09]); bad = dict(est=0.01, ci95=[-0.02, 0.04])
+    mk = lambda f: dict(readout1={"EDIT.ORACLE - FINE.ORACLE": dict(LEGAL=f, VREF=f), "EDIT.ORACLE - BASE": dict(LEGAL=good, VREF=good),
+                                  "EDIT.ORACLE - WHOLE.ORACLE": dict(LEGAL=bad, VREF=bad)}, regen_control={})
+    assert B.decide({"a": mk(good), "b": mk(good)})["GO_B_learn"] is True
+    assert B.decide({"a": mk(good), "b": mk(bad)})["GO_B_learn"] is False
+    return dict(ok=True)
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

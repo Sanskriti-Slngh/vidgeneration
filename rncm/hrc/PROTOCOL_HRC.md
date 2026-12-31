@@ -854,3 +854,97 @@ This audit was requested after commit 5769a9f. It is CPU only and post hoc. Full
 - **Trajectory probes:** these are exploratory. The first run used 1,000 permutations; the remaining runs use 200
   (p resolution ≈ 0.005), with user approval (2026-12-31).
 - confirm2, confirm3 and the Study 1 pool remain sealed. No preregistered threshold was changed.
+
+## 13. B-opp and the REGEN matched control (user approval 2026-12-31; preregistered here before either is launched)
+
+User approval (2026-12-31): "Approved: B-opp + the REGEN matched control, inference only, within the existing 16-hour
+cap." Design rationale: `hrc/PROPOSAL_HRC_NEXT.md` §5.6 and §2.2. Code: `hrc/hrc_bopp.py`. Tests:
+`tests/test_hrc.py::bopp_*` (CPU; all pass before launch). Marker: `runs/hrc/BOPP_APPROVED`. Everything here is
+**EXPLORATORY**. Inference only, on the E2 final checkpoints (HRCe2_s40, HRCe2_s41), dev2 contexts only. No training,
+no change to the model, and revision is not added to M. confirm2, confirm3 and the Study 1 pool stay sealed. No §4 /
+§11 / §12 verdict changes.
+
+### 13.1 Question
+
+Can changing one coarse concept of the model's own plan, followed by regenerating the dependent fine concepts, produce
+a better *generated* future than spending the same realization budget on fine-only regeneration or on realization
+noise? Three questions are kept separate:
+1. **Opportunity in actual outcomes**: selection by a consequence oracle, evaluated on fresh realizations.
+2. **Findability without the scorer or the true future**: model-internal selectors.
+3. **Oracle score alone**: §12.11 / PROPOSAL §1.7. Not redone, and never used as evidence of improvement.
+
+### 13.2 Design (dev2 contexts 0..255 per seed)
+
+- **Base plan:** zb = (z1b, z2b), the fwd2 PRIOR plan (keys 41_001).
+- **Candidate categories**, 8 candidates each:
+
+| category | candidate j |
+|---|---|
+| EDIT | z1b with slot j set to the most probable code of p_fac(z1_j \| c) other than z1b_j; then z2 ~ p(z2 \| c, z1) with keys 48_100 + j |
+| FINE | z1b kept; z2 ~ p(z2 \| c, z1b) with keys 48_100 + j (the same keys as EDIT) |
+| WHOLE | (z1, z2) ~ prior, keys 48_200 + j |
+| REAL | zb |
+
+- **Realizations:**
+  - Every candidate is realized once with selection keys 48_300 + j.
+  - Independently of any selection, every candidate is also realized 4 times with fresh keys 48_400 + k. REAL's fresh
+    realizations are the base plan's (BASE).
+  - A selected candidate's outcome is **only** read from its 4 fresh realizations, never from the draw used to
+    select it.
+- **Selectors**, applied to each category; ties go to the lowest index:
+  - **ORACLE:** argmax of s = LEGAL + VREF − 10⁻³·min(VREF_dist, 100) on the selection draw. It uses the context's 64
+    valid futures: privileged, a consequence oracle.
+  - **PLAN:** argmax of log p_fac(z1 | c) + log p(z2 | c, z1).
+  - **CONS:** argmax of the number of slots where argmax q(z1 | c, v_sel) equals the candidate's z1; ties go to PLAN.
+  - **RAND:** keyed uniform choice (numpy seed 48_500 + category index).
+- **Metrics per context**, as means over the 4 fresh videos:
+  - LEGAL, VREF, IDN, DET_px, VREF_dist;
+  - COV4: the share of the 64 valid futures within EPS_COV of any of the 4 videos, a fixed-count diversity and
+    coverage measure.
+- **Also reported:**
+  - selection inflation: selection-draw score against fresh score;
+  - candidate-pool diversity: variance of final positions across the 8 candidates;
+  - revision success and harm rate: share of contexts where the selected candidate's fresh mean s is above or below
+    BASE's;
+  - generator and encoder passes per context for each arm as a deployed method (`passes_per_context`).
+- **Statistics:** paired bootstrap over contexts, 2,000 resamples, 95% percentile CIs.
+
+### 13.3 Decision rule (mechanical; `hrc_bopp.decide`)
+
+**GO for B-learn** if and only if, at **both** seeds, both of these hold on the fresh realizations, each in LEGAL
+**and** VREF, with paired CI lower bounds > 0:
+- EDIT.ORACLE − FINE.ORACLE;
+- EDIT.ORACLE − BASE.
+
+Otherwise B stops, as PROPOSAL §5.6 says.
+
+**Not gating, reported with any B-learn result:**
+- EDIT.ORACLE − WHOLE.ORACLE.
+- Readout 2: EDIT.{PLAN, CONS, RAND} against BASE and against each other.
+- The captured share of the oracle gain, (EDIT.sel − EDIT.RAND) / (EDIT.ORACLE − EDIT.RAND), for LEGAL and VREF.
+- Model-selected FINE and WHOLE controls.
+- If PLAN or CONS captures most of the oracle gain, a learned mechanism must beat that selector.
+
+No threshold above is changed after results.
+
+### 13.4 REGEN matched control (dev2 contexts 0..511, realization keys 41_501 = cond's)
+
+- **Z1_Z2PRIOR:** z1* from cond.pt plus z2 from the context's own fwd2 PRIOR plan, i.e. plausible but not informed by
+  z1*.
+- **REGEN_RERUN:** z1* plus cond's z2_regen, re-realized here. Its agreement with cond's REGEN is reported, and the
+  contrasts use the rerun.
+- z1* plus uniform-random z2 is cond's existing RANDZ2, with the same keys; it is reused.
+- **Rule, per seed:**
+  - REGEN_RERUN − Z1_Z2PRIOR LEGAL CI lower bound > 0: "coarse-to-fine organization contributes";
+  - else REGEN_RERUN − COARSE LEGAL CI lower bound > 0: "filler effect";
+  - else "inconclusive".
+- The T3 verdict (§12.9) is unchanged whatever the outcome.
+
+### 13.5 Compute
+
+- **Estimate:** about 34 k generated videos per seed (8,192 selection, 24,576 fresh, 1,024 BASE) plus 1,024 for the
+  REGEN control. That is about 0.15–0.2 union GPU-h per seed; the two seeds run sequentially, because the GPU is
+  shared.
+- **Cap:** the ledger cap stays 16.0 h (7.64 h used before §13).
+- **CPU scoring:** about 20–30 videos/s per process.
+
