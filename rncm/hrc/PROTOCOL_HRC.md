@@ -714,3 +714,29 @@ All D intervals exclude 0. Matched inference compute: 8 generator passes per sam
 - `post.pt`'s `z1` / `z2` are keyed **Gumbel draws** from q (`hrc_sample.posterior_plan`), not argmax codes. In `identity_probe.json` (v1) the conditions `argmax_onehot` and `knn_hamming` are therefore relabelled *sampled-code one-hot* and *sampled-code kNN* (verified in `posterior_plan`: `kd.gumbel` with tags TAG_Q1 / TAG_Q2). The saved soft `q2` is conditioned on the sampled z¹, so v1's `soft_q` for z² and for both levels is labelled *soft q, z² given sampled z¹*.
 - v2 (`identity_probe_v2.json`) adds deterministic codes: z¹ = argmax q1, and z² = argmax of q(z² | c, v, z¹ = argmax z¹), recomputed on the CPU with the posterior encoder.
 - For every probe, v2 reports a bootstrap 95% CI over contexts and a permutation test against chance (1,000 permutations of labels across contexts; the probe is refit on every permutation).
+
+**12.9 Addendum (user direction 2026-12-30, written while E2 trains: no E2 result beyond its step-500 validation has been seen). Two separate dimensions, and eval-only tests of learned organization.**
+The research hypothesis is that a model should discover how to organize its own future representations instead of inheriting a designed hierarchy. HRC is therefore judged on two dimensions, reported separately. Neither is folded into the other, and §12.7 A–D are unchanged.
+
+1. **Generation quality.** E2 PRIOR at step 14,118 against G-FLAT and G-HIER final, using the §12.7 Δ and CIs.
+   - *matches G-FLAT*: Δ ≥ −0.03 (point estimate) in LEGAL and VREF at both seeds.
+   - The gap to G-HIER is reported alongside. Beating G-HIER is not required for this dimension.
+2. **Representation quality.** *genuinely learned hierarchical organization* requires all of the following at both seeds, at step 14,118:
+   - (i) each level is informative: true − shuffled gain with CI > 0 (lik);
+   - (ii) z² adds beyond z¹: gain2_given_1 CI > 0;
+   - (iii) the levels are distinct: the preregistered T3 and T4 tests pass;
+   - (iv) question D is answered *yes*.
+
+**Learned organization: eval-only analyses** (CPU, from the per-video `lik` arrays on 1,024 contexts, with HRCv2x at 7,500 and E2 at 7,059 / 14,118). Each comes with a direction rule fixed now. The analysis uses Spearman ρ with a 2,000-resample bootstrap CI over contexts and a 1,000-permutation p-value. Per-video uncertainty U = the mean pairwise distance of the dataset's 16 simulated futures of that context (`ev.sim_samples`).
+- **Q1. Different levels for different videos?** Per-video coarse share s = gain1 / (gain1 + gain2_given_1), restricted to videos with gain > 0.
+  - Reported: the spread of s, and its cross-validated predictability from video properties (U, the number of determined frames, the frame-4 state): ridge R², with a permutation p.
+  - *yes*: R² > 0 with p < 0.01 at both seeds. A wide spread alone does not count, because it could be noise.
+- **Q2. Does the model decide when coarse is sufficient?** Per video, whether the fine level adds information: gain2_given_1 compared against its shuffled control.
+  - *yes*: the share of videos where z² adds nothing is related to U (ρ(U, gain2_given_1) > 0, CI > 0), at both seeds. That is, coarse suffices more often for less uncertain futures.
+- **Q3. More detail for more uncertain futures?** ρ between U and the per-video KL of the fine level (Σ kl2_slot), and between U and the per-video number of active fine slots (KL_slot > 0.1 nats).
+  - *yes*: ρ > 0 with CI > 0 for the KL at both seeds.
+  - The slot counts are fixed (8 + 16), so allocation can show only as how much information each slot carries per video. Allocation within a video (which digit is uncertain) is not measured.
+- **Q4. Can later concepts change earlier decisions?** Not testable here. Bidirectional revision (role V) is disabled in every run (share 0). It is the §8 follow-up and needs separate approval.
+- **Q5. Does the hierarchy improve through experience?** Answered by §12.7 C over E2's checkpoints.
+
+These are descriptive, exploratory tests. They do not change any verdict, and the HRCv2x analyses are labelled post hoc.

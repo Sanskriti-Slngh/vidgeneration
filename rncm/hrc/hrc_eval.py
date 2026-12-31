@@ -418,6 +418,11 @@ def midpoint_gate(arm, wait_s=30, max_wait_h=4.0):
         open(os.path.join(H.edir(arm), "EXPLORATORY_CONTINUATION"), "w", encoding="utf-8").write(msg)
         print("midpoint gate: exploratory continuation:", msg, flush=True)
         return False
+    e = H.require_experiment_approval(arm)
+    if e is not None:                       # §12 follow-up experiments: no midpoint rule (preregistered there); explicit
+        open(os.path.join(H.edir(arm), "EXPLORATORY_EXPERIMENT"), "w", encoding="utf-8").write(f"{e['label']} ({e['protocol']})")
+        print("midpoint gate: §12 experiment, no midpoint rule:", e["protocol"], flush=True)
+        return False
     if arm.endswith("_mid") or not os.path.exists(os.path.join(H.run_dir(arm), "gen_120k.pt")):
         return False
     import hrc_analyze as HA
@@ -453,7 +458,8 @@ def stage_gen(a):
     ev = C.dev2()
     true, ctx = C.encode(tok, ev.frames[:N_VAL])
     json.dump(dict(arm=a.arm, ckpt=ckpt, items=a.items, at=time.strftime("%Y-%m-%d %H:%M:%S"),
-                   label=(H.continuation_of(a.arm) or {}).get("label")), open(os.path.join(d, "config_gen.json"), "a"))
+                   label=(H.continuation_of(a.arm) or H.EXPERIMENTS.get(H.split_arm(a.arm)[0]) or {}).get("label")),
+              open(os.path.join(d, "config_gen.json"), "a"))
     done = lambda it: os.path.exists(os.path.join(d, f"{it}.pt")) or (it == "cost" and os.path.exists(os.path.join(d, "cost.json")))
     done_curve2 = lambda: all(os.path.exists(os.path.join(d, f"curve2_{st:05d}.pt")) for st in curve2_paths(a.arm))
     for it in a.items.split(","):
@@ -576,6 +582,8 @@ def stage_score(a):
         step = int(os.path.basename(p)[7:12])
         r = torch.load(p, weights_only=False)
         for k in ("prior", "oracle", "noplan"):
+            if f"{k}_det" not in r:                                         # E1 curves (no concepts): prior only (§12.5)
+                continue
             score_det(os.path.join(d, f"curve2_{step:05d}_{k}_pv.npz"), r[f"{k}_det"], ev, np.arange(r["n"]), r[f"{k}_frames_u8"])
         q = os.path.join(d, f"curve2_{step:05d}_cov.npz")
         if not os.path.exists(q):
