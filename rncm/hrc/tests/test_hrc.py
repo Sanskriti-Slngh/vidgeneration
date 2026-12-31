@@ -671,6 +671,94 @@ def continuation_eval_items_cpu():
     return dict(curve2_steps=[500, 3750], passes8_calls=4 + 2 * 8)
 
 
+@test
+def exp12_flat_ardm_objective_cpu():
+    """E1 (§12.4): role counts 14/6/3/3/6 of 32, RH rows fully hidden, others k ~ U{1..340}; the loss equals
+    sum_r W_r * mean_r(per-row mean hidden CE); and it equals HRC's realizer part (step_loss) for the same rows when
+    the concepts carry nothing (per-row estimator identical)."""
+    import hrc_train_flat_ardm as TF
+    import torch.nn.functional as F
+    torch.manual_seed(3)
+    n = HL.role_counts(32, TF.SHARES_VIDEO)
+    assert {r: v for r, v in n.items() if v} == dict(R=14, R1=6, R2=3, R0=3, RH=6), n
+    g = Mo.AOGen().eval()
+    ctx, codes = torch.randn(32, 64, 5, 8, 8), torch.randint(0, Mo.VOCAB, (32, Mo.N_TOK))
+    torch.manual_seed(5)
+    loss, st, row, role = TF.ardm_flat_loss(g, ctx, codes, return_parts=True)
+    rh = role == HL.ROLES.index("RH")
+    # recompute with the same RNG draws
+    torch.manual_seed(5)
+    role2 = HL.assign_roles(32, torch.device("cpu"), TF.SHARES_VIDEO)
+    vm = HL.ardm_mask(32, Mo.N_TOK, torch.device("cpu"))
+    vm = torch.where((role2 == HL.ROLES.index("RH"))[:, None], torch.ones_like(vm), vm)
+    assert torch.equal(role, role2)
+    lg = g(ctx, Mo.corrupt(codes, vm, HL.CORRUPT), vm)
+    ce = F.cross_entropy(lg.float().reshape(-1, Mo.VOCAB), codes.reshape(-1), reduction="none").view(32, -1)
+    row2 = (ce * vm).sum(1) / vm.sum(1)
+    assert torch.allclose(row, row2, atol=1e-5)
+    ref = sum(HL.WEIGHTS[r] * row2[role2 == HL.ROLES.index(r)].mean() for r in TF.VIDEO_ROLES)
+    assert abs(loss.item() - ref.item()) < 1e-5 and vm[rh].all()
+    k = vm[~rh].sum(1)
+    assert (k >= 1).all() and (k <= Mo.N_TOK).all()
+    return dict(role_counts=dict(R=14, R1=6, R2=3, R0=3, RH=6), loss=round(loss.item(), 4))
+
+
+@test
+def exp12_gate_and_scoring_cpu():
+    """§12 arms: the midpoint gate passes them explicitly (EXPLORATORY_EXPERIMENT marker, no midpoint rule) and refuses
+    without EXP12_APPROVED; curve2 scoring skips conditions absent from E1 curves (prior only); analyze_seed's suffix
+    reads the intermediate-checkpoint directory."""
+    import hrc_eval as HE
+    import inspect
+    d = tempfile.mkdtemp()
+    runs0, res0, ex0 = H.RUNS, H.RES, {k: dict(v) for k, v in H.EXPERIMENTS.items()}
+    H.RUNS, H.RES = d, d
+    try:
+        for k in H.EXPERIMENTS:
+            H.EXPERIMENTS[k]["approval"] = os.path.join(d, "EXP12_APPROVED")
+        try:
+            HE.midpoint_gate("HRCe2_s40"); raise AssertionError("gate passed without approval")
+        except SystemExit:
+            pass
+        open(os.path.join(d, "EXP12_APPROVED"), "w").write("x")
+        assert HE.midpoint_gate("HRCe2_s40") is False and HE.midpoint_gate("HRCe2_s40_at7059") is False
+        assert os.path.exists(os.path.join(d, "eval", "HRCe2_s40", "EXPLORATORY_EXPERIMENT"))
+        assert H.run_dir("HRCe2_s40") == os.path.join(d, "gen_HRCe2_s40")
+        src = inspect.getsource(HE.stage_score)
+        assert 'if f"{k}_det" not in r' in src
+        import hrc_analyze as HA
+        assert "suffix" in inspect.signature(HA.analyze_seed).parameters
+    finally:
+        H.RUNS, H.RES = runs0, res0
+        H.EXPERIMENTS.clear(); H.EXPERIMENTS.update(ex0)
+        shutil.rmtree(d)
+    return dict(gate="explicit", approval_required=True)
+
+
+@test
+def exp12_probe_stats_cpu():
+    """probe v2: kernel ridge equals hrc_analyze.ridge_cv (eager and lazy); permutation p is near-uniform for
+    an uninformative feature and small for an informative one; unordered scoring is exact for perfect predictions."""
+    import numpy as np
+    import hrc_probe_v2 as P
+    import hrc_analyze as HA
+    rng = np.random.default_rng(0)
+    n = 300; X = rng.normal(size=(n, 20)); Y = rng.normal(size=(n, 4)); g = np.arange(n)
+    a = HA.ridge_cv(X, Y, g)
+    assert np.abs(a - P.Ridge(P.kern(X), g).predict(Y)).max() < 1e-9
+    assert np.abs(a - P.Ridge(P.kern(X), g, lazy=True).predict(Y)).max() < 1e-9
+    P.N, P.NPERM, P.NBOOT = n, 200, 200
+    lab = rng.integers(0, 10, (n, 2))
+    Yo, Yu = P.targets_id(lab)
+    assert P.per_ctx_unordered(Yu + 1e-3 * rng.random(Yu.shape), lab).mean() == 1.0
+    chance = dict(ordered=0.1, unordered=0.2)
+    noise = P.identity_from_kernel(P.kern(rng.normal(size=(n, 30))), lab, g, chance, 1)
+    info = P.identity_from_kernel(P.kern(np.concatenate([Yo, rng.normal(size=(n, 30))], 1)), lab, g, chance, 1)
+    assert noise["ordered"]["p_perm"] > 0.01 and info["ordered"]["p_perm"] < 0.01, (noise, info)
+    P.N, P.NPERM, P.NBOOT = 2048, 1000, 2000
+    return dict(noise_p=noise["ordered"]["p_perm"], info_p=info["ordered"]["p_perm"])
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

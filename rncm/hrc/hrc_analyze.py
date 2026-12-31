@@ -202,9 +202,10 @@ def ss_shortcut(seed):
     return t["random_m0"]["ce_correct"] - t["random_m1"]["ce_correct"]
 
 
-def analyze_seed(seed, ev, mid=False, prefix="HRC"):
+def analyze_seed(seed, ev, mid=False, prefix="HRC", suffix=""):
+    """suffix: an intermediate-checkpoint evaluation of the same run (e.g. '_at7059', PROTOCOL_HRC.md §12.5)."""
     import torch
-    arm = f"{prefix}_s{seed}"
+    arm = f"{prefix}_s{seed}{suffix}"
     d = os.path.join(H.RUNS, "eval", arm + ("_mid" if mid else ""))
     out = dict(arm=arm)
     if mid:
@@ -289,7 +290,7 @@ def analyze_seed(seed, ev, mid=False, prefix="HRC"):
         T7=dict(ce_fac1=lk["ce_fac1"], ce_mask1=lk["ce_mask1"], ce_fac2=lk["ce_fac2"], ce_mask2=lk["ce_mask2"]),
         T6=dict(ce_drop_m0_m1=drop, SS_reference=ss, flag=bool(max(drop.values()) > ss + THR["t6_excess"])))
     out["predictability"]["curve"] = curve_block(d)
-    out["optimization"] = optimization_block(arm)
+    out["optimization"] = optimization_block(f"{prefix}_s{seed}")
     # ---------------- mechanism diagnosis (categories: optimization, posterior collapse, predictability, conceptual
     # organization, realization)
     diag = []
