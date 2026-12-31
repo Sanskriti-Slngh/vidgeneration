@@ -169,15 +169,20 @@ def main():
     ap.add_argument("--arm", required=True)
     ap.add_argument("--recipe", default="v1", choices=tuple(HL.RECIPES))
     ap.add_argument("--steps", default="500,1500,3750")
+    ap.add_argument("--out_name", default=None, help="output file stem (default <arm>); the exploratory continuation writes "
+                                                     "HRCv2x_s<seed> so the preserved midpoint diagnostics are never overwritten")
     a = ap.parse_args()
     import hrc_eval as HE
     ev = H.C.dev2()
     tok = H.C.load_tok("A_ovr", dev="cpu")
     vcodes, vctx = H.C.encode(tok, ev.frames[:256], bs=128, dev="cpu")
     gcodes, gctx = H.C.encode(tok, ev.frames[256:288], bs=32, dev="cpu")
-    out_p = os.path.join(H.RES, "diag", f"{a.arm}_diag.json"); os.makedirs(os.path.dirname(out_p), exist_ok=True)
+    out_p = os.path.join(H.RES, "diag", f"{a.out_name or a.arm}_diag.json"); os.makedirs(os.path.dirname(out_p), exist_ok=True)
     res = json.load(open(out_p)) if os.path.exists(out_p) else {}
     res.update(arm=a.arm, recipe=a.recipe)
+    c = H.continuation_of(a.out_name or "")
+    if c is not None:
+        res["label"] = c["label"]
     for step in [int(s) for s in a.steps.split(",")]:
         p = ckpt_path(a.arm, step)
         if not os.path.exists(p):

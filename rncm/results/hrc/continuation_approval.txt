@@ -1,0 +1,7 @@
+User approval 2026-12-30 (after the HRCv2 midpoint stop, T2 at both seeds):
+exploratory continuation of HRC v2 at seeds 40 and 41 from their existing step-3,750 checkpoints to step 7,500, within
+the original 8 GPU-hour cumulative cap. The preregistered T2 failure is preserved permanently; this continuation is a
+documented post-hoc amendment and all resulting conclusions are labelled accordingly. No architectural changes, loss
+tuning, new hyperparameters or threshold changes. Evaluation-only: baselines at their existing step-3,750 checkpoints;
+4 vs 8 realization-pass diagnostic (labelled diagnostic). Sealed pools stay sealed; no further architecture variants.
+PROTOCOL_HRC.md §11.

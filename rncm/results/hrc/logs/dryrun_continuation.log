@@ -1,0 +1,32 @@
+saved curve2_00500
+saved curve2_03750
+saved curve2_07500
+saved passes8
+saved fwd2
+saved oracle
+scored fwd2
+saved fwd2
+scored fwd2
+saved fwd2
+scored fwd2
+saved curve2_00500
+saved curve2_03750
+saved curve2_07500
+saved passes8
+saved fwd2
+saved oracle
+scored fwd2
+saved fwd2
+scored fwd2
+saved fwd2
+scored fwd2
+{
+ "A_representation_two_useful_distinct_levels": false,
+ "B_prior_concepts_useful_vs_none": true,
+ "C_concepts_help_realization": true,
+ "C_T2_end_ok": true,
+ "D_superiority_vs_GHIER_primary_rule": false,
+ "D_superiority_vs_GFLAT_same_rule": false,
+ "preregistered_status": "HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc"
+}
+CONTINUATION DRY RUN OK

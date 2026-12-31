@@ -581,6 +581,96 @@ def midpoint_pause_and_resume_cpu():
     return dict(paused_rc=7, max_loss_dev_vs_uninterrupted=lossdev)
 
 
+@test
+def continuation_resume_cpu():
+    """exploratory continuation (PROTOCOL_HRC.md §11): a midpoint-paused run whose midpoint rule wrote STOP resumes with
+    --exploratory_continuation, follows the uninterrupted run's data stream and losses, leaves STOP and config.json
+    untouched, preserves the midpoint checkpoint, writes config_resume_step<N>.json with the label, records the ACTUAL
+    recipe shares and the AMP-skip counter; without a checkpoint it refuses."""
+    import hashlib
+    d = tempfile.mkdtemp()
+    args = ["--seed", "39", "--device", "cpu", "--videos", "16", "--batch", "2", "--ckpt_every", "100", "--val_n", "4",
+            "--val_every", "1000", "--recipe", "v2", "--warm_steps", "2"]
+
+    def run(name, out, extra=(), rc=0):
+        env = dict(os.environ); env["RNCM_STEP_TRACE"] = os.path.join(d, out + ".jsonl")
+        r = subprocess.run([PY, os.path.join(HRC, "hrc_train.py"), "--name", name, "--out", os.path.join(d, out)] + args + list(extra),
+                           capture_output=True, text=True, env=env)
+        assert r.returncode == rc, (name, r.returncode, r.stdout[-1500:], r.stderr[-1500:])
+        return r
+    r0 = run("HRCv2_s39", "fresh", ["--exploratory_continuation"], rc=1)
+    assert "refused" in r0.stdout + r0.stderr
+    run("HRCv2_s39", "p", ["--pause_at_midpoint"], rc=7)
+    pd = os.path.join(d, "p")
+    open(os.path.join(pd, "STOP"), "w").write("midpoint stop rule (T1/T2 at both seeds)")
+    h = lambda f: hashlib.sha256(open(os.path.join(pd, f), "rb").read()).hexdigest()
+    cfg_hash, stop_hash, ck_hash = h("config.json"), h("STOP"), h("ckpt.pt")
+    cfg = json.load(open(os.path.join(pd, "config.json")))
+    assert cfg["shares"] == HL.SHARES_V2 and cfg["shares"] != HL.SHARES
+    r = run("HRCv2_s39", "p", ["--exploratory_continuation"])
+    assert "resumed at 4" in r.stdout and os.path.exists(os.path.join(pd, "gen.pt"))
+    assert h("config.json") == cfg_hash and h("STOP") == stop_hash and h("ckpt_step00004_midpoint_preserved.pt") == ck_hash
+    cr = json.load(open(os.path.join(pd, "config_resume_step00004.json")))
+    assert cr["exploratory_continuation"]["from_step"] == 4 and "EXPLORATORY" in cr["exploratory_continuation"]["label"]
+    rows = [json.loads(x) for x in open(os.path.join(pd, "log.jsonl"))]
+    assert all(rw.get("amp_skipped_cum") == 0 for rw in rows if "step" in rw and rw["step"] > 4)
+    run("HRCv2_s39", "q")
+    tp, tq = {}, {}
+    for f, t in (("p.jsonl", tp), ("q.jsonl", tq)):
+        for j in map(json.loads, open(os.path.join(d, f))):
+            t[j["step"]] = j
+    assert set(tp) == set(tq) == set(range(1, 9)) and all(tp[k]["data"] == tq[k]["data"] for k in tp)
+    lossdev = max(abs(tp[k]["loss"] - tq[k]["loss"]) for k in tp)
+    shutil.rmtree(d)
+    assert lossdev < 1e-3, lossdev
+    return dict(max_loss_dev_vs_uninterrupted=lossdev, refused_without_ckpt=True)
+
+
+@test
+def continuation_eval_items_cpu():
+    """curve2 (every preserved checkpoint incl. gen_120k = 3,750; PRIOR / ORACLE / NOPLAN + COV draws) and passes8
+    (8 realization passes, concept draws fixed) run on CPU; realize(counts=None) is unchanged; the continuation arm reads
+    the original run directory and passes the midpoint gate explicitly (marker written), the original arm still stops."""
+    import hrc_eval as HE
+    torch.manual_seed(11)
+    d = tempfile.mkdtemp()
+    runs0, res0 = H.RUNS, H.RES
+    saved = (HE.N_CURVE, HE.N_CURVE_COV, HE.K_COV, HE.N_VAL, HE.decode_detect)
+    H.RUNS, H.RES = d, d
+    try:
+        gd = os.path.join(d, "gen_HRCv2_s40"); os.makedirs(gd)
+        m = HM.HRCGen().eval()
+        torch.save(m.state_dict(), os.path.join(gd, "gen_step00500.pt"))
+        torch.save(m.state_dict(), os.path.join(gd, "gen_120k.pt"))
+        assert H.run_dir("HRCv2x_s40") == gd and list(HE.curve2_paths("HRCv2x_s40")) == [500, 3750]
+        n = 4
+        HE.N_CURVE, HE.N_CURVE_COV, HE.K_COV, HE.N_VAL = n, 2, 2, n
+        HE.decode_detect = lambda tok, v: (torch.rand(len(v), 10, 2, 2) * 64, torch.zeros(len(v), 10, 64, 64, dtype=torch.uint8))
+        ctx, codes = torch.randn(n, 64, 5, 8, 8), torch.randint(0, 1024, (n, 340))
+        ed = H.edir("HRCv2x_s40")
+        HE.item_curve2(ed, None, "HRCv2x_s40", ctx, codes, torch.device("cpu"))
+        for st in (500, 3750):
+            c = torch.load(os.path.join(ed, f"curve2_{st:05d}.pt"), weights_only=False)
+            assert c["prior_det"].shape == (n, 10, 2, 2) and c["noplan_det"].shape == (n, 10, 2, 2) and c["cov_det"].shape == (2, 2, 10, 2, 2)
+        ids = torch.arange(n)
+        z1, z2 = HS.prior_plan(m, ctx, ids, 5)
+        assert torch.equal(HS.realize(m, ctx, ids, 7, z1, z2), HS.realize(m, ctx, ids, 7, z1, z2, counts=HS.V_COUNTS))
+        c0 = HS.CALLS.m
+        HE.item_passes8(ed, None, m, ctx, codes)
+        assert HS.CALLS.m - c0 == 4 + 2 * 8                                # prior plan (4) + 8 realization passes x 2
+        p8 = torch.load(os.path.join(ed, "passes8.pt"), weights_only=False)
+        assert p8["counts8"] == tuple(HS.SS.cosine_counts(340, 8)) and sum(p8["counts8"]) == 340 and "DIAGNOSTIC" in p8["label"]
+        assert HE.midpoint_gate("HRCv2x_s40") is False and os.path.exists(os.path.join(ed, "EXPLORATORY_CONTINUATION"))
+        torch.save(m.state_dict(), os.path.join(d, "gen_HRCv2_s40", "gen_120k.pt"))
+        json.dump(dict(midpoint_stop=True), open(os.path.join(d, "hrc_analysis_HRCv2_mid.json"), "w"))
+        assert HE.midpoint_gate("HRCv2_s40", wait_s=0) is True             # the original arm is still stopped
+    finally:
+        H.RUNS, H.RES = runs0, res0
+        HE.N_CURVE, HE.N_CURVE_COV, HE.K_COV, HE.N_VAL, HE.decode_detect = saved
+        shutil.rmtree(d)
+    return dict(curve2_steps=[500, 3750], passes8_calls=4 + 2 * 8)
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

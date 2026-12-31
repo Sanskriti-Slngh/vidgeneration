@@ -1,0 +1,204 @@
+{
+ "recipe": {
+  "HRCv2_s40": {
+   "config_recipe": "v2",
+   "config_recipe_spec_shares": {
+    "R": 0.25,
+    "R1": 0.1,
+    "R2": 0.05,
+    "R0": 0.05,
+    "A": 0.15,
+    "B": 0.15,
+    "P": 0.15,
+    "V": 0.0,
+    "RH": 0.1
+   },
+   "config_top_level_shares": {
+    "R": 0.35,
+    "R1": 0.1,
+    "R2": 0.05,
+    "R0": 0.05,
+    "A": 0.15,
+    "B": 0.15,
+    "P": 0.15,
+    "V": 0.0,
+    "RH": 0.0
+   },
+   "top_level_shares_equal_v1_constant": true,
+   "recipe_spec_equals_v2": true,
+   "log_rows": 38,
+   "rows_with_rec_RH": 38,
+   "rows_with_tau": 38,
+   "tau_first_last_warm": [
+    1.0,
+    1.0
+   ],
+   "tau_after_1500_all_none": true,
+   "verdict": "training used recipe v2 (RH rows and the relaxed warm-up are in every log row); only the config's top-level 'shares' field was wrong (it recorded HL.SHARES)"
+  },
+  "HRCv2_s41": {
+   "config_recipe": "v2",
+   "config_recipe_spec_shares": {
+    "R": 0.25,
+    "R1": 0.1,
+    "R2": 0.05,
+    "R0": 0.05,
+    "A": 0.15,
+    "B": 0.15,
+    "P": 0.15,
+    "V": 0.0,
+    "RH": 0.1
+   },
+   "config_top_level_shares": {
+    "R": 0.35,
+    "R1": 0.1,
+    "R2": 0.05,
+    "R0": 0.05,
+    "A": 0.15,
+    "B": 0.15,
+    "P": 0.15,
+    "V": 0.0,
+    "RH": 0.0
+   },
+   "top_level_shares_equal_v1_constant": true,
+   "recipe_spec_equals_v2": true,
+   "log_rows": 38,
+   "rows_with_rec_RH": 38,
+   "rows_with_tau": 38,
+   "tau_first_last_warm": [
+    1.0,
+    1.0
+   ],
+   "tau_after_1500_all_none": true,
+   "verdict": "training used recipe v2 (RH rows and the relaxed warm-up are in every log row); only the config's top-level 'shares' field was wrong (it recorded HL.SHARES)"
+  },
+  "HRC_s40_v1_reference": {
+   "config_top_level_shares": {
+    "R": 0.35,
+    "R1": 0.1,
+    "R2": 0.05,
+    "R0": 0.05,
+    "A": 0.15,
+    "B": 0.15,
+    "P": 0.15,
+    "V": 0.0
+   },
+   "rows_with_rec_RH": 0
+  }
+ },
+ "gradscaler": {
+  "HRC_s40": {
+   "ckpt": "runs\\hrc\\gen_HRC_s40\\ckpt_last_resumable.pt",
+   "step": 7000,
+   "scheduler_steps": 7000,
+   "adamw_updates": [
+    6997.0
+   ],
+   "skipped_updates": 3,
+   "scale": 32768.0,
+   "growth_tracker": 152,
+   "lr_saved": 4.370479853238885e-06,
+   "lr_expected_original_schedule": 4.370479853238885e-06
+  },
+  "HRC_s41": {
+   "ckpt": "runs\\hrc\\gen_HRC_s41\\ckpt_last_resumable.pt",
+   "step": 7000,
+   "scheduler_steps": 7000,
+   "adamw_updates": [
+    6998.0
+   ],
+   "skipped_updates": 2,
+   "scale": 65536.0,
+   "growth_tracker": 907,
+   "lr_saved": 4.370479853238885e-06,
+   "lr_expected_original_schedule": 4.370479853238885e-06
+  },
+  "HRCv2_s40": {
+   "ckpt": "runs\\hrc\\gen_HRCv2_s40\\ckpt.pt",
+   "step": 3750,
+   "scheduler_steps": 3750,
+   "adamw_updates": [
+    3749.0
+   ],
+   "skipped_updates": 1,
+   "scale": 65536.0,
+   "growth_tracker": 1535,
+   "lr_saved": 0.0002,
+   "lr_expected_original_schedule": 0.0002
+  },
+  "HRCv2_s41": {
+   "ckpt": "runs\\hrc\\gen_HRCv2_s41\\ckpt.pt",
+   "step": 3750,
+   "scheduler_steps": 3750,
+   "adamw_updates": [
+    3749.0
+   ],
+   "skipped_updates": 1,
+   "scale": 65536.0,
+   "growth_tracker": 1542,
+   "lr_saved": 0.0002,
+   "lr_expected_original_schedule": 0.0002
+  }
+ },
+ "restore": {
+  "HRCv2_s40": {
+   "step": 3750,
+   "model_state_round_trip": true,
+   "optimizer_state_params": 249,
+   "scheduler_last_epoch": 3750,
+   "scheduler_lr_after_load": 0.0002,
+   "original_schedule_lr_next_steps": [
+    0.0002,
+    0.00019991622419835415,
+    0.00019983244841140764
+   ],
+   "schedule_total_steps": 7500,
+   "warmup_steps": 150,
+   "scaler_state": {
+    "scale": 65536.0,
+    "growth_tracker": 1535
+   },
+   "rng_streams": [
+    "np_global",
+    "py",
+    "src",
+    "torch_cpu",
+    "torch_cuda"
+   ],
+   "cuda_rng_states": 1,
+   "data_stream_state_equals_fresh_stream_after_step": true,
+   "compute_units": 11250.0,
+   "gen_120k_equals_ckpt_model": true
+  },
+  "HRCv2_s41": {
+   "step": 3750,
+   "model_state_round_trip": true,
+   "optimizer_state_params": 249,
+   "scheduler_last_epoch": 3750,
+   "scheduler_lr_after_load": 0.0002,
+   "original_schedule_lr_next_steps": [
+    0.0002,
+    0.00019991622419835415,
+    0.00019983244841140764
+   ],
+   "schedule_total_steps": 7500,
+   "warmup_steps": 150,
+   "scaler_state": {
+    "scale": 65536.0,
+    "growth_tracker": 1542
+   },
+   "rng_streams": [
+    "np_global",
+    "py",
+    "src",
+    "torch_cpu",
+    "torch_cuda"
+   ],
+   "cuda_rng_states": 1,
+   "data_stream_state_equals_fresh_stream_after_step": true,
+   "compute_units": 11250.0,
+   "gen_120k_equals_ckpt_model": true
+  }
+ },
+ "gradscaler_note": "every optimizer update skipped on fp16 overflow still advanced the LambdaLR scheduler (scaler.step skips, sched.step does not); this is G-FLAT's recipe line for line. The schedule is NOT changed for the continuation; the skips are counted and logged."
+}

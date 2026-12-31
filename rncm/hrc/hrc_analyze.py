@@ -11,7 +11,12 @@ Four verdicts are kept SEPARATE (user requirement 2026-12-30):
                                  Reported separately: vs G-FLAT; vs compute-matched baselines when they exist.
 A mechanism diagnosis states which of these failed; no verdict implies anything about learned hierarchies or revision in
 general. Revision follow-up eligibility (PROTOCOL_HRC.md §8) = emergence passes, independent of superiority.
-usage: venv python rncm/hrc/hrc_analyze.py [--mid]"""
+Exploratory continuation (--prefix HRCv2x; PROTOCOL_HRC.md §11): the same blocks on the continued HRCv2 runs, every
+output labelled EXPLORATORY / post-hoc, the original HRCv2 midpoint analysis and its T2 failure embedded unchanged, plus
+the four questions A-D (representation, predictability, realization, architecture), learning curves at every preserved
+checkpoint, the step-3,750 comparison with the baselines' own step-3,750 checkpoints and the 4 vs 8 realization-pass
+diagnostic. Thresholds unchanged (THR).
+usage: venv python rncm/hrc/hrc_analyze.py [--mid] [--prefix HRC|HRCv2|HRCv2x]"""
 import argparse, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -102,7 +107,7 @@ def curve_block(d):
 
 def optimization_block(arm):
     """training curves (log.jsonl): finite losses, loss decrease, the realizer terms, rates and validation trends."""
-    p = os.path.join(H.RUNS, f"gen_{arm}", "log.jsonl")
+    p = os.path.join(H.run_dir(arm), "log.jsonl")
     if not os.path.exists(p):
         return None
     tr, va = [], []
@@ -303,7 +308,154 @@ def analyze_seed(seed, ev, mid=False, prefix="HRC"):
         diag.append("predictability: within-level shortcut returned (T6)")
     out["diagnosis"] = diag or ["no mechanism failure flagged"]
     out["revision_followup_eligible"] = bool(emer["pass"])
+    if H.continuation_of(arm) is not None:
+        out["exploratory"] = continuation_blocks(arm, seed, d, ev, out, cd, prior, orc, lres)
     return out
+
+
+# ------------------------------------------------------------------------------------------------ continuation (§11)
+def ci_pos(b):
+    return bool(b["ci95"][0] > 0)
+
+
+def lev_full(pv, npz=None, pre="val_"):
+    """lev() plus identity failure from the eval3-compatible npz when the per-video file has no IDN."""
+    r = lev(pv)
+    if r["IDN"] is None and npz is not None and f"{pre}idn" in npz:
+        r["IDN"] = float(np.nanmean(npz[f"{pre}idn"]))
+    return r
+
+
+def val_rows(arm):
+    """validation rows of the training log (every 500 steps and the extra steps)."""
+    p = os.path.join(H.run_dir(arm), "log.jsonl")
+    rows = {}
+    for line in open(p):
+        j = json.loads(line)
+        if "eval" in j:
+            e = j["eval"]
+            rows[e["step"]] = {k: e.get(k) for k in ("gain", "gain1", "gain2", "gain2_given_1", "gain_shuf", "gain1_shuf", "gain2_shuf",
+                                                     "kl1_level", "kl2_level", "active1", "active2", "active1_share", "active2_share",
+                                                     "hit1", "hit2", "Hq1", "Hq2", "distinct_z1_codes", "distinct_z2_codes")}
+    return rows
+
+
+def curve2_block(arm, d):
+    """learning curves at every preserved checkpoint: LEGAL / VREF / position error (DET_px) / identity failure (IDN)
+    with posterior (ORACLE), independently predicted (PRIOR) and no concepts (NOPLAN) on contexts 0..255; COV / ceiling
+    of 64 x 16 PRIOR draws; the training-validation representation measures (256 dev2 contexts) at the same steps."""
+    import glob
+    vr = val_rows(arm)
+    rows = []
+    for p in sorted(glob.glob(os.path.join(d, "curve2_*_prior_pv.npz"))):
+        step = int(os.path.basename(p).split("_")[1])
+        r = dict(step=step)
+        for k in ("prior", "oracle", "noplan"):
+            pv = load_pv(os.path.join(d, f"curve2_{step:05d}_{k}_pv.npz"))
+            if pv is not None:
+                r[k.upper() if k != "noplan" else "NOPLAN"] = lev(pv)
+        cv = load_pv(os.path.join(d, f"curve2_{step:05d}_cov.npz"))
+        if cv is not None:
+            r["PRIOR_COV_over_ceiling"] = float(np.nanmean(cv["cov"]) / np.nanmean(cv["cov_ceiling_ctx"]))
+            r["PRIOR_COV"] = float(np.nanmean(cv["cov"]))
+        r["representation"] = vr.get(step)
+        rows.append(r)
+    return rows
+
+
+def passes_block(d, prior, orc):
+    """DIAGNOSTIC: 8 vs 4 realization passes, concept draws held fixed (paired over the same 2,048 contexts)."""
+    p8, o8 = load_pv(os.path.join(d, "passes8_prior8_pv.npz")), load_pv(os.path.join(d, "passes8_oracle8_pv.npz"))
+    if p8 is None or o8 is None:
+        return None
+    return dict(label="DIAGNOSTIC: 8 vs 4 video-realization passes, concept draw fixed; NOT a compute-matched comparison "
+                      "(8 realization passes = 12 generator passes per sample vs G-FLAT's 8)",
+                PRIOR4=lev(prior), PRIOR8=lev(p8), ORACLE4=lev(orc), ORACLE8=lev(o8),
+                PRIOR8_minus_PRIOR4=dict(LEGAL=boot(1 - p8["ill"], 1 - prior["ill"]), VREF=boot(p8["vref"], prior["vref"])),
+                ORACLE8_minus_ORACLE4=dict(LEGAL=boot(1 - o8["ill"], 1 - orc["ill"]), VREF=boot(o8["vref"], orc["vref"])))
+
+
+def at3750_block(seed):
+    """HRC at step 3,750 (PRIOR = fwd2 protocol, ORACLE) vs G-FLAT / G-HIER at their own step-3,750 checkpoints, same
+    contexts, keys and sample counts; and the final-checkpoint levels for reference."""
+    E = os.path.join(H.RUNS, "eval")
+    hp = load_pv(os.path.join(E, f"HRCv2x_s{seed}_at3750", "fwd2_pv.npz"))
+    ho = load_pv(os.path.join(E, f"HRCv2x_s{seed}_at3750", "oracle_pv.npz"))
+    out = dict(levels={}, diffs={})
+    if hp is not None:
+        hz = dict(np.load(os.path.join(E, f"HRCv2x_s{seed}_at3750", "fwd2.npz")))
+        out["levels"]["HRC_PRIOR_3750"] = lev_full(hp, hz)
+        out["levels"]["HRC_PRIOR_3750"]["COV_over_ceiling"] = float(np.nanmean(hz["cov_cov"]) / np.nanmean(hz["cov_cov_ceiling_ctx"]))
+    if ho is not None:
+        out["levels"]["HRC_ORACLE_3750"] = lev(ho)
+    for b in ("GFLAT", "GHIER"):
+        bp = load_pv(os.path.join(E, f"{b}_s{seed}_at3750", "fwd2_pv.npz"))
+        if bp is None:
+            continue
+        bz = dict(np.load(os.path.join(E, f"{b}_s{seed}_at3750", "fwd2.npz")))
+        out["levels"][f"{b}_3750"] = lev_full(bp, bz)
+        out["levels"][f"{b}_3750"]["COV_over_ceiling"] = float(np.nanmean(bz["cov_cov"]) / np.nanmean(bz["cov_cov_ceiling_ctx"]))
+        fin = load_pv(os.path.join(H.RUNS, "baselines", f"{b}_s{seed}_fwd2_pv.npz"))
+        out["levels"][f"{b}_final"] = lev(fin)
+        if hp is not None:
+            out["diffs"][f"HRC_PRIOR_3750_minus_{b}_3750"] = dict(LEGAL=boot(1 - hp["ill"], 1 - bp["ill"]), VREF=boot(hp["vref"], bp["vref"]))
+        if ho is not None:
+            out["diffs"][f"HRC_ORACLE_3750_minus_{b}_3750"] = dict(LEGAL=boot(1 - ho["ill"], 1 - bp["ill"]), VREF=boot(ho["vref"], bp["vref"]))
+    out["note"] = ("the preregistered T2 midpoint threshold (ORACLE LEGAL 0.55) is compared here, descriptively only, with what "
+                   "the baselines reach at the same step; the threshold and the T2 failure are unchanged")
+    return out
+
+
+def continuation_blocks(arm, seed, d, ev, out, cd, prior, orc, lres):
+    """questions A-D (user amendment 2026-12-30), each answered separately with its evidence."""
+    n = len(cd["FULL"]["ill"])                                        # cond contexts 0..511
+    P = {k: v[:n] for k, v in prior.items() if hasattr(v, "__len__") and len(v) == len(prior["ill"])}
+    tsn = out["realization"].get("true_shuffled_none", {})
+    emer, pred, real, sup = out["emergence"], out["predictability"], out["realization"], out["superiority"]
+    L = emer["conditions"]
+    # A. representation
+    useful1 = bool(tsn and ci_pos(tsn["z1_true_vs_none"]) and ci_pos(tsn["z1_true_vs_shuffled"]))
+    useful2 = bool(tsn and ci_pos(tsn["z2_true_vs_none"]) and ci_pos(tsn["z2_true_vs_shuffled"]))
+    adds = bool(tsn and ci_pos(tsn["z2_given_z1"]))
+    distinct = bool(not emer["T3_flag"] and not emer["T4_flag"] and not emer["T5_flag_descriptive"] and not emer["bypass"]["flag"])
+    A = dict(question="Did the model discover two genuinely useful and distinct concept levels?",
+             answer_yes=bool(not emer["T1_flag"] and useful1 and useful2 and adds and distinct),
+             useful_z1_alone=useful1, useful_z2_alone=useful2, z2_adds_beyond_z1=adds,
+             distinct_levels=distinct, preregistered_emergence_pass=bool(emer["pass"]),
+             flags=dict(T1=emer["T1_flag"], T3=emer["T3_flag"], T4=emer["T4_flag"], T5_descriptive=emer["T5_flag_descriptive"],
+                        bypass=emer["bypass"]["flag"]),
+             evidence=dict(true_shuffled_none=tsn, T3=emer["T3"], T4=emer["T4"], probes=emer["probes"], fix_coarse=emer["fix_coarse"],
+                           influence=emer["influence"]))
+    # B. predictability: independently predicted concepts vs none (contexts 0..511, same realization keys R_VAL)
+    nop = cd["NOPLAN"]
+    B = dict(question="Can the prior independently generate useful concepts from the observed context?",
+             PRIOR_minus_NOPLAN=dict(LEGAL=boot(1 - P["ill"], 1 - nop["ill"]), VREF=boot(P["vref"], nop["vref"]), n=n),
+             ORACLE_minus_PRIOR=dict(LEGAL=boot(1 - orc["ill"], 1 - prior["ill"]), VREF=boot(orc["vref"], prior["vref"])),
+             PRIOR=lev(prior), ORACLE=lev(orc), hit=pred["hit"], T6=pred["T6"], T7=pred["T7"])
+    B["answer_yes"] = bool(ci_pos(B["PRIOR_minus_NOPLAN"]["LEGAL"]) or ci_pos(B["PRIOR_minus_NOPLAN"]["VREF"]))
+    B["share_of_oracle_benefit_LEGAL"] = float((B["PRIOR_minus_NOPLAN"]["LEGAL"]["est"]) /
+                                               max(1e-9, L["FULL"]["LEGAL"] - L["NOPLAN"]["LEGAL"]))
+    # C. realization
+    full = cd["FULL"]
+    C_ = dict(question="Can the generator translate informative concepts into physically valid videos?",
+              ORACLE=lev(orc), NOPLAN_0_511=L["NOPLAN"], FULL_0_511=L["FULL"],
+              ORACLE_minus_NOPLAN=dict(LEGAL=boot(1 - full["ill"], 1 - nop["ill"]), VREF=boot(full["vref"], nop["vref"]), n=n),
+              T2_end_flag=real["T2_flag"], T2_end_threshold=THR["t2_oracle_end"], gain_nats=real["gain_nats"],
+              passes_diagnostic=passes_block(d, prior, orc),
+              caveat=("HRC trains its realizer with no concepts on only the R0 share of rows (0.05, weight 0.10) and generates video in 4 "
+                      "passes (G-FLAT: 8); poor no-concept HRC performance is therefore NOT evidence of a realization failure"))
+    C_["concepts_help_realization"] = bool(ci_pos(C_["ORACLE_minus_NOPLAN"]["LEGAL"]))
+    C_["answer_yes_T2_end"] = bool(not real["T2_flag"])
+    # D. architecture
+    D = dict(question="Does ordinary HRC generation outperform G-FLAT and G-HIER under matched inference compute?",
+             answer_yes_vs_GHIER_primary=sup["primary_pass_vs_GHIER"], answer_yes_vs_GFLAT=sup["same_rule_vs_GFLAT"],
+             levels=sup["levels"], diffs=sup["diffs"],
+             compute=dict(passes_per_sample=dict(HRC=8, GFLAT=8, GHIER=8), inference_GFLOPs_per_sample=dict(HRC=147.8, GFLAT=141.4),
+                          note="matched in generator passes (8 each); HRC uses 4.5% more FLOPs per sample (684 vs 660 tokens)"),
+             compute_matched_training_controls="not trained (approval required): G-FLAT with HRC's ARDM objective and masking; "
+                                               "G-FLAT / G-HIER for 7,924 steps (training-FLOP match)")
+    return dict(label=H.continuation_of(arm)["label"], A_representation=A, B_predictability=B, C_realization=C_,
+                D_architecture=D, curves=curve2_block(arm, d), at_step_3750=at3750_block(seed))
 
 
 def analysis_name(prefix, mid):
@@ -323,6 +475,29 @@ def main():
     ev = H.C.dev2()
     seeds = [int(s) for s in a.seeds.split(",")]
     mp = os.path.join(H.RES, analysis_name(a.prefix, True))
+    cont = H.CONTINUATIONS.get(a.prefix)
+    if cont is not None:
+        if a.mid:
+            raise SystemExit("an exploratory continuation has no midpoint analysis of its own (the original one stands)")
+        H.require_continuation_approval(f"{a.prefix}_s{seeds[0]}")
+        omp = os.path.join(H.RES, analysis_name(cont["run_prefix"], True))
+        res = dict(EXPLORATORY=True, label=cont["label"], protocol=cont["protocol"], thresholds=THR, prefix=a.prefix,
+                   original_preregistered_midpoint=dict(file=os.path.basename(omp), analysis=json.load(open(omp))),
+                   per_seed={f"s{s}": analyze_seed(s, ev, False, a.prefix) for s in seeds})
+        ps = res["per_seed"]
+        al = lambda f: all(f(v) for v in ps.values())
+        res["answers_exploratory"] = dict(
+            A_representation_two_useful_distinct_levels=al(lambda v: v["exploratory"]["A_representation"]["answer_yes"]),
+            B_prior_concepts_useful_vs_none=al(lambda v: v["exploratory"]["B_predictability"]["answer_yes"]),
+            C_concepts_help_realization=al(lambda v: v["exploratory"]["C_realization"]["concepts_help_realization"]),
+            C_T2_end_ok=al(lambda v: v["exploratory"]["C_realization"]["answer_yes_T2_end"]),
+            D_superiority_vs_GHIER_primary_rule=al(lambda v: v["superiority"]["primary_pass_vs_GHIER"]),
+            D_superiority_vs_GFLAT_same_rule=al(lambda v: v["superiority"]["same_rule_vs_GFLAT"]),
+            preregistered_status="HRCv2 stopped by the preregistered midpoint rule (T2, both seeds); these answers are post hoc")
+        json.dump(res, open(os.path.join(H.RES, analysis_name(a.prefix, False)), "w"), indent=1, default=float)
+        print(json.dumps(res["answers_exploratory"], indent=1))
+        assert not torch.cuda.is_initialized()
+        return
     if not a.mid and os.path.exists(mp) and json.load(open(mp)).get("midpoint_stop"):
         res = dict(thresholds=THR, prefix=a.prefix, midpoint_analysis=json.load(open(mp)),
                    verdicts=dict(stopped_by_midpoint_rule=True, note="T1 or T2 flagged at both seeds at the midpoint; "

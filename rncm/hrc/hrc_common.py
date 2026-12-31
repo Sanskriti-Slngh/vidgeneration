@@ -44,7 +44,55 @@ BASE_FWD2 = {("GFLAT", 40): os.path.join(C.RUNS3, "eval", "GFLAT_s40__dev3t"),
              ("GFLAT", 41): os.path.join(C.RUNS3, "eval", "P2_GFLAT_s41__dev3t"),
              ("GHIER", 40): os.path.join(C.RUNS3, "eval", "GHIER_s40"),
              ("GHIER", 41): os.path.join(C.RUNS3, "eval", "GHIER_s41")}
-GEN = lambda name: os.path.join(RUNS, f"gen_{name}", "gen.pt")
+# Exploratory continuations (post-hoc amendments; PROTOCOL_HRC.md §11). An analysis / evaluation prefix listed here reads
+# the run directories of `run_prefix`; every output of it is labelled with `label`; it requires the approval marker. The
+# original prefix's midpoint verdict and files are never modified.
+CONTINUATIONS = {
+    "HRCv2x": dict(run_prefix="HRCv2", approval=os.path.join(RUNS, "CONTINUATION_HRCv2_APPROVED"), protocol="PROTOCOL_HRC.md §11",
+                   label="EXPLORATORY post-hoc continuation (user amendment 2026-12-30) of the HRCv2 runs past their "
+                         "preregistered midpoint stop (T2 failed at both seeds; that failure stands). Not a preregistered result."),
+}
+
+
+def split_arm(arm):
+    """'HRCv2x_s40_at3750' -> ('HRCv2x', '40', '_at3750'); arms without '_s<seed>' -> (arm, None, '')."""
+    import re
+    m = re.match(r"^(.+?)_s(\d+)(.*)$", arm)
+    return (m.group(1), m.group(2), m.group(3)) if m else (arm, None, "")
+
+
+def continuation_of(arm):
+    """the CONTINUATIONS entry of this arm's prefix, or None."""
+    return CONTINUATIONS.get(split_arm(arm)[0])
+
+
+def run_dir(arm):
+    """training directory of an arm: gen_<arm> (as before), or the original run's directory for a continuation prefix."""
+    pre, seed, _ = split_arm(arm)
+    c = CONTINUATIONS.get(pre)
+    if c is not None and seed is not None:
+        return os.path.join(RUNS, f"gen_{c['run_prefix']}_s{seed}")
+    return os.path.join(RUNS, f"gen_{arm}")
+
+
+def require_continuation_approval(arm):
+    c = continuation_of(arm)
+    if c is None or not os.path.exists(c["approval"]):
+        raise SystemExit(f"refused: {arm} is not an approved exploratory continuation ({c and c['approval']} missing)")
+    return c
+
+
+def require_run_continuation(run_name):
+    """training side: the run 'HRCv2_s40' may be continued only if a CONTINUATIONS entry names its prefix and its
+    approval marker exists."""
+    pre, seed, rest = split_arm(run_name)
+    for k, v in CONTINUATIONS.items():
+        if v["run_prefix"] == pre and seed is not None and not rest:
+            return require_continuation_approval(f"{k}_s{seed}")
+    raise SystemExit(f"refused: no approved exploratory continuation covers run {run_name}")
+
+
+GEN = lambda name: os.path.join(run_dir(name), "gen.pt")
 
 
 def edir(arm, *sub):

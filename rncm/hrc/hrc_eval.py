@@ -21,6 +21,17 @@ Items (dev2 only; confirm pools sealed):
   curve    PRIOR vs ORACLE LEGAL / VREF at every preserved checkpoint (every 1,000 steps and the final), contexts 0..255
   visual   fix z1 / resample z2, fix z2 / swap z1, independent draws, oracle and truth (6 contexts; PNG grids on CPU)
   mid      midpoint check (gen_120k.pt): oracle + NOPLAN on 0..511, lik on 0..255 -> T1 / T2 inputs
+Exploratory-continuation items (PROTOCOL_HRC.md §11; labelled, not preregistered):
+  curve2   learning curves at EVERY preserved checkpoint (gen_step*.pt and gen_120k.pt = step 3,750), contexts 0..255,
+           fwd2 / oracle keys: PRIOR (independently predicted concepts), ORACLE (posterior concepts of the true future),
+           NOPLAN (no concepts, R_VAL keys), and COV 64 x 16 PRIOR draws (the first 64 contexts of the fwd2 COV protocol,
+           same keys 41_002 / 41_502)
+  passes8  DIAGNOSTIC, not compute-matched: 8 instead of 4 realization passes (cosine_counts(340, 8)), the concept draw
+           held fixed: PRIOR plans with the fwd2 plan keys (= fwd2's plans) and ORACLE plans (= oracle's), 2,048 each,
+           realized with R_VAL
+An arm whose prefix is in hrc_common.CONTINUATIONS (HRCv2x) reads the original run's directory, requires the approval
+marker and passes the midpoint gate EXPLICITLY (logged, EXPLORATORY_CONTINUATION marker in its eval directory); the
+original arm's midpoint verdict is not touched.
 usage: venv python rncm/hrc/hrc_eval.py gen --arm HRC_s40 [--ckpt path] --items fwd2,oracle,...
        venv python rncm/hrc/hrc_eval.py score --arm HRC_s40
        venv python rncm/hrc/hrc_eval.py basevref     (CPU, once: VREF of the frozen baselines' EXISTING fwd2 samples;
@@ -273,7 +284,7 @@ def item_curve(d, tok, arm, ctx, true, dev):
     """sampled-plan (PRIOR) vs posterior-plan (ORACLE) quality through training: every preserved checkpoint at steps
     1,000, 2,000, ..., plus the final one, on dev2 contexts 0..255 with the fwd2 / oracle keys."""
     import glob
-    gd = os.path.join(H.RUNS, f"gen_{arm}")
+    gd = H.run_dir(arm)
     paths = sorted(p for p in glob.glob(os.path.join(gd, "gen_step*.pt")) if int(p[-8:-3]) % 1000 == 0 or p.endswith("07500.pt"))
     out = {}
     ids = torch.arange(N_CURVE, device=dev)
@@ -287,6 +298,66 @@ def item_curve(d, tok, arm, ctx, true, dev):
         out[step] = dict(prior_det=decode_detect(tok, v)[0], oracle_det=decode_detect(tok, vo)[0])
         tick()
     save(d, "curve", steps=out, n=N_CURVE)
+
+
+N_CURVE_COV = 64
+
+
+def curve2_paths(arm):
+    """{step: checkpoint} for every preserved checkpoint of the run (gen_120k.pt is step 3,750)."""
+    import glob
+    gd = H.run_dir(arm)
+    out = {int(os.path.basename(p)[8:13]): p for p in glob.glob(os.path.join(gd, "gen_step*.pt"))}
+    g120 = os.path.join(gd, "gen_120k.pt")
+    if os.path.exists(g120) and 3750 not in out:
+        out[3750] = g120
+    return dict(sorted(out.items()))
+
+
+@torch.no_grad()
+def item_curve2(d, tok, arm, ctx, true, dev):
+    """learning curves (exploratory continuation, PROTOCOL_HRC.md §11): PRIOR / ORACLE / NOPLAN on contexts 0..255 and
+    COV 64 x 16 PRIOR draws at every preserved checkpoint. Resumable per step (curve2_<step>.pt)."""
+    ids = torch.arange(N_CURVE, device=dev)
+    x, t = ctx[:N_CURVE], true[:N_CURVE]
+    cctx = ctx[:N_CURVE_COV].repeat_interleave(K_COV, 0)
+    cids = torch.arange(N_CURVE_COV * K_COV, device=dev)
+    for step, p in curve2_paths(arm).items():
+        if os.path.exists(os.path.join(d, f"curve2_{step:05d}.pt")):
+            continue
+        m = load_model(p, dev)
+        v, _, _ = batched(lambda i, j: HS.sample(m, x[i:j], ids[i:j], SEED_VAL, R_VAL), N_CURVE)
+        z1, z2, _, _ = batched(lambda i, j: HS.posterior_plan(m, x[i:j], t[i:j], ids[i:j], SEED_POST), N_CURVE)
+        vo = batched(lambda i, j: HS.realize(m, x[i:j], ids[i:j], R_VAL, z1[i:j], z2[i:j]), N_CURVE)
+        hid1, hid2 = torch.ones_like(z1, dtype=torch.bool), torch.ones_like(z2, dtype=torch.bool)
+        vn = batched(lambda i, j: HS.realize(m, x[i:j], ids[i:j], R_VAL, z1[i:j], z2[i:j], hid1[i:j], hid2[i:j]), N_CURVE)
+        cv, _, _ = batched(lambda i, j: HS.sample(m, cctx[i:j], cids[i:j], SEED_COV, R_COV), len(cids))
+        rec = dict(step=step, ckpt=p, n=N_CURVE, n_cov=N_CURVE_COV)
+        for k, vv in (("prior", v), ("oracle", vo), ("noplan", vn)):
+            det, fr = decode_detect(tok, vv)
+            rec[f"{k}_det"], rec[f"{k}_frames_u8"] = det, fr
+        rec["cov_det"] = decode_detect(tok, cv)[0].view(N_CURVE_COV, K_COV, 10, 2, 2)
+        save(d, f"curve2_{step:05d}", **rec)
+        del m
+
+
+@torch.no_grad()
+def item_passes8(d, tok, m, ctx, true):
+    """DIAGNOSTIC (not compute-matched): 8 realization passes instead of 4, concept draws held fixed (PRIOR plans with the
+    fwd2 plan keys, ORACLE plans with the posterior keys), 2,048 contexts, realization keys R_VAL."""
+    dev = ctx.device
+    ids = torch.arange(N_VAL, device=dev)
+    c8 = HS.SS.cosine_counts(Mo.N_TOK, 8)
+    z1p, z2p = batched(lambda i, j: HS.prior_plan(m, ctx[i:j], ids[i:j], SEED_VAL), N_VAL)
+    z1o, z2o = posterior_all(m, ctx, true, N_VAL)
+    out = dict(counts8=tuple(c8), counts4=tuple(HS.V_COUNTS), n=N_VAL,
+               label="DIAGNOSTIC: 8 vs 4 video-realization passes with the concept draw held fixed; NOT a compute-matched comparison")
+    for k, (a, b) in (("prior", (z1p, z2p)), ("oracle", (z1o, z2o))):
+        v = batched(lambda i, j: HS.realize(m, ctx[i:j], ids[i:j], R_VAL, a[i:j], b[i:j], counts=c8), N_VAL)
+        det, fr = decode_detect(tok, v)
+        out[f"{k}8_det"], out[f"{k}8_frames_u8"] = det, fr
+        tick()
+    save(d, "passes8", z1_prior=z1p.cpu(), z2_prior=z2p.cpu(), z1_oracle=z1o.cpu(), z2_oracle=z2o.cpu(), **out)
 
 
 @torch.no_grad()
@@ -332,7 +403,7 @@ def render_visual(d):
 
 
 # ------------------------------------------------------------------------------------------------------------ stages
-ITEMS = ("fwd2", "oracle", "cond", "fixc", "post", "lik", "cost", "curve", "visual", "mid")
+ITEMS = ("fwd2", "oracle", "cond", "fixc", "post", "lik", "cost", "curve", "visual", "mid", "curve2", "passes8")
 
 
 def midpoint_gate(arm, wait_s=30, max_wait_h=4.0):
@@ -340,7 +411,14 @@ def midpoint_gate(arm, wait_s=30, max_wait_h=4.0):
     (non-mid) arm whose run has a midpoint checkpoint, wait until the midpoint analysis exists; return True if the rule
     stopped the run (the evaluation is then skipped and SKIPPED_MIDPOINT_STOP is written). Added 2026-12-30 because the
     midpoint decision can arrive after training has finished (the evaluation gate waits for the CPU dry run)."""
-    if arm.endswith("_mid") or not os.path.exists(os.path.join(H.RUNS, f"gen_{arm}", "gen_120k.pt")):
+    c = H.continuation_of(arm)
+    if c is not None:                       # documented post-hoc amendment: explicit, logged, never silent
+        H.require_continuation_approval(arm)
+        msg = f"{c['label']} ({c['protocol']}); preregistered midpoint verdict of {c['run_prefix']} preserved"
+        open(os.path.join(H.edir(arm), "EXPLORATORY_CONTINUATION"), "w", encoding="utf-8").write(msg)
+        print("midpoint gate: exploratory continuation:", msg, flush=True)
+        return False
+    if arm.endswith("_mid") or not os.path.exists(os.path.join(H.run_dir(arm), "gen_120k.pt")):
         return False
     import hrc_analyze as HA
     mp = os.path.join(H.RES, HA.analysis_name(arm.rsplit("_s", 1)[0], True))
@@ -362,18 +440,24 @@ def stage_gen(a):
     if midpoint_gate(a.arm):
         return
     H.require_gpu_approval(f"evaluation {a.arm}")
+    if H.continuation_of(a.arm) is not None:
+        H.require_continuation_approval(a.arm)
     dev = torch.device("cuda")
     JOB = C.ledger.Job(f"HRC eval {a.arm} {a.items}", mem_gib=C.MEM_EVAL)
     d = H.edir(a.arm)
+    if H.split_arm(a.arm)[2].startswith("_at") and not a.ckpt:
+        raise SystemExit(f"refused: {a.arm} evaluates an intermediate checkpoint and needs --ckpt")
     ckpt = a.ckpt or H.GEN(a.arm)
     tok = C.load_tok("A_ovr")
     m = load_model(ckpt, dev)
     ev = C.dev2()
     true, ctx = C.encode(tok, ev.frames[:N_VAL])
-    json.dump(dict(arm=a.arm, ckpt=ckpt, items=a.items, at=time.strftime("%Y-%m-%d %H:%M:%S")), open(os.path.join(d, "config_gen.json"), "a"))
+    json.dump(dict(arm=a.arm, ckpt=ckpt, items=a.items, at=time.strftime("%Y-%m-%d %H:%M:%S"),
+                   label=(H.continuation_of(a.arm) or {}).get("label")), open(os.path.join(d, "config_gen.json"), "a"))
     done = lambda it: os.path.exists(os.path.join(d, f"{it}.pt")) or (it == "cost" and os.path.exists(os.path.join(d, "cost.json")))
+    done_curve2 = lambda: all(os.path.exists(os.path.join(d, f"curve2_{st:05d}.pt")) for st in curve2_paths(a.arm))
     for it in a.items.split(","):
-        if done(it):
+        if done(it) or (it == "curve2" and done_curve2()):
             continue
         if it == "fwd2":
             item_fwd2(d, tok, m, ctx, ev)
@@ -393,6 +477,10 @@ def stage_gen(a):
             item_curve(d, tok, a.arm, ctx, true, dev)
         elif it == "visual":
             item_visual(d, tok, m, ctx, true)
+        elif it == "curve2":
+            item_curve2(d, tok, a.arm, ctx, true, dev)
+        elif it == "passes8":
+            item_passes8(d, tok, m, ctx, true)
         elif it == "mid":                                   # midpoint: run with --ckpt gen_120k.pt and a *_mid arm name
             item_cond(d, tok, m, ctx, true, n=N_COND, conds=("FULL", "NOPLAN"))
             item_lik(d, m, ctx, true, n=256, name="lik_mid")
@@ -483,6 +571,21 @@ def stage_score(a):
         for step, v in r["steps"].items():
             for k in ("prior", "oracle"):
                 score_det(os.path.join(d, f"curve_{step:05d}_{k}_pv.npz"), v[f"{k}_det"], ev, np.arange(r["n"]))
+    import glob
+    for p in sorted(glob.glob(os.path.join(d, "curve2_*.pt"))):
+        step = int(os.path.basename(p)[7:12])
+        r = torch.load(p, weights_only=False)
+        for k in ("prior", "oracle", "noplan"):
+            score_det(os.path.join(d, f"curve2_{step:05d}_{k}_pv.npz"), r[f"{k}_det"], ev, np.arange(r["n"]), r[f"{k}_frames_u8"])
+        q = os.path.join(d, f"curve2_{step:05d}_cov.npz")
+        if not os.path.exists(q):
+            cache = os.path.join(d, "chunks", f"curve2_{step:05d}_cov"); os.makedirs(os.path.dirname(cache), exist_ok=True)
+            np.savez(q, **C.score_chunked(cache, r["cov_det"], ev, cov=True, chunk=32))
+    p = os.path.join(d, "passes8.pt")
+    if os.path.exists(p):
+        r = torch.load(p, weights_only=False)
+        for k in ("prior8", "oracle8"):
+            score_det(os.path.join(d, f"passes8_{k}_pv.npz"), r[f"{k}_det"], ev, np.arange(r["n"]), r[f"{k}_frames_u8"])
     if os.path.exists(os.path.join(d, "visual.pt")):
         render_visual(d)
     open(os.path.join(d, "DONE_score"), "w").write(time.strftime("%Y-%m-%d %H:%M:%S"))
@@ -508,7 +611,7 @@ def main():
     ap.add_argument("stage", choices=("gen", "score", "basevref"))
     ap.add_argument("--arm", default="")
     ap.add_argument("--ckpt", default=None)
-    ap.add_argument("--items", default="fwd2,oracle,cond,fixc,post,lik,cost,curve,visual")
+    ap.add_argument("--items", default="fwd2,oracle,cond,fixc,post,lik,cost,curve,visual")      # + curve2, passes8 (§11)
     a = ap.parse_args()
     dict(gen=stage_gen, score=stage_score, basevref=stage_basevref)[a.stage](a)
 

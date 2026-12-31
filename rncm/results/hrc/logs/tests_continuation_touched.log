@@ -1,0 +1,15 @@
+PASS sampler_keyed_and_passes {"passes": 8}
+PASS v2_recipe_v1_unchanged {"v1_roles": {"R": 11, "R1": 3, "R2": 2, "R0": 1, "A": 5, "B": 5, "P": 5, "V": 0, "RH": 0}, "v2_roles": {"R": 8, "R1": 3, "R2": 2, "R0": 1, "A": 5, "B": 5, "P": 5, "V": 0, "RH": 3}}
+midpoint stop rule fired: final evaluation skipped XA_s40
+skipped (midpoint stop rule) XA_s40
+PASS midpoint_gate_skips_stopped_runs {"XA": true, "XB": false}
+saved curve
+saved visual
+PASS curve_visual_items_cpu {"pngs": 6, "steps": [1000, 2000]}
+PASS train_resume_equivalence_cpu {"max_abs_param_diff_resumed": 5.234032869338989e-07, "max_abs_param_diff_two_uninterrupted": 5.364418029785156e-07, "max_loss_dev": 9.5367431640625e-07, "sec": 106.7}
+PASS midpoint_pause_and_resume_cpu {"paused_rc": 7, "max_loss_dev_vs_uninterrupted": 0.0}
+saved cond
+saved fixc
+saved post
+saved lik
+PASS lik_and_eval_items_cpu {"active1": 8, "active2": 16, "regen_code_agreement": 1.0}

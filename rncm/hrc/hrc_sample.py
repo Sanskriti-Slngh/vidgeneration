@@ -93,8 +93,9 @@ def posterior_plan(model, ctx, codes, ids, seed):
 
 
 @torch.no_grad()
-def realize(model, ctx, ids, r_seed, z1, z2, z1_hid=None, z2_hid=None, T=1.0):
-    """v given the plan (hidden slots per z*_hid; None = all visible), 4 passes."""
+def realize(model, ctx, ids, r_seed, z1, z2, z1_hid=None, z2_hid=None, T=1.0, counts=None):
+    """v given the plan (hidden slots per z*_hid; None = all visible), 4 passes (counts=None: V_COUNTS; another schedule,
+    e.g. cosine_counts(340, 8), only for the evaluation-only passes diagnostic, PROTOCOL_HRC.md §11)."""
     B, dev = ctx.shape[0], ctx.device
     z1_hid = torch.zeros_like(z1, dtype=torch.bool) if z1_hid is None else z1_hid
     z2_hid = torch.zeros_like(z2, dtype=torch.bool) if z2_hid is None else z2_hid
@@ -103,7 +104,7 @@ def realize(model, ctx, ids, r_seed, z1, z2, z1_hid=None, z2_hid=None, T=1.0):
     vm = torch.ones(B, Mo.N_TOK, dtype=torch.bool, device=dev)
     order = kd.perm(Mo.N_TOK)
     done = 0
-    for j, c in enumerate(V_COUNTS):
+    for j, c in enumerate(V_COUNTS if counts is None else counts):
         pk = torch.zeros(B, Mo.N_TOK, dtype=torch.bool, device=dev); pk.scatter_(1, order[:, done:done + c], True)
         lv, _, _ = logits(model, ctx, v, vm, z1, z1_hid, z2, z2_hid)
         v = torch.where(pk, kd.gumbel(lv, TAG_V, j + 1, T=T), v); vm = vm & ~pk; done += c

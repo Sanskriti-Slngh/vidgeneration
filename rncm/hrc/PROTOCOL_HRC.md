@@ -437,3 +437,112 @@ Checkpoints and validations are preserved in `runs/hrc/gen_HRCv2_s4{0,1}/`. GPU 
   - z¹ usage perplexity fell from 45 to 6 (s40) and from 38 to 10 (s41);
   - distinct z¹ tuples stay high (206 / 255 of 256);
   - video dependence stays about 0.44 (z¹) and 0.35 (z²).
+
+## 11. Exploratory continuation of HRCv2: post-hoc amendment (user approval 2026-12-30; written before any continuation result)
+**Status: EXPLORATORY and post hoc.**
+- The preregistered midpoint rule stopped HRCv2 at both seeds (T2, §10.3). That failure stands permanently: `hrc_analysis_HRCv2_mid.json` and `hrc_analysis_HRCv2.json` (stopped_by_midpoint_rule) are not modified.
+- This amendment continues both seeds from their step-3,750 checkpoints to 7,500, inside the cumulative 8.0 GPU-h cap.
+- Every result is written under the prefix **HRCv2x**, labelled EXPLORATORY. The original midpoint analysis is embedded unchanged in `hrc_analysis_HRCv2x.json`.
+- Nothing changes in training: no architectural changes, no loss tuning, no new hyperparameters, and no threshold changes (THR unchanged). The recipe is v2 and the schedule is the original 7,500-step one.
+- Approval marker: `runs/hrc/CONTINUATION_HRCv2_APPROVED`.
+
+### 11.1 Audit before resuming (`hrc_audit_continuation.py` -> `results/hrc/audit_continuation.json`)
+1. **Recipe actually used.**
+   - `config.json`'s top-level `shares` recorded the module constant `HL.SHARES` (v1's shares) for the v2 runs.
+   - Training used `HL.RECIPES["v2"]["shares"]` (R 0.25, RH 0.10), as `recipe_spec` in the same file shows.
+   - The training logs confirm it: every one of the 38 rows per seed has `rec_RH`; `tau` anneals from 1.0 to 0.3 through step 1,500 and is None afterwards. v1's log has no `rec_RH`.
+   - Correction (metadata only): `config.json` now records the actual shares, with the original kept as `config_as_logged.json`. `hrc_train.py` records the recipe's shares from now on.
+   - A resumed launch no longer overwrites `config.json`; it writes `config_resume_step<N>.json` instead.
+2. **GradScaler.** Skipped optimizer updates (scheduler steps minus AdamW steps):
+
+   | run | skipped / steps | share |
+   |---|---|---|
+   | HRCv2_s40 (to 3,750) | 1 / 3,750 | 0.03% |
+   | HRCv2_s41 (to 3,750) | 1 / 3,750 | 0.03% |
+   | HRC_s40 (v1, to 7,000) | 3 / 7,000 | 0.04% |
+   | HRC_s41 (v1, to 7,000) | 2 / 7,000 | 0.03% |
+
+   - On every skipped update the LambdaLR scheduler still advanced. This is G-FLAT's recipe line for line, so the baselines share the property.
+   - The effect on the schedule is at most 1–3 steps of 7,500, so the schedule is **not** changed.
+   - From now on, log rows record `amp_scale` and `amp_skipped_cum`. This is observation only; training is unchanged.
+3. **Restore.** Both step-3,750 checkpoints contain the model, optimizer (249 parameter states), scheduler (`last_epoch` 3,750, LR 2.0e-4, exactly the original 7,500-step cosine schedule with 150 warm-up steps), scaler (scale 65,536) and all RNG streams (torch CPU / CUDA, Python, NumPy, data source).
+   - The model state round-trips and equals `gen_120k.pt`.
+   - The data-stream state equals a fresh `Source(1000 · seed)` advanced by 3,750 batches of 32, recomputed on CPU.
+   - The CPU test `continuation_resume_cpu` checks the rest. A paused run, with the midpoint rule's STOP file present, resumes with `--exploratory_continuation` and follows the uninterrupted run's data and losses exactly (deviation 0.0). STOP and `config.json` stay byte-identical, and the midpoint checkpoint is preserved. Without a checkpoint, the flag refuses.
+
+### 11.2 Continuation path (explicit; never a silent skip of the midpoint rule)
+- **Training.** `hrc_train.py --exploratory_continuation` resumes the HRCv2 runs in place.
+  - It requires the approval marker and an existing `ckpt.pt`.
+  - It first copies the checkpoint to `ckpt_step03750_midpoint_preserved.pt`.
+  - It leaves the rule's `STOP` file untouched and watches `STOP_CONTINUATION` instead.
+  - All of the HRCv2 directory's checkpoints, validations and the midpoint marker are kept.
+- **Evaluation and analysis.** The prefix HRCv2x is registered in `hrc_common.CONTINUATIONS`.
+  - Its arms read the HRCv2 run directories.
+  - They pass the midpoint gate explicitly: the gate logs it and writes an `EXPLORATORY_CONTINUATION` marker into the evaluation directory.
+  - The original HRCv2 arms still stop at the gate (tested).
+  - Midpoint diagnostics are not overwritten: the continuation's diagnostics go to `results/hrc/diag/HRCv2x_s<seed>_diag.json`.
+- **Orchestrator.** `hrc_run_continuation.py`.
+
+### 11.3 Evaluation (unchanged items plus labelled additions)
+- **Final.** The §4 items on `gen.pt` (fwd2, oracle, cond, fixc, post, lik, cost, visual) and the §4 analysis blocks, run unchanged.
+- **Learning curves (`curve2`).** At every preserved checkpoint (500, 1,000, 1,500, 1,600, 1,750, 2,000, 2,500, …, 3,500, 3,750, 4,000, …, 7,500), on dev2 contexts 0..255 with the fwd2 / oracle keys. Each condition is reported as LEGAL, VREF, position error (DET_px) and identity failure (IDN):
+  - posterior concepts (ORACLE);
+  - independently predicted concepts (PRIOR);
+  - no concepts (NOPLAN).
+
+  Also reported:
+  - COV / ceiling of 64 × 16 PRIOR draws (the first 64 contexts of the fwd2 COV protocol, same keys);
+  - the training-validation representation measures at the same steps (posterior gain per level, true vs shuffled, KL, active slots, entropy, distinct codes, prior hit).
+
+  `curve2` contains the §4 `curve` item: same contexts, keys and PRIOR / ORACLE conditions.
+- **Step-3,750 comparison (descriptive).** G-FLAT and G-HIER are evaluated at their **existing** step-3,750 checkpoints.
+  - Checkpoints: `runs/s3/gen_GFLAT_s4{0,1}/gen_120k.pt`, `runs/s2/gen_A_ovr/gen_120k.pt` (G-HIER s40), `runs/s3/gen_GHIER_s41/gen_120k.pt`.
+  - Protocol: Study 3's own fwd2 code path (`hrc_baseline_mid.py`, `eval3.batched_sample`), with the same 2,048 contexts × 1 and COV 256 × 16 and the same keys.
+  - Reproduction check first: the same code on the final checkpoints must reproduce the baselines' existing fwd2 samples (256 contexts).
+  - HRC at step 3,750 gets the same fwd2 and oracle items (arms `HRCv2x_s<seed>_at3750`).
+  - No baseline is retrained.
+- **Passes diagnostic (`passes8`).** **DIAGNOSTIC, not compute-matched.**
+  - 8 instead of 4 video-realization passes (`cosine_counts(340, 8)`), with the concept draw held fixed.
+  - PRIOR plans use the fwd2 plan keys (fwd2's plans), and ORACLE plans use the posterior keys. 2,048 contexts, realization keys R_VAL.
+  - Comparison is paired against the 4-pass fwd2 / oracle samples. 8 realization passes make 12 generator passes per sample, against G-FLAT's 8.
+
+### 11.4 The four questions, answered separately (rules fixed now, before any continuation result)
+**A. Representation: did the model discover two genuinely useful and distinct concept levels?**
+
+Yes only if all of the following hold at both seeds:
+- not T1;
+- each level alone beats no concepts **and** shuffled concepts under matched randomness (lik, 1,024 contexts, paired 95% CI above 0);
+- z² adds information beyond z¹ (`rec_z1 − rec_full`, CI above 0);
+- the levels are distinct: no T3, no T4, no T5 duplication flag, no fine-level bypass flag.
+
+Reported with: the probes (what each level encodes), the fix-coarse / resample-fine ratios, and the direct vs indirect influence of z¹.
+
+**B. Predictability: can the prior independently generate useful concepts from the observed context?**
+- Measure: PRIOR (fwd2 rows 0..511) vs NOPLAN (cond, contexts 0..511). The realization keys are the same, so only the concepts differ.
+- Yes if the paired 95% CI of PRIOR − NOPLAN is above 0 in LEGAL **or** VREF.
+- Also reported:
+  - PRIOR's share of the oracle benefit, (PRIOR − NOPLAN) / (FULL − NOPLAN);
+  - the ORACLE − PRIOR gap;
+  - prior hit rates;
+  - T6 and T7.
+
+**C. Realization: can the generator translate informative concepts into physically valid videos?**
+- Two parts, reported separately:
+  1. concepts help realization: ORACLE − NOPLAN LEGAL, paired CI above 0, contexts 0..511;
+  2. the preregistered T2-at-end criterion (ORACLE LEGAL ≥ 0.60 and gain > 0), unchanged.
+- Context: the passes diagnostic.
+- Interpretation rule: poor no-concept HRC performance is **not** evidence of a realization failure. HRC trains no-concept rows on only the R0 share (0.05 of rows, weight 0.10), and it generates video in 4 passes against G-FLAT's 8.
+
+**D. Architecture: does ordinary HRC generation outperform G-FLAT and G-HIER under matched inference compute?**
+- Rule: the preregistered primary rule, unchanged. HRC PRIOR − G-HIER ≥ 0.03 with the 95% CI above 0, in LEGAL and VREF, at both seeds. The same rule is reported vs G-FLAT.
+- Inference compute: 8 generator passes per sample for each model (147.8 vs 141.4 GFLOPs; HRC +4.5%).
+- Compute-matched **training** controls are identified, not trained: G-FLAT with HRC's ARDM objective and masking, and baselines trained for 7,924 steps.
+
+**All conclusions from §11 are exploratory and post hoc.** They cannot reverse the preregistered T2 midpoint failure, and any claim built on them needs a new preregistered confirmation. The sealed pools (confirm3, confirm2, the Study 1 pool) are not opened, and no further architecture variant is launched.
+
+### 11.5 Budget
+- Before the continuation: 1.59 of 8.0 GPU-h used.
+- Projected:
+  - training, about 0.5 h union (3,750 steps at about 0.45 s/step, both seeds concurrently);
+  - evaluations, about 1 h (final items, 18 curve checkpoints, the step-3,750 arms and the passes diagnostic).
+- The ledger refuses any launch that would leave less than 0.25 h.

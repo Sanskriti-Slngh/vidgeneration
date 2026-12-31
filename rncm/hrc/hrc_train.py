@@ -18,6 +18,15 @@ Protections:
     the decision). --extra_steps: additional preserved checkpoints + validations (v2: 1600, 1750, around the switch from
     relaxed to hard slot inputs at 1,500). Each validation also writes its per-video arrays to val_step<N>.npz.
   - --device cpu: smoke runs only (no ledger, no approval, CUDA never initialized; asserted).
+  - Metadata (audit 2026-12-30, PROTOCOL_HRC.md §11.1): config.json records the shares ACTUALLY used (the recipe's; it
+    used to record the module constant HL.SHARES = v1's shares even for v2 runs; training always used the recipe's).
+    A resumed launch no longer overwrites config.json: it writes config_resume_step<N>.json. Log rows also record the
+    GradScaler scale and the cumulative number of skipped optimizer updates (scheduler steps minus AdamW steps). None
+    of this changes training.
+  - --exploratory_continuation (user amendment 2026-12-30, PROTOCOL_HRC.md §11): resume a run that the midpoint rule
+    stopped. Requires the approval marker (hrc_common.CONTINUATIONS) and an existing ckpt.pt; the rule's STOP file is
+    left in place untouched and the run watches STOP_CONTINUATION instead; the midpoint checkpoint is first copied to
+    ckpt_step<N>_midpoint_preserved.pt. Same schedule, same recipe, nothing else changes.
 usage: venv python rncm/hrc/hrc_train.py --name HRC_s40 --seed 40 [--device cpu --videos 200 --batch 4 ...]"""
 import argparse, contextlib, json, math, os, random, sys, time
 import numpy as np
@@ -88,6 +97,7 @@ def main(argv=None):
     ap.add_argument("--pause_at_midpoint", action="store_true")
     ap.add_argument("--extra_steps", default="", help="comma list: extra preserved checkpoints + validations")
     ap.add_argument("--warm_steps", type=int, default=None, help="override the recipe's warm-up length (CPU checks only)")
+    ap.add_argument("--exploratory_continuation", action="store_true", help="resume a midpoint-stopped run (approved amendment)")
     a = ap.parse_args(argv)
     cuda = a.device == "cuda"
     dev = torch.device(a.device)
@@ -106,21 +116,35 @@ def main(argv=None):
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / warm) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
     scaler = torch.amp.GradScaler(enabled=cuda)
     cfg = dict(vars(a), out=out, total_steps=total, data_stream=1000 * a.seed, tok_path=C.tok_path("A_ovr"),
-               params=HM.param_report(model), shares=HL.SHARES, weights=HL.WEIGHTS, free_bits=HL.LAMBDA, corrupt=HL.CORRUPT,
-               K1=HM.K1, K2=HM.K2, C1=HM.C1, C2=HM.C2, threads=H.THREADS, recipe_spec=HL.RECIPES[a.recipe])
+               params=HM.param_report(model), shares=dict(HL.RECIPES[a.recipe]["shares"]), weights=HL.WEIGHTS,
+               free_bits=HL.LAMBDA, corrupt=HL.CORRUPT, K1=HM.K1, K2=HM.K2, C1=HM.C1, C2=HM.C2, threads=H.THREADS,
+               recipe_spec=HL.RECIPES[a.recipe])
     if a.warm_steps is not None and HL.RECIPES[a.recipe]["warm"] > 0:         # v1 has no warm-up: override ignored
         HL.RECIPES[a.recipe] = dict(HL.RECIPES[a.recipe], warm=a.warm_steps)
     shares = HL.RECIPES[a.recipe]["shares"]
     extra = {int(t) for t in a.extra_steps.split(",") if t.strip()}
-    if not a.profile_steps:
-        json.dump(cfg, open(os.path.join(out, "config.json"), "w"), indent=1)
     step, sec0, comp, c = 0, 0.0, {"units": 0.0}, None
     ck = os.path.join(out, "ckpt.pt")
-    if os.path.exists(ck) and not a.profile_steps:
+    resuming = os.path.exists(ck) and not a.profile_steps
+    if a.exploratory_continuation:
+        cont = H.require_run_continuation(a.name)
+        if not resuming:
+            raise SystemExit("refused: --exploratory_continuation needs the run's existing ckpt.pt")
+    if resuming:
         c = torch.load(ck, map_location="cpu", weights_only=False)
         model.load_state_dict(c["model"]); opt.load_state_dict(c["opt"]); sched.load_state_dict(c["sched"]); scaler.load_state_dict(c["scaler"])
         step, sec0, comp = c["step"], c["sec"], c["compute"]
         print("resumed at", step, flush=True)
+        if a.exploratory_continuation:
+            keep = os.path.join(out, f"ckpt_step{step:05d}_midpoint_preserved.pt")
+            if not os.path.exists(keep):
+                import shutil
+                shutil.copy2(ck, keep + ".tmp"); os.replace(keep + ".tmp", keep)
+            cfg["exploratory_continuation"] = dict(from_step=step, label=cont["label"], protocol=cont["protocol"],
+                                                   preserved_checkpoint=os.path.basename(keep))
+    if not a.profile_steps:
+        cfg_name = f"config_resume_step{step:05d}.json" if resuming else "config.json"     # config.json never overwritten
+        json.dump(cfg, open(os.path.join(out, cfg_name), "w"), indent=1)
     src = S.Source(1000 * a.seed)
     ev = C.dev2()
     vcodes, vctx = C.encode(tok, ev.frames[:a.val_n], bs=128, dev=a.device)
@@ -129,7 +153,9 @@ def main(argv=None):
     log = open(os.path.join(out, "log.jsonl" if not a.profile_steps else "profile.jsonl"), "a")
     t0, t_start = time.time() - sec0, time.time()
     pause_file = os.environ.get("RNCM_PAUSE_FILE") or None
-    stop_file = os.path.join(out, "STOP")
+    stop_file = os.path.join(out, "STOP_CONTINUATION" if a.exploratory_continuation else "STOP")
+    p0 = next(iter(model.parameters()))
+    amp_skipped = lambda: step - int(opt.state[p0]["step"]) if p0 in opt.state else step     # scheduler minus AdamW steps
     trace = open(os.environ["RNCM_STEP_TRACE"], "a") if os.environ.get("RNCM_STEP_TRACE") else None
     ac = (lambda: torch.autocast("cuda", dtype=torch.float16)) if cuda else contextlib.nullcontext
     prof_t, e = [], None
@@ -177,7 +203,8 @@ def main(argv=None):
             continue
         if step % 100 == 0 or step == 1:
             row = dict(step=step, videos=videos, loss=round(loss.item(), 4), lr=sched.get_last_lr()[0], gnorm=round(float(gn), 4),
-                       units=comp["units"], sec=round(time.time() - t0, 1), **st)
+                       units=comp["units"], sec=round(time.time() - t0, 1), amp_scale=scaler.get_scale() if cuda else None,
+                       amp_skipped_cum=amp_skipped(), **st)
             log.write(json.dumps(row) + "\n"); log.flush()
             if step % 500 == 0 or step == 1:
                 print(json.dumps(row), flush=True)
