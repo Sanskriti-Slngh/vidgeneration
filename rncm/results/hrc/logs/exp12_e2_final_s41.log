@@ -1,0 +1,67 @@
+midpoint gate: §12 experiment, no midpoint rule: PROTOCOL_HRC.md §12 (E2)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+saved fwd2
+saved oracle
+saved cond
+saved fixc
+saved post
+saved lik
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 628, in <module>
+    main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 624, in main
+    dict(gen=stage_gen, score=stage_score, basevref=stage_basevref)[a.stage](a)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 481, in stage_gen
+    item_cost(d, m, ctx, tok)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 270, in item_cost
+    t = sync(); HS.realize(m, xb, ib, R_VAL + rep, z1, z2); tm["hrc_realize"].append(sync() - t)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_sample.py", line 110, in realize
+    v = torch.where(pk, kd.gumbel(lv, TAG_V, j + 1, T=T), v); vm = vm & ~pk; done += c
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\s3sampler.py", line 43, in gumbel
+    u = keyed(self.ids, self.seed, a, b, TAG_NOISE, tuple(lg.shape[1:]), self.dev).clamp_(1e-20, 1 - 1e-7)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study2\csampler.py", line 26, in keyed
+    for cid in ids.tolist():
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+midpoint gate: §12 experiment, no midpoint rule: PROTOCOL_HRC.md §12 (E2)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+saved visual
+saved curve2_00500
+saved curve2_01000
+saved curve2_01500
+saved curve2_02000
+saved curve2_02500
+saved curve2_03000
+saved curve2_03500
+saved curve2_03750
+saved curve2_04000
+saved curve2_04500
+saved curve2_05000
+saved curve2_05500
+saved curve2_06000
+saved curve2_06500
+saved curve2_07000
+saved curve2_07059
+saved curve2_07500
+saved curve2_08000
+saved curve2_08500
+saved curve2_09000
+saved curve2_09500
+saved curve2_10000
+saved curve2_10500
+saved curve2_11000
+saved curve2_11500
+saved curve2_12000
+saved curve2_12500
+saved curve2_13000
+saved curve2_13500
+saved curve2_14000
+saved curve2_14118

@@ -1,0 +1,21 @@
+02:22:03 §12 resume: re-running E2 chains after the 01:15:31 CUDA fault (completed items are skipped) 
+02:22:03 launch {'chain': 'e2_s40', 'step': 'e2_final_s40'}
+02:22:03 launch {'chain': 'e2_s41', 'step': 'e2_final_s41'}
+02:22:33 launch {'chain': 'e2_s40', 'step': 'e2_at7059_s40'}
+02:30:03 launch {'chain': 'e2_s40', 'step': 'e2_at3750_s40'}
+02:31:03 launch {'chain': 'e2_s40', 'step': 'e2_score_s40'}
+02:37:03 launch {'chain': 'e2_s41', 'step': 'e2_at7059_s41'}
+02:41:33 launch {'chain': 'e2_s41', 'step': 'e2_at3750_s41'}
+02:42:03 launch {'chain': 'e2_s41', 'step': 'e2_score_s41'}
+03:44:04 launch {'chain': 'e2_s40', 'step': 'e2_score7059_s40'}
+03:50:04 launch {'chain': 'e2_s41', 'step': 'e2_score7059_s41'}
+03:57:05 launch {'chain': 'e2_s40', 'step': 'e2_diag_s40'}
+04:07:05 launch {'chain': 'e2_s41', 'step': 'e2_diag_s41'}
+04:28:35 launch {'chain': 'e2_s40', 'step': 'e2_probe_final_s40'}
+04:38:05 launch {'chain': 'e2_s41', 'step': 'e2_probe_final_s41'}
+05:03:06 launch {'chain': 'e2_s40', 'step': 'e2_probe7059_s40'}
+05:12:36 launch {'chain': 'e2_s41', 'step': 'e2_probe7059_s41'}
+05:37:06 launch {'chain': 'e2_s40', 'step': 'e2_probe3750_s40'}
+05:46:37 launch {'chain': 'e2_s41', 'step': 'e2_probe3750_s41'}
+06:19:07 §12 resume: E2 chains finished {'failed': {}}
+06:20:52 analysis written {'rc': 0}

@@ -1,0 +1,42 @@
+midpoint gate: §12 experiment, no midpoint rule: PROTOCOL_HRC.md §12 (E2)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+saved fwd2
+saved oracle
+saved cond
+saved fixc
+saved post
+saved lik
+saved visual
+saved curve2_00500
+saved curve2_01000
+saved curve2_01500
+saved curve2_02000
+saved curve2_02500
+saved curve2_03000
+saved curve2_03500
+saved curve2_03750
+saved curve2_04000
+saved curve2_04500
+saved curve2_05000
+saved curve2_05500
+saved curve2_06000
+saved curve2_06500
+saved curve2_07000
+saved curve2_07059
+saved curve2_07500
+saved curve2_08000
+saved curve2_08500
+saved curve2_09000
+saved curve2_09500
+saved curve2_10000
+saved curve2_10500
+saved curve2_11000
+saved curve2_11500
+saved curve2_12000
+saved curve2_12500
+saved curve2_13000
+saved curve2_13500
+saved curve2_14000
+saved curve2_14118
+midpoint gate: §12 experiment, no midpoint rule: PROTOCOL_HRC.md §12 (E2)

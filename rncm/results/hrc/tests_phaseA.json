@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2026-12-30 16:26:20",
+ "_at": "2026-12-30 22:17:48",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -264,5 +264,35 @@
    "refused_without_ckpt": true
   },
   "sec": 78.0
+ },
+ "exp12_flat_ardm_objective_cpu": {
+  "ok": true,
+  "result": {
+   "role_counts": {
+    "R": 14,
+    "R1": 6,
+    "R2": 3,
+    "R0": 3,
+    "RH": 6
+   },
+   "loss": 12.0724
+  },
+  "sec": 23.6
+ },
+ "exp12_gate_and_scoring_cpu": {
+  "ok": true,
+  "result": {
+   "gate": "explicit",
+   "approval_required": true
+  },
+  "sec": 0.1
+ },
+ "exp12_probe_stats_cpu": {
+  "ok": true,
+  "result": {
+   "noise_p": 0.05472636815920398,
+   "info_p": 0.004975124378109453
+  },
+  "sec": 0.4
  }
 }

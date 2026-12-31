@@ -1,0 +1,77 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 1, "videos": 32, "loss": 12.0095, "lr": 5.333333099387159e-06, "gnorm": 1.616, "units": 3.0, "sec": 1.2, "amp_scale": 65536.0, "amp_skipped_cum": 0, "rec_R": 7.072, "rec_R1": 7.0544, "rec_R2": 7.0501, "rec_R0": 7.095, "rec_RH": 7.0375, "hidden_frac": 0.5325}
+{"step": 500, "videos": 16000, "loss": 9.9584, "lr": 0.00039562952014676116, "gnorm": 7.3031, "units": 1500.0, "sec": 541.9, "amp_scale": 65536.0, "amp_skipped_cum": 0, "rec_R": 5.8241, "rec_R1": 5.8157, "rec_R2": 5.8691, "rec_R0": 5.6363, "rec_RH": 6.1192, "hidden_frac": 0.4853}
+{"eval": {"step": 500, "videos": 16000, "fwd_ce": [6.1478, 6.1869, 6.3127, 5.7843], "units": 1500.0, "sec": 568.0}}
+{"step": 1000, "videos": 32000, "loss": 8.3272, "lr": 0.0003827090915285202, "gnorm": 3.9188, "units": 3000.0, "sec": 1454.7, "amp_scale": 65536.0, "amp_skipped_cum": 0, "rec_R": 4.8417, "rec_R1": 4.6784, "rec_R2": 4.7793, "rec_R0": 5.1897, "rec_RH": 5.276, "hidden_frac": 0.6422}
+{"eval": {"step": 1000, "videos": 32000, "fwd_ce": [5.2627, 5.0675, 5.1854, 5.1418], "units": 3000.0, "sec": 1469.0}}
+{"step": 1500, "videos": 48000, "loss": 7.6015, "lr": 0.0003618033988749895, "gnorm": 4.0235, "units": 4500.0, "sec": 2514.2, "amp_scale": 65536.0, "amp_skipped_cum": 0, "rec_R": 4.3309, "rec_R1": 4.7149, "rec_R2": 4.4608, "rec_R0": 4.3326, "rec_RH": 4.85, "hidden_frac": 0.5524}
+{"eval": {"step": 1500, "videos": 48000, "fwd_ce": [5.0225, 4.8214, 4.7937, 4.8688], "units": 4500.0, "sec": 2531.2}}
+{"step": 2000, "videos": 64000, "loss": 6.7155, "lr": 0.00033382612127177166, "gnorm": 6.7033, "units": 6000.0, "sec": 4968.5, "amp_scale": 131072.0, "amp_skipped_cum": 0, "rec_R": 3.7792, "rec_R1": 3.9669, "rec_R2": 4.2232, "rec_R0": 4.1118, "rec_RH": 4.4442, "hidden_frac": 0.6626}
+{"eval": {"step": 2000, "videos": 64000, "fwd_ce": [4.8584, 4.6671, 4.5708, 4.5673], "units": 6000.0, "sec": 4993.6}}
+{"step": 2500, "videos": 80000, "loss": 6.3701, "lr": 0.00030000000000000003, "gnorm": 3.6516, "units": 7500.0, "sec": 6035.7, "amp_scale": 131072.0, "amp_skipped_cum": 0, "rec_R": 3.5809, "rec_R1": 3.64, "rec_R2": 3.5539, "rec_R0": 3.5781, "rec_RH": 4.6641, "hidden_frac": 0.5733}
+{"eval": {"step": 2500, "videos": 80000, "fwd_ce": [4.7106, 4.4798, 4.3626, 4.2298], "units": 7500.0, "sec": 6058.0}}
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_train_flat_ardm.py", line 186, in <module>
+    main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_train_flat_ardm.py", line 135, in main
+    codes, ctx = C.encode(tok, src.single(a.batch), bs=a.batch, dev=a.device)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study2\s2common.py", line 114, in encode
+    xs.append((ctx_tok or tok).context(xb[:, :5]).float())
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study2\tok2.py", line 211, in context
+    return self.tok.encode_latent(x5)
+  File "I:\tiyavideoproj\vidgeneration\ncm_mac\src\tokenizer.py", line 254, in encode_latent
+    return self.pre_norm(self.enc(x).float())
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\ncm_mac\src\tokenizer.py", line 76, in forward
+    h = self.temporal(h.view(B, T, self.c, *h.shape[-2:]).transpose(1, 2))
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\ncm_mac\src\tokenizer.py", line 56, in forward
+    return x + self.conv(F.silu(self.n(x)))
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\module.py", line 1775, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\module.py", line 1786, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\conv.py", line 717, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\modules\conv.py", line 712, in _conv_forward
+    return F.conv3d(
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+resumed at 2500
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+{"step": 3000, "videos": 96000, "loss": 5.9894, "lr": 0.00026180339887498953, "gnorm": 5.9465, "units": 9000.0, "sec": 6259.1, "amp_scale": 131072.0, "amp_skipped_cum": 0, "rec_R": 3.4317, "rec_R1": 3.479, "rec_R2": 3.0344, "rec_R0": 2.8822, "rec_RH": 4.3848, "hidden_frac": 0.5173}
+{"eval": {"step": 3000, "videos": 96000, "fwd_ce": [4.6289, 4.4164, 4.2434, 4.0516], "units": 9000.0, "sec": 6263.3}}
+{"step": 3500, "videos": 112000, "loss": 5.6412, "lr": 0.00022090569265353075, "gnorm": 3.3549, "units": 10500.0, "sec": 6480.3, "amp_scale": 131072.0, "amp_skipped_cum": 0, "rec_R": 3.0538, "rec_R1": 3.3717, "rec_R2": 3.1485, "rec_R0": 3.074, "rec_RH": 4.4889, "hidden_frac": 0.5654}
+{"eval": {"step": 3500, "videos": 112000, "fwd_ce": [4.5067, 4.2975, 4.1086, 3.8838], "units": 10500.0, "sec": 6484.6}}
+{"step": 4000, "videos": 128000, "loss": 5.5303, "lr": 0.00017909430734646935, "gnorm": 4.0174, "units": 12000.0, "sec": 6704.1, "amp_scale": 262144.0, "amp_skipped_cum": 0, "rec_R": 3.1028, "rec_R1": 3.1905, "rec_R2": 2.9466, "rec_R0": 2.5888, "rec_RH": 4.3056, "hidden_frac": 0.5824}
+{"eval": {"step": 4000, "videos": 128000, "fwd_ce": [4.43, 4.1953, 4.0152, 3.7614], "units": 12000.0, "sec": 6708.2}}
+{"step": 4500, "videos": 144000, "loss": 5.3413, "lr": 0.00013819660112501054, "gnorm": 5.0706, "units": 13500.0, "sec": 6923.4, "amp_scale": 131072.0, "amp_skipped_cum": 1, "rec_R": 3.0364, "rec_R1": 2.8832, "rec_R2": 3.0943, "rec_R0": 2.9667, "rec_RH": 3.9121, "hidden_frac": 0.598}
+{"eval": {"step": 4500, "videos": 144000, "fwd_ce": [4.3233, 4.1531, 3.9366, 3.6256], "units": 13500.0, "sec": 6927.5}}
+{"step": 5000, "videos": 160000, "loss": 5.3705, "lr": 0.00010000000000000005, "gnorm": 3.4488, "units": 15000.0, "sec": 7142.9, "amp_scale": 131072.0, "amp_skipped_cum": 1, "rec_R": 2.978, "rec_R1": 2.8481, "rec_R2": 2.6146, "rec_R0": 3.2561, "rec_RH": 4.3734, "hidden_frac": 0.6179}
+{"eval": {"step": 5000, "videos": 160000, "fwd_ce": [4.289, 4.0859, 3.869, 3.547], "units": 15000.0, "sec": 7147.3}}
+{"step": 5500, "videos": 176000, "loss": 5.1384, "lr": 6.617387872822842e-05, "gnorm": 4.4088, "units": 16500.0, "sec": 7363.5, "amp_scale": 65536.0, "amp_skipped_cum": 2, "rec_R": 2.9213, "rec_R1": 2.7851, "rec_R2": 2.6993, "rec_R0": 2.6254, "rec_RH": 3.9533, "hidden_frac": 0.6101}
+{"eval": {"step": 5500, "videos": 176000, "fwd_ce": [4.2503, 4.0592, 3.8403, 3.487], "units": 16500.0, "sec": 7367.7}}
+{"step": 6000, "videos": 192000, "loss": 5.1442, "lr": 3.819660112501053e-05, "gnorm": 3.7169, "units": 18000.0, "sec": 7581.9, "amp_scale": 65536.0, "amp_skipped_cum": 2, "rec_R": 2.7935, "rec_R1": 2.8514, "rec_R2": 2.634, "rec_R0": 2.7443, "rec_RH": 4.4004, "hidden_frac": 0.6153}
+{"eval": {"step": 6000, "videos": 192000, "fwd_ce": [4.2251, 4.0248, 3.7947, 3.4147], "units": 18000.0, "sec": 7586.1}}
+{"step": 6500, "videos": 208000, "loss": 4.9224, "lr": 1.7290908471479805e-05, "gnorm": 3.1581, "units": 19500.0, "sec": 7799.8, "amp_scale": 65536.0, "amp_skipped_cum": 2, "rec_R": 2.6429, "rec_R1": 2.7863, "rec_R2": 3.1575, "rec_R0": 2.8313, "rec_RH": 3.9358, "hidden_frac": 0.659}
+{"eval": {"step": 6500, "videos": 208000, "fwd_ce": [4.1953, 3.9944, 3.7441, 3.3502], "units": 19500.0, "sec": 7804.0}}
+{"step": 7000, "videos": 224000, "loss": 4.5627, "lr": 4.370479853238885e-06, "gnorm": 2.7794, "units": 21000.0, "sec": 8018.3, "amp_scale": 65536.0, "amp_skipped_cum": 2, "rec_R": 2.5572, "rec_R1": 2.5271, "rec_R2": 2.2434, "rec_R0": 2.5207, "rec_RH": 3.5891, "hidden_frac": 0.5922}
+{"eval": {"step": 7000, "videos": 224000, "fwd_ce": [4.1805, 3.9791, 3.7446, 3.3467], "units": 21000.0, "sec": 8022.4}}
+{"step": 7500, "videos": 240000, "loss": 5.0994, "lr": 0.0, "gnorm": 3.0695, "units": 22500.0, "sec": 8239.6, "amp_scale": 131072.0, "amp_skipped_cum": 2, "rec_R": 2.7758, "rec_R1": 2.7255, "rec_R2": 2.7951, "rec_R0": 2.8818, "rec_RH": 4.2982, "hidden_frac": 0.6058}
+{"eval": {"step": 7500, "videos": 240000, "fwd_ce": [4.1789, 3.975, 3.7334, 3.3364], "units": 22500.0, "sec": 8243.5}}

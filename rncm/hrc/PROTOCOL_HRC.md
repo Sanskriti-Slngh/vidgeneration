@@ -740,3 +740,92 @@ The research hypothesis is that a model should discover how to organize its own 
 - **Q5. Does the hierarchy improve through experience?** Answered by §12.7 C over E2's checkpoints.
 
 These are descriptive, exploratory tests. They do not change any verdict, and the HRCv2x analyses are labelled post hoc.
+
+**12.10 Outcome (written 2026-12-31 after every §12 result; nothing above is changed).** Source: `results/hrc/exp12_analysis.json` (from `hrc_analyze_exp12.py`); probes `results/hrc/probes/HRCe2_s4*_{at3750,at7059,final}.json`; diag `results/hrc/diag/HRCe2_s4*_diag.json`. The label is EXPLORATORY: post hoc with respect to Phase B. The preregistered T2 midpoint failure of HRCv2 and every §11 result stand.
+
+*Execution and deviations.*
+- At 2026-12-31 01:15:31, every CUDA process of this project failed at the same instant with `CUDA error: unknown error`. This was a device-level fault, not a code error (logs `exp12_e2_at7059_s40.log`, `exp12_e2_final_s41.log`, `exp12_train_GFLATardm_s4*.log`).
+  - The E1 trainers resumed from `ckpt.pt` at step 2,500 as planned. The resume restores the model, optimizer, scheduler, AMP scaler, RNG and data-stream state, so the run is equivalent to an uninterrupted one. About 400 steps of GPU time were repeated, so E1's measured GPU seconds are inflated.
+  - The two E2 evaluation chains stopped. `hrc_run_exp12_resume.py` re-ran the same chain steps with the same arguments. `hrc_eval.py` skips items that already exist.
+  - No setting, threshold or item was changed.
+- Ledger: 7.64 union GPU-h of the 16 h cap. E3 (compute-matched baselines) was not run; it is deferred by the user, not removed.
+- The HRCv2x probe v2 (`probe_v2_HRCv2x_s40.log`, CPU) is still running. Its identity-from-z part is complete. It does not enter any §12 verdict.
+
+*A. Does matching exposure close the gap? **Narrowed** at both seeds (not closed, not superior).*
+
+E2 PRIOR at step 14,118 (240 k direct video rows), Δ (paired bootstrap 95% CI), fwd2 protocol, 2,048 contexts:
+
+| | s40 | s41 |
+|---|---|---|
+| E2 − G-HIER, LEGAL | −0.054 [−0.081, −0.027] | −0.065 [−0.092, −0.038] |
+| E2 − G-HIER, VREF | −0.008 [−0.030, +0.015] | −0.026 [−0.049, −0.004] |
+| E2 − G-FLAT, LEGAL | −0.037 [−0.065, −0.010] | −0.038 [−0.065, −0.011] |
+| E2 − G-FLAT, VREF | +0.002 [−0.021, +0.024] | −0.001 [−0.023, +0.021] |
+| gap to G-HIER shrink vs HRCv2x, LEGAL / VREF | 74% / 95% | 70% / 81% |
+
+- Exposure-matched at 120 k rows (E2 at 7,059 vs the baselines at 3,750):
+  - E2 − G-FLAT: LEGAL −0.023 / −0.003, VREF +0.013 / +0.008, all CIs including 0;
+  - E2 − G-HIER: LEGAL −0.104 / −0.070, VREF −0.069 / −0.056.
+- Compute: E2 used 25.3 training PFLOPs against 12.7 for each baseline (counted per row; E2's 32 rows per step include 15 that are not video reconstruction). At about 12.7 PFLOPs, E2 (step 7,059, mid-schedule) has LEGAL 0.32 / 0.33 on contexts 0–255, against G-FLAT final 0.51 / 0.46. Exposure matching therefore did **not** match compute. The compute question remains open (E3).
+- Schedule effect at step 7,500 (256 contexts, E2 − HRCv2x): PRIOR LEGAL −0.027 / −0.066 and VREF −0.051 / −0.070, with CIs including or touching 0. This is expected, since E2 is mid-cosine at 7,500.
+- Oracle (posterior codes from the true future): LEGAL 0.539 / 0.519, VREF 0.743 / 0.731, which is level with G-HIER. The remaining E2 deficit is in the prior plan, not in realization.
+
+*B. Is the objective responsible? **Objective hurts*** (LEGAL and VREF, both seeds, every CI upper bound < 0).
+- E1 (G-FLAT network and exposure, with HRC's ARDM objective and mask distribution) − G-FLAT, final:
+  - s40: LEGAL −0.117 [−0.142, −0.092], VREF −0.049 [−0.071, −0.027];
+  - s41: LEGAL −0.099 [−0.125, −0.073], VREF −0.065 [−0.086, −0.044].
+- It accounts for 61% / 52% of HRCv2x's LEGAL gap to G-FLAT, and 36% / 56% of the VREF gap.
+- At step 3,750: LEGAL −0.067 / −0.087, VREF −0.035 / −0.095.
+- E1 IDN 0.55 / 0.61 (2,048 contexts). On contexts 0–255: E1 0.60 / 0.66, against G-FLAT 0.38 / 0.48.
+
+*C. Does longer training strengthen or weaken the hierarchy? s40 **strengthens**, s41 **weakens** (mixed across seeds).*
+- Gains, 7,059 → 14,118 (nats):
+  - s40: z¹ true − shuffled 5.42 → 7.57 (+40%); z² true − shuffled 18.68 → 24.87 (+33%); z² given z¹ 6.75 → 7.26 (+7.5%);
+  - s41: 10.37 → 14.71 (+42%); 19.03 → 24.46 (+29%); 5.83 → 6.95 (+19%).
+  - No gain fell at either seed.
+- s41's verdict follows the preregistered pass → fail clause: T3 passed at 7,059, where the coarse and full gains were both only 0.025 LEGAL, and fails at 14,118, coarse 0.037 vs full 0.148.
+  - At s40, T3 fails at both checkpoints (0.004 vs 0.066, then 0.047 vs 0.137).
+  - T4 passes at both checkpoints at both seeds (D¹ 3.19 / 3.80 px at the final).
+- Code diversity contracts during training while the information gains rise. Distinct codes per level, step 1,500 → 14,118:
+  - z¹: 131 → 20 at s40, 191 → 5 at s41;
+  - z²: 193 → 8 at s40, 220 → 15 at s41.
+  - Active slots stay 8 / 16, and video dependence (TV) is stable or rising.
+- T1 (§4.1) flags at s40 final: the z¹ level KL is 1.81 nats, below 2. It does not flag at s41 (3.21).
+
+*D. Future-specific information in z, observed information left to the context? **Yes** at both seeds, at all three checkpoints.*
+- Deterministic codes, final:
+  - R² gain of context + z over context: motion 0.145 / 0.140, final position 0.315 / 0.305, every p = 0.001.
+  - Identity gain over pooled context: ordered −0.067 / −0.076 (p 0.36 / 0.67), unordered −0.065 / −0.071 (p 0.39 / 0.49).
+- Identity from z alone is weak but not zero:
+  - deterministic soft-both, ordered: 0.133 / 0.132 at 3,750 (chance 0.123, permutation p = 0.001);
+  - one-hot deterministic codes are at or near chance.
+- The identity criterion is a null result, and this design cannot separate "relies on the context" from "cannot carry identity". The positive future-specific gains are the informative half.
+
+*Two dimensions (§12.9).*
+1. **Generation quality: does not match G-FLAT** at either seed, by the preregistered margin.
+   - The miss is LEGAL only: −0.037 / −0.038 against a −0.03 margin, with CIs excluding 0. VREF matches (+0.002 / −0.001).
+   - The gap to G-HIER is −0.054 / −0.065 LEGAL and −0.008 / −0.026 VREF.
+2. **Representation quality: genuinely learned hierarchical organization is not established** at either seed.
+   - Passed: (i) each level informative, (ii) z² adds beyond z¹, (iv) D = yes.
+   - Failed: (iii), because T3 flags at both seeds. z¹ alone recovers 34% (s40) and 25% (s41) of the full plan's LEGAL gain, against the 50% required.
+
+*Learned organization (descriptive; E2 final, HRCv2x labelled post hoc).*
+- **Q1, different levels for different videos: no** at both seeds. The coarse share varies widely (10–90%: −0.69 to 1.11 at s40), but video properties do not predict it: R² −0.03 / −0.21, p 0.21 / 0.52.
+- **Q2, coarse sufficient for low-uncertainty futures: no.**
+  - ρ(U, gain2_given_1) is 0.080 [0.018, 0.142] at s40 and 0.025 [−0.036, 0.082] at s41; the rule requires both seeds.
+  - z² adds nothing for 28% / 30% of videos.
+- **Q3, more detail for more uncertain futures: yes** at both seeds.
+  - ρ(U, fine KL) 0.472 [0.422, 0.521] / 0.456 [0.405, 0.503]; HRCv2x 0.29 / 0.12; E2 at 7,059 0.39 / 0.41.
+  - The fine-level ρ now exceeds the coarse-level ρ (0.35 / 0.37), whereas HRCv2x s41 had the reverse (0.12 vs 0.42). This comparison was not preregistered.
+- **Q4: not testable** (revision is disabled).
+- **Q5: mixed** (see C).
+
+*Capability status after §12 (not conflated):*
+- Video-specific concepts: demonstrated.
+- Two useful levels: supported. Both levels are informative, and z² adds beyond z¹, at both seeds.
+- Distinct hierarchical roles: not established. T3 fails at both seeds, and the coarse level carries too little of the plan.
+- Adapting allocation to uncertainty: partial evidence. Q3 is yes; Q1 and Q2 are no.
+- Revising earlier concepts: not implemented.
+- Improving its own organizational strategy: not demonstrated.
+
+*Prediction check:* before the results, the prediction was "narrowed, not closed: about −0.05 to −0.10 against G-HIER, roughly level with or a little below G-FLAT". The outcome is consistent with it.

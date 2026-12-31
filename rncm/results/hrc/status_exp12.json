@@ -1,0 +1,247 @@
+{
+ "events": [
+  {
+   "t": "2026-12-30 22:18:14",
+   "msg": "\u00a712 orchestrator started (E2 training already running; waited for)"
+  },
+  {
+   "t": "2026-12-30 22:24:28",
+   "msg": "\u00a712 orchestrator started (E2 training already running; waited for)"
+  },
+  {
+   "t": "2026-12-30 23:25:28",
+   "msg": "E2 trained (14,118 steps) at both seeds"
+  },
+  {
+   "t": "2026-12-30 23:25:28",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_final_s40"
+  },
+  {
+   "t": "2026-12-30 23:25:28",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_final_s41"
+  },
+  {
+   "t": "2026-12-31 01:14:01",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_at7059_s40"
+  },
+  {
+   "t": "2026-12-31 01:15:31",
+   "msg": "restarting training from checkpoint",
+   "run": "GFLATardm_s40",
+   "rc": 1
+  },
+  {
+   "t": "2026-12-31 01:15:31",
+   "msg": "step failed",
+   "chain": "e2_s40",
+   "step": "e2_at7059_s40",
+   "rc": 1
+  },
+  {
+   "t": "2026-12-31 01:15:31",
+   "msg": "restarting training from checkpoint",
+   "run": "GFLATardm_s41",
+   "rc": 1
+  },
+  {
+   "t": "2026-12-31 01:15:31",
+   "msg": "step failed",
+   "chain": "e2_s41",
+   "step": "e2_final_s41",
+   "rc": 1
+  },
+  {
+   "t": "2026-12-31 01:53:02",
+   "msg": "launch",
+   "chain": "e1_eval_s40",
+   "step": "e1_eval_s40"
+  },
+  {
+   "t": "2026-12-31 01:53:02",
+   "msg": "launch",
+   "chain": "e1_eval_s41",
+   "step": "e1_eval_s41"
+  },
+  {
+   "t": "2026-12-31 01:53:02",
+   "msg": "E1 trained (7,500 steps) at both seeds"
+  },
+  {
+   "t": "2026-12-31 02:05:32",
+   "msg": "launch",
+   "chain": "e1_eval_s40",
+   "step": "e1_score_s40"
+  },
+  {
+   "t": "2026-12-31 02:05:32",
+   "msg": "launch",
+   "chain": "e1_eval_s41",
+   "step": "e1_score_s41"
+  },
+  {
+   "t": "2026-12-31 02:16:02",
+   "msg": "launch",
+   "chain": "e1_eval_s40",
+   "step": "e1_score3750_s40"
+  },
+  {
+   "t": "2026-12-31 02:16:32",
+   "msg": "launch",
+   "chain": "e1_eval_s41",
+   "step": "e1_score3750_s41"
+  },
+  {
+   "t": "2026-12-31 02:20:32",
+   "msg": "\u00a712 jobs ended with failures",
+   "failed": {
+    "e2_s40": [
+     "e2_at7059_s40",
+     1
+    ],
+    "e2_s41": [
+     "e2_final_s41",
+     1
+    ]
+   }
+  },
+  {
+   "t": "2026-12-31 02:20:59",
+   "msg": "analysis written",
+   "rc": 0
+  },
+  {
+   "t": "2026-12-31 02:22:03",
+   "msg": "\u00a712 resume: re-running E2 chains after the 01:15:31 CUDA fault (completed items are skipped)"
+  },
+  {
+   "t": "2026-12-31 02:22:03",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_final_s40"
+  },
+  {
+   "t": "2026-12-31 02:22:03",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_final_s41"
+  },
+  {
+   "t": "2026-12-31 02:22:33",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_at7059_s40"
+  },
+  {
+   "t": "2026-12-31 02:30:03",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_at3750_s40"
+  },
+  {
+   "t": "2026-12-31 02:31:03",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_score_s40"
+  },
+  {
+   "t": "2026-12-31 02:37:03",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_at7059_s41"
+  },
+  {
+   "t": "2026-12-31 02:41:33",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_at3750_s41"
+  },
+  {
+   "t": "2026-12-31 02:42:03",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_score_s41"
+  },
+  {
+   "t": "2026-12-31 03:44:04",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_score7059_s40"
+  },
+  {
+   "t": "2026-12-31 03:50:04",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_score7059_s41"
+  },
+  {
+   "t": "2026-12-31 03:57:05",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_diag_s40"
+  },
+  {
+   "t": "2026-12-31 04:07:05",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_diag_s41"
+  },
+  {
+   "t": "2026-12-31 04:28:35",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_probe_final_s40"
+  },
+  {
+   "t": "2026-12-31 04:38:05",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_probe_final_s41"
+  },
+  {
+   "t": "2026-12-31 05:03:06",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_probe7059_s40"
+  },
+  {
+   "t": "2026-12-31 05:12:36",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_probe7059_s41"
+  },
+  {
+   "t": "2026-12-31 05:37:06",
+   "msg": "launch",
+   "chain": "e2_s40",
+   "step": "e2_probe3750_s40"
+  },
+  {
+   "t": "2026-12-31 05:46:37",
+   "msg": "launch",
+   "chain": "e2_s41",
+   "step": "e2_probe3750_s41"
+  },
+  {
+   "t": "2026-12-31 06:19:07",
+   "msg": "\u00a712 resume: E2 chains finished",
+   "failed": {}
+  },
+  {
+   "t": "2026-12-31 06:20:52",
+   "msg": "analysis written",
+   "rc": 0
+  }
+ ],
+ "protocol": "PROTOCOL_HRC.md \u00a712",
+ "chain": "e2_s41",
+ "step": "e2_probe3750_s41",
+ "run": "GFLATardm_s41",
+ "rc": 0,
+ "failed": {}
+}

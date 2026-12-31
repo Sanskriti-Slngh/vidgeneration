@@ -152,8 +152,144 @@
    "t1": 1798679473.327074,
    "hours": 0.1982,
    "done": true
+  },
+  {
+   "label": "HRC train HRCe2_s41",
+   "start": "2026-12-30 21:16:15",
+   "t0": 1798694175.2086818,
+   "t1": 1798701873.8980954,
+   "hours": 2.1385,
+   "done": true
+  },
+  {
+   "label": "HRC train HRCe2_s40",
+   "start": "2026-12-30 21:16:15",
+   "t0": 1798694175.2156868,
+   "t1": 1798701874.5161428,
+   "hours": 2.1387,
+   "done": true
+  },
+  {
+   "label": "HRC E1 train GFLATardm_s40",
+   "start": "2026-12-30 23:25:41",
+   "t0": 1798701941.677421,
+   "t1": 1798708498.0685363,
+   "hours": 1.8212,
+   "done": false
+  },
+  {
+   "label": "HRC E1 train GFLATardm_s41",
+   "start": "2026-12-30 23:25:41",
+   "t0": 1798701941.6864204,
+   "t1": 1798708437.9223092,
+   "hours": 1.8045,
+   "done": false
+  },
+  {
+   "label": "HRC eval HRCe2_s40 fwd2,oracle,cond,fixc,post,lik,cost,visual,curve2",
+   "start": "2026-12-30 23:25:41",
+   "t0": 1798701941.6884205,
+   "t1": 1798708434.552588,
+   "hours": 1.8036,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s41 fwd2,oracle,cond,fixc,post,lik,cost,visual,curve2",
+   "start": "2026-12-30 23:25:41",
+   "t0": 1798701941.6864204,
+   "t1": 1798708205.287323,
+   "hours": 1.7399,
+   "done": false
+  },
+  {
+   "label": "HRC eval HRCe2_s40_at7059 fwd2,oracle,cond,fixc,post,lik",
+   "start": "2026-12-31 01:14:05",
+   "t0": 1798708445.4095438,
+   "t1": 1798708445.4095438,
+   "hours": 0.0,
+   "done": false
+  },
+  {
+   "label": "HRC E1 train GFLATardm_s41",
+   "start": "2026-12-31 01:15:35",
+   "t0": 1798708535.537432,
+   "t1": 1798710752.9186432,
+   "hours": 0.6159,
+   "done": true
+  },
+  {
+   "label": "HRC E1 train GFLATardm_s40",
+   "start": "2026-12-31 01:15:35",
+   "t0": 1798708535.5434315,
+   "t1": 1798710752.7911327,
+   "hours": 0.6159,
+   "done": true
+  },
+  {
+   "label": "HRC E1 eval GFLATardm_s41 final,at3750,curve",
+   "start": "2026-12-31 01:53:06",
+   "t0": 1798710786.361412,
+   "t1": 1798711502.7487035,
+   "hours": 0.199,
+   "done": true
+  },
+  {
+   "label": "HRC E1 eval GFLATardm_s40 final,at3750,curve",
+   "start": "2026-12-31 01:53:06",
+   "t0": 1798710786.3674126,
+   "t1": 1798711510.8129275,
+   "hours": 0.2012,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s41 fwd2,oracle,cond,fixc,post,lik,cost,visual,curve2",
+   "start": "2026-12-31 02:22:07",
+   "t0": 1798712527.720673,
+   "t1": 1798713397.050813,
+   "hours": 0.2415,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s40 fwd2,oracle,cond,fixc,post,lik,cost,visual,curve2",
+   "start": "2026-12-31 02:22:07",
+   "t0": 1798712527.951192,
+   "t1": 1798712545.0832274,
+   "hours": 0.0048,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s40_at7059 fwd2,oracle,cond,fixc,post,lik",
+   "start": "2026-12-31 02:22:37",
+   "t0": 1798712557.0056844,
+   "t1": 1798712985.3581054,
+   "hours": 0.119,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s40_at3750 post",
+   "start": "2026-12-31 02:30:07",
+   "t0": 1798713007.4921992,
+   "t1": 1798713039.7678442,
+   "hours": 0.009,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s41_at7059 fwd2,oracle,cond,fixc,post,lik",
+   "start": "2026-12-31 02:37:07",
+   "t0": 1798713427.2783968,
+   "t1": 1798713686.9766254,
+   "hours": 0.0721,
+   "done": true
+  },
+  {
+   "label": "HRC eval HRCe2_s41_at3750 post",
+   "start": "2026-12-31 02:41:37",
+   "t0": 1798713697.4432507,
+   "t1": 1798713720.8882544,
+   "hours": 0.0065,
+   "done": true
   }
  ],
- "total_h": 2.5384,
+ "total_h": 7.6357,
  "cap_note": "8.0 until 2026-12-30; raised to 16.0 by user approval (results/hrc/budget_approval_16h.txt)"
 }

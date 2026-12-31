@@ -1,0 +1,47 @@
+midpoint gate: §12 experiment, no midpoint rule: PROTOCOL_HRC.md §12 (E2)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+Traceback (most recent call last):
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 628, in <module>
+    main()
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 624, in main
+    dict(gen=stage_gen, score=stage_score, basevref=stage_basevref)[a.stage](a)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 469, in stage_gen
+    item_fwd2(d, tok, m, ctx, ev)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 99, in item_fwd2
+    v, z1, z2 = batched(lambda i, j: HS.sample(m, ctx[i:j], ids[i:j], SEED_VAL, R_VAL), N_VAL)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 77, in batched
+    outs = [fn(i, min(n, i + bs)) for i in range(0, n, bs)]
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 77, in <listcomp>
+    outs = [fn(i, min(n, i + bs)) for i in range(0, n, bs)]
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_eval.py", line 99, in <lambda>
+    v, z1, z2 = batched(lambda i, j: HS.sample(m, ctx[i:j], ids[i:j], SEED_VAL, R_VAL), N_VAL)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_sample.py", line 117, in sample
+    z1, z2 = prior_plan(model, ctx, ids, s_seed, T=T)
+  File "I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\utils\_contextlib.py", line 120, in decorate_context
+    return func(*args, **kwargs)
+  File "I:\tiyavideoproj\vidgeneration\rncm\hrc\hrc_sample.py", line 71, in prior_plan
+    z1 = torch.where(pk, kd.gumbel(l1, TAG_Z1, j + 1, T=T), z1); h1 = h1 & ~pk; done += c
+  File "I:\tiyavideoproj\vidgeneration\rncm\study3\s3sampler.py", line 43, in gumbel
+    u = keyed(self.ids, self.seed, a, b, TAG_NOISE, tuple(lg.shape[1:]), self.dev).clamp_(1e-20, 1 - 1e-7)
+  File "I:\tiyavideoproj\vidgeneration\rncm\study2\csampler.py", line 26, in keyed
+    for cid in ids.tolist():
+torch.AcceleratorError: CUDA error: unknown error
+Search for `cudaErrorUnknown' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.
+CUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.
+For debugging consider passing CUDA_LAUNCH_BLOCKING=1
+Compile with `TORCH_USE_CUDA_DSA` to enable device-side assertions.
+
+midpoint gate: §12 experiment, no midpoint rule: PROTOCOL_HRC.md §12 (E2)
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+saved fwd2
+saved oracle
+saved cond
+saved fixc
+saved post
+saved lik

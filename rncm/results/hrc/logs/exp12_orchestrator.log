@@ -1,0 +1,19 @@
+22:18:14 §12 orchestrator started (E2 training already running; waited for) 
+22:24:28 §12 orchestrator started (E2 training already running; waited for) 
+23:25:28 E2 trained (14,118 steps) at both seeds 
+23:25:28 launch {'chain': 'e2_s40', 'step': 'e2_final_s40'}
+23:25:28 launch {'chain': 'e2_s41', 'step': 'e2_final_s41'}
+01:14:01 launch {'chain': 'e2_s40', 'step': 'e2_at7059_s40'}
+01:15:31 restarting training from checkpoint {'run': 'GFLATardm_s40', 'rc': 1}
+01:15:31 step failed {'chain': 'e2_s40', 'step': 'e2_at7059_s40', 'rc': 1}
+01:15:31 restarting training from checkpoint {'run': 'GFLATardm_s41', 'rc': 1}
+01:15:31 step failed {'chain': 'e2_s41', 'step': 'e2_final_s41', 'rc': 1}
+01:53:02 launch {'chain': 'e1_eval_s40', 'step': 'e1_eval_s40'}
+01:53:02 launch {'chain': 'e1_eval_s41', 'step': 'e1_eval_s41'}
+01:53:02 E1 trained (7,500 steps) at both seeds 
+02:05:32 launch {'chain': 'e1_eval_s40', 'step': 'e1_score_s40'}
+02:05:32 launch {'chain': 'e1_eval_s41', 'step': 'e1_score_s41'}
+02:16:02 launch {'chain': 'e1_eval_s40', 'step': 'e1_score3750_s40'}
+02:16:32 launch {'chain': 'e1_eval_s41', 'step': 'e1_score3750_s41'}
+02:20:32 §12 jobs ended with failures {'failed': {'e2_s40': ('e2_at7059_s40', 1), 'e2_s41': ('e2_final_s41', 1)}}
+02:20:59 analysis written {'rc': 0}

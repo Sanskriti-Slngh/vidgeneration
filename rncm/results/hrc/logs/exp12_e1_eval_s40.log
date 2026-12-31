@@ -1,0 +1,20 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+saved fwd2 I:\tiyavideoproj\vidgeneration\rncm\runs\hrc\eval\GFLATardm_s40 133.4 s
+saved fwd2 I:\tiyavideoproj\vidgeneration\rncm\runs\hrc\eval\GFLATardm_s40_at3750 132.2 s
+curve 500 27.3 s
+curve 1000 27.7 s
+curve 1500 27.0 s
+curve 2000 27.8 s
+curve 2500 27.2 s
+curve 3000 26.8 s
+curve 3500 26.4 s
+curve 3750 26.4 s
+curve 4000 27.0 s
+curve 4500 28.2 s
+curve 5000 26.8 s
+curve 5500 25.9 s
+curve 6000 27.1 s
+curve 6500 26.5 s
+curve 7000 26.2 s
+curve 7500 20.8 s
