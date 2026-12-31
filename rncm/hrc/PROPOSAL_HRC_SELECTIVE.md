@@ -92,6 +92,9 @@ with the video fully hidden.
 | concept j | ✓ (hidden state, layer ℓ) | self: hidden state; other slot i: **layer-0 value embedding of slot i**, with bias log g_ij(c) | ✗ |
 | video | ✓ | ✓ | ✓ (outputs unused) |
 
+- In the implementation the 340 video positions are left out of plan rows entirely. Nothing in a plan row reads
+  them, so this is equivalent to masking them, and a plan pass is 344 query tokens plus 24 value tokens instead of
+  684.
 - "Single hop": concept j reads other concepts' *values* (their input embeddings, projected by layer ℓ's K and V),
   not their evolving hidden states. G is then exactly the direct dependency graph. A closed edge, or a hidden slot
   (mask embedding), cannot leak information through a third slot.
@@ -112,13 +115,18 @@ with the video fully hidden.
 
   with u ~ U(0,1), β = 2/3, γ = −0.1, ζ = 1.1.
 - At evaluation the gates are binary: g_ij = 1[σ(α_ij) > ½], applied as a 0 / −∞ mask.
-- At initialization b_ij = +6, so g ≈ 1. The model starts at the dense single-hop network.
+- At initialization b_ij = +3 (P(open) ≈ 0.99), so every evaluation gate is open and the model starts at the dense
+  single-hop network (tested bit for bit). The gate network has its own optimizer group (LR 3·10⁻³, no weight decay).
+  Adam's per-step movement is about the learning rate, so at the trunk's LR (1.2·10⁻⁴) a logit could move only about
+  0.4 in 3,000 steps and no edge could close.
 - *Extension, not in the first experiment:* α also reads the decided slots, α_ij(c, z_dec), so that dependence can
   switch on when a decided value makes it relevant.
 
 **A3. Leave-few-out role L (new plan rows).**
 - Video hidden; all concept slots visible except a random subset H with |H| ~ U{1, 2, 3}, drawn from both levels.
-- Cross-entropy on H against E's codes (stop-gradient, as in every existing concept role).
+- Cross-entropy CE(sg q, M) on H, summed over the hidden slots and averaged over L rows, with weight 1.0. Targets
+  are E's posteriors (stop-gradient) and inputs are detached, as in role P.
+- The L rows reuse the first 4 videos of the batch and their posterior draws, so there is no extra E pass.
 - This trains the full conditionals p(z_i | c, z_{−H}), including coarse-given-fine, which E2 never trained.
 - 4 rows per step, added to E2's 32 (+12.5% compute), identical in every arm.
 
@@ -187,7 +195,7 @@ SD-revise(c, z, ℓ⁰):                                       # before realizat
       cand ← {i : Δ_i > τ_Δ and r_i > τ_r}  (tabu: a slot revised in this call is not revised again)
       if cand = ∅: stop                                        # sufficient: no change (the default)
       i* ← argmax_{cand} r_i;  z_i* ← argmax_a lp_i*(a)
-      R ← ch(i*) = {j decided : G_{i*j} = 1}
+      R ← ch(i*) = {j decided : G_{i*j} = 1}                      # depth 1 in S2; deeper propagation is a parameter
       regenerate R given (c, z_{−R}) with SD-generate restricted to R (≤ 2 passes);
       stop propagation at j if the regenerated z_j = old z_j
       (S3 only: accept the revision iff V_ψ(new) − V_ψ(old) > m, else revert and stop)
@@ -416,7 +424,34 @@ margin over PLAN reranking, on this domain.
 
 ---
 
-## 12. Approvals requested (nothing launched)
+## 12. Implementation status (2026-12-31; CPU only)
+
+**Code:**
+- `hrc/hrc_sd.py`: SDGen, gate network, gated plan forward, `sd_step_loss`, `sd_plan_stats`, `sd_generate`,
+  `loo_conditionals` and `sd_revise`. Revision supports `children` = graph / all / random and `apply=False` for
+  detection only.
+- `hrc/hrc_sd_train.py`: the S1 fine-tuning trainer. It refuses the GPU without `runs/hrc/SD_S1_APPROVED`, which is not
+  written.
+
+**Tests** (`tests/test_hrc.py`, all CPU):
+
+| test | §8 item(s) |
+|---|---|
+| `sd_closed_edge_no_leak_cpu` | 1 |
+| `sd_dense_init_and_load_cpu` | 2 |
+| `sd_gradient_paths_cpu` | 3, 4 |
+| `sd_legacy_equivalence_cpu` | the SD loss with gating off reproduces E2's loss exactly |
+| `sd_schedule_cpu` | 5, 8 |
+| `sd_colouring_loo_exact_cpu` | 6 |
+| `sd_revise_rules_cpu` | 7 |
+| `sd_train_resume_cpu` | trainer in all three modes; exact resume |
+
+**Not implemented yet** (needed only later):
+- the S1 evaluation script (structure validity against the measured I_ij, and semantic alignment);
+- the S2 evaluation harness with its equal-pass controls;
+- the S3 value head.
+
+## 13. Approvals requested (nothing launched)
 
 1. Approve this design for **implementation and CPU tests** (§8). No GPU.
 2. After the tests pass and the rules are preregistered in PROTOCOL §14: **S1** (D, L, Rm; 2 seeds), about 1.7 GPU-h.

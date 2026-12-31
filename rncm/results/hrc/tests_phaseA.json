@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2026-12-31 13:16:31",
+ "_at": "2026-12-31 14:31:44",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -340,5 +340,76 @@
    "ok": true
   },
   "sec": 0.0
+ },
+ "sd_closed_edge_no_leak_cpu": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 7.6
+ },
+ "sd_dense_init_and_load_cpu": {
+  "ok": true,
+  "result": {
+   "missing": 7
+  },
+  "sec": 8.3
+ },
+ "sd_gradient_paths_cpu": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 20.8
+ },
+ "sd_legacy_equivalence_cpu": {
+  "ok": true,
+  "result": {
+   "loss": 11.521770477294922
+  },
+  "sec": 10.6
+ },
+ "sd_schedule_cpu": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 8.8
+ },
+ "sd_colouring_loo_exact_cpu": {
+  "ok": true,
+  "result": {
+   "passes": [
+    7,
+    9,
+    7
+   ]
+  },
+  "sec": 37.2
+ },
+ "sd_revise_rules_cpu": {
+  "ok": true,
+  "result": {
+   "children": [
+    6,
+    5,
+    2
+   ]
+  },
+  "sec": 16.5
+ },
+ "sd_train_resume_cpu": {
+  "ok": true,
+  "result": {
+   "eval_keys": [
+    "plan_colour_passes",
+    "plan_density",
+    "plan_density_std_over_contexts",
+    "plan_kl1",
+    "plan_kl2",
+    "plan_loo_ce_per_slot"
+   ]
+  },
+  "sec": 374.9
  }
 }

@@ -912,6 +912,197 @@ def bopp_selectors_and_decision_cpu():
     return dict(ok=True)
 
 
+# ------------------------------------------------------------------------------------------------ SD-HRC (PROPOSAL_HRC_SELECTIVE.md §8)
+def _sd_setup(B=3, seed=0):
+    import hrc_sd as SD
+    torch.manual_seed(seed)
+    m = SD.SDGen().eval()
+    ctx = torch.randn(B, 64, 5, 8, 8)
+    z = torch.randint(0, 256, (B, SD.S))
+    return SD, m, ctx, z
+
+
+@test
+def sd_closed_edge_no_leak_cpu():
+    """a closed edge i -> j: changing, or hiding, z_i leaves p(z_j | .) bit-identical (no path through other slots,
+    the context or the video); an open edge does change it."""
+    SD, m, ctx, z = _sd_setup()
+    g = torch.ones(3, SD.S, SD.S); g[:, 3, 17] = 0.0
+    hid = torch.zeros(3, SD.S, dtype=torch.bool); hid[:, 17] = True
+    lp = SD.plan_lp(m, ctx, z, hid, g)
+    z2 = z.clone(); z2[:, 3] = (z[:, 3] + 1) % 256
+    lp2 = SD.plan_lp(m, ctx, z2, hid, g)
+    hid3 = hid.clone(); hid3[:, 3] = True
+    lp3 = SD.plan_lp(m, ctx, z, hid3, g)
+    assert torch.equal(lp[:, 17], lp2[:, 17]) and torch.equal(lp[:, 17], lp3[:, 17])
+    assert not torch.equal(lp[:, 5], lp2[:, 5])                              # open edge 3 -> 5
+    gd = torch.ones(3, SD.S, SD.S)
+    assert not torch.equal(SD.plan_lp(m, ctx, z, hid, gd)[:, 17], SD.plan_lp(m, ctx, z2, hid, gd)[:, 17])
+    g0 = torch.zeros(3, SD.S, SD.S)                                          # empty graph: each slot sees only c
+    a, b = SD.plan_lp(m, ctx, z, hid, g0), SD.plan_lp(m, ctx, torch.randint(0, 256, z.shape), hid, g0)
+    assert torch.equal(a[:, 17], b[:, 17])
+    return dict(ok=True)
+
+
+@test
+def sd_dense_init_and_load_cpu():
+    """learned gates at initialization are all open in evaluation, so the learned plan forward equals the dense one
+    bit for bit; an HRCGen state dict loads with only the gate network missing, and the video path is unchanged."""
+    SD, m, ctx, z = _sd_setup()
+    g, pen = m.gates(ctx, "learned", train=False)
+    assert torch.equal(g, torch.ones_like(g)) and float(pen.min()) > 0.98 * SD.S * (SD.S - 1)
+    hid = torch.rand(3, SD.S) < 0.5
+    assert torch.equal(SD.plan_lp(m, ctx, z, hid, g), SD.plan_lp(m, ctx, z, hid, m.gates(ctx, "dense", False)[0]))
+    torch.manual_seed(1)
+    hm = HM.HRCGen().eval()
+    m2 = SD.SDGen().eval()
+    missing = SD.load_from_hrc(m2, hm.state_dict())
+    assert missing and all(k.startswith("gate.") or k == "fixed_graph" for k in missing)
+    v = torch.randint(0, Mo.VOCAB, (3, Mo.N_TOK)); vm = torch.rand(3, Mo.N_TOK) < 0.5
+    e = lambda mm, l, zz: mm.embed_z(l, zz)
+    h1 = torch.rand(3, HM.K1) < 0.5; h2 = torch.rand(3, HM.K2) < 0.5
+    a = hm.forward_hrc(ctx, v, vm, e(hm, 0, z[:, :8]), h1, e(hm, 1, z[:, 8:]), h2)
+    b = m2.forward_hrc(ctx, v, vm, e(m2, 0, z[:, :8]), h1, e(m2, 1, z[:, 8:]), h2)
+    assert all(torch.equal(x, y) for x, y in zip(a, b))
+    return dict(missing=len(missing))
+
+
+@test
+def sd_gradient_paths_cpu():
+    """video terms never reach the gate network; the leave-few-out term and the L0 price never reach E; the price
+    reaches only the gate network."""
+    import hrc_sd as SD
+    torch.manual_seed(2)
+    m = SD.SDGen().train()
+    ctx = torch.randn(16, 64, 5, 8, 8); codes = torch.randint(0, Mo.VOCAB, (16, Mo.N_TOK))
+    _, _, parts = SD.sd_step_loss(m, ctx, codes, mode="learned", n_L=4, shares=HL.RECIPES["v2"]["shares"], return_parts=True)
+    T = parts["terms"]
+    gate = list(m.gate.parameters()); enc = list(m.post.parameters())
+    trunk = [p for n, p in m.named_parameters() if not n.startswith(("gate.", "post."))]
+    def grads(t, ps):
+        gs = torch.autograd.grad(t, ps, retain_graph=True, allow_unused=True)
+        return sum(float(x.abs().sum()) for x in gs if x is not None)
+    assert grads(T["R"], gate) == 0.0 and grads(T["RH"], gate) == 0.0
+    assert grads(T["L"], enc) == 0.0 and grads(T["pen"], enc) == 0.0 and grads(T["pen"], trunk) == 0.0
+    assert grads(T["L"], gate) > 0 and grads(T["pen"], gate) > 0 and grads(T["R"], enc) > 0
+    return dict(ok=True)
+
+
+@test
+def sd_legacy_equivalence_cpu():
+    """sd_step_loss(legacy=True, n_L=0) is exactly hrc_loss.step_loss (same draws, same loss)."""
+    import hrc_sd as SD
+    torch.manual_seed(3)
+    m = SD.SDGen().train()
+    ctx = torch.randn(12, 64, 5, 8, 8); codes = torch.randint(0, Mo.VOCAB, (12, Mo.N_TOK))
+    sh = HL.RECIPES["v2"]["shares"]
+    torch.manual_seed(9); a, _ = HL.step_loss(m, ctx, codes, shares=sh)
+    torch.manual_seed(9); b, _ = SD.sd_step_loss(m, ctx, codes, shares=sh, legacy=True, n_L=0)
+    assert torch.equal(a, b), (a.item(), b.item())
+    torch.manual_seed(9); c, st = SD.sd_step_loss(m, ctx, codes, shares=sh, mode="dense")
+    assert torch.isfinite(c) and "L" in st
+    return dict(loss=a.item())
+
+
+@test
+def sd_schedule_cpu():
+    """dependency-aware schedule: an empty graph decides every slot in one plan pass; a complete graph one slot per pass
+    up to the cap, then the rest; a chosen set never contains an edge; keyed draws do not depend on the batch."""
+    SD, m, ctx, z = _sd_setup()
+    ids = torch.tensor([7, 8, 9])
+    g0 = torch.zeros(3, SD.S, SD.S)
+    zz, cm, p0 = SD.sd_generate(m, ctx, ids, 5, g0)
+    assert p0.tolist() == [1, 1, 1] and bool((cm <= 0).all())
+    g1 = torch.ones(3, SD.S, SD.S)
+    sel = SD.greedy_independent(torch.randn(3, SD.S), torch.ones(3, SD.S, dtype=torch.bool), SD.undirected(g1))
+    assert sel.sum(1).tolist() == [1, 1, 1]
+    _, _, p1 = SD.sd_generate(m, ctx, ids, 5, g1, P_max=4)
+    assert p1.tolist() == [4, 4, 4]
+    gr = (torch.rand(3, SD.S, SD.S) < 0.3).float()
+    adj = SD.undirected(gr)
+    sel = SD.greedy_independent(torch.randn(3, SD.S), torch.rand(3, SD.S) < 0.8, adj)
+    assert not bool((sel[:, :, None] & sel[:, None, :] & adj).any())
+    za, _, _ = SD.sd_generate(m, ctx, ids, 5, gr)
+    zb, _, _ = SD.sd_generate(m, ctx[1:2], ids[1:2], 5, gr[1:2])
+    assert torch.equal(za[1:2], zb)
+    return dict(ok=True)
+
+
+@test
+def sd_colouring_loo_exact_cpu():
+    """no edge inside a colour class; leave-one-out conditionals from coloured passes equal the one-slot-at-a-time
+    passes bit for bit (exact because the plan forward is single-hop)."""
+    SD, m, ctx, z = _sd_setup()
+    g = (torch.rand(3, SD.S, SD.S) < 0.3).float()
+    adj = SD.undirected(g)
+    col = SD.colouring(adj)
+    assert not bool((adj & (col[:, :, None] == col[:, None, :])).any())
+    lp, passes = SD.loo_conditionals(m, ctx, z, g)
+    for s_ in range(SD.S):
+        hid = torch.zeros(3, SD.S, dtype=torch.bool); hid[:, s_] = True
+        assert torch.equal(lp[:, s_], SD.plan_lp(m, ctx, z, hid, g)[:, s_]), s_
+    return dict(passes=passes.tolist())
+
+
+@test
+def sd_revise_rules_cpu():
+    """revision rules: detection-only and Delta <= tau leave z bit-identical; a revised slot is never revised twice
+    (tabu); with an empty graph nothing but the revised slot changes; changes stay within revised slots and their
+    graph children; the random-children control regenerates as many slots as the graph would."""
+    SD, m, ctx, z = _sd_setup()
+    ids = torch.tensor([0, 1, 2])
+    g = (torch.rand(3, SD.S, SD.S) < 0.25).float()
+    zz, cm, _ = SD.sd_generate(m, ctx, ids, 11, g)
+    za, _, _, ra = SD.sd_revise(m, ctx, ids, zz, cm, g, 3, apply=False)
+    assert torch.equal(za, zz) and not ra["revised"].any()
+    lp, _ = SD.loo_conditionals(m, ctx, zz, g)
+    cur = lp.gather(-1, zz[..., None])[..., 0]
+    zb, _, _, rb = SD.sd_revise(m, ctx, ids, zz, cur, g, 3)                  # Delta = 0: sufficient, unchanged
+    assert torch.equal(zb, zz) and not rb["revised"].any()
+    big = torch.zeros_like(cm)                                               # commit log-prob 0: every slot "invalidated"
+    g0 = torch.zeros(3, SD.S, SD.S)
+    zc, _, _, rc = SD.sd_revise(m, ctx, ids, zz, big, g0, 3, tau_d=-1e9, tau_r=-1e9, R_max=2)
+    assert rc["revised"].sum(1).tolist() == [2, 2, 2] and not rc["regenerated"].any()
+    assert not bool(((zc != zz) & ~rc["revised"]).any())
+    zd, _, _, rd = SD.sd_revise(m, ctx, ids, zz, big, g, 3, tau_d=-1e9, tau_r=-1e9, R_max=1)
+    istar = rd["revised"].float().argmax(1)
+    kids = g[torch.arange(3), istar].bool() & ~rd["revised"]
+    assert torch.equal(rd["regenerated"], kids)
+    assert not bool(((zd != zz) & ~(rd["revised"] | kids)).any())
+    _, _, _, rr = SD.sd_revise(m, ctx, ids, zz, big, g, 3, tau_d=-1e9, tau_r=-1e9, R_max=1, children="random")
+    assert rr["regenerated"].sum(1).tolist() == kids.sum(1).tolist()
+    return dict(children=kids.sum(1).tolist())
+
+
+@test
+def sd_train_resume_cpu():
+    """SD trainer on CPU (random init): runs in all three gate modes; an interrupted learned-mode run resumed from
+    ckpt.pt ends bit-identical to an uninterrupted one."""
+    import hrc_sd as SD
+    tmp = tempfile.mkdtemp()
+    common = ["--seed", "3", "--steps", "4", "--batch", "4", "--n_L", "2", "--val_n", "8", "--val_every", "4",
+              "--ckpt_every", "2", "--device", "cpu"]
+    script = os.path.join(HRC, "hrc_sd_train.py")
+    run = lambda *a: subprocess.run([PY, script] + list(a), capture_output=True, text=True, env=dict(os.environ, RNCM_THREADS="2"))
+    r = run("--arm", "t_a", "--mode", "learned", "--out", os.path.join(tmp, "a"), *common)
+    assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+    r = run("--arm", "t_b", "--mode", "learned", "--out", os.path.join(tmp, "b"), "--stop_after", "2", *common)
+    assert r.returncode == 3, r.stderr[-1500:]
+    r = run("--arm", "t_b", "--mode", "learned", "--out", os.path.join(tmp, "b"), *common)
+    assert r.returncode == 0 and "resumed at 2" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
+    A = torch.load(os.path.join(tmp, "a", "gen.pt")); B_ = torch.load(os.path.join(tmp, "b", "gen.pt"))
+    assert all(torch.equal(A[k], B_[k]) for k in A)
+    torch.save(SD.random_graph(0.25, 1), os.path.join(tmp, "g.pt"))
+    for mode, extra in (("dense", []), ("fixed", ["--graph", os.path.join(tmp, "g.pt")])):
+        r = run("--arm", "t_" + mode, "--mode", mode, "--out", os.path.join(tmp, mode), *common[:2], "--steps", "2",
+                *common[4:-6], "--val_every", "2", "--ckpt_every", "2", "--device", "cpu", *extra)
+        assert r.returncode == 0, mode + r.stdout[-1500:] + r.stderr[-1500:]
+    ev = [json.loads(l) for l in open(os.path.join(tmp, "a", "log.jsonl")) if '"eval"' in l][-1]["eval"]
+    shutil.rmtree(tmp, ignore_errors=True)
+    assert "plan_density" in ev and "plan_plan_nll_ardm" in ev and "video_rec_full" in ev
+    return dict(eval_keys=sorted(ev)[:6])
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")
