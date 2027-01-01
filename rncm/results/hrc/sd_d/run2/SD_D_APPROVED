@@ -1,0 +1,11 @@
+Approach D rerun (run 2) approved by the user on 2027-01-01. The user's words:
+"I approve launching Approach D training and RM-CE evaluation under the existing 2.2 GPU-hour cap and 16-hour global
+cap. Proceed with: MEAS and RANDB, seeds 40 and 41. DENSE and EMPTY, seeds 40 and 41. RM-CE evaluation and structural
+analysis. Before launching, archive the previous run's logs as specified. One modification: pause the runner after
+RM-CE evaluation. Do not automatically launch generation evaluation yet. First, verify the actual GPU generation and
+scoring path using a small real GPU smoke test with the real detector, not stub detections. ... Then wait for separate
+approval before full generation evaluation. D3 and S4 remain unauthorized."
+Code: branch sd-approach-d at 5fac21e1c1245a8999f2f0c2269c7b49291598b5 (main checkout, detached).
+D limit: hrc_sd_d.D_LIMIT_H = 11.5672 h (9.3672 at approval + 2.20). HRC ledger cap 16.0 h.
+Not covered by this marker: full generation evaluation (needs runs/hrc/SD_D_GEN_APPROVED), D3 (SD_D3_APPROVED), S4.
+Written 2027-01-01 by Claude at launch; ledger at launch 9.6475 h.

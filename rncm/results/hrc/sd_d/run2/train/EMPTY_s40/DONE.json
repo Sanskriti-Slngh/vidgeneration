@@ -1,0 +1,9 @@
+{
+ "arm": "EMPTY_s40",
+ "steps": 1000,
+ "encoder_hash": "ec6384484b3577f3449b594db9d1495adc927781",
+ "graph_hash": "6d396f13345b0b4d808c502db975e9d6b2987e88",
+ "tokenizer_hash": "bd038cb57d2d34967e5ab745f4ffd32f3d8377d8",
+ "adapt": null,
+ "at": "2027-01-01 11:51:13"
+}

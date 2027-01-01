@@ -1,0 +1,9 @@
+{
+ "arm": "MEAS_s41",
+ "steps": 1000,
+ "encoder_hash": "5edebe6068998d30f18bcaa9ed7a214e38c1620e",
+ "graph_hash": "3de78db6c7e9af66b2c81e7cf27e4e427d436d70",
+ "tokenizer_hash": "bd038cb57d2d34967e5ab745f4ffd32f3d8377d8",
+ "adapt": null,
+ "at": "2027-01-01 12:00:11"
+}

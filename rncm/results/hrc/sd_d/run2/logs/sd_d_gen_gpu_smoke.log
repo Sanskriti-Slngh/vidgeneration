@@ -1,0 +1,319 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+rmce MEAS 40 12.642417907714844 z* agreement 1.0
+eval MEAS 40 3 s
+rmce RANDB 40 13.977831840515137 z* agreement 1.0
+eval RANDB 40 2 s
+rmce DENSE 40 10.594070434570312 z* agreement 1.0
+eval DENSE 40 5 s
+rmce EMPTY 40 20.28633689880371 z* agreement 1.0
+eval EMPTY 40 2 s
+{
+ "label": "path check (tiny n), not a result",
+ "seed": 40,
+ "contexts": [
+  1280,
+  1281,
+  1282,
+  1283
+ ],
+ "gpu_seconds": 17.1,
+ "arms": {
+  "MEAS": {
+   "det_shape": [
+    4,
+    10,
+    2,
+    2
+   ],
+   "det_finite": true,
+   "det_not_stub": true,
+   "det_distinct_values": 160,
+   "frames_shape": [
+    4,
+    10,
+    64,
+    64
+   ],
+   "frames_std": 43.56,
+   "xdec_common": true,
+   "xdec_same_plans": true,
+   "cov_shape": [
+    2,
+    16,
+    10,
+    2,
+    2
+   ],
+   "items": [
+    "cov.pt",
+    "gen_k0.pt",
+    "gen_k0_r2.pt",
+    "gen_k1.pt",
+    "gen_k2.pt",
+    "rmce_primary.npz",
+    "rmce_secondary.npz",
+    "rmce_swap.npz",
+    "sdgen.pt",
+    "xdec.pt"
+   ],
+   "ok": true,
+   "scored": {
+    "gen_k0": {
+     "LEGAL": 0.75,
+     "VREF": 1.0,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k1": {
+     "LEGAL": 0.75,
+     "VREF": 0.5,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k2": {
+     "LEGAL": 0.25,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k0_r2": {
+     "LEGAL": 0.25,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "xdec": {
+     "LEGAL": 0.25,
+     "VREF": 0.5,
+     "finite": true,
+     "in_01": true
+    }
+   },
+   "cov_scored": true
+  },
+  "RANDB": {
+   "det_shape": [
+    4,
+    10,
+    2,
+    2
+   ],
+   "det_finite": true,
+   "det_not_stub": true,
+   "det_distinct_values": 160,
+   "frames_shape": [
+    4,
+    10,
+    64,
+    64
+   ],
+   "frames_std": 44.38,
+   "xdec_common": true,
+   "xdec_same_plans": true,
+   "cov_shape": [
+    2,
+    16,
+    10,
+    2,
+    2
+   ],
+   "items": [
+    "cov.pt",
+    "gen_k0.pt",
+    "gen_k0_r2.pt",
+    "gen_k1.pt",
+    "gen_k2.pt",
+    "rmce_primary.npz",
+    "rmce_secondary.npz",
+    "rmce_swap.npz",
+    "sdgen.pt",
+    "xdec.pt"
+   ],
+   "ok": true,
+   "scored": {
+    "gen_k0": {
+     "LEGAL": 0.75,
+     "VREF": 1.0,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k1": {
+     "LEGAL": 0.75,
+     "VREF": 0.5,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k2": {
+     "LEGAL": 0.5,
+     "VREF": 0.25,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k0_r2": {
+     "LEGAL": 0.25,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "xdec": {
+     "LEGAL": 0.5,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    }
+   },
+   "cov_scored": true
+  },
+  "DENSE": {
+   "det_shape": [
+    4,
+    10,
+    2,
+    2
+   ],
+   "det_finite": true,
+   "det_not_stub": true,
+   "det_distinct_values": 160,
+   "frames_shape": [
+    4,
+    10,
+    64,
+    64
+   ],
+   "frames_std": 44.46,
+   "xdec_common": true,
+   "xdec_same_plans": true,
+   "cov_shape": [
+    2,
+    16,
+    10,
+    2,
+    2
+   ],
+   "items": [
+    "cov.pt",
+    "gen_k0.pt",
+    "gen_k0_r2.pt",
+    "gen_k1.pt",
+    "gen_k2.pt",
+    "rmce_primary.npz",
+    "rmce_secondary.npz",
+    "struct.npz",
+    "xdec.pt"
+   ],
+   "ok": true,
+   "scored": {
+    "gen_k0": {
+     "LEGAL": 1.0,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k1": {
+     "LEGAL": 0.75,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k2": {
+     "LEGAL": 0.25,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k0_r2": {
+     "LEGAL": 0.5,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "xdec": {
+     "LEGAL": 0.75,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    }
+   },
+   "cov_scored": true
+  },
+  "EMPTY": {
+   "det_shape": [
+    4,
+    10,
+    2,
+    2
+   ],
+   "det_finite": true,
+   "det_not_stub": true,
+   "det_distinct_values": 160,
+   "frames_shape": [
+    4,
+    10,
+    64,
+    64
+   ],
+   "frames_std": 43.87,
+   "xdec_common": true,
+   "xdec_same_plans": true,
+   "cov_shape": [
+    2,
+    16,
+    10,
+    2,
+    2
+   ],
+   "items": [
+    "cov.pt",
+    "gen_k0.pt",
+    "gen_k0_r2.pt",
+    "gen_k1.pt",
+    "gen_k2.pt",
+    "rmce_primary.npz",
+    "rmce_secondary.npz",
+    "sdgen.pt",
+    "xdec.pt"
+   ],
+   "ok": true,
+   "scored": {
+    "gen_k0": {
+     "LEGAL": 0.75,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k1": {
+     "LEGAL": 0.75,
+     "VREF": 0.75,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k2": {
+     "LEGAL": 0.5,
+     "VREF": 1.0,
+     "finite": true,
+     "in_01": true
+    },
+    "gen_k0_r2": {
+     "LEGAL": 0.5,
+     "VREF": 0.5,
+     "finite": true,
+     "in_01": true
+    },
+    "xdec": {
+     "LEGAL": 0.25,
+     "VREF": 0.5,
+     "finite": true,
+     "in_01": true
+    }
+   },
+   "cov_scored": true
+  }
+ },
+ "score_returncode": 0,
+ "analyze_returncode": 0,
+ "ok": true,
+ "ledger_total_after": 10.3793,
+ "d_limit_h": 11.5672,
+ "at": "2027-01-01 12:18:25"
+}
