@@ -1846,7 +1846,8 @@ def sd_d_budget_runner_cpu():
                     out.append((name, 0))
                 return out
             return launch
-        ph = lambda d3=None: RN.build_phases(models, root, res, d3_mark=d3 or os.path.join(tmp, "nod3"))
+        gm = os.path.join(tmp, "gen_ok"); open(gm, "w").close()
+        ph = lambda d3=None, gen=gm: RN.build_phases(models, root, res, d3_mark=d3 or os.path.join(tmp, "nod3"), gen_mark=gen)
         r = RN.run(ph(), fake(), lambda: DD.D_LIMIT_H - 0.2, st)
         assert r["status"] == "budget_stop" and r["phase"] == "train_a_s40" and launched == []
         r = RN.run(ph(), fake(fail="RANDB_s40"), lambda: 9.4, st)
@@ -1868,6 +1869,10 @@ def sd_d_budget_runner_cpu():
         assert r["status"] == "budget_stop" and r["phase"] == "eval_D1_gen" and launched == [], (r, launched)
         assert os.path.exists(os.path.join(res, "d1_rmce.json"))
         assert os.path.exists(os.path.join(root, "gen_DENSE_s41", "FAILED.json"))
+        # the user's pause: without SD_D_GEN_APPROVED the runner stops after RM-CE + d1_rmce.json, before any generation job
+        launched.clear()
+        r = RN.run(ph(gen=os.path.join(tmp, "nogen")), fake(), lambda: 9.4, st)
+        assert r["status"] == "rmce_complete_gen_awaiting_approval" and r["phase"] == "gate_gen" and launched == [], (r, launched)
         launched.clear()
         r = RN.run(ph(), fake(A="FAIL"), lambda: 9.4, st)
         assert r["status"] == "complete_no_d3" and os.path.exists(os.path.join(root, "D3_SKIPPED.json")) and "ADAPT_s40" not in launched

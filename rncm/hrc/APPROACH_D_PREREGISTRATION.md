@@ -116,6 +116,19 @@ conditions (verbatim):
   budget checked before each of the six GPU phases, graphs / init / streams correct, RM-CE analysis before generation,
   status `complete_no_d3`, no ADAPT job, CUDA never initialized.
 
+**Rerun approval (2027-01-01).** The user's words: "I approve launching Approach D training and RM-CE evaluation under
+the existing 2.2 GPU-hour cap and 16-hour global cap. Proceed with: MEAS and RANDB, seeds 40 and 41. DENSE and EMPTY,
+seeds 40 and 41. RM-CE evaluation and structural analysis. … One modification: pause the runner after RM-CE evaluation.
+Do not automatically launch generation evaluation yet. First, verify the actual GPU generation and scoring path using a
+small real GPU smoke test with the real detector, not stub detections. … Then wait for separate approval before full
+generation evaluation. D3 and S4 remain unauthorized."
+- Runner: a new gate `gate_gen` before `eval_D1_gen` needs `runs/hrc/SD_D_GEN_APPROVED`. Without it the runner stops
+  after `d1_rmce.json` with status `rmce_complete_gen_awaiting_approval` (tested in `sd_d_budget_runner_cpu`).
+- Generation smoke: `hrc/tests/sd_d_gen_gpu_smoke.py` calls the real GPU evaluation stage with the real detector, on
+  the four trained seed-40 arms and 4 primary contexts. It writes into a separate root (`runs/hrc/sd_d_gensmoke`),
+  then runs the real CPU score and analyze stages. Its output, `results/hrc/sd_d/gen_gpu_smoke.json`, is a path check,
+  not a result. Ledger-accounted, estimate 0.05 h, inside the 2.20 h allowance.
+
 ## 1. Hypotheses
 
 - **H-A (structural).** After identical fine-tuning with a frozen encoder, the model restricted to the measured

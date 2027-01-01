@@ -1,13 +1,16 @@
-"""Approach D runner (APPROACH_D_PREREGISTRATION.md §7-§8; approved 2027-01-01, option A, cap 1.90 union GPU-hours).
+"""Approach D runner (APPROACH_D_PREREGISTRATION.md §7-§8; approved 2027-01-01, option A, cap 1.90 union GPU-hours; 2.20 after run 1).
 Refuses without the Phase B marker and runs/hrc/SD_D_APPROVED. A GPU phase launches only if
 
-    current ledger + the phase estimate <= hrc_sd_d.D_LIMIT_H (= 9.3672 h at approval + 1.90 h)
+    current ledger + the phase estimate <= hrc_sd_d.D_LIMIT_H (= 9.3672 h at approval + 2.20 h = 11.5672 h)
 
 Phases (jobs of a phase run concurrently; the next phase starts after all of them end):
   train_a_s40  MEAS_s40 || RANDB_s40     train_b_s40  DENSE_s40 || EMPTY_s40
   train_a_s41  MEAS_s41 || RANDB_s41     train_b_s41  DENSE_s41 || EMPTY_s41
   eval_D1_rmce gpu eval --items rmce s40 || s41 (MEAS, RANDB, DENSE, EMPTY): RM-CE, decides H-A
   cpu_D1_rmce  analyze -> results/hrc/sd_d/d1_rmce.json (A answered here)
+  gate_gen     generation needs runs/hrc/SD_D_GEN_APPROVED (user, 2027-01-01: pause after RM-CE; first a small real-GPU
+               generation + scoring smoke; full generation only after separate approval). Without the marker the runner
+               stops here with status "rmce_complete_gen_awaiting_approval"
   eval_D1_gen  gpu eval --items gen s40 || s41: generation (3 keys + 2nd realization), xdec, COV, sdgen, DENSE struct
   cpu_D1       score s40, s41; analyze -> results/hrc/sd_d/d1.json
   gate         D3 only if decide()["A"] == "PASS" (both seeds); otherwise D3_SKIPPED.json and stop (§7.6).
@@ -39,10 +42,12 @@ class Phase:
 
 
 D3_MARK = os.path.join(H.RUNS, "SD_D3_APPROVED")
+GEN_MARK = os.path.join(H.RUNS, "SD_D_GEN_APPROVED")
 
 
-def build_phases(models, root, res, py=PY, hrc=HERE, d3_mark=None):
+def build_phases(models, root, res, py=PY, hrc=HERE, d3_mark=None, gen_mark=None):
     d3_mark = d3_mark or D3_MARK
+    gen_mark = gen_mark or GEN_MARK
     tr, ev = os.path.join(hrc, "hrc_sd_d_train.py"), os.path.join(hrc, "hrc_sd_d_eval.py")
     gdir = lambda arm, s: os.path.join(models, f"gen_{DD.arm_name(arm, s)}")
     trained = lambda arm, s: os.path.exists(os.path.join(gdir(arm, s), "gen.pt")) or os.path.exists(os.path.join(gdir(arm, s), "FAILED.json"))
@@ -92,6 +97,7 @@ def build_phases(models, root, res, py=PY, hrc=HERE, d3_mark=None):
         Phase("cpu_D1_rmce", False, 0.0, lambda: [(f"analyze_d1_rmce.json", [py, ev, "analyze", "--root", root, "--models", models,
                                                    "--res", res, "--out_name", "d1_rmce.json"])],
               lambda: os.path.exists(os.path.join(res, "d1_rmce.json"))),
+        Phase("gate_gen", False, 0.0, lambda: [], lambda: True, gate=lambda: True if os.path.exists(gen_mark) else "awaiting_gen"),
         Phase("eval_D1_gen", True, EST["eval_D1_gen"], lambda: [evj(s, DD.D1_ARMS, EST["eval_D1_gen"] / 2, "gen") for s in DD.SEEDS
                                                                   if not seed_done(s, DD.D1_ARMS, "gen")], eval_done(DD.D1_ARMS, "gen")),
         Phase("cpu_D1", False, 0.0, lambda: cpu("d1.json"), lambda: os.path.exists(os.path.join(res, "d1.json"))),
@@ -130,6 +136,10 @@ def run(phases, launch, total_fn, status_path, serial_cpu=True):
     for ph in phases:
         if ph.gate is not None:
             g = ph.gate()
+            if g == "awaiting_gen":
+                hist.append(dict(phase=ph.name, gate="RM-CE done; generation awaiting approval"))
+                return write("rmce_complete_gen_awaiting_approval", phase=ph.name,
+                             message="RM-CE and d1_rmce.json done; generation needs runs/hrc/SD_D_GEN_APPROVED (user's pause)")
             if g == "awaiting":
                 hist.append(dict(phase=ph.name, gate="A passed; D3 awaiting approval"))
                 return write("d1_complete_d3_awaiting_approval", phase=ph.name,
@@ -166,7 +176,7 @@ def run(phases, launch, total_fn, status_path, serial_cpu=True):
     return write("complete")
 
 
-def main(argv=None, launch=None, total_fn=None, models=None, root=None, res=None, mark=None, d3_mark=None):
+def main(argv=None, launch=None, total_fn=None, models=None, root=None, res=None, mark=None, d3_mark=None, gen_mark=None):
     H.require_gpu_approval("Approach D runner")
     mark = mark or DD.MARK
     if not os.path.exists(mark):
@@ -176,9 +186,9 @@ def main(argv=None, launch=None, total_fn=None, models=None, root=None, res=None
     res = res or DD.RES
     total_fn = total_fn or H.C.ledger.total
     launch = launch or (lambda jobs: launch_subprocess(jobs, os.path.join(H.RES, "logs")))
-    return run(build_phases(models, root, res, d3_mark=d3_mark), launch, total_fn, os.path.join(root, "runner_status.json"))
+    return run(build_phases(models, root, res, d3_mark=d3_mark, gen_mark=gen_mark), launch, total_fn, os.path.join(root, "runner_status.json"))
 
 
 if __name__ == "__main__":
     r = main()
-    sys.exit(0 if r["status"] in ("complete", "complete_no_d3", "d1_complete_d3_awaiting_approval") else 2)
+    sys.exit(0 if r["status"] in ("complete", "complete_no_d3", "d1_complete_d3_awaiting_approval", "rmce_complete_gen_awaiting_approval") else 2)
