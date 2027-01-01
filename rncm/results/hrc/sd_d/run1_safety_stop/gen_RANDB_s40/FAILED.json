@@ -1,0 +1,8 @@
+{
+ "arm": "RANDB_s40",
+ "kind": "decoder_damage",
+ "step": 250,
+ "at": "2027-01-01 02:07:49",
+ "damage_nats": 39.258500000000026,
+ "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+}

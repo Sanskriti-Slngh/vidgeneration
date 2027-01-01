@@ -1,0 +1,8 @@
+{
+ "arm": "DENSE_s40",
+ "kind": "decoder_damage",
+ "step": 250,
+ "at": "2027-01-01 02:12:01",
+ "damage_nats": 39.73680000000002,
+ "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+}

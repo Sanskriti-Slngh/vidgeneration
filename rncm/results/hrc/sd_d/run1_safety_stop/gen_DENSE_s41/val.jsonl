@@ -1,0 +1,2 @@
+{"eval": {"step": 0, "video_rec_full": 823.6628, "video_rec_z1": 829.1911, "video_rec_z2": 828.2495, "video_rec_none": 833.0767, "video_gain": 9.4139, "video_bound": 833.9848, "plan_rmce": 18.6917, "sample_argmax_agree": 0.59993, "density_binary": 1.0, "encoder_hash_ok": true}}
+{"eval": {"step": 250, "video_rec_full": 852.3336, "video_rec_z1": 857.1055, "video_rec_z2": 857.094, "video_rec_none": 861.5046, "video_gain": 9.171, "video_bound": 865.0804, "plan_rmce": 12.7503, "sample_argmax_agree": 0.59993, "density_binary": 1.0, "encoder_hash_ok": true}}

@@ -1,0 +1,149 @@
+{
+ "status": "complete_no_d3",
+ "at": "2027-01-01 02:21:16",
+ "d_limit_h": 11.2672,
+ "history": [
+  {
+   "phase": "train_a_s40",
+   "budget": "ledger 9.367 h + estimate 0.210 h <= D limit 11.2672 h"
+  },
+  {
+   "phase": "train_a_s40",
+   "jobs": [
+    "MEAS_s40",
+    "RANDB_s40"
+   ],
+   "returncodes": {
+    "MEAS_s40": 4,
+    "RANDB_s40": 4
+   },
+   "seconds": 251,
+   "safety_stops": [
+    [
+     "MEAS_s40",
+     4
+    ],
+    [
+     "RANDB_s40",
+     4
+    ]
+   ]
+  },
+  {
+   "phase": "train_b_s40",
+   "budget": "ledger 9.435 h + estimate 0.210 h <= D limit 11.2672 h"
+  },
+  {
+   "phase": "train_b_s40",
+   "jobs": [
+    "DENSE_s40",
+    "EMPTY_s40"
+   ],
+   "returncodes": {
+    "DENSE_s40": 4,
+    "EMPTY_s40": 4
+   },
+   "seconds": 251,
+   "safety_stops": [
+    [
+     "DENSE_s40",
+     4
+    ],
+    [
+     "EMPTY_s40",
+     4
+    ]
+   ]
+  },
+  {
+   "phase": "train_a_s41",
+   "budget": "ledger 9.504 h + estimate 0.210 h <= D limit 11.2672 h"
+  },
+  {
+   "phase": "train_a_s41",
+   "jobs": [
+    "MEAS_s41",
+    "RANDB_s41"
+   ],
+   "returncodes": {
+    "MEAS_s41": 4,
+    "RANDB_s41": 4
+   },
+   "seconds": 255,
+   "safety_stops": [
+    [
+     "MEAS_s41",
+     4
+    ],
+    [
+     "RANDB_s41",
+     4
+    ]
+   ]
+  },
+  {
+   "phase": "train_b_s41",
+   "budget": "ledger 9.572 h + estimate 0.210 h <= D limit 11.2672 h"
+  },
+  {
+   "phase": "train_b_s41",
+   "jobs": [
+    "DENSE_s41",
+    "EMPTY_s41"
+   ],
+   "returncodes": {
+    "DENSE_s41": 4,
+    "EMPTY_s41": 4
+   },
+   "seconds": 253,
+   "safety_stops": [
+    [
+     "DENSE_s41",
+     4
+    ],
+    [
+     "EMPTY_s41",
+     4
+    ]
+   ]
+  },
+  {
+   "phase": "eval_D1",
+   "budget": "ledger 9.641 h + estimate 0.560 h <= D limit 11.2672 h"
+  },
+  {
+   "phase": "eval_D1",
+   "jobs": [
+    "eval_s40_MEAS-RANDB-DENSE-EMPTY",
+    "eval_s41_MEAS-RANDB-DENSE-EMPTY"
+   ],
+   "returncodes": {
+    "eval_s40_MEAS-RANDB-DENSE-EMPTY": 0,
+    "eval_s41_MEAS-RANDB-DENSE-EMPTY": 0
+   },
+   "seconds": 30,
+   "safety_stops": null
+  },
+  {
+   "phase": "cpu_D1",
+   "jobs": [
+    "score_s40",
+    "score_s41",
+    "analyze_d1.json"
+   ],
+   "returncodes": {
+    "score_s40": 0,
+    "score_s41": 0,
+    "analyze_d1.json": 0
+   },
+   "seconds": 17,
+   "safety_stops": null
+  },
+  {
+   "phase": "gate",
+   "gate": "closed"
+  }
+ ],
+ "phase": "gate",
+ "message": "A did not pass at both seeds: D3 (ADAPT) not run (\u00a77.6)"
+}

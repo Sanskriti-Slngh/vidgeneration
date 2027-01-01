@@ -1,0 +1,8 @@
+{
+ "arm": "MEAS_s41",
+ "kind": "decoder_damage",
+ "step": 250,
+ "at": "2027-01-01 02:16:15",
+ "damage_nats": 28.716100000000097,
+ "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+}

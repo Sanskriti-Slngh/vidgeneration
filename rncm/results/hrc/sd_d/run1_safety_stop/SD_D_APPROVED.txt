@@ -1,0 +1,9 @@
+Approach D approved by the user 2027-01-01: "approve Approach D for up to 1.90 GPU-hours", with the conditions:
+1. Preserve all preregistered thresholds. 2. Freeze the encoder and codebook exactly as specified. 3. Use the
+block-matched random graph as the primary control. 4. Keep the dense decoder identical across arms. 5. If the
+structural criterion fails, stop before adaptive training. 6. If structural success occurs but adaptive gates do not
+improve, report that honestly. 7. Do not automatically launch S4 or spend the remaining budget.
+Preregistration: rncm/hrc/APPROACH_D_PREREGISTRATION.md (branch sd-approach-d, code commit 7e6e1f2).
+Ledger at approval 9.3672 union h; hard limit D_LIMIT_H = 11.2672 h (ledger + estimate, checked before every GPU job).
+D3 (ADAPT) is NOT covered by this marker: it additionally needs runs/hrc/SD_D3_APPROVED (controller defect under review).
+Written 2027-01-01 02:03:27 PST

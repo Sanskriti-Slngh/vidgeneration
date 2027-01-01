@@ -1,0 +1,114 @@
+{
+ "label": "Approach D (APPROACH_D_PREREGISTRATION.md; approved 2027-01-01); rules applied mechanically by decide()",
+ "per_seed": {
+  "40": {
+   "arms": {},
+   "contrasts": {},
+   "failed": {
+    "MEAS": {
+     "arm": "MEAS_s40",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:07:49",
+     "damage_nats": 39.664499999999975,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    },
+    "RANDB": {
+     "arm": "RANDB_s40",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:07:49",
+     "damage_nats": 39.258500000000026,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    },
+    "DENSE": {
+     "arm": "DENSE_s40",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:12:01",
+     "damage_nats": 39.73680000000002,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    },
+    "EMPTY": {
+     "arm": "EMPTY_s40",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:12:00",
+     "damage_nats": 39.367500000000064,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    }
+   }
+  },
+  "41": {
+   "arms": {},
+   "contrasts": {},
+   "failed": {
+    "MEAS": {
+     "arm": "MEAS_s41",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:16:15",
+     "damage_nats": 28.716100000000097,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    },
+    "RANDB": {
+     "arm": "RANDB_s41",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:16:14",
+     "damage_nats": 28.932300000000055,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    },
+    "DENSE": {
+     "arm": "DENSE_s41",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:20:26",
+     "damage_nats": 28.6708000000001,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    },
+    "EMPTY": {
+     "arm": "EMPTY_s41",
+     "kind": "decoder_damage",
+     "step": 250,
+     "at": "2027-01-01 02:20:27",
+     "damage_nats": 29.0942,
+     "rule": "video rec_full worse than step 0 by > 10 nats (\u00a77.4)"
+    }
+   }
+  }
+ },
+ "decision": {
+  "complete": true,
+  "A": null,
+  "A_per_seed": [
+   null,
+   null
+  ],
+  "A_SUFFICIENT": null,
+  "retention_MEAS": [
+   null,
+   null
+  ],
+  "B": null,
+  "C1": null,
+  "C2": null,
+  "C2_cond_self": {
+   "LEGAL": null,
+   "VREF": null
+  },
+  "C2_cond_xdec": {
+   "LEGAL": null,
+   "VREF": null
+  },
+  "reading": null,
+  "d3_gate_open": false
+ },
+ "reading_text": null,
+ "never_licensed": [
+  "hierarchical / coarse-to-fine dependencies",
+  "claims about videos from RM-CE",
+  "claims from ORACLE / posterior plans",
+  "sealed-set results"
+ ]
+}
