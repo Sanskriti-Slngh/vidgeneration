@@ -1,0 +1,212 @@
+{
+ "label": "EXPLORATORY D0 masked-dense pre-check (PROTOCOL_HRC.md \u00a715); CPU; no training",
+ "per_seed": {
+  "40": {
+   "n_eval": 1024,
+   "n_disc": 256,
+   "rmce_dense": 15.742961765499786,
+   "rmce_empty": 27.167684412561357,
+   "edges_value_total": 11.424722647061571,
+   "levels": {
+    "0.05": {
+     "edges": 28,
+     "rmce_measured": 23.6471749371849,
+     "rmce_random_mean": 24.84681544910806,
+     "rmce_random_each": [
+      24.24746013362892,
+      25.09140674234368,
+      25.20157947135158
+     ],
+     "retention_measured": 0.3081483537179722,
+     "retention_random": 0.20314444692889114,
+     "delta_random_minus_measured": {
+      "est": 1.1996405119231592,
+      "ci95": [
+       1.0571279883986184,
+       1.347606692265253
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    },
+    "0.10": {
+     "edges": 55,
+     "rmce_measured": 21.44030448049307,
+     "rmce_random_mean": 23.33795048141231,
+     "rmce_random_each": [
+      23.294112676288933,
+      23.360585732851177,
+      23.359153035096824
+     ],
+     "retention_measured": 0.5013145709529645,
+     "retention_random": 0.33521460865695946,
+     "delta_random_minus_measured": {
+      "est": 1.8976460009192428,
+      "ci95": [
+       1.7307257458819854,
+       2.065440271375701
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    },
+    "0.20": {
+     "edges": 110,
+     "rmce_measured": 18.17160210176371,
+     "rmce_random_mean": 21.06718548635642,
+     "rmce_random_each": [
+      20.68945540767163,
+      21.05731841409579,
+      21.454782637301832
+     ],
+     "retention_measured": 0.7874223811561352,
+     "retention_random": 0.533973481428364,
+     "delta_random_minus_measured": {
+      "est": 2.8955833845927073,
+      "ci95": [
+       2.7230520369834266,
+       3.072786798458158
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    },
+    "0.40": {
+     "edges": 221,
+     "rmce_measured": 16.090512455441058,
+     "rmce_random_mean": 18.504837849565472,
+     "rmce_random_each": [
+      18.200926390942186,
+      18.66874771914445,
+      18.64483943860978
+     ],
+     "retention_measured": 0.9695790698227005,
+     "retention_random": 0.7582544303798886,
+     "delta_random_minus_measured": {
+      "est": 2.4143253941244134,
+      "ci95": [
+       2.31990211995435,
+       2.5080644177641562
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    }
+   }
+  },
+  "41": {
+   "n_eval": 1024,
+   "n_disc": 256,
+   "rmce_dense": 19.364450480788946,
+   "rmce_empty": 31.82741404697299,
+   "edges_value_total": 12.462963566184044,
+   "levels": {
+    "0.05": {
+     "edges": 28,
+     "rmce_measured": 26.351626307237893,
+     "rmce_random_mean": 29.639551373509068,
+     "rmce_random_each": [
+      29.353586128912866,
+      30.17870862595737,
+      29.386359365656972
+     ],
+     "retention_measured": 0.4393648196639713,
+     "retention_random": 0.17554915103822372,
+     "delta_random_minus_measured": {
+      "est": 3.2879250662711756,
+      "ci95": [
+       3.1404849076139123,
+       3.436694504076149
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    },
+    "0.10": {
+     "edges": 55,
+     "rmce_measured": 23.827297106850892,
+     "rmce_random_mean": 27.730608273607988,
+     "rmce_random_each": [
+      27.889885863289237,
+      27.62991733942181,
+      27.67202161811292
+     ],
+     "retention_measured": 0.6419112835914037,
+     "retention_random": 0.3287184265290582,
+     "delta_random_minus_measured": {
+      "est": 3.903311166757097,
+      "ci95": [
+       3.728722179533603,
+       4.088791042787489
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    },
+    "0.20": {
+     "edges": 110,
+     "rmce_measured": 20.200340278912336,
+     "rmce_random_mean": 25.38330488745123,
+     "rmce_random_each": [
+      25.239322633482516,
+      25.551969000604004,
+      25.358623028267175
+     ],
+     "retention_measured": 0.9329300937385854,
+     "retention_random": 0.5170607396307136,
+     "delta_random_minus_measured": {
+      "est": 5.182964608538896,
+      "ci95": [
+       4.995574206781264,
+       5.368509251958069
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    },
+    "0.40": {
+     "edges": 221,
+     "rmce_measured": 18.32125040749088,
+     "rmce_random_mean": 22.333936678556103,
+     "rmce_random_each": [
+      22.101651141885668,
+      22.80160476639867,
+      22.098554127383977
+     ],
+     "retention_measured": 1.083704013716978,
+     "retention_random": 0.7617351457381846,
+     "delta_random_minus_measured": {
+      "est": 4.012686271065226,
+      "ci95": [
+       3.87695457279915,
+       4.14498317950638
+      ],
+      "n": 1024
+     },
+     "beats_random": true
+    }
+   }
+  }
+ },
+ "decision": {
+  "complete": true,
+  "reading": "measured structure beats random",
+  "levels_beating_random": {
+   "40": 4,
+   "41": 4
+  },
+  "value_concentrated": {
+   "40": true,
+   "41": true
+  }
+ },
+ "densities": [
+  0.05,
+  0.1,
+  0.2,
+  0.4
+ ],
+ "n_random_per_density": 3,
+ "margin": 1.0,
+ "caveat": "SDd was trained with every edge; masking is off-distribution for it (both graph types equally)"
+}

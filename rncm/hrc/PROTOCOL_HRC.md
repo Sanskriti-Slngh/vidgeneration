@@ -1373,3 +1373,48 @@ No threshold, size, seed or rule in this section may change after any D0 result.
     preregistered for it. Dependencies may matter more for *diversity / coverage* than for legality. This is a
     hypothesis, not a finding.
 - **Label:** EXPLORATORY. Prediction (§14.5) versus outcome: the predicted 10–40% density did not occur.
+
+### 15.4 D0 outcome (written 2026-12-31 after every D0 result; rules applied as preregistered; nothing above changed)
+
+**Reading: "measured structure beats random".** beats_random holds at **4 of 4** densities at **both** seeds. "Value
+concentrated" holds at both seeds. Output: `results/hrc/sd_s1/precheck_D0.json`. Logs: `results/hrc/logs/d0_s40.log`,
+`d0_s41.log`. Evaluation: 1,024 contexts (dev2 256..1279) per seed, disjoint from discovery (0..255).
+
+RM-CE references (nats per context):
+- s40: dense 15.74, empty 27.17, span 11.42 nats per context.
+- s41: dense 19.36, empty 31.83, span 12.46 nats per context.
+
+| seed | ρ | edges | RM-CE measured | RM-CE random (mean of 3) | retention measured | retention random | Δ = random − measured [95% CI] | beats random |
+|---|---|---|---|---|---|---|---|---|
+| s40 | 0.05 | 28 | 23.65 | 24.85 | 0.31 | 0.20 | +1.20 [1.06, 1.35] | yes |
+| s40 | 0.10 | 55 | 21.44 | 23.34 | 0.50 | 0.34 | +1.90 [1.73, 2.07] | yes |
+| s40 | 0.20 | 110 | 18.17 | 21.07 | 0.79 | 0.53 | +2.90 [2.72, 3.07] | yes |
+| s40 | 0.40 | 221 | 16.09 | 18.50 | 0.97 | 0.76 | +2.41 [2.32, 2.51] | yes |
+| s41 | 0.05 | 28 | 26.35 | 29.64 | 0.44 | 0.18 | +3.29 [3.14, 3.44] | yes |
+| s41 | 0.10 | 55 | 23.83 | 27.73 | 0.64 | 0.33 | +3.90 [3.73, 4.09] | yes |
+| s41 | 0.20 | 110 | 20.20 | 25.38 | 0.93 | 0.52 | +5.18 [5.00, 5.37] | yes |
+| s41 | 0.40 | 221 | 18.32 | 22.33 | 1.08 | 0.76 | +4.01 [3.88, 4.14] | yes |
+
+**Observations (descriptive; not part of the rule):**
+1. **The measured graphs beat the random graphs at every density.**
+   - At 10% of the edges, the measured graph keeps 50% (s40) and 64% (s41) of the dense-over-empty span; random
+     graphs of the same size keep 34% and 33%.
+   - The gap does not shrink at higher densities. It is largest at ρ = 0.20: +2.9 and +5.2 nats.
+   - The three random graphs at each density agree closely (spread ≤ 1 nat).
+2. **At s41, the 40% measured graph predicts slightly better than the dense graph** (RM-CE 18.32 against 19.36,
+   retention 1.08). Some edges *hurt* masked plan prediction in the dense model. The cause is not determined
+   (off-distribution masking, or edges that carry noise); it is noted as a question for approach D.
+3. **Caveat (§15.2):** SDd was trained with every edge, so masking is off-distribution for both graph types.
+   Retention is a lower bound for a model fine-tuned with the graph.
+4. **Scope.** D0 shows that the dense model's plan-prediction value is concentrated in a measurable sparse set of
+   edges. It shows nothing about generation quality. S1's empty-graph arm generated videos as legal as the dense arm
+   (§14.7), so whether the structure matters for generation remains open.
+5. **Why S1 collapsed.** The collapse is consistent with a per-edge price on redundant value. D0 shows the value is
+   concentrated, not absent; S1's gates did not find it under λ = 0.02.
+
+**Next step per §15.3:** approach D. It needs a new preregistration and a separate approval. Design points raised
+before this result (conversation, 2026-12-31), to be fixed in that preregistration:
+- RM-CE as the plan-row training objective;
+- measured graph frozen first, then adaptive gates under a density constraint (not a per-edge price);
+- concept encoder and codebook frozen during the fine-tune, so the graph must fit fixed concepts;
+- a matched random graph given the identical training budget.
