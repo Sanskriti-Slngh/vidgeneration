@@ -1,0 +1,11 @@
+{
+ "seed": 40,
+ "arms": [
+  "MEAS",
+  "RANDB",
+  "DENSE",
+  "EMPTY"
+ ],
+ "items": "rmce",
+ "at": "2027-01-01 12:17:20"
+}

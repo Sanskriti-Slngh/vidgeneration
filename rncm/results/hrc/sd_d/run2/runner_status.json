@@ -1,109 +1,73 @@
 {
- "status": "rmce_complete_gen_awaiting_approval",
- "at": "2027-01-01 12:17:28",
+ "status": "d1_complete_d3_awaiting_approval",
+ "at": "2027-01-01 13:53:47",
  "d_limit_h": 11.5672,
  "history": [
   {
    "phase": "train_a_s40",
-   "budget": "ledger 9.648 h + estimate 0.250 h <= D limit 11.5672 h"
-  },
-  {
-   "phase": "train_a_s40",
-   "jobs": [
-    "MEAS_s40",
-    "RANDB_s40"
-   ],
-   "returncodes": {
-    "MEAS_s40": 0,
-    "RANDB_s40": 0
-   },
-   "seconds": 538,
-   "safety_stops": null
+   "skipped": "outputs exist"
   },
   {
    "phase": "train_b_s40",
-   "budget": "ledger 9.795 h + estimate 0.250 h <= D limit 11.5672 h"
-  },
-  {
-   "phase": "train_b_s40",
-   "jobs": [
-    "DENSE_s40",
-    "EMPTY_s40"
-   ],
-   "returncodes": {
-    "DENSE_s40": 0,
-    "EMPTY_s40": 0
-   },
-   "seconds": 537,
-   "safety_stops": null
+   "skipped": "outputs exist"
   },
   {
    "phase": "train_a_s41",
-   "budget": "ledger 9.943 h + estimate 0.250 h <= D limit 11.5672 h"
-  },
-  {
-   "phase": "train_a_s41",
-   "jobs": [
-    "MEAS_s41",
-    "RANDB_s41"
-   ],
-   "returncodes": {
-    "MEAS_s41": 0,
-    "RANDB_s41": 0
-   },
-   "seconds": 538,
-   "safety_stops": null
+   "skipped": "outputs exist"
   },
   {
    "phase": "train_b_s41",
-   "budget": "ledger 10.091 h + estimate 0.250 h <= D limit 11.5672 h"
-  },
-  {
-   "phase": "train_b_s41",
-   "jobs": [
-    "DENSE_s41",
-    "EMPTY_s41"
-   ],
-   "returncodes": {
-    "DENSE_s41": 0,
-    "EMPTY_s41": 0
-   },
-   "seconds": 521,
-   "safety_stops": null
+   "skipped": "outputs exist"
   },
   {
    "phase": "eval_D1_rmce",
-   "budget": "ledger 10.234 h + estimate 0.160 h <= D limit 11.5672 h"
-  },
-  {
-   "phase": "eval_D1_rmce",
-   "jobs": [
-    "eval_s40_MEAS-RANDB-DENSE-EMPTY_rmce",
-    "eval_s41_MEAS-RANDB-DENSE-EMPTY_rmce"
-   ],
-   "returncodes": {
-    "eval_s40_MEAS-RANDB-DENSE-EMPTY_rmce": 0,
-    "eval_s41_MEAS-RANDB-DENSE-EMPTY_rmce": 0
-   },
-   "seconds": 510,
-   "safety_stops": null
+   "skipped": "outputs exist"
   },
   {
    "phase": "cpu_D1_rmce",
-   "jobs": [
-    "analyze_d1_rmce.json"
-   ],
-   "returncodes": {
-    "analyze_d1_rmce.json": 0
-   },
-   "seconds": 5,
-   "safety_stops": null
+   "skipped": "outputs exist"
   },
   {
    "phase": "gate_gen",
-   "gate": "RM-CE done; generation awaiting approval"
+   "gate": "open"
+  },
+  {
+   "phase": "eval_D1_gen",
+   "budget": "ledger 10.379 h + estimate 0.400 h <= D limit 11.5672 h"
+  },
+  {
+   "phase": "eval_D1_gen",
+   "jobs": [
+    "eval_s40_MEAS-RANDB-DENSE-EMPTY_gen",
+    "eval_s41_MEAS-RANDB-DENSE-EMPTY_gen"
+   ],
+   "returncodes": {
+    "eval_s40_MEAS-RANDB-DENSE-EMPTY_gen": 0,
+    "eval_s41_MEAS-RANDB-DENSE-EMPTY_gen": 0
+   },
+   "seconds": 640,
+   "safety_stops": null
+  },
+  {
+   "phase": "cpu_D1",
+   "jobs": [
+    "score_s40",
+    "score_s41",
+    "analyze_d1.json"
+   ],
+   "returncodes": {
+    "score_s40": 0,
+    "score_s41": 0,
+    "analyze_d1.json": 0
+   },
+   "seconds": 692,
+   "safety_stops": null
+  },
+  {
+   "phase": "gate",
+   "gate": "A passed; D3 awaiting approval"
   }
  ],
- "phase": "gate_gen",
- "message": "RM-CE and d1_rmce.json done; generation needs runs/hrc/SD_D_GEN_APPROVED (user's pause)"
+ "phase": "gate",
+ "message": "A-PASS at both seeds; D3 needs runs/hrc/SD_D3_APPROVED (controller fix under review)"
 }

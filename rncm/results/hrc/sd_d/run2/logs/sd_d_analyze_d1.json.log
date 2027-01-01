@@ -1,0 +1,1 @@
+{"complete": true, "A": "PASS", "A_per_seed": [true, true], "A_SUFFICIENT": false, "retention_MEAS": [0.7180958335832947, 0.807819572282592], "B": null, "C1": "PASS", "C2": "FAIL", "C2_cond_self": {"LEGAL": false, "VREF": false}, "C2_cond_xdec": {"LEGAL": false, "VREF": false}, "reading": "R2", "d3_gate_open": true}

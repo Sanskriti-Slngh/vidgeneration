@@ -1,0 +1,12 @@
+Approach D full generation evaluation approved by the user on 2027-01-01. The user's words:
+"I approve the full Approach D generation evaluation. Create `runs/hrc/SD_D_GEN_APPROVED` and resume the existing runner.
+Run generation evaluation for: MEAS, seeds 40 and 41. RANDB, seeds 40 and 41. DENSE, seeds 40 and 41. EMPTY, seeds 40
+and 41. Requirements: 1. Preserve the existing evaluation protocol and matched random seeds. 2. Use the real detector and
+untouched shared decoder. 3. Evaluate fresh independent realizations. 4. Report LEGAL, VREF, identity consistency,
+trajectory accuracy and coverage, with confidence intervals. 5. Preserve the 11.5672-hour Approach D ledger ceiling and
+16-hour global ceiling. 6. Complete CPU scoring and generate `d1.json`. Stop immediately after generation evaluation and
+analysis. Do not launch D3, S4, additional training or any other GPU experiment. Wait for my review of the complete
+results."
+Code: branch sd-approach-d at 5fac21e1c1245a8999f2f0c2269c7b49291598b5 (main checkout, detached), unchanged since run 2.
+Covers: runner phases eval_D1_gen and cpu_D1 only. Not covered: D3 (SD_D3_APPROVED is absent), S4, any training.
+Written 2027-01-01 by Claude at resume; HRC ledger at resume 10.3793 h, D limit 11.5672 h.
