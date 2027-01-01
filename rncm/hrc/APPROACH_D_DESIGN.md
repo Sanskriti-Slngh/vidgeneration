@@ -45,9 +45,49 @@ without generative benefit", PREREGISTRATION §6.4), not hidden behind RM-CE.
    The measured graphs are **mostly within-level**: 84 of 110 edges at s40 and 108 of 110 at s41. The uniform random
    control therefore differs from the measured graph in *which level blocks* are connected, not only in *which pairs*.
    D0 cannot separate the two, so a block-matched control is needed (§4.2).
-4. **D0b pilot (EXPLORATORY, CPU, untrained; dev2 256..511; §2.1 below).**
+4. **D0b pilot (EXPLORATORY, CPU, untrained; dev2 256..511).**
 
-   <!-- D0B -->
+   *Written after the preregistration commit 13ba8b2, which fixed the arm set (RANDB as the primary control) and
+   every threshold. Nothing in the preregistration was changed in response to this result.*
+
+   The pilot used the untrained SDd checkpoints at ρ = 0.20 (110 of 552 edges), with S1's RM-CE masks, on 256 contexts
+   never used for discovery or D0. Each random family has three draws at exactly the same edge count.
+   - **block:** matches the measured graph's edge count in each level-block (z1→z1, z1→z2, z2→z1, z2→z2).
+   - **degree:** directed edge swaps that keep every node's in- and out-degree.
+   - **uniform:** D0's random graphs.
+
+   | seed | dense | measured | block (3 draws) | degree (3 draws) | uniform (3 draws) | empty |
+   |---|---|---|---|---|---|---|
+   | 40 | 15.74 | 18.40 | 20.09 / 19.92 / 19.98 | 20.87 / 20.75 / 21.00 | 20.88 / 21.12 / 21.63 | 27.46 |
+   | 41 | 19.51 | 20.39 | 22.55 / 22.87 / 22.85 | 24.57 / 25.33 / 24.89 | 25.21 / 25.55 / 25.32 | 31.57 |
+
+   RM-CE in nats per context; lower is better.
+
+   | seed | Δ uniform − measured | Δ degree − measured | Δ block − measured | retention: measured / block / degree / uniform |
+   |---|---|---|---|---|
+   | 40 | +2.82 [2.47, 3.17] | +2.48 [2.25, 2.70] | **+1.60 [1.34, 1.88]** | 0.77 / 0.64 / 0.56 / 0.53 |
+   | 41 | +4.97 [4.58, 5.36] | +4.54 [4.21, 4.85] | **+2.36 [2.04, 2.68]** | 0.93 / 0.73 / 0.55 / 0.51 |
+
+   Δ is in nats, with a 95% paired bootstrap CI over contexts.
+
+   Reading:
+   - **Reproduction.** The uniform Δ reproduces D0 on fresh contexts (D0 reported +2.9 and +5.2).
+   - **Block structure.** Matching the level-block composition closes about 43% (s40) and 52% (s41) of the
+     measured-versus-uniform gap. Roughly half of D0's advantage is "mostly within-level edges", which a random graph
+     gets for free once the block counts are matched.
+   - **Edge identity.** The other half is which edges inside each block are kept. Block-matched random graphs remain
+     1.6 and 2.4 nats worse, and all three draws lie well above the measured graph on both seeds.
+   - **Degree.** Preserving node degrees explains little, about 10%. Which concepts have many inputs is not the
+     main story.
+   - **Consequence for A-PASS.** The untrained block gap (+1.60, +2.36) is above the preregistered A-PASS threshold
+     (≥ 1.0 with CI lower bound > 0) at both seeds, but s40 has a margin of only about 0.6 nats. RM-CE training
+     could narrow it: each graph's plan prior adapts to its own edges. It could also widen it. A-PASS is not
+     assured. Thresholds are unchanged.
+   - **Interpretation.** The claim Approach D can make, if A passes, is that the measured graph's specific edges
+     carry dependence beyond level-block composition. The pilot does not support any claim about cross-level
+     ("hierarchical") structure.
+
+   Outputs: `rncm/results/hrc/sd_s1/d0b/d0b_s40.json`, `d0b_s41.json`; script `rncm/hrc/hrc_sd_d0b.py`.
 
 5. **Trunk sharing** (code): the gated plan forward and the video decoder share one transformer. Any graph-specific
    fine-tune changes the decoder too. Section 4.4 controls for this.
