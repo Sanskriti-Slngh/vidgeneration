@@ -1,0 +1,214 @@
+# Approach D: preregistration (SD-HRC)
+
+- **Status:** PROPOSED, 2026-12-31, branch `sd-approach-d`. Written after D0 (§15.4) and **before any Approach D
+  training or result**.
+- **D0b pilot:** the arm set, including the block-matched control as the primary structural control, was fixed and
+  committed **before the D0b pilot's result was available**. D0b is an exploratory, untrained, CPU check; its result is
+  appended to `APPROACH_D_DESIGN.md` §2 afterwards. D0b uses dev2 256..511, disjoint from the primary evaluation set.
+- **What approval would start:** the approval marker `runs/hrc/SD_D_APPROVED` is NOT created. Nothing is launched.
+- **Freezing:** on approval, every number in this file is frozen. No threshold, size, seed, key or rule may change
+  after any D result.
+
+## 1. Hypotheses
+
+- **H-A (structural).** After identical fine-tuning with a frozen encoder, the model restricted to the measured
+  graph (MEAS, ρ = 0.20) has lower held-out RM-CE than the same model restricted to a block-matched random graph of
+  identical density (RANDB).
+- **H-B (adaptive).** Learned gates, initialized at the measured graph and held at density 0.20 by a Lagrangian
+  constraint (ADAPT), reach lower held-out RM-CE than the frozen measured graph, without degrading generation, and
+  keep the density constraint.
+- **H-C1 (generative non-inferiority).** Videos sampled with MEAS are not worse than with DENSE by more than 0.03 in
+  LEGAL or VREF.
+- **H-C2 (generative benefit of structure).** Videos sampled with MEAS are better than with RANDB *and* with EMPTY,
+  under both self-decoding and cross-decoding.
+
+## 2. Arms (both seeds 40 and 41; all start from SDd_s<seed>; all 1,000 steps)
+
+| arm | stage | graph | status |
+|---|---|---|---|
+| MEAS | D1 | D0 `measured_0.20` of the seed (110 edges; top context-mean I on dev2 0..255) | confirmatory |
+| RANDB | D2 | block-matched random: MEAS's exact counts in the z¹→z¹, z¹→z², z²→z¹, z²→z² blocks, uniform within blocks, seed 66_000 + 1000·si (si = 0 for s40, 1 for s41) | confirmatory control |
+| DENSE | D2 | all 552 edges | confirmatory reference |
+| EMPTY | D2 | no edges | confirmatory reference |
+| ADAPT | D3 | learned hard-concrete gates, logits +3 on MEAS edges and −3 elsewhere, Lagrangian density target 0.20 | confirmatory **conditional on H-A passing** |
+| RANDU | D2 | D0 `random_0.20_0` (uniform) | only under budget option B (§8); secondary |
+| ρ = 0.10, 0.40 | — | not trained | exploratory: CPU masking of the trained DENSE arm only |
+
+Identical across arms of a seed:
+- the initial state dict (except the `fixed_graph` buffer and, for ADAPT, the gate biases);
+- the frozen encoder and codebook (`post.*`);
+- the data stream `simcoupled.Source(1000·seed + 700)`;
+- batch 32 with recipe-v2 role counts;
+- RM masks and role draws made independently of the graph;
+- AdamW, trunk LR 1.2e-4, warm-up 100 steps, cosine to 0, gradient clip 1.0;
+- 1,000 steps, no performance-based early stopping;
+- the evaluation contexts and keys.
+
+## 3. Training objective (fixed)
+
+- **Plan rows.** The 14 rows per batch that recipe v2 assigns to A, B and P. Each row draws |H| ~ U{1..24} and a
+  uniform H. Loss: 24/|H| · Σ_{j∈H} −log p_G(z*_j | c, z*_{H^c}), with z* = argmax of the frozen q. Weight
+  w_plan = 3.0.
+- **Video rows.** Unchanged from SDd's training: q samples, dense video path.
+- **Dropped:** the A and B KL rows, the P rows, the leave-few-out rows and the L0 price.
+- **ADAPT only:** + μ(ρ̂ − 0.20), with μ updated by dual ascent (η_μ = 0.05 per step; μ₀ = 0), and gate LR 3e-3.
+
+## 4. Evaluation sets and sample sizes
+
+| use | dev2 contexts | size |
+|---|---|---|
+| graph discovery (D0; not re-run) | 0..255 | 256 |
+| training validation (safety stops only) | 0..255 | 256 |
+| D0b pilot (exploratory) | 256..511 | 256 |
+| secondary evaluation (D0's set) | 256..1279 | 1,024 |
+| **primary evaluation** | **1280..2047** | **768** |
+| coverage (COV) | 1280..1407 | 128 × 16 plans |
+| DENSE dependence map (representation readout) | 256..383 | 128 |
+
+- **Keys.**
+  - RM-CE: S1's per-context masks (`pm_masks_for`, seed 62_001), 8 per context.
+  - Generation: plan keys 80_001, 80_002, 80_003, each with one realization key (80_501, 80_502, 80_503).
+  - Realization consistency: plan 80_001 with a second realization key, 80_511.
+  - Cross-decoding: plan 80_001 realized by the common decoder (SDd of the same seed) with key 80_601.
+  - COV: plan key 80_011 and realization key 80_611, ×16 per context.
+- **Statistics.** Paired bootstrap over contexts, 2,000 resamples, 95% percentile CI. Per-context values are averaged
+  over keys first. Each seed is tested separately, and every rule requires **both** seeds.
+
+## 5. Metrics
+
+- **Primary:**
+  - RM-CE(z*) under the arm's own graph, in nats per context;
+  - LEGAL and VREF from `hrc_eval.score_det`, f22 schedule (4 plan + 4 realization passes, identical for every arm).
+- **Secondary (reported with CIs; not gating):**
+  - retention_trained = (RM-CE_EMPTY − RM-CE_X) / (RM-CE_EMPTY − RM-CE_DENSE);
+  - DET_px (determined-frame trajectory error);
+  - VREF_dist;
+  - IDN (identity consistency);
+  - COV / ceiling;
+  - realization consistency;
+  - per-|H| RM-CE curves;
+  - f22-pattern conditional CE;
+  - the gated bound;
+  - sample-versus-argmax agreement;
+  - ADAPT graph statistics (density mean and SD, Jaccard with MEAS, edges added and removed, added edges' rank in
+    DENSE's I);
+  - DENSE's post-training Jaccard(top-110 I, MEAS);
+  - training and inference FLOPs, union hours.
+- **Exploratory:**
+  - `sd_generate` (dependency-aware schedule) for the sparse arms;
+  - ρ = 0.10 / 0.40 CPU masking of DENSE;
+  - RANDU (option B);
+  - secondary-set results.
+
+## 6. Decision rules (mechanical; `hrc_sd_d_eval.decide`)
+
+Δ-notation: Δ(X − Y) = metric(X) − metric(Y), with per-context pairing.
+- For RM-CE, lower is better: Δ_RM(Y, X) = RM-CE(Y) − RM-CE(X) > 0 means X is better.
+- For LEGAL and VREF, higher is better.
+
+A missing arm or comparator gives **None**, never a pass.
+
+### 6.1 Structural (H-A); primary set; both seeds
+
+- **A-PASS:** Δ_RM(RANDB, MEAS) ≥ **1.0** nat per context **and** CI lower bound > 0, at both seeds.
+- **A-FAIL:** otherwise.
+- **A-SUFFICIENT** (label; reported with A): retention_trained(MEAS) ≥ **0.75** at both seeds.
+- Option B only: **A-U** = Δ_RM(RANDU, MEAS) ≥ 1.0 with CI lower bound > 0 at both seeds, reported as "survives
+  training vs uniform random".
+
+### 6.2 Adaptive (H-B); only if A-PASS; primary set; both seeds
+
+- **B-VALID:**
+  - ADAPT's expected density is within [0.10, 0.30] at every validation (steps 250, 500, 750, 1000), **and**
+  - its final binary density (mean over primary contexts) is within [0.15, 0.25].
+- **B-PASS:**
+  - B-VALID, **and**
+  - Δ_RM(MEAS, ADAPT) ≥ **0.5** with CI lower bound > 0, **and**
+  - non-inferiority to MEAS: the CI lower bounds of LEGAL(ADAPT) − LEGAL(MEAS) and of VREF(ADAPT) − VREF(MEAS) are
+    ≥ −0.03,
+  - at both seeds.
+- **B-NEUTRAL:** B-VALID, and neither B-PASS nor B-WORSE.
+- **B-WORSE:** B-VALID, and Δ_RM(MEAS, ADAPT) ≤ −0.5 with CI upper bound < 0 at either seed.
+- **B-FAIL:** B-VALID fails (constraint not maintained), or an ADAPT early stop occurred (§7).
+- **Not run** (A-FAIL): reported as "not run, conditional on A".
+
+### 6.3 Generative (H-C); primary set; both seeds; f22
+
+- **C1-PASS (non-inferiority):** the CI lower bounds of LEGAL(MEAS) − LEGAL(DENSE) and of VREF(MEAS) − VREF(DENSE) are
+  ≥ **−0.03**, under self-decoding, at both seeds.
+- **C1-FAIL:** otherwise.
+- **C2-PASS (benefit of structure).** For at least one metric M ∈ {LEGAL, VREF}, at both seeds:
+  1. under self-decoding, M(MEAS) − M(RANDB) ≥ **0.02** with CI lower bound > 0, **and**
+     M(MEAS) − M(EMPTY) ≥ **0.02** with CI lower bound > 0;
+  2. under cross-decoding, both contrasts have CI lower bound > 0.
+- **C2-DECODER-ONLY:** (1) holds but (2) does not. The generation difference is attributed to decoder drift, not
+  plan structure. **Not** a C2 pass.
+- **C2-FAIL:** (1) does not hold.
+
+### 6.4 Combined readings and what each licenses (pre-specified)
+
+| reading | condition | licensed statement | next step (separate approval) |
+|---|---|---|---|
+| **R1: structure, preserved quality, generative benefit** | A-PASS, C1-PASS, C2-PASS | measured selective dependencies are predictive, survive training against a block-matched control, and improve sampled videos over random and empty graphs without losing quality relative to dense | S4 as a generalization test |
+| **R2: predictive structure without generative benefit** | A-PASS, C1-PASS, C2-FAIL or C2-DECODER-ONLY | the structure is real and sparse models lose no quality, but in this domain it does not change generated videos | **S4 required** for any generative claim |
+| **R3: sparsity costs quality** | A-PASS, C1-FAIL | predictive structure exists, but restricting to it harms generation | diagnose (decoder drift versus plan) before any S4 with fixed graphs |
+| **R4: structure not required** | A-FAIL | after training, the block-matched random graph does as well: the D0 advantage was a property of the initialization or of level-block structure | no measure-then-prune claim; S4 only with a redesigned structural hypothesis |
+| adaptive add-on | B-PASS / B-NEUTRAL / B-WORSE / B-FAIL | respectively: adaptation improves on the frozen measured graph; preserves it and adds nothing; hurts; cannot hold the constraint | B-NEUTRAL or worse means the paper uses the fixed measured graph |
+
+Never licensed by D:
+- "hierarchical / coarse-to-fine dependencies": the measured graphs are mostly within-level; this needs a
+  block ablation, not in this budget;
+- any claim from RM-CE about videos;
+- any claim from ORACLE-type or posterior plans;
+- any result on the sealed sets.
+
+## 7. Stop rules
+
+1. **Budget.** Before every GPU phase: ledger + the phase estimate ≤ D_LIMIT_H = (ledger at approval) + (the approved
+   cap, §8). Otherwise `budget_stop`: no launch, status recorded.
+2. **Approval.** GPU phases refuse without `runs/hrc/SD_D_APPROVED` and `H.require_gpu_approval`.
+3. **Integrity (abort everything):**
+   - any change of the encoder hash;
+   - an arm's loaded graph hash differing from the registered graph;
+   - any evaluation context < 256;
+   - a non-finite loss.
+4. **Decoder-damage safety stop (per arm).**
+   - Trigger: at step 250 or 500, the dense-path video reconstruction on discovery contexts is worse than at step 0
+     by more than **10 nats** per video.
+   - Action: stop that arm, mark it FAILED (its contrasts become None) and report. The sibling arms continue.
+   - This is a safety rule, not selection: it uses discovery contexts only and applies identically to every arm.
+5. **ADAPT constraint stop.** If ADAPT's expected density leaves [0.10, 0.30] at step 250 or 500, stop ADAPT: B-FAIL.
+6. **Stage gate.** D3 (ADAPT) runs only if A-PASS holds at both seeds after D1/D2 analysis. Otherwise D3 is not run,
+   saving about 0.33 h.
+7. **Failure handling.** On any job failure the runner finishes the sibling job, stops, and records the status.
+   Resume uses the saved `ckpt.pt` (ulp-precise resume test).
+8. **No other early stopping.** Every arm runs exactly 1,000 steps. No checkpoint selection: the final step is
+   evaluated.
+
+## 8. Compute budget (union GPU hours)
+
+| item | option A (recommended) | option B (+RANDU) |
+|---|---|---|
+| D1/D2 training: MEAS, RANDB, DENSE, EMPTY × 2 seeds × 1,000 steps (2 concurrent) | 0.84 | 1.05 |
+| D1/D2 evaluation: RM-CE (primary + secondary), generation 3 keys, realization consistency, cross-decoding, COV, DENSE struct | 0.56 | 0.70 |
+| D3 (conditional): ADAPT × 2 seeds, training + evaluation | 0.33 | 0.33 |
+| margin | 0.17 | 0.20 |
+| **cap** | **1.90** | **2.28** |
+
+- Basis: S1 ledger entries (3,000-step fine-tune, 0.63 h per window of two runs; about 150 s per 2,048 generated
+  samples; likelihood and struct timings). These are estimates; the runner enforces the cap.
+- The ledger is at 9.37 h. Option A takes it to at most 11.27 h, leaving 4.73 h below the 16-h cap. S4 (about 4 h,
+  not approved) would still fit.
+- If the stage gate skips D3, option A's maximum is 1.57 h.
+- This exceeds the 1.3–1.5 h estimate given before verification. The additional cost comes from:
+  - the DENSE and EMPTY arms trained at the same budget (needed for C1 and C2);
+  - 3 keys per context (needed for power);
+  - cross-decoding (needed to separate plans from decoder drift).
+  A cheaper variant would drop EMPTY (−0.33 h), but C2 could then not be tested. **Not recommended.**
+
+## 9. Reporting commitments
+
+- Every arm and seed is reported, including failed and stopped arms.
+- Rules are applied mechanically by `decide()`. Its tests (`sd_d_decide_cpu`) are committed before any GPU phase.
+- The outcome section (§16.x of PROTOCOL_HRC.md) is written after all results, with nothing above it changed.
+- The D0 and S1 results and files are untouched.

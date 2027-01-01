@@ -1418,3 +1418,88 @@ before this result (conversation, 2026-12-31), to be fixed in that preregistrati
 - measured graph frozen first, then adaptive gates under a density constraint (not a per-edge price);
 - concept encoder and codebook frozen during the fine-tune, so the graph must fit fixed concepts;
 - a matched random graph given the identical training budget.
+
+## 16. Approach D for SD-HRC: proposed preregistration (2026-12-31; written after D0, before any D training or result; NOT approved)
+
+**Status:** PROPOSED. Full texts:
+- `hrc/APPROACH_D_PREREGISTRATION.md`: binding on approval;
+- `hrc/APPROACH_D_DESIGN.md`;
+- `hrc/APPROACH_D_IMPLEMENTATION_PLAN.md`.
+
+No marker is created and nothing is launched. On approval, every number in the preregistration is frozen. Nothing in
+§14 or §15 changes.
+
+### 16.1 Question
+
+D0 showed that measured sparse graphs keep much more of the dense plan prior's predictive value than random graphs,
+untrained. Approach D asks three separate questions, with separate rules:
+- **(A) structural:** does the measured advantage survive identical fine-tuning against a *block-matched* random
+  control?
+- **(B) adaptive:** do density-constrained learned gates, started from the measured graph, improve on it?
+- **(C) generative:** are sampled videos preserved (C1) or improved (C2) by the selective graph?
+
+### 16.2 Design summary
+
+- **Arms:** MEAS, RANDB, DENSE, EMPTY (D1/D2), and ADAPT (D3, only if A passes). Seeds 40 and 41.
+- **Initialization:** SDd_s<seed>, with the concept encoder and codebook (`post.*`) frozen.
+- **Training:** 1,000 steps, identical data, masks, schedule and budget. Plan rows are trained on RM-CE itself (hard
+  z* targets, |H| ~ U{1..24}). Video rows are unchanged.
+- **Primary density:** ρ = 0.20 (110 edges). ρ = 0.10 and 0.40 are exploratory only (CPU masking of DENSE).
+- **Primary control:** RANDB, random within level blocks with the measured graph's exact block counts.
+  - Reason: the measured graphs are mostly within-level (s40: 84 of 110 edges; s41: 108 of 110), and D0's uniform
+    control cannot separate pair structure from block structure.
+  - RANDU (uniform) is secondary, under budget option B only.
+- **Contexts:**
+  - discovery and validation 0..255;
+  - D0b pilot 256..511;
+  - secondary evaluation 256..1279;
+  - **primary evaluation 1280..2047** (768; never used for graph selection, D0 or D0b).
+- **Generation:**
+  - f22 schedule for every arm (matched passes and FLOPs);
+  - 3 independent (plan, realization) keys per context;
+  - realization consistency;
+  - COV on 128 × 16;
+  - **cross-decoding** by the untouched SDd decoder, to separate plan effects from trunk drift (the plan prior and
+    the decoder share the trunk).
+
+### 16.3 Decision rules (summary; the preregistration's §6 is binding)
+
+- **A-PASS:** RM-CE(RANDB) − RM-CE(MEAS) ≥ 1.0 nat per context with CI lower bound > 0, at both seeds.
+- **A-SUFFICIENT** (label): trained retention ≥ 0.75.
+- **B-PASS:**
+  - the constraint holds (expected density in [0.10, 0.30] throughout; final binary density in [0.15, 0.25]);
+  - RM-CE(MEAS) − RM-CE(ADAPT) ≥ 0.5 with CI lower bound > 0;
+  - LEGAL and VREF non-inferior to MEAS (CI lower bound ≥ −0.03);
+  - at both seeds.
+  B-NEUTRAL, B-WORSE and B-FAIL are as defined there.
+- **C1-PASS:** LEGAL and VREF of MEAS − DENSE have CI lower bound ≥ −0.03, at both seeds.
+- **C2-PASS:**
+  - for LEGAL or VREF, MEAS − RANDB ≥ 0.02 and MEAS − EMPTY ≥ 0.02, each with CI lower bound > 0, under
+    self-decoding;
+  - both contrasts have CI lower bound > 0 under cross-decoding;
+  - at both seeds.
+  Self-decoding only gives C2-DECODER-ONLY, which is not a pass.
+- **Readings:**
+  - R1 (A + C1 + C2);
+  - **R2, predictive structure without generative benefit** (A + C1, not C2): S4 is then required for any generative
+    claim;
+  - R3, sparsity costs quality (A, not C1);
+  - R4, structure not required (not A).
+- **Stop rules:**
+  - budget cap;
+  - approval marker;
+  - integrity aborts (encoder hash, graph hash, context < 256, non-finite loss);
+  - per-arm decoder-damage stop (discovery-context video reconstruction more than 10 nats worse than at step 0, at
+    step 250 or 500);
+  - ADAPT constraint stop;
+  - D3 only after A-PASS;
+  - no performance-based early stopping.
+
+### 16.4 Compute
+
+- Option A cap: **1.90 union GPU-h** (1.57 h if D3 is not run). Option B (+RANDU): 2.28 h.
+- The ledger is 9.37 h, so option A leaves at least 4.73 h below the 16-h cap.
+- This is higher than the earlier unverified 1.3–1.5 h estimate, because:
+  - DENSE and EMPTY are trained at the same budget;
+  - 3 keys per context are needed for power (CI about ±0.022 on LEGAL and VREF differences);
+  - cross-decoding is added.
