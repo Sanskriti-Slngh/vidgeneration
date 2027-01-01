@@ -1,6 +1,8 @@
 """Approach D fine-tuning (APPROACH_D_PREREGISTRATION.md §2-§3, §7). Approved by the user on 2027-01-01 (option A, up to
-1.90 union GPU-hours). GPU use REFUSES unless the Phase B marker and runs/hrc/SD_D_APPROVED exist and
-ledger + --est_h <= hrc_sd_d.D_LIMIT_H. CPU runs (tests) need no marker and never initialize CUDA.
+1.90 union GPU-hours; 2.20 after run 1, PREREGISTRATION §0). GPU use REFUSES unless the Phase B marker and
+runs/hrc/SD_D_APPROVED exist and ledger + --est_h <= hrc_sd_d.D_LIMIT_H. During the run, every 25 steps after the ledger
+tick: ledger > D_LIMIT_H -> ckpt.pt, exit 6 (resumable). The ledger itself raises above the 16 h cap.
+CPU runs (tests) need no marker and never initialize CUDA; --test_ledger_h feeds the mid-job check a fake ledger total.
 
 Every arm of a seed: init = SDd_s<seed> (runs/hrc/gen_SDd_s<seed>/gen.pt, strict load), frozen encoder (post.*),
 the same data stream simcoupled.Source(1000 * seed + 700), torch.manual_seed(seed), AdamW (trunk LR 1.2e-4, gate group
@@ -90,10 +92,12 @@ def main(argv=None):
     ap.add_argument("--stop_after", type=int, default=0, help="test hook: save ckpt.pt and exit 3 after this step")
     ap.add_argument("--no_freeze", action="store_true", help="tests only (positive control): do not freeze the encoder")
     ap.add_argument("--damage_nats", type=float, default=DD.DAMAGE_NATS)
+    ap.add_argument("--test_ledger_h", type=float, default=None, help="CPU tests only: fake ledger total for the mid-job cap check")
     a = ap.parse_args(argv)
     cuda = a.device == "cuda"
     dev = torch.device(a.device)
     if cuda and (a.steps != DD.D_STEPS or a.batch != DD.BATCH or a.warm != DD.WARM or a.graph or a.no_freeze
+                 or a.test_ledger_h is not None
                  or a.val_steps != ",".join(map(str, DD.VAL_STEPS)) or a.val_n != len(DD.DISC) or a.damage_nats != DD.DAMAGE_NATS
                  or (a.init not in (None, DD.SDD_GEN(a.seed)))):
         raise SystemExit("refused: GPU runs use the preregistered settings only")
@@ -200,9 +204,19 @@ def main(argv=None):
         log.close()
         finish(code)
 
+    def validate_at(s):
+        check_graph()
+        e = do_val(s)
+        if mode == "learned" and (s in (250, 500) or (total < 250 and s == val_steps[0])) and \
+                not (DD.DENS_VALID[0] <= e["density_expected"] <= DD.DENS_VALID[1]):
+            fail("adapt_constraint", 5, density_expected=e["density_expected"], rule="outside [0.10, 0.30] (§7.5)")
+
+    ledger_fn = (lambda: a.test_ledger_h) if a.test_ledger_h is not None else None       # None: the real ledger
     check_graph()
     if step == 0 and not any(e["step"] == 0 for e in evals()):
         do_val(0)
+    if c is not None and step in val_steps and not any(e["step"] == step for e in evals()):
+        validate_at(step)                        # resumed from the checkpoint written before this step's validation
     HT.rng_restore(c["rng"] if c is not None else rng0, src, cuda)          # last action before the loop
     while step < total:
         step += 1
@@ -223,22 +237,18 @@ def main(argv=None):
             log.write(json.dumps(dict(step=step, loss=round(loss.item(), 5), gnorm=round(float(gn), 4), lr=sched.get_last_lr()[0],
                                       sec=round(time.time() - t0, 1), **st)) + "\n"); log.flush()
         if job is not None:
-            job.tick()
-            if step % 25 == 0 and DD.over_limit():
-                save_ckpt(); log.close()
-                print(f"D limit {DD.D_LIMIT_H} h exceeded at step {step}: checkpoint saved, stopping", flush=True)
-                finish(DD.LIMIT_EXIT)
+            job.tick()                           # the ledger raises BudgetExceeded above its 16 h cap
+        if (job is not None or a.test_ledger_h is not None) and step % 25 == 0 and DD.over_limit(ledger_fn):
+            save_ckpt(); log.close()
+            print(f"D limit {DD.D_LIMIT_H} h exceeded at step {step}: checkpoint saved, stopping", flush=True)
+            finish(DD.LIMIT_EXIT)
         if a.stop_after and step == a.stop_after:
             save_ckpt(); log.close(); print("stopped after", step, flush=True)
             finish(3)
         if step % a.ckpt_every == 0 and step < total:
             save_ckpt()                          # before validation: any stop at a validation step is resumable
         if step in val_steps:
-            check_graph()
-            e = do_val(step)
-            if mode == "learned" and (step in (250, 500) or (total < 250 and step == val_steps[0])) and \
-                    not (DD.DENS_VALID[0] <= e["density_expected"] <= DD.DENS_VALID[1]):
-                fail("adapt_constraint", 5, density_expected=e["density_expected"], rule="outside [0.10, 0.30] (§7.5)")
+            validate_at(step)
     assert DD.module_hash(tok) == tok_h0, "integrity: tokenizer changed"
     if not a.no_freeze and DD.encoder_hash(model) != enc0:
         raise RuntimeError("integrity: encoder hash changed at the end")

@@ -1,6 +1,6 @@
 # Approach D: preregistration (SD-HRC)
 
-- **Status:** APPROVED 2027-01-01 (option A, 1.90 union GPU-h; §0). Proposed 2026-12-31, branch `sd-approach-d`. Written after D0 (§15.4) and **before any Approach D
+- **Status:** APPROVED 2027-01-01 (option A, 1.90 union GPU-h; 2.20 after run 1; §0). Proposed 2026-12-31, branch `sd-approach-d`. Written after D0 (§15.4) and **before any Approach D
   training or result**.
 - **D0b pilot:** the arm set, including the block-matched control as the primary structural control, was fixed and
   committed **before the D0b pilot's result was available**. D0b is an exploratory, untrained, CPU check; its result is
@@ -80,8 +80,9 @@ conditions (verbatim):
 - **Approach D allowance: 2.20 union h.** D_LIMIT_H = 9.3672 + 2.20 = **11.5672 h**.
 - **Enforcement:**
   - before every GPU phase and every GPU job: ledger + estimate ≤ D_LIMIT_H;
-  - during every D job, at each ledger tick: a job stops if the ledger exceeds D_LIMIT_H (exit 6, resumable). Training
-    saves `ckpt.pt` first; evaluation items are saved before each tick.
+  - during every D job: a job stops if the ledger exceeds D_LIMIT_H (exit 6, resumable). Training checks every 25 steps
+    and saves `ckpt.pt` first. Evaluation checks after every batch or item; each item file is written only when complete,
+    so a stop loses at most the item in progress, which the rerun recomputes.
   - The HRC ledger cap of 16.0 h is enforced independently by `tools/ledger.py`: a job cannot start at ≥ 16 h, and
     `tick()` raises `BudgetExceeded` above it.
 - Run 1 used 0.28 h (ledger 9.6475 h). Remaining under D_LIMIT_H: 1.92 h.
@@ -93,6 +94,27 @@ conditions (verbatim):
 - Fixed: on the CPU, detection now refuses. Tests use an explicit stub with constant detections, and every CPU test
   asserts that CUDA was never initialized. Real detections run only inside ledger-accounted GPU evaluation jobs,
   exactly as in S1.
+
+**Implementation fixes from the final readiness review (2027-01-01, before the rerun; no design change).**
+- The mid-job cap check of training and evaluation ran only inside a real ledger job, so no CPU test exercised it.
+  Both scripts now accept `--test_ledger_h` (a fake ledger total; CPU only, refused on the GPU), which drives the same
+  check. New tests: `sd_d_midjob_cap_train_cpu` and `sd_d_midjob_cap_eval_cpu`.
+- Resume bug: `ckpt.pt` is written before the validation of its step, but a resumed run continued at the next step and
+  skipped that validation. A resumed run now first runs a missing validation for its checkpoint step. Validation
+  consumes no training randomness, so the training trajectory is unchanged. `sd_d_midjob_cap_train_cpu` checks that the
+  validations and weights match an uninterrupted run.
+- The evaluation's RM-CE swap item now also runs the cap check after each batch.
+- The ledger holds four jobs from 2026-12-30/31 that were never closed (their processes no longer exist). `total()`
+  counts each of them up to its last tick; every Approach D guard and the ledger's own 16 h check use `total()`.
+- `sd_d_midjob_cap_train_cpu` first failed on its weight comparison (a 2-ulp relative bound copied from the 5-step
+  resume test). A diagnostic showed two identical uninterrupted 26-step CPU runs differ in ~8e5 elements by up to
+  1.19e-7, and the resumed run differed less (4.9e5 elements, same maximum). The test's tolerance is now 1e-6 absolute
+  + 1e-6 relative (software-test tolerance set after that failure; no scientific threshold changed). It then passed.
+- Integration smoke (`hrc/tests/sd_d_integration_smoke.py`, CPU): the real runner, phase list, parallel launcher and
+  live ledger total (read only) launched the real scripts for the four arms at both seeds from the real SDd
+  checkpoints and graphs, with arguments rewritten to CPU and tiny sizes. Launch order exact, all 16 jobs exit 0,
+  budget checked before each of the six GPU phases, graphs / init / streams correct, RM-CE analysis before generation,
+  status `complete_no_d3`, no ADAPT job, CUDA never initialized.
 
 ## 1. Hypotheses
 

@@ -1999,6 +1999,104 @@ def sd_d_eval_split_cpu():
     return dict(ok=True)
 
 
+def _d_evals(out):
+    return [json.loads(l)["eval"] for l in open(os.path.join(out, "log.jsonl")) if '"eval"' in l]
+
+
+@test
+def sd_d_midjob_cap_train_cpu():
+    """the trainer's mid-job cap (the code path a GPU job runs every 25 steps, fed a fake ledger total): at exactly
+    D_LIMIT_H it does not stop; 1e-4 h above it, it stops at step 25 with ckpt.pt (step 25), exit 6, no DONE / FAILED and
+    no step-25 validation yet; the resumed run redoes the step-25 validation, finishes, and matches the uninterrupted run
+    (validations and weights, ulp level). The GPU refuses the test flag."""
+    import hrc_sd_d as DD
+    tmp = tempfile.mkdtemp()
+    lim = f"{DD.D_LIMIT_H:.4f}"; over = f"{DD.D_LIMIT_H + 1e-4:.4f}"
+    try:
+        a, b = os.path.join(tmp, "a"), os.path.join(tmp, "b")
+        kw = dict(steps=26, batch=4)
+        ex = ("--val_steps", "25,26", "--ckpt_every", "25")
+        r = _d_train(a, *ex, "--test_ledger_h", lim, **kw)
+        assert r.returncode == 0 and os.path.exists(os.path.join(a, "DONE.json")), r.stdout[-1500:] + r.stderr[-1500:]
+        r = _d_train(b, *ex, "--test_ledger_h", over, **kw)
+        assert r.returncode == DD.LIMIT_EXIT and "exceeded at step 25" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
+        ck = torch.load(os.path.join(b, "ckpt.pt"), weights_only=False)
+        assert ck["step"] == 25 and not any(os.path.exists(os.path.join(b, f)) for f in ("DONE.json", "FAILED.json", "gen.pt"))
+        assert [e["step"] for e in _d_evals(b)] == [0]
+        r = _d_train(b, *ex, **kw)
+        assert r.returncode == 0 and "resumed at 25" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
+        ea, eb = _d_evals(a), _d_evals(b)
+        assert [e["step"] for e in eb] == [e["step"] for e in ea] == [0, 25, 26], (ea, eb)
+        val_diff = max(abs(x[k] - y[k]) for x, y in zip(ea, eb) for k in x if isinstance(x[k], float))
+        assert val_diff <= 1e-3, val_diff
+        # tolerance: two identical UNINTERRUPTED 26-step CPU runs already differ in ~8e5 elements by up to 1.19e-7 (1 ulp
+        # at |w| ~ 1; multithreaded CPU arithmetic; measured 2027-01-01, after this test first failed on a 2-ulp relative
+        # bound copied from the 5-step resume test). Resumed vs uninterrupted differed less (4.9e5 elements, same max).
+        # The bound below is ~8x that run-to-run noise; a resume error (wrong RNG, optimizer or schedule state) is far larger.
+        A = torch.load(os.path.join(a, "gen.pt")); B_ = torch.load(os.path.join(b, "gen.pt"))
+        n_diff, w_max = 0, 0.0
+        for k in A:
+            d = (A[k].double() - B_[k].double()).abs()
+            assert bool((d <= 1e-6 + 1e-6 * A[k].double().abs()).all()), (k, float(d.max()))
+            n_diff += int((d > 0).sum()); w_max = max(w_max, float(d.max()))
+        import hrc_sd_d_train as T
+        try:
+            T.main(["--arm", "MEAS", "--seed", "40", "--test_ledger_h", "1", "--device", "cuda"]); raise AssertionError("accepted")
+        except SystemExit as e:
+            assert "preregistered settings" in str(e)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(stopped_at=25, val_max_abs_diff=val_diff, weights_max_abs_diff=w_max, weights_elements_differing=n_diff)
+
+
+@test
+def sd_d_midjob_cap_eval_cpu():
+    """the evaluation's mid-job cap (fake ledger total, the GPU job's tick path): above D_LIMIT_H the RM-CE stage exits 6
+    before writing any item or marker; at exactly D_LIMIT_H it completes; the generation stage stopped above the limit
+    keeps the items it saved (gen_k0) and writes no marker; the rerun skips saved items (bytes unchanged) and completes.
+    The GPU refuses the test flag."""
+    import hashlib
+    SD, DD = _dd()
+    import hrc_sd_d_eval as E
+    tmp = tempfile.mkdtemp()
+    lim = f"{DD.D_LIMIT_H:.4f}"; over = f"{DD.D_LIMIT_H + 1e-4:.4f}"
+    try:
+        models, root, common = (os.path.join(tmp, x) for x in ("models", "root", "common"))
+        for arm in DD.D1_ARMS:
+            torch.manual_seed(40); m = SD.SDGen(); m.fixed_graph.copy_(DD.graph_for(arm, 40))
+            os.makedirs(os.path.join(models, f"gen_{arm}_s40")); torch.save(m.state_dict(), os.path.join(models, f"gen_{arm}_s40", "gen.pt"))
+        torch.manual_seed(40); os.makedirs(os.path.join(common, "gen_SDd_s40"))
+        torch.save(SD.SDGen().state_dict(), os.path.join(common, "gen_SDd_s40", "gen.pt"))
+        base = ["gpu", "--seed", "40", "--root", root, "--models", models, "--common_models", common, "--allow_small",
+                "--primary", "1280:1282", "--secondary", "256:258", "--cov_ids", "1280:1281", "--struct_ids", "256:257", "--bs", "2"]
+        d = os.path.join(root, "eval", "MEAS_s40")
+        mk = lambda it: E.done_marker(root, 40, list(DD.D1_ARMS), it)
+        ls = lambda: sorted(os.listdir(d)) if os.path.isdir(d) else []
+
+        def stopped(args):
+            try:
+                E.main(args); return None
+            except SystemExit as e:
+                return e.code
+        assert stopped(base + ["--items", "rmce", "--test_ledger_h", over]) == DD.LIMIT_EXIT
+        assert ls() == [] and not os.path.exists(mk("rmce")), ls()
+        assert stopped(base + ["--items", "rmce", "--test_ledger_h", lim]) is None and os.path.exists(mk("rmce"))
+        assert ls() == ["rmce_primary.npz", "rmce_secondary.npz", "rmce_swap.npz"], ls()
+        assert stopped(base + ["--items", "gen", "--test_ledger_h", over]) == DD.LIMIT_EXIT
+        assert "gen_k0.pt" in ls() and "gen_k1.pt" not in ls() and not os.path.exists(mk("gen")), ls()
+        h0 = hashlib.sha1(open(os.path.join(d, "gen_k0.pt"), "rb").read()).hexdigest()
+        assert stopped(base + ["--items", "gen"]) is None and os.path.exists(mk("gen"))
+        assert hashlib.sha1(open(os.path.join(d, "gen_k0.pt"), "rb").read()).hexdigest() == h0, "saved item recomputed"
+        assert {"gen_k0.pt", "gen_k1.pt", "gen_k2.pt", "gen_k0_r2.pt", "xdec.pt", "cov.pt", "sdgen.pt"} <= set(ls()), ls()
+        assert stopped(["gpu", "--seed", "40", "--device", "cuda", "--test_ledger_h", "1"]) is not None
+    finally:
+        E.CPU_STUB_DETECT = False
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(ok=True)
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

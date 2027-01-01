@@ -1,5 +1,5 @@
 """Approach D evaluation (APPROACH_D_PREREGISTRATION.md §4-§6; APPROACH_D_IMPLEMENTATION_PLAN.md §2.3, §4).
-Approved 2027-01-01 (option A, up to 1.90 union GPU-hours). Every GPU stage refuses without the markers and the
+Approved 2027-01-01 (option A, up to 1.90 union GPU-hours; 2.20 after run 1, PREREGISTRATION §0). Every GPU stage refuses without the markers and the
 ledger condition (hrc_sd_d.require_d_approval). dev2 only; confirm2 / confirm3 / Study 1 stay sealed.
 
 Stages
@@ -142,12 +142,18 @@ def stage_gpu(a):
     if a.device == "cuda":
         DD.require_d_approval(f"Approach D eval s{a.seed} {a.arms}", a.est_h)
         job = C.ledger.Job(f"HRC SD-D eval s{a.seed} {a.arms}", mem_gib=C.MEM_EVAL)
+    ledger_fn = (lambda: a.test_ledger_h) if a.test_ledger_h is not None else None       # None: the real ledger
+
     def tick():
-        if job is None:
+        """mid-job cap, after every batch or item. Each item file is written only when complete, so a stop here loses at
+        most the item in progress; the rerun recomputes it and skips every saved item. The ledger raises above 16 h."""
+        if job is None and a.test_ledger_h is None:
             return
-        job.tick(force=True)
-        if DD.over_limit():                      # items are saved before each tick: the stage is resumable
-            job.close()
+        if job is not None:
+            job.tick(force=True)
+        if DD.over_limit(ledger_fn):
+            if job is not None:
+                job.close()
             print(f"D limit {DD.D_LIMIT_H} h exceeded: stopping after the last saved item", flush=True)
             sys.exit(DD.LIMIT_EXIT)
     prim, sec = list(a.primary), list(a.secondary)
@@ -206,7 +212,7 @@ def stage_gpu(a):
             out = []
             for i in range(0, len(prim), a.bs):
                 c, v = ctxP[i:i + a.bs], codesP[i:i + a.bs]
-                out.append(DD.rmce_gates(m, c, DD.zstar(m, c, v), masksP[i:i + a.bs], DD.graph_rows(Go, len(c), dev)).cpu().numpy())
+                out.append(DD.rmce_gates(m, c, DD.zstar(m, c, v), masksP[i:i + a.bs], DD.graph_rows(Go, len(c), dev)).cpu().numpy()); tick()
             savez(q, ids=np.array(prim), other=other, rmce_per_mask=np.concatenate(out))
         if "gen" not in items:
             print("eval", arm, a.seed, "rmce", round(time.time() - t0), "s", flush=True)
@@ -556,6 +562,7 @@ def main(argv=None):
     ap.add_argument("--est_h", type=float, default=DD.EST_H["eval_seed"])
     ap.add_argument("--allow_small", action="store_true", help="tests only")
     ap.add_argument("--no_graph_check", action="store_true", help="tests only")
+    ap.add_argument("--test_ledger_h", type=float, default=None, help="CPU tests only: fake ledger total for the mid-job cap check")
     ap.add_argument("--primary", default=None); ap.add_argument("--secondary", default=None)
     ap.add_argument("--cov_ids", default=None); ap.add_argument("--struct_ids", default=None)
     a = ap.parse_args(argv)
@@ -565,7 +572,7 @@ def main(argv=None):
     small = (a.primary, a.secondary, a.cov_ids, a.struct_ids) != (DD.PRIMARY, DD.SECONDARY, DD.COV_IDS, DD.STRUCT_IDS)
     if small and (a.device == "cuda" or not a.allow_small):
         raise SystemExit("refused: not the preregistered evaluation contexts")
-    if a.device == "cuda" and (a.no_graph_check or a.allow_small):
+    if a.device == "cuda" and (a.no_graph_check or a.allow_small or a.test_ledger_h is not None):
         raise SystemExit("refused: test flags on the GPU")
     if a.stage != "analyze" and a.seed is None:
         raise SystemExit("--seed is required")
