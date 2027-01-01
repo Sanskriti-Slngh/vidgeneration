@@ -1372,6 +1372,102 @@ def sd_s1_runner_cpu():
     return dict(ok=True)
 
 
+@test
+def sd_d0_graphs_and_rules_cpu():
+    """D0 (§15): measured graphs take the top context-mean-I edges (ties -> lower index, never the diagonal); measured
+    and random graphs have exactly round(rho * 552) edges; random graphs are reproducible and distinct; the masks equal
+    S1's for the same context ids; the §15.3 reading on constructed inputs."""
+    import hrc_sd as SD
+    import hrc_sd_eval as SE
+    import hrc_sd_precheck as D0
+    rng = np.random.default_rng(1)
+    I = rng.random((5, 24, 24)) * 0.01
+    I[:, np.arange(24), np.arange(24)] = np.nan
+    planted = [(0, 5), (3, 9), (20, 2), (11, 17)]
+    for i, j in planted:
+        I[:, i, j] = 1.0 + i * 0.01
+    G = D0.measured_graph(I, 4 / 552)
+    assert sorted(map(tuple, torch.nonzero(G).tolist())) == sorted(planted)
+    I2 = np.zeros((2, 24, 24)); I2[:, np.arange(24), np.arange(24)] = np.nan
+    Gt = D0.measured_graph(I2, 3 / 552)                                  # all tied -> first three off-diagonal flat indices
+    assert torch.nonzero(Gt).tolist() == [[0, 1], [0, 2], [0, 3]]
+    for lv, rho in enumerate(D0.DENS):
+        k = int(round(rho * 552))
+        Gm = D0.measured_graph(I, rho)
+        assert int(Gm.sum()) == k and float(Gm.diagonal().sum()) == 0
+        rs = D0.random_graphs(rho, 40, lv)
+        assert all(int(g.sum()) == k and float(g.diagonal().sum()) == 0 for g in rs)
+        assert all(torch.equal(a, b) for a, b in zip(rs, D0.random_graphs(rho, 40, lv)))
+        assert not torch.equal(rs[0], rs[1]) and not torch.equal(rs[0], D0.random_graphs(rho, 41, lv)[0])
+    assert torch.equal(D0.pm_masks_for(range(12)), SE.pm_masks(12))
+    assert torch.equal(D0.pm_masks_for([300, 301, 305]), SE.pm_masks(306)[[300, 301, 305]])
+    lev = lambda beat, ret=0.6: {f"{r:.2f}": dict(beats_random=b, retention_measured=ret) for r, b in zip(D0.DENS, beat)}
+    mk = lambda b40, b41, ret=0.6: {"40": dict(levels=lev(b40, ret)), "41": dict(levels=lev(b41, ret))}
+    assert D0.decide(mk([1, 1, 0, 0], [0, 1, 1, 0]))["reading"] == "measured structure beats random"
+    assert D0.decide(mk([0, 0, 0, 0], [0, 0, 0, 0]))["reading"] == "no usable sparse structure"
+    assert D0.decide(mk([1, 1, 1, 1], [1, 0, 0, 0]))["reading"] == "mixed"
+    assert D0.decide(mk([1, 1, 0, 0], [1, 1, 0, 0], ret=0.3))["value_concentrated"] == {40: False, 41: False}
+    assert D0.decide({"40": mk([1] * 4, [1] * 4)["40"]})["complete"] is False
+    return dict(ok=True)
+
+
+@test
+def sd_d0_pipeline_cpu():
+    """D0 end to end on the CPU with a tiny random SD model and a constructed discovery map: refuses evaluation contexts
+    that overlap discovery and non-preregistered sizes; the graphs used come from discovery only; RM-CE of the dense
+    graph equals a direct computation; the analysis writes retention and matched-random contrasts per density."""
+    import hrc_sd as SD
+    import hrc_sd_precheck as D0
+    tmp = tempfile.mkdtemp()
+    try:
+        models, root, res = (os.path.join(tmp, x) for x in ("models", "root", "res"))
+        torch.manual_seed(2)
+        m = SD.SDGen()
+        os.makedirs(os.path.join(models, "gen_SDd_s40")); torch.save(m.state_dict(), os.path.join(models, "gen_SDd_s40", "gen.pt"))
+        os.makedirs(os.path.join(root, "SDd_s40"))
+        I = np.random.default_rng(0).random((2, 24, 24)).astype(np.float32); I[:, np.arange(24), np.arange(24)] = np.nan
+        np.savez(os.path.join(root, "SDd_s40", "struct.npz"), I=I, n=2, device="cpu")
+        common = ["--seed", "40", "--root", root, "--models", models, "--res", res, "--bs", "2"]
+        try:
+            D0.main(common + ["--eval_start", "1", "--n_eval", "3", "--allow_small"])
+            raise AssertionError("overlap accepted")
+        except ValueError as e:
+            assert "overlap" in str(e)
+        try:
+            D0.main(common + ["--eval_start", "2", "--n_eval", "3"])
+            raise AssertionError("non-preregistered size accepted")
+        except SystemExit as e:
+            assert "refused" in str(e)
+        q = D0.main(common + ["--eval_start", "2", "--n_eval", "3", "--allow_small"])
+        Z = np.load(q)
+        ref = D0.graphs_for(I, 40)
+        assert list(Z["graph_names"]) == list(ref) and all(np.array_equal(Z["graphs"][t], ref[k].numpy()) for t, k in enumerate(ref))
+        assert list(Z["eval_ids"]) == [2, 3, 4] and int(Z["n_disc"]) == 2
+        tok = H.C.load_tok("A_ovr", dev="cpu"); ev = H.C.dev2()
+        codes, ctx = H.C.encode(tok, ev.frames[2:5], bs=8, dev="cpu")
+        import hrc_sd_eval as SE
+        mm = SE.load_sd(os.path.join(models, "gen_SDd_s40", "gen.pt"), torch.device("cpu"))
+        zs = torch.as_tensor(Z["zstar"].astype(np.int64))
+        assert np.array_equal(zs.numpy(), SE.zstar_only(mm, ctx, codes))
+        masks = D0.pm_masks_for([2, 3, 4])
+        g = torch.ones(3, 24, 24)
+        direct = np.zeros(3)
+        with torch.no_grad():
+            for k in range(masks.shape[1]):
+                hid = masks[:, k]
+                ce = -SD.plan_lp(mm, ctx, zs, hid, g).gather(-1, zs[..., None])[..., 0]
+                direct += (24 * (ce * hid).sum(1) / hid.sum(1)).numpy()
+        assert np.allclose(direct / masks.shape[1], Z["rmce_dense"], atol=1e-4), (direct / masks.shape[1], Z["rmce_dense"])
+        out = D0.main(["--analyze", "--root", root, "--res", res, "--allow_small"])
+        lv = out["per_seed"]["40"]["levels"]
+        assert set(lv) == {f"{r:.2f}" for r in D0.DENS} and all("delta_random_minus_measured" in v for v in lv.values())
+        assert out["decision"]["complete"] is False
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(rmce_dense=float(np.mean(Z["rmce_dense"])), rmce_empty=float(np.mean(Z["rmce_empty"])))
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

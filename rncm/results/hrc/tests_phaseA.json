@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2026-12-31 17:11:35",
+ "_at": "2026-12-31 18:22:40",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -464,5 +464,20 @@
    "ok": true
   },
   "sec": 0.1
+ },
+ "sd_d0_graphs_and_rules_cpu": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 0.1
+ },
+ "sd_d0_pipeline_cpu": {
+  "ok": true,
+  "result": {
+   "rmce_dense": 136.10804748535156,
+   "rmce_empty": 135.8757781982422
+  },
+  "sec": 147.4
  }
 }

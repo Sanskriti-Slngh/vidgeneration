@@ -1249,3 +1249,73 @@ The 16-hour cap is unchanged. After S1, at most 5.95 h would remain.
 
 No threshold, size, key or rule in this section may change after any S1 result. Any change before launch is listed
 here with its date.
+
+## 15. D0: masked-dense pre-check of sparse structure (preregistered 2026-12-31, before any D0 result; CPU only)
+
+**Status:** EXPLORATORY and post hoc with respect to S1. It was proposed after S1's learned gates closed every edge
+within 200 steps at both seeds (training logs; §14's formal evaluation was still running when this was written). User
+approval (2026-12-31): "Proceed with: writing the preregistered addendum; discovery/evaluation context separation;
+matched-density random controls; the four sparsity levels; CPU correctness tests. No training, no GPU, no changes to
+existing S1 results."
+
+- **Nothing in §14 changes:** no threshold, no result, no output file. D0 reads the S1 dense arm and its dependence
+  map, and writes only its own files.
+- **Code:** `hrc/hrc_sd_precheck.py`. It imports `hrc_sd_eval.py` read-only; that file is not modified while the S1
+  runner uses it.
+- **Tests:** `sd_d0_graphs_and_rules_cpu`, `sd_d0_pipeline_cpu`.
+
+### 15.1 Question
+
+Without an edge, S1's learned arm lost about 10 nats per context of plan prediction (RM-CE; validation: 15.5 dense
+against 25.4). At λ = 0.02, the 552 edges together cost about 11 nats, so closing everything was optimal **if** the
+value is spread evenly.
+
+D0 asks whether the value is instead **concentrated**: does a sparse graph made of the *measured* strongest dependencies
+keep much more of it than a random graph of exactly the same size? This decides what comes next:
+- **If yes:** a graph built from measured dependencies (approach D), then learned gates seeded or regularized from it.
+- **If no:** the domain, not the optimizer, is the limit, and the interacting-digits domain (S4) is next rather than more
+  gate tuning.
+
+### 15.2 Design (per seed 40, 41)
+
+- **Model:** the S1 dense arm `SDd_s<seed>`, unmodified, with a fixed binary graph G in its gated plan forward. **No
+  fine-tuning.**
+- **Discovery** (graph construction only): the S1 `struct` map I[c, i, j] of SDd_s<seed> on dev2 contexts **0..255**.
+  - **measured_ρ:** the k = round(ρ·552) off-diagonal edges with the largest context-mean I (ties go to the lower flat
+    index). The graph is static.
+  - **random_ρ_r**, r = 0, 1, 2: `hrc_sd.random_graph(ρ, 64_000 + 1000·seed_index + 100·level + r)`. It has exactly the
+    same k.
+  - **ρ ∈ {0.05, 0.10, 0.20, 0.40}**, i.e. k = 28, 55, 110, 221.
+  - The references are **dense** (every edge) and **empty** (no edge).
+- **Evaluation:** dev2 contexts **256..1279** (1,024 contexts).
+  - These are disjoint from discovery. The code refuses any overlap and any other evaluation set.
+  - The measure is RM-CE of SDd's posterior-argmax codes, computed exactly as in §14.3: 8 masks per context, the same
+    context-keyed masks, one value per context, for every graph.
+  - The random graphs are drawn without reference to any data.
+- **Caveat, reported with the results:** SDd was trained with every edge available, so masking edges is
+  off-distribution for it. This affects measured and random graphs equally. Retention is therefore a **lower bound**
+  on what a model fine-tuned with that graph could keep.
+
+### 15.3 Readouts and reading rule (mechanical; `hrc_sd_precheck.decide`)
+
+**Per seed and ρ:**
+- **retention** = (RM-CE_empty − RM-CE_G) / (RM-CE_empty − RM-CE_dense), for the measured graph and for the mean of
+  the three random graphs;
+- **Δ** = mean_r RM-CE_random_r − RM-CE_measured, paired over contexts, with a bootstrap 95% CI (2,000 resamples);
+- **beats_random** if Δ ≥ **1.0** nat per context (the S1 R2 margin) **and** its CI lower bound > 0.
+
+**Reading:**
+
+| reading | condition | next step (each needs its own approval) |
+|---|---|---|
+| **measured structure beats random** | beats_random at ≥ 2 of the 4 densities, at both seeds | approach D: fine-tune with fixed measured vs matched random graphs (new preregistration) |
+| **no usable sparse structure** | beats_random at none of the 4 densities, at either seed | no more gate tuning in this domain; S4 |
+| **mixed** | otherwise | reported as is; no automatic next step |
+
+**Descriptive:** "value concentrated" if measured_0.10 keeps ≥ 50% of the dense-over-empty span (reported per seed);
+the random graphs' spread; each seed's dense-over-empty span.
+
+**Cost:** CPU only. Per seed, 1,024 contexts × 18 graphs × 8 masks of plan passes. The two seeds run in parallel.
+Runs start once S1's `struct` output exists. No GPU, no training.
+
+No threshold, size, seed or rule in this section may change after any D0 result.
