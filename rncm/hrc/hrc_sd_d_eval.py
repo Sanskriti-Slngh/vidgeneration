@@ -31,15 +31,19 @@ import hrc_model as HM, hrc_sample as HS, hrc_sd as SD, hrc_sd_d as DD  # noqa: 
 import hrc_sd_eval as SE, hrc_sd_precheck as D0  # noqa: E402
 import hrc_eval as HE  # noqa: E402
 import s3sampler as SS  # noqa: E402
+import models as Mo  # noqa: E402
 
 NBOOT = 2000
 NONINF, C2_MARGIN, A_MARGIN, A_SUFF, B_MARGIN = -0.03, 0.02, 1.0, 0.75, 0.5
 SPARSE = ("MEAS", "RANDB", "RANDU", "EMPTY", "ADAPT")
 
 
-def done_marker(root, seed, arms):
+ITEMS = ("rmce", "gen")
+
+
+def done_marker(root, seed, arms, items="rmce,gen"):
     os.makedirs(os.path.join(root, "eval"), exist_ok=True)
-    return os.path.join(root, "eval", f"EVAL_DONE_s{seed}_{'-'.join(arms)}.json")
+    return os.path.join(root, "eval", f"EVAL_DONE_s{seed}_{'-'.join(arms)}_{items.replace(',', '+')}.json")
 
 
 def odir(root, arm, seed):
@@ -101,6 +105,21 @@ def realize(m, ctx, ids, r_seed, z):
     return HS.realize(m, ctx, ids, r_seed, z[:, :HM.K1], z[:, HM.K1:])
 
 
+CPU_STUB_DETECT = False     # tests only (--allow_small on the CPU): evalmetrics.detect always runs on the GPU
+
+
+def decode_detect(tok, codes):
+    """GPU: exactly hrc_eval.decode_detect (S1's path; evalmetrics.detect moves frames to CUDA). CPU: refused, except the
+    tests' stub (decode without autocast; constant detections), so no CPU process ever touches the GPU."""
+    if next(tok.parameters()).device.type == "cuda":
+        return HE.decode_detect(tok, codes)
+    if not CPU_STUB_DETECT:
+        raise RuntimeError("detection runs on the GPU (evalmetrics.detect); CPU runs need the test stub")
+    fr = torch.cat([tok.decode(Mo.split_codes(codes[i:i + 256].cpu()), upto=3).float().clamp(0, 1) for i in range(0, len(codes), 256)])
+    det = torch.full((len(codes), 10, 2, 2), 32.0)
+    return det, (fr * 255).round().clamp(0, 255).to(torch.uint8)
+
+
 def gen_item(tok, m_plan, mode, m_dec, ctx, ids, s_seed, r_seed, method="f22", z=None, bs=HE.BS):
     """plans from m_plan (or given z), realized by m_dec. -> record with det, codes, z, passes, frames."""
     if z is None:
@@ -108,7 +127,7 @@ def gen_item(tok, m_plan, mode, m_dec, ctx, ids, s_seed, r_seed, method="f22", z
     else:
         passes = torch.full((len(ids),), -1, dtype=torch.long)
     v = HE.batched(lambda i, j: realize(m_dec, ctx[i:j], ids[i:j], r_seed, z[i:j].to(ctx.device)), len(ids), bs)
-    det, fr = HE.decode_detect(tok, v)
+    det, fr = decode_detect(tok, v)
     return dict(det=det.cpu(), codes=v.short().cpu(), z=z.cpu(), passes=passes.cpu(), frames_u8=fr.cpu(), ids=ids.cpu(),
                 plan_seed=s_seed, real_seed=r_seed, method=method)
 
@@ -117,11 +136,20 @@ def stage_gpu(a):
     dev = torch.device(a.device)
     arms = [x for x in a.arms.split(",") if x]
     assert all(x in DD.ARMS for x in arms), arms
+    items = set(a.items.split(","))
+    assert items <= set(ITEMS) and items, a.items
     job = None
     if a.device == "cuda":
         DD.require_d_approval(f"Approach D eval s{a.seed} {a.arms}", a.est_h)
         job = C.ledger.Job(f"HRC SD-D eval s{a.seed} {a.arms}", mem_gib=C.MEM_EVAL)
-    tick = (lambda: job.tick(force=True)) if job is not None else (lambda: None)
+    def tick():
+        if job is None:
+            return
+        job.tick(force=True)
+        if DD.over_limit():                      # items are saved before each tick: the stage is resumable
+            job.close()
+            print(f"D limit {DD.D_LIMIT_H} h exceeded: stopping after the last saved item", flush=True)
+            sys.exit(DD.LIMIT_EXIT)
     prim, sec = list(a.primary), list(a.secondary)
     DD.check_ids(prim); DD.check_ids(sec); DD.check_ids(a.cov_ids); DD.check_ids(a.struct_ids)
     tok = C.load_tok("A_ovr", dev=a.device)
@@ -147,7 +175,7 @@ def stage_gpu(a):
             raise RuntimeError(f"integrity: {arm}_s{a.seed} encoder differs from SDd's")
         t0 = time.time()
         q = os.path.join(d, "rmce_primary.npz")
-        if not os.path.exists(q):
+        if "rmce" in items and not os.path.exists(q):
             parts = []
             for i in range(0, len(prim), a.bs):
                 j = min(len(prim), i + a.bs)
@@ -163,7 +191,7 @@ def stage_gpu(a):
             savez(q, ids=np.array(prim), mode=mode, **res)
             print("rmce", arm, a.seed, float(res["plan_rmce"].mean()), "z* agreement", float(res["zstar_agree_sdd"].mean()), flush=True)
         q = os.path.join(d, "rmce_secondary.npz")
-        if not os.path.exists(q):
+        if "rmce" in items and not os.path.exists(q):
             Sx = sel(sec); out = []
             for i in range(0, len(sec), a.bs):
                 c, v = ctx_all[Sx[i:i + a.bs]], codes_all[Sx[i:i + a.bs]]
@@ -173,13 +201,16 @@ def stage_gpu(a):
             savez(q, ids=np.array(sec), rmce_per_mask=np.concatenate(out))
         other = dict(MEAS="RANDB", RANDB="MEAS").get(arm)
         q = os.path.join(d, "rmce_swap.npz")
-        if other and not os.path.exists(q):
+        if "rmce" in items and other and not os.path.exists(q):
             Go = DD.graph_for(other, a.seed, a.graph_root)
             out = []
             for i in range(0, len(prim), a.bs):
                 c, v = ctxP[i:i + a.bs], codesP[i:i + a.bs]
                 out.append(DD.rmce_gates(m, c, DD.zstar(m, c, v), masksP[i:i + a.bs], DD.graph_rows(Go, len(c), dev)).cpu().numpy())
             savez(q, ids=np.array(prim), other=other, rmce_per_mask=np.concatenate(out))
+        if "gen" not in items:
+            print("eval", arm, a.seed, "rmce", round(time.time() - t0), "s", flush=True)
+            continue
         # generation (f22; identical schedule and passes for every arm)
         z0 = None
         for k, (ps, rs) in enumerate(zip(DD.PLAN_KEYS, DD.REAL_KEYS)):
@@ -218,8 +249,8 @@ def stage_gpu(a):
                 parts.append(SE.dep_info(m, c, DD.zstar(m, c, v)).cpu().numpy()); tick()
             savez(q, I=np.concatenate(parts).astype(np.float32), ids=np.array(list(a.struct_ids)))
         print("eval", arm, a.seed, round(time.time() - t0), "s", flush=True)
-    json.dump(dict(seed=a.seed, arms=arms, at=time.strftime("%Y-%m-%d %H:%M:%S")),
-              open(done_marker(a.root, a.seed, arms), "w", newline="\n"), indent=1)
+    json.dump(dict(seed=a.seed, arms=arms, items=a.items, at=time.strftime("%Y-%m-%d %H:%M:%S")),
+              open(done_marker(a.root, a.seed, arms, a.items), "w", newline="\n"), indent=1)
     if job is not None:
         job.close()
     if a.device == "cpu":
@@ -513,6 +544,7 @@ def main(argv=None):
     ap.add_argument("stage", choices=("gpu", "score", "analyze"))
     ap.add_argument("--seed", type=int, choices=DD.SEEDS)
     ap.add_argument("--arms", default=",".join(DD.D1_ARMS))
+    ap.add_argument("--items", default="rmce,gen", help="rmce (RM-CE: decides H-A) and / or gen (generation, xdec, COV, struct)")
     ap.add_argument("--device", default="cpu", choices=("cpu", "cuda"))
     ap.add_argument("--root", default=DD.ROOT)
     ap.add_argument("--models", default=DD.ROOT, help="directory holding gen_<ARM>_s<seed>/")
@@ -539,6 +571,8 @@ def main(argv=None):
         raise SystemExit("--seed is required")
     if a.stage != "gpu":
         a.device = "cpu"
+    global CPU_STUB_DETECT
+    CPU_STUB_DETECT = a.device == "cpu" and a.allow_small
     return {"gpu": stage_gpu, "score": stage_score, "analyze": stage_analyze}[a.stage](a)
 
 

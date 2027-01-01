@@ -6,7 +6,9 @@ Refuses without the Phase B marker and runs/hrc/SD_D_APPROVED. A GPU phase launc
 Phases (jobs of a phase run concurrently; the next phase starts after all of them end):
   train_a_s40  MEAS_s40 || RANDB_s40     train_b_s40  DENSE_s40 || EMPTY_s40
   train_a_s41  MEAS_s41 || RANDB_s41     train_b_s41  DENSE_s41 || EMPTY_s41
-  eval_D1      gpu eval s40 || s41 (MEAS, RANDB, DENSE, EMPTY)
+  eval_D1_rmce gpu eval --items rmce s40 || s41 (MEAS, RANDB, DENSE, EMPTY): RM-CE, decides H-A
+  cpu_D1_rmce  analyze -> results/hrc/sd_d/d1_rmce.json (A answered here)
+  eval_D1_gen  gpu eval --items gen s40 || s41: generation (3 keys + 2nd realization), xdec, COV, sdgen, DENSE struct
   cpu_D1       score s40, s41; analyze -> results/hrc/sd_d/d1.json
   gate         D3 only if decide()["A"] == "PASS" (both seeds); otherwise D3_SKIPPED.json and stop (§7.6).
                D3 also needs runs/hrc/SD_D3_APPROVED: the preregistered ADAPT controller failed its CPU test
@@ -28,7 +30,7 @@ import hrc_sd_d as DD  # noqa: E402
 
 PY = sys.executable
 SAFETY_CODES = (4, 5)
-EST = dict(train=DD.EST_H["train_window"], eval_D1=0.56, train_D3=DD.EST_H["adapt_window"], eval_D3=DD.EST_H["adapt_eval"])
+EST = dict(train=DD.EST_H["train_window"], eval_D1_rmce=0.16, eval_D1_gen=0.40, train_D3=DD.EST_H["adapt_window"], eval_D3=DD.EST_H["adapt_eval"])
 
 
 class Phase:
@@ -49,20 +51,21 @@ def build_phases(models, root, res, py=PY, hrc=HERE, d3_mark=None):
         return (DD.arm_name(arm, s), [py, tr, "--arm", arm, "--seed", str(s), "--device", "cuda", "--out", gdir(arm, s),
                                       "--est_h", str(est)])
 
-    def evj(s, arms, est):
-        return (f"eval_s{s}_{'-'.join(arms)}", [py, ev, "gpu", "--seed", str(s), "--arms", ",".join(arms), "--device", "cuda",
-                                                "--root", root, "--models", models, "--est_h", str(est)])
+    def evj(s, arms, est, items="rmce,gen"):
+        return (f"eval_s{s}_{'-'.join(arms)}_{items.replace(',', '+')}",
+                [py, ev, "gpu", "--seed", str(s), "--arms", ",".join(arms), "--items", items, "--device", "cuda",
+                 "--root", root, "--models", models, "--est_h", str(est)])
 
     def cpu(out_name):
         return [(f"score_s{s}", [py, ev, "score", "--seed", str(s), "--root", root]) for s in DD.SEEDS] + \
                [(f"analyze_{out_name}", [py, ev, "analyze", "--root", root, "--models", models, "--res", res, "--out_name", out_name])]
 
-    def seed_done(s, arms):
+    def seed_done(s, arms, items="rmce,gen"):
         import hrc_sd_d_eval as E
-        return os.path.exists(E.done_marker(root, s, list(arms)))
+        return os.path.exists(E.done_marker(root, s, list(arms), items))
 
-    def eval_done(arms):
-        return lambda: all(seed_done(s, arms) for s in DD.SEEDS)
+    def eval_done(arms, items="rmce,gen"):
+        return lambda: all(seed_done(s, arms, items) for s in DD.SEEDS)
 
     def gate():
         p = os.path.join(res, "d1.json")
@@ -82,8 +85,15 @@ def build_phases(models, root, res, py=PY, hrc=HERE, d3_mark=None):
             phases.append(Phase(f"train_{tag}_s{s}", True, EST["train"], lambda arms=arms, s=s: [train(x, s, half) for x in arms if not trained(x, s)],
                                 lambda arms=arms, s=s: all(trained(x, s) for x in arms)))
     phases += [
-        Phase("eval_D1", True, EST["eval_D1"], lambda: [evj(s, DD.D1_ARMS, EST["eval_D1"] / 2) for s in DD.SEEDS
-                                                          if not seed_done(s, DD.D1_ARMS)], eval_done(DD.D1_ARMS)),
+        # H-A first: RM-CE of every arm, then its analysis (d1_rmce.json), so the structural question is answered even if
+        # the budget stops before generation
+        Phase("eval_D1_rmce", True, EST["eval_D1_rmce"], lambda: [evj(s, DD.D1_ARMS, EST["eval_D1_rmce"] / 2, "rmce") for s in DD.SEEDS
+                                                                    if not seed_done(s, DD.D1_ARMS, "rmce")], eval_done(DD.D1_ARMS, "rmce")),
+        Phase("cpu_D1_rmce", False, 0.0, lambda: [(f"analyze_d1_rmce.json", [py, ev, "analyze", "--root", root, "--models", models,
+                                                   "--res", res, "--out_name", "d1_rmce.json"])],
+              lambda: os.path.exists(os.path.join(res, "d1_rmce.json"))),
+        Phase("eval_D1_gen", True, EST["eval_D1_gen"], lambda: [evj(s, DD.D1_ARMS, EST["eval_D1_gen"] / 2, "gen") for s in DD.SEEDS
+                                                                  if not seed_done(s, DD.D1_ARMS, "gen")], eval_done(DD.D1_ARMS, "gen")),
         Phase("cpu_D1", False, 0.0, lambda: cpu("d1.json"), lambda: os.path.exists(os.path.join(res, "d1.json"))),
         Phase("gate", False, 0.0, lambda: [], lambda: True, gate=gate),
         Phase("train_D3", True, EST["train_D3"], lambda: [train("ADAPT", s, EST["train_D3"] / 2) for s in DD.SEEDS if not trained("ADAPT", s)],

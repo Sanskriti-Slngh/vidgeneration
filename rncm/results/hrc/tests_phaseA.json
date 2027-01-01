@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2027-01-01 01:53:27",
+ "_at": "2027-01-01 04:21:51",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -520,7 +520,7 @@
    "max_abs_diff": 0.0,
    "chi2": 14.76
   },
-  "sec": 5.7
+  "sec": 12.4
  },
  "sd_d_identical_budget_cpu": {
   "ok": true,
@@ -528,14 +528,14 @@
    "steps": 1000,
    "lr": 0.00012
   },
-  "sec": 17.9
+  "sec": 17.6
  },
  "sd_d_trunk_shared_cpu": {
   "ok": true,
   "result": {
    "max_change": 3.3463234901428223
   },
-  "sec": 2.5
+  "sec": 3.9
  },
  "sd_d_decide_cpu": {
   "ok": true,
@@ -554,21 +554,21 @@
  "sd_d_budget_runner_cpu": {
   "ok": true,
   "result": {
-   "d_limit_h": 11.2672
+   "d_limit_h": 11.5672
   },
   "sec": 0.1
  },
  "sd_d_adapt_constraint_cpu": {
   "ok": false,
   "error": "AssertionError({'msg': 'Lagrangian does not hold the density', 'max_dev_steps_250_300': 0.189, 'rho_at': [0.356, 0.329, 0.168, 0.001, 0.001, 0.131, 0.333]})",
-  "tb": "Traceback (most recent call last):\n  File \"I:\\tiyavideoproj\\vidgeneration_d\\rncm\\hrc\\tests\\test_hrc.py\", line 1906, in main\n    r = RESULTS[nme]()\n  File \"I:\\tiyavideoproj\\vidgeneration_d\\rncm\\hrc\\tests\\test_hrc.py\", line 1718, in sd_d_adapt_constraint_cpu\n    assert dev <= 0.02, dict(msg=\"Lagrangian does not hold the density\", max_dev_steps_250_300=round(dev, 3),\nAssertionError: {'msg': 'Lagrangian does not hold the density', 'max_dev_steps_250_300': 0.189, 'rho_at': [0.356, 0.329, 0.168, 0.001, 0.001, 0.131, 0.333]}\n"
+  "tb": "Traceback (most recent call last):\n  File \"I:\\tiyavideoproj\\vidgeneration_d\\rncm\\hrc\\tests\\test_hrc.py\", line 2010, in main\n    r = RESULTS[nme]()\n  File \"I:\\tiyavideoproj\\vidgeneration_d\\rncm\\hrc\\tests\\test_hrc.py\", line 1738, in sd_d_adapt_constraint_cpu\n    assert dev <= 0.02, dict(msg=\"Lagrangian does not hold the density\", max_dev_steps_250_300=round(dev, 3),\nAssertionError: {'msg': 'Lagrangian does not hold the density', 'max_dev_steps_250_300': 0.189, 'rho_at': [0.356, 0.329, 0.168, 0.001, 0.001, 0.131, 0.333]}\n"
  },
  "sd_d_xdec_cpu": {
   "ok": true,
   "result": {
    "ok": true
   },
-  "sec": 16.9
+  "sec": 16.0
  },
  "sd_d_encoder_frozen_cpu": {
   "ok": true,
@@ -576,13 +576,32 @@
    "post_params": 107,
    "frozen": 107
   },
-  "sec": 296.7
+  "sec": 393.5
  },
  "sd_d_resume_cpu": {
   "ok": true,
   "result": {
-   "elements_differing": 1
+   "elements_differing": 0
   },
-  "sec": 347.5
+  "sec": 394.6
+ },
+ "sd_d_damage_rule_final_step_cpu": {
+  "ok": true,
+  "result": {
+   "failed_at_step": 4,
+   "evals": [
+    0,
+    2,
+    4
+   ]
+  },
+  "sec": 423.5
+ },
+ "sd_d_eval_split_cpu": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 540.6
  }
 }

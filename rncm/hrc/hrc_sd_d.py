@@ -55,11 +55,13 @@ PLAN_KEYS, REAL_KEYS = (80_001, 80_002, 80_003), (80_501, 80_502, 80_503)
 REAL2_KEY, XDEC_KEY, COV_PLAN_KEY, COV_REAL_KEY = 80_511, 80_601, 80_011, 80_611
 SEED_PM = 62_001                          # S1's RM-CE masks
 
-# compute (PREREGISTRATION §8, option A; approved 2027-01-01)
+# compute (PREREGISTRATION §8, option A, approved 2027-01-01 at 1.90 h; raised to 2.20 h in the user's rerun instruction
+# of 2027-01-01 after run 1, "Verify the 2.2-hour cap")
 LEDGER_AT_APPROVAL_H = 9.3672
-CAP_D_H = 1.90
-D_LIMIT_H = round(LEDGER_AT_APPROVAL_H + CAP_D_H, 4)    # 11.2672
-EST_H = dict(train_window=0.21, eval_seed=0.30, struct=0.02, adapt_window=0.21, adapt_eval=0.12)
+CAP_D_H = 2.20
+D_LIMIT_H = round(LEDGER_AT_APPROVAL_H + CAP_D_H, 4)    # 11.5672
+EST_H = dict(train_window=0.25,          # measured in run 1: 0.806 s/step + 5 validations, 2 jobs concurrent
+              eval_seed=0.30, struct=0.02, adapt_window=0.21, adapt_eval=0.12)
 
 MARK = os.path.join(H.RUNS, "SD_D_APPROVED")
 ROOT = os.path.join(H.RUNS, "sd_d")
@@ -92,6 +94,14 @@ def require_d_approval(what, est_h, total_fn=None, mark=None):
     if not ok:
         raise SystemExit(f"refused: {what}: {msg} (APPROACH_D_PREREGISTRATION.md §7.1)")
     return msg
+
+
+LIMIT_EXIT = 6
+
+
+def over_limit(total_fn=None, limit_h=None):
+    """mid-job hard cap: True if the ledger already exceeds D_LIMIT_H (checked at every ledger tick of a D job)."""
+    return float((total_fn or H.C.ledger.total)()) > float(D_LIMIT_H if limit_h is None else limit_h) + 1e-9
 
 
 def check_ids(ids, allowed=None):

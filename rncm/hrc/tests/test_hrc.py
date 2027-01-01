@@ -1531,6 +1531,7 @@ def sd_d_discovery_only_cpu():
         E.main(["gpu", "--seed", "40", "--primary", "1300:1303"]); raise AssertionError("non-preregistered set accepted")
     except SystemExit as e:
         assert "refused" in str(e)
+    E.CPU_STUB_DETECT = False
     src = open(os.path.join(HRC, "hrc_sd_d.py"), encoding="utf-8").read()
     assert "struct.npz" in src and "lik.npz" not in src
     return dict(primary=[1280, 2047])
@@ -1679,6 +1680,12 @@ def sd_d_xdec_cpu():
     torch.manual_seed(41); other = SD.SDGen().eval()
     tok = H.C.load_tok("A_ovr", dev="cpu"); ev = H.C.dev2()
     ids = torch.as_tensor([1280, 1281, 1282])
+    E.CPU_STUB_DETECT = False                    # an earlier in-process E.main(--allow_small) may have set it
+    try:
+        E.decode_detect(tok, torch.zeros(1, Mo.N_TOK, dtype=torch.long)); raise AssertionError("CPU detection not refused")
+    except RuntimeError as e:
+        assert "GPU" in str(e)
+    E.CPU_STUB_DETECT = True                     # detection is GPU-only (evalmetrics.detect); compare codes and plans
     _, ctx = H.C.encode(tok, ev.frames[[1280, 1281, 1282]], bs=8, dev="cpu")
     selfd = E.gen_item(tok, m, "fixed", m, ctx, ids, DD.PLAN_KEYS[0], DD.XDEC_KEY)
     x_same = E.gen_item(tok, m, "fixed", m, ctx, ids, DD.PLAN_KEYS[0], DD.XDEC_KEY, z=selfd["z"])
@@ -1686,6 +1693,8 @@ def sd_d_xdec_cpu():
     assert torch.equal(selfd["codes"], x_same["codes"]) and torch.equal(selfd["det"], x_same["det"])
     assert torch.equal(x_oth["z"], selfd["z"]) and not torch.equal(x_oth["codes"], selfd["codes"])
     assert int(selfd["passes"].min()) == 4
+    E.CPU_STUB_DETECT = False
+    assert not torch.cuda.is_initialized(), "CPU generation initialized CUDA"
     return dict(ok=True)
 
 
@@ -1812,6 +1821,8 @@ def sd_d_budget_runner_cpu():
         except SystemExit as e:
             assert "> D limit" in str(e)
         DD.require_d_approval("x", 0.2, total_fn=lambda: DD.LEDGER_AT_APPROVAL_H, mark=mk)
+        assert abs(DD.D_LIMIT_H - 11.5672) < 1e-9 and DD.CAP_D_H == 2.20 and H.CAP_H == 16.0 and H.C.ledger.CAP_H == 16.0
+        assert DD.over_limit(lambda: 11.5673) and not DD.over_limit(lambda: 11.5672)
         launched = []
 
         def fake(fail=None, safety=None, A="PASS"):
@@ -1828,7 +1839,7 @@ def sd_d_budget_runner_cpu():
                         torch.save({}, os.path.join(d, "gen.pt"))
                     elif argv[2] == "gpu":
                         s = int(argv[argv.index("--seed") + 1]); arms = argv[argv.index("--arms") + 1].split(",")
-                        open(E.done_marker(root, s, arms), "w").write("{}")
+                        open(E.done_marker(root, s, arms, argv[argv.index("--items") + 1]), "w").write("{}")
                     elif argv[2] == "analyze":
                         os.makedirs(res, exist_ok=True)
                         json.dump(dict(decision=dict(A=A)), open(os.path.join(res, argv[argv.index("--out_name") + 1]), "w"))
@@ -1844,11 +1855,20 @@ def sd_d_budget_runner_cpu():
         r = RN.run(ph(), fake(safety="DENSE_s41", A="PASS"), lambda: 9.4, st)
         assert r["status"] == "d1_complete_d3_awaiting_approval", r
         assert launched == ["RANDB_s40", "DENSE_s40", "EMPTY_s40", "MEAS_s41", "RANDB_s41", "DENSE_s41", "EMPTY_s41",
-                            "eval_s40_MEAS-RANDB-DENSE-EMPTY", "eval_s41_MEAS-RANDB-DENSE-EMPTY", "score_s40", "score_s41",
+                            "eval_s40_MEAS-RANDB-DENSE-EMPTY_rmce", "eval_s41_MEAS-RANDB-DENSE-EMPTY_rmce", "analyze_d1_rmce.json",
+                            "eval_s40_MEAS-RANDB-DENSE-EMPTY_gen", "eval_s41_MEAS-RANDB-DENSE-EMPTY_gen", "score_s40", "score_s41",
                             "analyze_d1.json"], launched                  # MEAS_s40 was done: not relaunched
+        # budget: a stop before generation still leaves H-A answered (d1_rmce.json written, generation not launched)
+        launched.clear()
+        for f_ in os.listdir(os.path.join(root, "eval")):
+            if f_.endswith("_gen.json"):
+                os.remove(os.path.join(root, "eval", f_))
+        os.remove(os.path.join(res, "d1.json"))
+        r = RN.run(ph(), fake(), lambda: DD.D_LIMIT_H - 0.3, st)
+        assert r["status"] == "budget_stop" and r["phase"] == "eval_D1_gen" and launched == [], (r, launched)
+        assert os.path.exists(os.path.join(res, "d1_rmce.json"))
         assert os.path.exists(os.path.join(root, "gen_DENSE_s41", "FAILED.json"))
         launched.clear()
-        os.remove(os.path.join(res, "d1.json"))
         r = RN.run(ph(), fake(A="FAIL"), lambda: 9.4, st)
         assert r["status"] == "complete_no_d3" and os.path.exists(os.path.join(root, "D3_SKIPPED.json")) and "ADAPT_s40" not in launched
         launched.clear()
@@ -1904,6 +1924,79 @@ def sd_d_no_sealed_cpu():
         calls = set(re.findall(r"\bC\.(\w+)\(", body))
         assert calls <= {"dev2", "load_tok", "encode", "ledger"} | {"Job"}, (n, calls)
     return dict(files=len(names))
+
+
+@test
+def sd_d_damage_rule_final_step_cpu():
+    """amendment 1: the decoder-damage rule is decided only at the final step. With a threshold every model exceeds
+    (-1e9) the run still validates at the intermediate step, trains to the end, keeps gen.pt, writes FAILED.json
+    (kind decoder_damage, step = final) and exits 4; with a threshold none exceeds (1e9) it writes DONE.json and exits 0.
+    The GPU refuses any non-preregistered threshold."""
+    tmp = tempfile.mkdtemp()
+    try:
+        r = _d_train(os.path.join(tmp, "f"), "--damage_nats=-1e9", "--val_steps", "2,4", steps=4, batch=4)
+        assert r.returncode == 4, r.stdout[-1500:] + r.stderr[-1500:]
+        f = json.load(open(os.path.join(tmp, "f", "FAILED.json")))
+        ev = [json.loads(l)["eval"]["step"] for l in open(os.path.join(tmp, "f", "log.jsonl")) if '"eval"' in l]
+        assert f["kind"] == "decoder_damage" and f["step"] == 4 and ev == [0, 2, 4], (f, ev)
+        assert os.path.exists(os.path.join(tmp, "f", "gen.pt")) and not os.path.exists(os.path.join(tmp, "f", "DONE.json"))
+        r = _d_train(os.path.join(tmp, "f"), "--damage_nats=-1e9", steps=4, batch=4)
+        assert r.returncode == 0 and "already finished" in r.stdout, r.stdout[-800:]
+        r = _d_train(os.path.join(tmp, "p"), "--damage_nats", "1e9", "--val_steps", "2,4", steps=4, batch=4)
+        assert r.returncode == 0 and os.path.exists(os.path.join(tmp, "p", "DONE.json")), r.stdout[-1500:] + r.stderr[-1500:]
+        import hrc_sd_d_train as T
+        try:
+            T.main(["--arm", "MEAS", "--seed", "40", "--damage_nats", "20", "--device", "cuda"]); raise AssertionError("accepted")
+        except SystemExit as e:
+            assert "preregistered settings" in str(e)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(failed_at_step=f["step"], evals=ev)
+
+
+@test
+def sd_d_eval_split_cpu():
+    """the split evaluation (CPU, tiny sets, detection stub): --items rmce writes only the RM-CE files and its marker;
+    the analysis after it already holds the H-A contrast (RANDB - MEAS); --items gen then writes the generation files
+    without touching the RM-CE files (bytes unchanged); gen-only and rmce-only markers are distinct."""
+    import hashlib
+    SD, DD = _dd()
+    import hrc_sd_d_eval as E
+    tmp = tempfile.mkdtemp()
+    try:
+        models, root, res, common = (os.path.join(tmp, x) for x in ("models", "root", "res", "common"))
+        for arm in DD.D1_ARMS:
+            torch.manual_seed(40); m = SD.SDGen(); m.fixed_graph.copy_(DD.graph_for(arm, 40))
+            os.makedirs(os.path.join(models, f"gen_{arm}_s40")); torch.save(m.state_dict(), os.path.join(models, f"gen_{arm}_s40", "gen.pt"))
+        torch.manual_seed(40); os.makedirs(os.path.join(common, "gen_SDd_s40"))
+        torch.save(SD.SDGen().state_dict(), os.path.join(common, "gen_SDd_s40", "gen.pt"))
+        base = ["gpu", "--seed", "40", "--root", root, "--models", models, "--common_models", common, "--allow_small",
+                "--primary", "1280:1282", "--secondary", "256:258", "--cov_ids", "1280:1281", "--struct_ids", "256:257", "--bs", "2"]
+        E.main(base + ["--items", "rmce"])
+        d = os.path.join(root, "eval", "MEAS_s40")
+        assert sorted(os.listdir(d)) == ["rmce_primary.npz", "rmce_secondary.npz", "rmce_swap.npz"], os.listdir(d)
+        assert sorted(os.listdir(os.path.join(root, "eval", "DENSE_s40"))) == ["rmce_primary.npz", "rmce_secondary.npz"]
+        assert os.path.exists(E.done_marker(root, 40, list(DD.D1_ARMS), "rmce")) and not os.path.exists(E.done_marker(root, 40, list(DD.D1_ARMS), "gen"))
+        r = E.main(["analyze", "--root", root, "--models", models, "--res", res, "--out_name", "d1_rmce.json", "--allow_small"])
+        c = r["per_seed"]["40"]["contrasts"]
+        assert "dRM_RANDB_minus_MEAS" in c and not any(k.startswith(("self.", "xdec.")) for k in c), sorted(c)
+        h = lambda: {f: hashlib.sha1(open(os.path.join(d, f), "rb").read()).hexdigest() for f in os.listdir(d) if f.startswith("rmce")}
+        h0 = h()
+        E.main(base + ["--items", "gen"])
+        assert h() == h0, "gen stage rewrote RM-CE files"
+        want = {"gen_k0.pt", "gen_k1.pt", "gen_k2.pt", "gen_k0_r2.pt", "xdec.pt", "cov.pt", "sdgen.pt"}
+        assert want <= set(os.listdir(d)), os.listdir(d)
+        assert "struct.npz" in os.listdir(os.path.join(root, "eval", "DENSE_s40"))
+        assert os.path.exists(E.done_marker(root, 40, list(DD.D1_ARMS), "gen"))
+        x = torch.load(os.path.join(d, "xdec.pt"), weights_only=False); g0 = torch.load(os.path.join(d, "gen_k0.pt"), weights_only=False)
+        assert torch.equal(x["z"], g0["z"]) and x["decoder"] == "common SDd" and x["real_seed"] == DD.XDEC_KEY
+        assert list(np.asarray(g0["ids"])) == [1280, 1281]
+    finally:
+        E.CPU_STUB_DETECT = False
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(ok=True)
 
 
 def main():

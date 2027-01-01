@@ -46,6 +46,54 @@ conditions (verbatim):
 - **D1/D2 are unaffected.** D3 is blocked (the runner needs `runs/hrc/SD_D3_APPROVED`) until the user reviews a fix.
   No D3 setting is changed without that review.
 
+**Amendment 1 (user-approved 2027-01-01, after run 1 and before any arm comparison was computed).**
+- **Run 1.** Every arm at both seeds hit the §7.4 decoder-damage stop at step 250: video rec_full on discovery
+  contexts was +39.3 to +39.7 nats (s40) and +28.7 to +29.1 (s41) above step 0. The rise was graph-independent.
+  - It matches the early transient of S1's identical-LR fine-tune: SDd_s40 was +31 at step 500, then recovered to
+    below its start by step 3,000.
+  - Run 1 produced no evaluation. It is preserved in `results/hrc/sd_d/run1_safety_stop/` (commit 2950734).
+- **Resumption.** Not possible: the stop fired before the step-250 checkpoint was written. No weights, optimizer,
+  scheduler or RNG state exist. The trainer now writes `ckpt.pt` before each validation.
+- **Amended §7.4** (the user's safeguards, verbatim):
+  - "Move the decoder-damage decision to step 1,000. Don't stop simply because reconstruction temporarily increases
+    during early training."
+  - "Use the same final-step criterion for every arm: More than 10 nats worse than initialization: fail. Otherwise:
+    proceed to the remaining evaluation."
+  - "Keep numerical failures, NaNs and genuine implementation failures as immediate stop conditions."
+  - Implementation: final-step video rec_full − step-0 video rec_full > 10 nats (discovery contexts) → FAILED: the
+    model is kept but not evaluated, and its contrasts are None. Non-finite loss, encoder, graph or tokenizer hash
+    change, and discovery-context leaks still abort at once.
+- **Unchanged (user safeguard B):**
+  - seeds 40 and 41;
+  - the MEAS and RANDB graphs (same hashes);
+  - the DENSE and EMPTY controls;
+  - encoder freezing;
+  - the training objective;
+  - 1,000 steps and the data stream;
+  - every threshold of §6;
+  - the ADAPT rules (D3 is not approved).
+- **Evaluation order (implementation only; no metric, set or key changes).** The RM-CE stage, which decides H-A, runs
+  and is analyzed (`d1_rmce.json`) before generation. The structural question is therefore answered even if the budget
+  stops before generation.
+
+**Compute after run 1 (the user's rerun instruction, 2027-01-01: "Verify the 2.2-hour cap and overall 16-hour cap").**
+- **Approach D allowance: 2.20 union h.** D_LIMIT_H = 9.3672 + 2.20 = **11.5672 h**.
+- **Enforcement:**
+  - before every GPU phase and every GPU job: ledger + estimate ≤ D_LIMIT_H;
+  - during every D job, at each ledger tick: a job stops if the ledger exceeds D_LIMIT_H (exit 6, resumable). Training
+    saves `ckpt.pt` first; evaluation items are saved before each tick.
+  - The HRC ledger cap of 16.0 h is enforced independently by `tools/ledger.py`: a job cannot start at ≥ 16 h, and
+    `tick()` raises `BudgetExceeded` above it.
+- Run 1 used 0.28 h (ledger 9.6475 h). Remaining under D_LIMIT_H: 1.92 h.
+
+**Disclosure: GPU use by CPU tests (found 2027-01-01 while re-running the tests).**
+- The shared detector `evalmetrics.detect` always moves frames to CUDA. The CPU cross-decoding test and the CPU
+  end-to-end evaluation smokes (before run 1) therefore ran the detector briefly on the GPU: seconds, a few hundred
+  frames, outside the ledger.
+- Fixed: on the CPU, detection now refuses. Tests use an explicit stub with constant detections, and every CPU test
+  asserts that CUDA was never initialized. Real detections run only inside ledger-accounted GPU evaluation jobs,
+  exactly as in S1.
+
 ## 1. Hypotheses
 
 - **H-A (structural).** After identical fine-tuning with a frozen encoder, the model restricted to the measured

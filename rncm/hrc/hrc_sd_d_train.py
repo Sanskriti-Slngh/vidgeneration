@@ -9,9 +9,12 @@ roles), 1,000 steps, final step evaluated (no checkpoint selection). Only the gr
 uses learned gates initialized at MEAS with the Lagrangian density constraint.
 Validation (safety stops only) on dev2 0..255 at steps 0, 250, 500, 750, 1000: dense-path video terms (hrc_lik), RM-CE
 of z* under the arm's graph (S1 masks), sample-vs-argmax agreement, ADAPT densities, encoder hash.
-Stops: non-finite loss / encoder hash change / graph hash mismatch -> exception (exit 1, integrity abort);
-decoder damage (video rec_full at step 250 or 500 worse than step 0 by > 10 nats) -> FAILED.json, exit 4;
-ADAPT expected density outside [0.10, 0.30] at step 250 or 500 -> FAILED.json, exit 5.
+Stops: non-finite loss / encoder hash change / graph hash mismatch / tokenizer change -> exception at once (exit 1,
+integrity abort); decoder damage, AMENDMENT 1 (user-approved 2027-01-01 after run 1 stopped every arm on the early
+transient): decided ONCE at the final step for every arm - video rec_full worse than step 0 by > 10 nats -> gen.pt kept,
+FAILED.json, exit 4 (not evaluated); otherwise the arm proceeds to evaluation. ADAPT expected density outside
+[0.10, 0.30] at step 250 or 500 -> FAILED.json, exit 5 (unchanged; D3 not approved). ckpt.pt is written before each
+validation, so a stop at a validation step is resumable.
 usage: venv python rncm/hrc/hrc_sd_d_train.py --arm MEAS --seed 40"""
 import argparse, contextlib, json, math, os, sys, time
 import numpy as np
@@ -221,25 +224,33 @@ def main(argv=None):
                                       sec=round(time.time() - t0, 1), **st)) + "\n"); log.flush()
         if job is not None:
             job.tick()
+            if step % 25 == 0 and DD.over_limit():
+                save_ckpt(); log.close()
+                print(f"D limit {DD.D_LIMIT_H} h exceeded at step {step}: checkpoint saved, stopping", flush=True)
+                finish(DD.LIMIT_EXIT)
         if a.stop_after and step == a.stop_after:
             save_ckpt(); log.close(); print("stopped after", step, flush=True)
             finish(3)
+        if step % a.ckpt_every == 0 and step < total:
+            save_ckpt()                          # before validation: any stop at a validation step is resumable
         if step in val_steps:
             check_graph()
             e = do_val(step)
-            e0 = [x for x in evals() if x["step"] == 0][0]
-            if step in (250, 500) or (total < 250 and step == val_steps[0]):
-                dmg = e["video_rec_full"] - e0["video_rec_full"]
-                if dmg > a.damage_nats:
-                    fail("decoder_damage", 4, damage_nats=dmg, rule="video rec_full worse than step 0 by > 10 nats (§7.4)")
-                if mode == "learned" and not (DD.DENS_VALID[0] <= e["density_expected"] <= DD.DENS_VALID[1]):
-                    fail("adapt_constraint", 5, density_expected=e["density_expected"], rule="outside [0.10, 0.30] (§7.5)")
-        if step % a.ckpt_every == 0 and step < total:
-            save_ckpt()
+            if mode == "learned" and (step in (250, 500) or (total < 250 and step == val_steps[0])) and \
+                    not (DD.DENS_VALID[0] <= e["density_expected"] <= DD.DENS_VALID[1]):
+                fail("adapt_constraint", 5, density_expected=e["density_expected"], rule="outside [0.10, 0.30] (§7.5)")
     assert DD.module_hash(tok) == tok_h0, "integrity: tokenizer changed"
     if not a.no_freeze and DD.encoder_hash(model) != enc0:
         raise RuntimeError("integrity: encoder hash changed at the end")
     torch.save(model.state_dict(), os.path.join(out, "gen.pt"))
+    # decoder-damage rule, AMENDMENT 1 (user-approved 2027-01-01 after run 1): decided once, at the final step, for every
+    # arm: video rec_full (discovery contexts) worse than step 0 by > 10 nats -> FAILED (the model is kept, not evaluated)
+    e0 = [x for x in evals() if x["step"] == 0][0]
+    eT = [x for x in evals() if x["step"] == total][-1]
+    dmg = eT["video_rec_full"] - e0["video_rec_full"]
+    if dmg > a.damage_nats:
+        fail("decoder_damage", 4, damage_nats=dmg, rec_full_step0=e0["video_rec_full"], rec_full_final=eT["video_rec_full"],
+             rule="final-step video rec_full worse than step 0 by > 10 nats (PREREGISTRATION §0, amendment 1)")
     json.dump(dict(arm=name, steps=total, encoder_hash=DD.encoder_hash(model), graph_hash=ghash, tokenizer_hash=tok_h0,
                    adapt=adapt.state_dict() if adapt else None, at=time.strftime("%Y-%m-%d %H:%M:%S")),
               open(os.path.join(out, "DONE.json"), "w", newline="\n"), indent=1)
