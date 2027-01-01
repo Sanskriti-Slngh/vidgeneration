@@ -108,3 +108,155 @@
 
 - CD0 and CD1 use no GPU.
 - If either stops the direction, the GPU cost of this direction is 0.
+
+---
+
+## 5. Amendments written after approval, before any CD0 or CD1 data (2027-01-01)
+
+Nothing in §1–§4 was changed. No threshold, hypothesis, context set or decision rule is changed by what follows.
+
+### 5.1 HARDWARE AMENDMENT (CD0): plan passes on the GPU
+
+- **What changes.** The original plan ran CD0 on CPU (§1, "CPU about 10 h; 0 GPU"). The user approved, on
+  2027-01-01, running CD0's plan passes on the TITAN RTX:
+  - one GPU job for both seeds;
+  - at most 0.15 GPU-h and 8 GiB;
+  - all arithmetic FP32;
+  - keyed random draws on CPU;
+  - graph construction, statistics, bootstrap and the GO decision on CPU.
+  CD1 stays on CPU with its configuration unchanged.
+- **Why the results are the same computation.**
+  1. **Same estimator, fewer passes.** The dependence map is computed in 25 plan passes per context instead of the
+     300 of `hrc_sd_eval.dep_info`. This is exact for the single-hop gated plan prior: concept query j reads only
+     the context, its own token and the constant value tokens, so "slot i hidden for target j" needs only i's *value*
+     token hidden and j's *own* token hidden (`hrc/cd_common.fast_dep_info`). Check on 4 contexts:
+     - max |Δ| 1.8e-6 nats, identical top-110 graphs;
+     - repeated as a CPU test before the run (`results/hrc/cd_design/cd0_tests.json`).
+     This is what reduced the CPU estimate from about 10 h to 1.8 h; it applies to any device.
+  2. **FP32 on both devices.** Every plan pass runs with autocast off (`cd_common.plan_forward_split`), and Turing
+     has no TF32. Contexts are encoded once, on CPU, in FP32, and the *same* tensors are the GPU job's inputs.
+  3. **Device-independent randomness.** torch's CUDA and CPU generators give different streams for one seed, so the
+     keyed orders and Gumbel noise of the f22 sampler are always drawn by CPU generators (`cd_common.sample_prior`).
+     The prior samples are then identical on both devices unless the logits differ at a near-tie.
+  4. **Benchmark** (`results/hrc/cd_design/gpu_bench.json`; 16 dev2 contexts 512..527, DENSE_s40, identical
+     inputs):
+     - z* and prior samples 100% identical;
+     - maps max |Δ| 5e-6 nats; top-55 and top-110 graphs identical in 16/16 contexts and globally;
+     - RM-CE max |Δ| 1e-4 nats, against decision margins of 0.5 and 1.0 nats.
+  5. **Verified again at full size.** A CPU re-computation (`hrc/cd0_cpu_verify.py`) repeats the GPU job's prior
+     samples and leak-free maps for all 256 ranking and 256 evaluation contexts of both seeds, and RM-CE on a
+     64-context subset under every graph, from the same inputs. It records:
+     - sample agreement;
+     - map differences;
+     - top-55 / top-110 edge swaps per context and in the global graph;
+     - RM-CE differences.
+     If any GO-relevant graph differs, the CPU graphs are re-scored, and both outcomes are reported.
+- **Budget guard.** The job stops itself at 0.145 h of wall time, saving every completed output. The ledger is the
+  main checkout's `results/hrc/gpu_ledger.json`.
+
+### 5.2 CD0 implementation details (fixed now; §2 leaves them open)
+
+- **Models:** `runs/hrc/sd_d/gen_DENSE_s40`, `gen_DENSE_s41` (D1, RM-CE trained, dense graph).
+- **Prior samples:** f22 schedule with keys 85_001 (sample 1) and 85_002 (sample 2), per context id.
+- **Global graph:** top-k of the mean leak-free map over the 256 ranking contexts and **both** samples.
+- **Shuffle:** a fixed derangement of the evaluation contexts (numpy seed 85_100).
+- **Clusters:** standardized pooled context latents (mean over the 8×8 grid: 64 channels × 5 frames = 320
+  dimensions); k-means K = 4 (10 restarts, seed 85_200) on the ranking set; per-cluster graph = top-k of the
+  cluster's mean map; evaluation contexts go to the nearest centroid.
+- **G-vis:** the global score restricted to edges with a visible source, top-k per (context, mask), or all of them if
+  fewer exist. G-vis-eff (visible source **and** hidden target) is a secondary variant.
+- **RM-CE:** per context, the mean over its 8 S1 masks. Δ and CIs come from `hrc_sd_eval.boot` (2,000 paired
+  resamples over the 256 evaluation contexts, seed 0).
+- **"Beats by ≥ x with CI lower bound > 0"** means: the point estimate is ≥ x **and** the 95% CI lower bound is > 0.
+- **Retention** = (EMPTY − X) / (EMPTY − DENSE).
+- **Reliability:**
+  - deviations d_s(c, i, j) = I_s(c, i, j) − Ī(i, j), with Ī the mean map over the evaluation contexts and both
+    samples;
+  - r = Pearson correlation of d_1 and d_2 over all (c, i ≠ j);
+  - must be ≥ 0.3 at **both** seeds;
+  - the ranking set's r and Spearman's ρ are secondary.
+- **Input check:**
+  - ridge probes (λ by 5-fold CV on the ranking set, features standardized) fitted on the ranking set and tested on
+    the evaluation set;
+  - targets: both digits' first-bounce times (0..11);
+  - features:
+    - (a) h̄(c), GateNet's pooled input;
+    - (b) the pre-pass concept states (EMPTY graph, all slots hidden);
+    - (c) the pooled context latents, as a reference;
+  - held-out R², averaged over the two digits.
+- **Counterfactual pairs** (user request: predictive versus ground-truth dependence):
+  - 64 base contexts, simulated with `simcoupled.simulate` from numpy seed 85_300, MNIST test glyphs, training-mode
+    class pairs;
+  - per base, three variants:
+    - **P-NUIS:** same state and noise table, both glyphs replaced by glyphs of other classes;
+    - **P-SAME:** a small kinematic change to one digit (initial position shift within ±4 px and/or a velocity
+      change of ±1 per axis) that leaves both digits' first-bounce times and the context's bounce count unchanged;
+    - **P-STRUCT:** a change drawn from the *same* proposal that moves that digit's first bounce by ≥ 3 frames or
+      into or out of the window, with the other digit unchanged.
+  - SAME and STRUCT come from one proposal distribution so that their visual change is comparable; the latent
+    distance is also regressed out.
+  - Measured on DENSE's leak-free maps (both samples):
+    - excess change E = cross-context distance − within-context (sample 1 versus sample 2) distance;
+    - distances: 1 − Jaccard of top-110 graphs, and L1 between normalized maps.
+  - Expected if dependence tracks the dynamics: E_STRUCT > E_SAME ≈ E_NUIS ≈ 0.
+  - Paired bootstrap over bases. **Exploratory:** no GO rule uses it.
+- **Also reported (exploratory):** Spearman correlation between total leak-free dependence and the ground-truth
+  number of determined frames, over the evaluation contexts.
+
+### 5.3 CD1 specification (fixed now, before any CD1 run; CPU only)
+
+- **Toy world.**
+  - 12 categorical slots, 8 values each; a context vector c ∈ R^8 ~ N(0, I); regime r = argmax(c_1..c_4).
+  - **Positive toy:**
+    - each regime has its own partition of the 12 slots into 4 groups of 3 (partitions drawn once, seed 86_000);
+    - within a group, the slots share a value g ~ U{0..7}: z = (g + δ_r,slot) mod 8 with probability 0.85,
+      otherwise uniform;
+    - the true graph of regime r: i → j iff i, j share a group (24 directed edges);
+    - the offsets δ also depend on r, so context moves the marginals too.
+  - **Null toy:** the same, except that **one** partition is used in every regime. The offsets (marginals) still
+    depend on r.
+- **Model.** The real architecture's gated single-hop plan forward, in small:
+  - 4 context tokens from c; 12 concept queries (own token = code embedding or [MASK]); constant value tokens;
+  - 2 layers, D 64, 4 heads;
+  - query j reads the context tokens, its own token and value tokens u_i weighted by g_ij. The gate is applied
+    multiplicatively to the unnormalized attention weights, which equals the real `log g` bias for binary g and
+    keeps a gradient at g = 0.
+- **Gates:**
+  - exactly k open edges per context (top-k by construction; no price, no Lagrangian);
+  - straight-through estimator with a sigmoid surrogate;
+  - scores s_ij = (W_q h_j) · (W_k h_i) / √d + b_ij.
+- **Objective:** RM-CE, |H| ~ U{1..12}, loss 12/|H| Σ_{j∈H} CE.
+- **Training:**
+  - fresh samples every step (infinite stream), AdamW lr 2e-3, batch 256, 2,000 steps, the same for every arm;
+  - training seeds 40 and 41.
+  - Evaluation: 2,048 fresh contexts, 8 fixed masks each, true codes.
+- **Arms** (k = 24, the true edge count, unless stated):
+
+  | arm | control for |
+  |---|---|
+  | DENSE / EMPTY | ceiling / floor |
+  | ORACLE (the true graph of c's regime) | reference |
+  | **LCI**: gate states are learned constants (the same gate network) | context-independent learned graph |
+  | **LCD**: gate states from the context-only pre-pass (EMPTY graph, all slots hidden) | H-CD |
+  | LCD-shuf: the gate reads another context of the batch (train and test) | specificity |
+  | LCI-PP: pre-pass states added as 12 extra context tokens; gates as LCI | extra computation and parameters |
+  | CNT: LCD's mean scores as a global ranking, LCD's per-context per-target counts | count allocation |
+  | VIS: LCI's scores as a global ranking, top-k among visible sources per mask | visibility |
+  | RAND-1..3: fixed random graphs | random graph |
+  | LCI and LCD at k = 12 and k = 96 | density (at k = 96 the union of all regimes' true edges fits) |
+
+  - Parameter counts and pre-pass use are reported per arm.
+  - Test-time gate swap: LCD (and LCI) evaluated with another evaluation context's gates (fixed derangement).
+- **CD1 GO rule (§1) as applied** (the wording "within ±10% of the positive toy's effect" is read as a magnitude
+  bound; written before any run):
+  1. positive toy, both seeds:
+     - AUROC of LCD's per-context scores against the true graph of c's regime, averaged over evaluation contexts,
+       ≥ 0.9;
+     - Δ(LCI − LCD) > 0 with CI lower bound > 0;
+  2. null toy, both seeds:
+     - |Δ_null(LCI − LCD)| ≤ 0.1 · Δ_pos(LCI − LCD) of the same seed;
+     - |swap_null| ≤ 0.1 · swap_pos, where swap = RM-CE(LCD, swapped gates) − RM-CE(LCD).
+- **Secondary (no rule):**
+  - LCD − LCD-shuf, LCD − CNT, LCD − LCI-PP, LCD − VIS and LCD − RAND, in both toys;
+  - the density series;
+  - the AUROC of LCI and LCD-shuf.

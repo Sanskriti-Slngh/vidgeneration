@@ -1545,3 +1545,7 @@ untrained. Approach D asks three separate questions, with separate rules:
 - **Main limitation:** the random-graph control is a single preregistered draw per seed, and uncertainty is estimated
   over contexts, not over random-graph draws.
 - **Next direction:** proposed in `hrc/CONTEXT_DEPENDENT_DEPENDENCIES_DESIGN.md`. Not approved.
+
+- **D3 closed as NOT RUN** (2027-01-01, user decision): the adaptive-gate controller was neither repaired nor launched
+  (PREREGISTRATION §10.5). The next stages are CD0 and CD1 of `hrc/CONTEXT_DEPENDENT_EXPERIMENT_MATRIX.md`
+  (approved, CPU except CD0's plan passes, see its §5).

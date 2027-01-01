@@ -395,3 +395,11 @@ It changes no hypothesis, threshold, set, key or rule.
 4. The secondary metrics' CIs were not produced by the preregistered analysis. They were added with the same bootstrap
    in `results/hrc/sd_d/d1_secondary_ci.json` and are not gating.
 5. The full audit (implementation, reproduction, bugs versus limitations) is in `APPROACH_D_POSTMORTEM.md`.
+
+### 10.5 D3 closed as NOT RUN (2027-01-01, user decision)
+
+- The user closed D3 (adaptive gates, H-B) as **NOT RUN**. Its controller was not repaired and not launched;
+  `runs/hrc/SD_D3_APPROVED` was never created. `sd_d_adapt_constraint_cpu` stays failing, as recorded in §0.
+- H-B is untested. Its question (a *learned* context-independent graph) is carried by arm LCI of the
+  context-dependent direction (`CONTEXT_DEPENDENT_EXPERIMENT_MATRIX.md`), not by D3.
+- Approach D is complete: D0, D0b and D1 are the whole record.
