@@ -1015,3 +1015,154 @@ seeds. EDIT.PLAN improves 53% / 57%.
 
 No threshold was changed. Everything here is exploratory.
 
+
+## 14. SD-HRC experiment S1: is the learned dependency structure the right one, and what does it cost? (preregistered 2026-12-31, before any S1 training or result)
+
+**Status:** the user approved writing this preregistration and the evaluation script on the CPU only ("Proceed with
+the S1 preregistration and evaluation script on CPU only."). **Nothing in this section has been launched.** S1 needs a
+separate approval; only then is `runs/hrc/SD_S1_APPROVED` written. Everything here is **EXPLORATORY**. dev2 only.
+confirm2, confirm3 and the Study 1 pool stay sealed. No §4, §11, §12 or §13 verdict changes.
+
+- **Design rationale:** `hrc/PROPOSAL_HRC_SELECTIVE.md` §2–§7.
+- **Code:**
+  - `hrc/hrc_sd.py` (model, gates, schedule, revision);
+  - `hrc/hrc_sd_train.py` (fine-tuning);
+  - `hrc/hrc_sd_eval.py` (this section's measurements and `decide`).
+- **Tests:** `tests/test_hrc.py::sd_*`, all CPU; all must pass before launch.
+
+### 14.1 Question
+
+Fine-tune the E2 generator with a learned, context-dependent, sparse dependency structure over its 24 concept slots.
+Two questions:
+1. Does the structure cost likelihood?
+2. Is it the right structure? That is, does it beat a random structure of the same density, agree with the dependence
+   the dense model actually measures, and respect the simulator's known factorization (two digits that never
+   interact)?
+
+S1 is the feasibility gate for S2 (selective revision at equal compute).
+
+### 14.2 Arms and training (both seeds 40 and 41; `hrc_sd_train.py`)
+
+**Arms:**
+
+| arm | gate mode | gates |
+|---|---|---|
+| **SDd_s<s>** | dense | every edge open; isolates the architecture change (single-hop, relay-free plan rows, L role) |
+| **SDl_s<s>** | learned | hard-concrete gates g_ij(c), L0 price λ = 0.02 nats per edge per context |
+| **SDr_s<s>** | fixed | random graph `hrc_sd.random_graph(d, 63_000 + s)`, where d = SDl_s<s>'s mean binary evaluation density over dev2 0..1023 (§14.3 `lik`). Trained after SDl_s<s>. **Not trained at a seed where SDl fails R3** (that seed's gate has already failed; the compute is not spent) |
+
+**Identical for every arm of a seed:**
+- initialization: `runs/hrc/gen_HRCe2_s<s>/gen.pt`;
+- 3,000 steps;
+- batch 32 + 4 leave-few-out rows;
+- recipe v2 shares, free bits, corruption;
+- data stream `simcoupled.Source(1000·s + 500)`;
+- trunk LR 1.2e-4 (0.3 × E2's peak), warm-up 200, cosine to 0; gate LR 3e-3; b0 = 3;
+- validation every 500 steps on dev2 0..255.
+
+**No λ search** and no other hyperparameter search. The optional template arm Hh (proposal §7) is **not** part of S1.
+
+**Run order:** (SDd_s40 ‖ SDl_s40), then (SDd_s41 ‖ SDl_s41), then `lik` for SDl, then (SDr_s40 ‖ SDr_s41), then the
+remaining evaluation stages.
+
+**Stop rule:** a run with a non-finite loss stops. It is reported and not re-run without approval.
+
+### 14.3 Measurements (`hrc_sd_eval.py`; sizes and keys fixed here)
+
+Notation:
+- z* is an arm's own posterior-argmax code: q(z1 | c, v) argmax, then q(z2 | c, v, z1*) argmax.
+- G is the arm's binary evaluation graph (learned: 1[test-time hard-concrete > ½]).
+
+| stage | device | contexts | what |
+|---|---|---|---|
+| `lik` | GPU | dev2 0..1023 | **(a) any-order plan NLL** of z*: 8 masks per context, k ~ U{1..24} hidden slots, nats per context = 24 × mean CE over the hidden slots, averaged over the masks. The masks come from a CPU generator seeded 62_001·10⁵ + context id, so they are identical for every arm and device. **(b) gated bound:** rec_full (dense video path, `hrc_lik.lik_stats`, E2's `item_lik` keys 44_001, 4 masks) + Σ KL(q1 ‖ p_G(z1 \| c)) + Σ KL(q2 ‖ p_G(z2 \| c, z1)) on the same posterior draws. **(c)** leave-one-out CE (graph colouring). **(d)** G, P(open), and z* on 0..2047 |
+| `struct` | GPU, fp32 | dev2 0..255 | **SDd only:** I[c, i, j] = KL( p_D(z_j \| c, z*_{−j}) ‖ p_D(z_j \| c, z*_{−{i,j}}) ), exact over the 256 codes. This is the information slot i's value adds about slot j in the dense model of the same seed and fine-tune, in the leave-one-out configuration revision uses. 300 plan passes per context |
+| `sem` | CPU | probes on 0..2047, gates on 0..255 | **per-slot digit attribution** from the arm's own z*: ridge (α = 1, 2-fold by context parity). gain_d(s) = R²(lin + one-hot z*_s → digit d's positions at frames 5..14) − R²(lin → same), where lin is the standardized simulator state at frame 4 plus frame-4 positions. Slot s is attributed to digit d if gain_d ≥ 0.01 and gain_d ≥ 2·max(gain_other, 0); otherwise unattributed |
+| `gen` | GPU | E2's fwd2 protocol: 0..2047 (keys 41_001 / 41_501); COV on 0..255 × 16 (41_002 / 41_502) | configurations: SDl with SD-generate (≤ 4 plan passes, measured); SDl, SDd and SDr with the fixed 2 + 2 schedule on the gated plan prior; SDr with SD-generate. COV only for SDl·SD-generate, SDl·2+2 and SDd·2+2. All then use E2's 4-pass realization |
+| `score`, `analyze` | CPU | | LEGAL, VREF, IDN, DET_px (`hrc_eval.score_det`); COV / ceiling (`s2common.score_chunked`); `decide` |
+
+**Why two likelihood measures.** This point was fixed before any result.
+- The bound's prior terms use E2's factorization p(z1 | c)·p(z2 | c, z1): every slot of a level is predicted with that
+  whole level hidden. So within-level edges and fine→coarse edges **cannot affect the bound**. A random graph and a
+  learned graph could have the same bound.
+- The any-order plan NLL exercises every edge. It is therefore the structure test.
+- The gated bound is the guard against a likelihood cost of selectivity (and against posterior codes adapting so that
+  the plan becomes trivially predictable).
+- The code agreement between arms (share of equal z*) is reported alongside.
+
+**Why SDd is the reference for I.** Under SDl's own gates, a closed edge has I = 0 by construction (test
+`sd_closed_edge_no_leak_cpu`). SDd is the same architecture and fine-tune with every edge available.
+
+### 14.4 Decision rule (mechanical; `hrc_sd_eval.decide`)
+
+Per seed, with paired differences over contexts (bootstrap, 2,000 resamples, 95% percentile CI), all from `lik`:
+
+| rule | statistic | pass if |
+|---|---|---|
+| **R1a** no plan cost | plan NLL(SDl) − plan NLL(SDd) | point estimate ≤ **+0.5** nats per context |
+| **R1b** no bound cost | gated bound(SDl) − gated bound(SDd) | point estimate ≤ **+0.5** nats per context |
+| **R2** beats random structure | plan NLL(SDr) − plan NLL(SDl) | point estimate ≥ **+1.0** nats per context **and** CI lower bound > 0 |
+| **R3** selective | SDl mean binary density, dev2 0..1023 | in **[0.02, 0.90]** |
+
+- **GO_S2** if R1a, R1b, R2 and R3 all pass at **both** seeds.
+- If SDr was not trained at a seed (R3 failed there), R2 fails at that seed.
+- **If GO_S2 is false:** S2 is not run. λ is not changed and nothing is re-run without approval. The results are
+  reported as they are. Which of F1, F2, F4 or F5 occurred is stated from the readouts below.
+
+### 14.5 Secondary readouts (reported; not gating; labels fixed here)
+
+1. **Structure validity** (`struct` with SDl's G, and SDr's G as the null):
+   - AUROC of I against G over all (c, i ≠ j), which is P(I on an open edge > I on a closed edge);
+   - the static AUROC (context-mean I against majority-open edges);
+   - the mean per-context AUROC;
+   - the share of I mass on open edges.
+   - *Label "structure matches measured dependence":* SDl's pooled AUROC ≥ 0.60 with its CI above 0.5, **and**
+     SDr's CI includes 0.5.
+2. **Semantic validity** (`sem`):
+   - the open rate of within-digit pairs (both ends attributed to the same digit) against cross-digit pairs (both
+     attributed, different digits);
+   - cross − within with a bootstrap CI over contexts.
+   - *Label "cross-digit edges suppressed":* SDl's CI of cross − within is entirely below 0 **and** SDr's is not.
+   - Not computable, and reported as such, if fewer than one within-digit or cross-digit pair exists.
+   - **Identity is dropped** from the attribution (proposal §7 listed motion↔identity). The identity probes (§11
+     post hoc, `identity_probe.json`) found no digit identity in z1 / z2 at all, so no slot could be attributed to
+     identity.
+3. **Context dependence (F4):**
+   - the standard deviation of density over contexts;
+   - the share of edges whose binary state varies across contexts;
+   - the mean over edges of the standard deviation over contexts of P(open).
+   - *Label "static graph":* fewer than 1% of edges vary.
+4. **Redundancy (F3, descriptive):** the share of open edges whose reverse edge is also open, and the SDd I matrix's
+   top-10% mass share.
+5. **Generation** (LEGAL, VREF, IDN, COV / ceiling, plan passes), paired bootstrap:
+   - SDl·SD-generate vs SDl·2+2;
+   - SDl·2+2 vs SDd·2+2;
+   - SDl vs SDr (both schedules);
+   - SDd·2+2 vs E2's existing fwd2.
+   - **F5 label "architecture change is a confound":** SDd·2+2 − E2 LEGAL < −0.03.
+6. **Training curves:** density, plan NLL, leave-one-out CE and video terms at every validation step.
+7. **Also reported:** active slots (gated KL per slot > 0.1) and code agreement with SDd.
+
+**Prediction** (proposal §11, written before any result):
+- SDl ends at 10–40% density, with plan NLL within 0.5 nats of SDd and clearly better than SDr.
+- Cross-digit motion edges are mostly closed.
+
+### 14.6 Compute and the approval requested
+
+**Estimate** (scaled from E2's measured 2.14 union h for 14,118 steps with 2 concurrent seeds, +12.5% for the L rows,
+plus a margin for the gated plan rows' explicit-softmax attention):
+
+| item | union GPU-h |
+|---|---|
+| training: 3 concurrent pairs × ≈ 0.5 | ≈ 1.5 |
+| `lik` + `struct` + `gen`, both seeds (B-opp's measured 0.21 h for ≈ 160k realization passes scales to ≈ 0.3 h here) | ≈ 0.3 |
+| **total** | **≈ 1.6–1.9** |
+
+**Allowance requested: 2.2 union GPU-h.**
+- The ledger was at 7.85 h when this section was written, so the **hard limit is 10.05 h**. Every GPU stage of
+  `hrc_sd_eval.py` refuses to start at or above it.
+- No job is launched if the ledger plus that job's estimate would exceed the limit. A running job finishes.
+- The 16-hour cap is unchanged. After S1, at most 5.95 h would remain.
+
+No threshold, size, key or rule in this section may change after any S1 result. Any change before launch is listed
+here with its date.

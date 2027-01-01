@@ -1103,6 +1103,131 @@ def sd_train_resume_cpu():
     return dict(eval_keys=sorted(ev)[:6])
 
 
+@test
+def sd_s1_metrics_cpu():
+    """S1 analysis helpers: AUROC equals the brute-force pair count (ties 1/2); per-slot digit attribution recovers a
+    planted structure; within/cross open rates; the §14.4 decision rule on constructed inputs; any-order plan masks
+    are indexed by context (batch-independent)."""
+    import hrc_sd_eval as SE
+    rng = np.random.default_rng(0)
+    sc = rng.integers(0, 5, 300).astype(float); lb = rng.random(300) < 0.3
+    pos_, neg_ = sc[lb], sc[~lb]
+    brute = ((pos_[:, None] > neg_[None]).sum() + 0.5 * (pos_[:, None] == neg_[None]).sum()) / (len(pos_) * len(neg_))
+    assert abs(SE.auroc(sc, lb) - brute) < 1e-12 and SE.auroc(sc, np.zeros(300)) is None
+    assert np.allclose(SE.rankdata([3, 1, 3, 2]), [3.5, 1, 3.5, 2])
+    n = 512
+    pos = rng.normal(size=(n, 11, 2, 2)).cumsum(1); st4 = rng.normal(size=(n, 2, 4))
+    zs = rng.integers(0, 256, (n, 24))
+    zs[:, 0] = np.digitize(pos[:, -1, 0, 0] - pos[:, 0, 0, 0], np.quantile(pos[:, -1, 0, 0] - pos[:, 0, 0, 0], np.linspace(0, 1, 9)[1:-1]))
+    zs[:, 1] = np.digitize(pos[:, -1, 1, 1] - pos[:, 0, 1, 1], np.quantile(pos[:, -1, 1, 1] - pos[:, 0, 1, 1], np.linspace(0, 1, 9)[1:-1]))
+    gains, attr = SE.slot_attribution(zs, pos, st4)
+    assert attr[0] == 0 and attr[1] == 1 and (attr[2:] == -1).mean() > 0.8, (attr, gains[:3])
+    G = np.ones((8, 24, 24), np.uint8); G[:, 0, 1] = G[:, 1, 0] = 0
+    attr2 = np.full(24, -1); attr2[[0, 2]] = 0; attr2[[1, 3]] = 1
+    sb = SE.semantic_block(G, attr2, nboot=50)
+    assert sb["n_within_pairs"] == 4 and sb["n_cross_pairs"] == 8 and abs(sb["open_cross"] - 0.75) < 1e-12 and sb["open_within"] == 1.0
+    ok = dict(est=2.0, ci95=[1.5, 2.5]); bad = dict(est=2.0, ci95=[-0.1, 4.0])
+    mk = lambda rm, dens=0.3, pl=0.2: {str(s): dict(arms=dict(SDl=dict(density=dens)), contrasts=dict(
+        plan_nll_L_minus_D=dict(est=pl, ci95=[0, 1]), bound_g_L_minus_D=dict(est=0.1, ci95=[0, 1]), **({} if rm is None else dict(plan_nll_Rm_minus_L=rm)))) for s in SE.SEEDS}
+    assert SE.decide(mk(ok))["GO_S2"] and not SE.decide(mk(bad))["GO_S2"] and not SE.decide(mk(None))["GO_S2"]
+    assert not SE.decide(mk(ok, dens=0.95))["GO_S2"] and not SE.decide(mk(ok, pl=0.6))["GO_S2"]
+    one = mk(ok); del one["41"]
+    d1 = SE.decide(one)
+    assert d1["40"]["pass_all"] and not d1["41"]["complete"] and not d1["GO_S2"]
+    assert torch.equal(SE.pm_masks(16)[5:9], SE.pm_masks(9)[5:9])
+    return dict(auroc=round(brute, 4), attr=attr[:4].tolist(), gains0=np.round(gains[0], 3).tolist())
+
+
+@test
+def sd_s1_dep_info_and_fixed22_cpu():
+    """dep_info equals the definition KL(p(z_j | z_-j) || p(z_j | z_-ij)) computed directly; fixed22 decides every slot
+    in exactly 4 gated plan passes with E2's keyed schedule (batch-independent); gen_config runs end to end on the CPU
+    (decode stubbed) and counts plan passes."""
+    import hrc_sd_eval as SE
+    import hrc_eval as HE
+    SD, m, ctx, z = _sd_setup()
+    I = SE.dep_info(m, ctx, z)
+    g = torch.ones(3, SD.S, SD.S)
+    h1 = torch.zeros(3, SD.S, dtype=torch.bool); h1[:, 9] = True
+    h2 = h1.clone(); h2[:, 4] = True
+    ref = SE.kl_rows(SE.plan_lp32(m, ctx, z, h1, g)[:, 9], SE.plan_lp32(m, ctx, z, h2, g)[:, 9])
+    assert torch.allclose(I[:, 4, 9], ref.clamp_min(0), atol=1e-6) and torch.isnan(I[:, 3, 3]).all() and (I[~torch.isnan(I)] >= 0).all()
+    ids = torch.arange(3)
+    SD.CALLS.plan = 0
+    zf, pf = SE.fixed22(m, ctx, ids, 41_001, g)
+    assert SD.CALLS.plan == 4 and (pf == 4).all()
+    zs, _ = SE.fixed22(m, ctx[1:], ids[1:], 41_001, g[1:])
+    assert torch.equal(zf[1:], zs)
+    saved = HE.decode_detect
+    try:
+        HE.decode_detect = lambda tok, v: (torch.rand(len(v), 10, 2, 2) * 64, torch.zeros(len(v), 10, 64, 64, dtype=torch.uint8))
+        for method in ("sd", "f22"):
+            r = SE.gen_config(m, "learned", method, None, ctx, 3, 2, 2, bs=2)
+            assert r["det"].shape == (3, 10, 2, 2) and r["cov_det"].shape == (2, 2, 10, 2, 2) and r["z"].shape == (3, SD.S)
+            assert int(r["passes"].max()) <= 4 and r["codes"].shape == (3, Mo.N_TOK)
+    finally:
+        HE.decode_detect = saved
+    assert not torch.cuda.is_initialized()
+    return dict(I_mean=round(float(np.nanmean(I.numpy())), 5), passes_sd=float(r["passes"].float().mean()))
+
+
+@test
+def sd_s1_eval_pipeline_cpu():
+    """the CPU stages of hrc_sd_eval.py on tiny random SD models of all three arms (lik, struct, sem, analyze with
+    allow_small); analyze refuses non-preregistered sizes without allow_small; the GPU stages refuse without the S1
+    approval marker."""
+    import hrc_sd as SD
+    import hrc_sd_eval as SE
+    tmp = tempfile.mkdtemp()
+    try:
+        models, root, res = (os.path.join(tmp, x) for x in ("models", "root", "res"))
+        torch.manual_seed(5)
+        for kind in SE.KINDS:
+            m = SD.SDGen()
+            if kind == "SDl":
+                with torch.no_grad():
+                    m.gate.b.copy_(torch.randn(SD.S, SD.S) * 3)
+            if kind == "SDr":
+                m.fixed_graph.copy_(SD.random_graph(0.3, SE.SEED_RM + 40))
+            os.makedirs(os.path.join(models, f"gen_{kind}_s40"))
+            torch.save(m.state_dict(), os.path.join(models, f"gen_{kind}_s40", "gen.pt"))
+        common = ["--seed", "40", "--root", root, "--models", models, "--bs", "4", "--n_lik", "4", "--n_str", "2", "--n_sem", "16"]
+        for st in ("lik", "struct", "sem"):
+            SE.main([st] + common)
+        L = np.load(os.path.join(root, "SDl_s40", "lik.npz"))
+        assert L["plan_nll"].shape == (4,) and L["gates"].shape == (4, 24, 24) and L["zstar_sem"].shape == (16, 24)
+        assert np.allclose(L["bound_g"], L["rec_full"] + L["kl1g_slot"].sum(1) + L["kl2g_slot"].sum(1))
+        Ld = np.load(os.path.join(root, "SDd_s40", "lik.npz"))
+        assert Ld["gates"][:, SD.OFFDIAG.numpy()].all() and int(Ld["colour_passes"].max()) == 24
+        try:
+            SE.main(["analyze", "--root", root, "--models", models, "--res", res])
+            raise AssertionError("analyze accepted non-preregistered sizes")
+        except AssertionError as e:
+            assert "preregistered" in str(e), e
+        SE.main(["analyze", "--root", root, "--models", models, "--res", res, "--allow_small"])
+        out = json.load(open(os.path.join(res, "s1.json")))
+        r = out["40"]
+        assert set(r["arms"]) == set(SE.KINDS) and "plan_nll_Rm_minus_L" in r["contrasts"]
+        assert r["structure"]["SDl"]["pooled"] is not None and "attribution" in r["semantic"]["SDl"]
+        assert out["decision"]["40"]["complete"] and not out["decision"]["41"]["complete"] and not out["decision"]["GO_S2"]
+        for st in ("gen",):
+            try:
+                SE.main([st, "--seed", "40", "--root", root, "--models", models])
+                raise AssertionError("GPU stage ran without approval")
+            except SystemExit as e:
+                assert "refused" in str(e), e
+        for st in ("lik", "struct"):
+            try:
+                SE.main([st, "--seed", "40", "--root", root, "--models", models, "--device", "cuda"])
+                raise AssertionError("GPU stage ran without approval")
+            except SystemExit as e:
+                assert "refused" in str(e), e
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(decision40=out["decision"]["40"], auroc_SDl=r["structure"]["SDl"]["pooled"], density_SDl=round(r["arms"]["SDl"]["density"], 3))
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

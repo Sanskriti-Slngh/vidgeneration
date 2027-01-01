@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2026-12-31 14:31:44",
+ "_at": "2026-12-31 16:20:52",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -411,5 +411,47 @@
    ]
   },
   "sec": 374.9
+ },
+ "sd_s1_metrics_cpu": {
+  "ok": true,
+  "result": {
+   "auroc": 0.5072,
+   "attr": [
+    0,
+    1,
+    -1,
+    -1
+   ],
+   "gains0": [
+    0.317,
+    -0.032
+   ]
+  },
+  "sec": 0.5
+ },
+ "sd_s1_dep_info_and_fixed22_cpu": {
+  "ok": true,
+  "result": {
+   "I_mean": 1e-05,
+   "passes_sd": 4.0
+  },
+  "sec": 183.6
+ },
+ "sd_s1_eval_pipeline_cpu": {
+  "ok": true,
+  "result": {
+   "decision40": {
+    "complete": true,
+    "R1a_plan_nll": true,
+    "R1b_bound": true,
+    "R2_beats_random": true,
+    "R3_density": true,
+    "Rm_trained": true,
+    "pass_all": true
+   },
+   "auroc_SDl": 0.512253743104807,
+   "density_SDl": 0.489
+  },
+  "sec": 248.2
  }
 }

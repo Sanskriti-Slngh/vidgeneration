@@ -446,14 +446,27 @@ margin over PLAN reranking, on this domain.
 | `sd_revise_rules_cpu` | 7 |
 | `sd_train_resume_cpu` | trainer in all three modes; exact resume |
 
-**Not implemented yet** (needed only later):
-- the S1 evaluation script (structure validity against the measured I_ij, and semantic alignment);
+**S1 evaluation** (added 2026-12-31, CPU only; preregistered as PROTOCOL_HRC.md §14 before any S1 result):
+- `hrc/hrc_sd_eval.py`, with stages `lik`, `struct`, `sem`, `gen`, `score` and `analyze`, plus `decide` (§14.4). Its
+  GPU stages refuse without `runs/hrc/SD_S1_APPROVED` and at or above the ledger limit of 10.05 h.
+- Tests: `sd_s1_metrics_cpu`, `sd_s1_dep_info_and_fixed22_cpu` and `sd_s1_eval_pipeline_cpu`.
+- **Changes from the §7 draft, all made before any result:**
+  - The structure test (R2) uses the any-order plan NLL. E2's factorized bound cannot see within-level or
+    fine→coarse edges, so a gated-bound guard (R1b) is added.
+  - I_ij is measured on SDd, because SDl's own closed edges have I = 0 by construction.
+  - Identity is dropped from the semantic attribution, because z contains no identity.
+  - Hh is not part of S1.
+  - The compute allowance is 2.2 h, not 1.7 h (§14.6).
+
+**Not implemented yet:**
+- the S1 runner (the launch order of §14.2, with the ledger check before each job);
 - the S2 evaluation harness with its equal-pass controls;
 - the S3 value head.
 
 ## 13. Approvals requested (nothing launched)
 
-1. Approve this design for **implementation and CPU tests** (§8). No GPU.
-2. After the tests pass and the rules are preregistered in PROTOCOL §14: **S1** (D, L, Rm; 2 seeds), about 1.7 GPU-h.
-3. Conditional on S1's rule: **S2**, about 0.3 GPU-h. S3 only if S2 shows F6.
-4. Not requested now: S4 (dataset generation and training from scratch), RL, the z-dependent gate extension.
+1. ~~Approve this design for implementation and CPU tests (§8).~~ Approved and done (2026-12-31); no GPU used.
+2. ~~Preregister S1 and write its evaluation (CPU).~~ Done: PROTOCOL_HRC.md §14 and `hrc_sd_eval.py`.
+3. **S1** (SDd, SDl, SDr; 2 seeds; training + evaluation): an allowance of 2.2 union GPU-h, with a hard ledger limit of
+   10.05 h. Not approved yet.
+4. Conditional on §14.4's GO_S2: **S2**, about 0.3 GPU-h. S3 only if S2 shows F6.
