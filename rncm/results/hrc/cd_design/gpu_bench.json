@@ -1,0 +1,139 @@
+{
+ "ids": [
+  512,
+  513,
+  514,
+  515,
+  516,
+  517,
+  518,
+  519,
+  520,
+  521,
+  522,
+  523,
+  524,
+  525,
+  526,
+  527
+ ],
+ "model": "gen_DENSE_s40",
+ "threads": 4,
+ "workload_rows_per_seed": {
+  "rank": 15104,
+  "eval": 54272,
+  "counterfactual": 15104
+ },
+ "rows_per_seed": 84480,
+ "note": "fp32 plan passes on both devices (autocast off; Turing: no TF32)",
+ "cpu": {
+  "encode_s_per_ctx": 0.041696518659591675,
+  "zstar_s": 0.02000141143798828,
+  "sample_prior_s": 3.1427552700042725,
+  "fast_dep_info_s_per_ctx": 1.0071823298931122,
+  "rmce_s_per_ctx_per_graph": 0.3805658320585887,
+  "plan_rows_per_s": 25.670509293164734
+ },
+ "gpu": {
+  "encode_s_per_ctx": 0.007312387228012085,
+  "zstar_s": 0.01702117919921875,
+  "sample_prior_s": 0.1719956398010254,
+  "fast_dep_info_s_per_ctx": 0.04170237481594086,
+  "throughput": {
+   "100": {
+    "rows_per_s": 685.1031092018327,
+    "peak_gib": 1.3439288139343262
+   },
+   "400": {
+    "rows_per_s": 706.4948656924665,
+    "peak_gib": 5.096811771392822
+   },
+   "800": {
+    "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 3.02 GiB. GPU 0 has a total capacity of 24.00 GiB of which 15.38 GiB is free. 8.00 GiB allowed; Of the allocated memory 6.74 GiB is allocated by PyTorch, and 642.74 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory "
+   },
+   "1600": {
+    "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 6.04 GiB. GPU 0 has a total capacity of 24.00 GiB of which 14.94 GiB is free. 8.00 GiB allowed; Of the allocated memory 7.33 GiB is allocated by PyTorch, and 476.58 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory "
+   },
+   "3200": {
+    "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 3.94 GiB. GPU 0 has a total capacity of 24.00 GiB of which 15.69 GiB is free. 8.00 GiB allowed; Of the allocated memory 6.14 GiB is allocated by PyTorch, and 936.50 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory "
+   }
+  }
+ },
+ "cd1_toy_step": {
+  "cpu": {
+   "s_per_step": 0.06825668811798095,
+   "steps_per_s": 14.650578977279277,
+   "batch": 512
+  },
+  "cuda": {
+   "s_per_step": 0.01467425028483073,
+   "steps_per_s": 68.14658197793818,
+   "batch": 512
+  },
+  "speedup": 4.651459992374548
+ },
+ "gpu_bench_hours": 0.0032,
+ "agreement": {
+  "encode_codes_equal": 0.9988970756530762,
+  "encode_ctx_max_abs": 0.009720802307128906,
+  "encode_ctx_rel_rms": 0.0007570048328489065,
+  "zstar_slot_agree": 1.0,
+  "zprior_slot_agree": 1.0,
+  "I_leakfree_same_z": {
+   "max_abs": 5.125999450683594e-06,
+   "max_rel": 0.0006352419732138515,
+   "top55_identical_contexts": 16,
+   "top55_min_jaccard": 1.0,
+   "global_top55_identical": true,
+   "top110_identical_contexts": 16,
+   "top110_min_jaccard": 1.0,
+   "global_top110_identical": true
+  },
+  "I_leaky_same_z": {
+   "max_abs": 4.351139068603516e-06,
+   "max_rel": 0.0006190275307744741,
+   "top55_identical_contexts": 16,
+   "top55_min_jaccard": 1.0,
+   "global_top55_identical": true,
+   "top110_identical_contexts": 16,
+   "top110_min_jaccard": 1.0,
+   "global_top110_identical": true
+  },
+  "rmce_max_abs": {
+   "dense": 9.5367431640625e-05,
+   "empty": 4.1961669921875e-05,
+   "oracle110": 4.57763671875e-05
+  },
+  "rmce_mean_cpu": {
+   "dense": 11.173065185546875,
+   "empty": 27.39603042602539,
+   "oracle110": 18.2215518951416
+  },
+  "rmce_mean_gpu": {
+   "dense": 11.173065185546875,
+   "empty": 27.396032333374023,
+   "oracle110": 18.2215518951416
+  },
+  "prepass_max_abs": 6.67572021484375e-06,
+  "end_to_end": {
+   "zstar_slot_agree": 1.0,
+   "zprior_slot_agree": 1.0,
+   "I": {
+    "max_abs": 0.00010752677917480469,
+    "max_rel": 0.0018333643674850464,
+    "top55_identical_contexts": 16,
+    "top55_min_jaccard": 1.0,
+    "global_top55_identical": true,
+    "top110_identical_contexts": 16,
+    "top110_min_jaccard": 1.0,
+    "global_top110_identical": true
+   }
+  }
+ },
+ "extrapolation": {
+  "rows_total": 168960,
+  "cpu_one_process_h": 1.8371929664611815,
+  "gpu_h": 0.06799122068617078,
+  "gpu_peak_gib": 5.096811771392822
+ }
+}
