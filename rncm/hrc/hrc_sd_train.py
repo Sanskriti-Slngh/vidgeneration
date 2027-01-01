@@ -59,6 +59,7 @@ def main(argv=None):
     ap.add_argument("--val_n", type=int, default=256)
     ap.add_argument("--device", default="cuda", choices=("cuda", "cpu"))
     ap.add_argument("--out", default=None)
+    ap.add_argument("--est_h", type=float, default=SD.S1_EST_H["train_pair"], help="GPU: union-hour estimate of this job")
     ap.add_argument("--stop_after", type=int, default=0, help="test hook: save ckpt.pt and exit 3 after this step")
     a = ap.parse_args(argv)
     cuda = a.device == "cuda"
@@ -70,6 +71,9 @@ def main(argv=None):
         H.require_gpu_approval(f"SD training {a.arm}")
         if not os.path.exists(MARK):
             raise SystemExit(f"refused: {MARK} missing (S1 is not approved; implementation and CPU tests only)")
+        ok, msg = SD.s1_budget_check(C.ledger.total(), a.est_h)
+        if not ok:
+            raise SystemExit(f"refused: SD training {a.arm}: {msg} (PROTOCOL_HRC.md §14.6)")
         job = C.ledger.Job(f"HRC SD train {a.arm}", mem_gib=C.MEM_TRAIN)
     if not a.init and cuda:
         raise SystemExit("refused: GPU fine-tuning needs --init (the E2 final checkpoint)")

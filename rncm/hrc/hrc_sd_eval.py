@@ -8,7 +8,7 @@ Arms per seed s in {40, 41} (hrc_sd_train.py; init = E2 final of the same seed; 
 Stages (dev2 only; confirm2 / confirm3 / Study 1 stay sealed):
   lik     (GPU)  contexts 0..1023: the dense-path video terms of hrc_lik.lik_stats (E2's item_lik keys SEED_POST, 4
                  masks); the GATED bound  rec_full + KL(q1 || p_g(z1 | c)) + KL(q2 || p_g(z2 | c, z1))  on the same
-                 posterior draws; the ANY-ORDER plan NLL of the posterior-argmax codes z* (8 masks k ~ U{1..24} per
+                 posterior draws; the RANDOM-MASK PLAN CONDITIONAL CROSS-ENTROPY (RM-CE) of the posterior-argmax codes z* (8 masks k ~ U{1..24} per
                  context, drawn on the CPU from a generator seeded 62_001 * 10^5 + context id: independent of device, batch and n); leave-one-out CE;
                  binary evaluation gates and P(open); z* on contexts 0..2047 (for `sem`)
   struct  (GPU, fp32)  SDd only, contexts 0..255: I[c, i, j] = KL( p_D(z_j | c, z*_{-j}) || p_D(z_j | c, z*_{-{i,j}}) )
@@ -42,9 +42,9 @@ SEED_PM, SEED_RM = 62_001, 63_000
 GEN_CFGS = (("SDl", "sd"), ("SDl", "f22"), ("SDd", "f22"), ("SDr", "f22"), ("SDr", "sd"))
 COV_CFGS = (("SDl", "sd"), ("SDl", "f22"), ("SDd", "f22"))
 GAIN_MIN, GAIN_RATIO, RIDGE_ALPHA = 0.01, 2.0, 1.0
-RULE = dict(plan_nll_L_minus_D_max=0.5, bound_L_minus_D_max=0.5, plan_nll_Rm_minus_L_min=1.0, density=(0.02, 0.90))
+RULE = dict(plan_rmce_L_minus_D_max=0.5, bound_L_minus_D_max=0.5, plan_rmce_Rm_minus_L_min=1.0, density=(0.02, 0.90))
 F5_MARGIN = 0.03
-S1_LEDGER_LIMIT_H = 10.05         # ledger 7.85 h at preregistration + the S1 allowance of 2.2 union GPU-h (§14.6)
+S1_LEDGER_LIMIT_H = SD.S1_LEDGER_LIMIT_H   # §14.6; a GPU stage starts only if ledger + its estimate <= this
 NBOOT = 2000
 MARK = os.path.join(H.RUNS, "SD_S1_APPROVED")
 RES = os.path.join(H.RES, "sd_s1")
@@ -66,12 +66,14 @@ def load_sd(path, dev):
     return m.to(dev).eval()
 
 
-def gpu_guard(what):
+def gpu_guard(what, est_h, total_fn=None):
+    """approval markers, then the §14.6 budget condition: current ledger + this job's estimate <= the S1 limit."""
     H.require_gpu_approval(what)
     if not os.path.exists(MARK):
         raise SystemExit(f"refused: {MARK} missing (S1 is not approved; CPU only)")
-    if C.ledger.total() >= S1_LEDGER_LIMIT_H:
-        raise SystemExit(f"refused: ledger {C.ledger.total():.2f} h >= the S1 limit {S1_LEDGER_LIMIT_H} h (§14.6)")
+    ok, msg = SD.s1_budget_check((total_fn or C.ledger.total)(), est_h)
+    if not ok:
+        raise SystemExit(f"refused: {what}: {msg} (§14.6)")
 
 
 # ------------------------------------------------------------------------------------------------ likelihood
@@ -113,7 +115,7 @@ def lik_batch(m, mode, ctx, codes, ids, masks):
         nll += SD.S * (ce * hid).sum(1) / hid.sum(1)
     lpl, npass = SD.loo_conditionals(m, ctx, zs, g)
     out = dict(rec_full=r["rec_full"], bound_dense=r["bound"], kl1g_slot=kl1s.float().cpu().numpy(), kl2g_slot=kl2s.float().cpu().numpy(),
-               plan_nll=(nll / N_PM).cpu().numpy(), loo_ce=(-lpl.gather(-1, zs[..., None])[..., 0]).mean(1).cpu().numpy(),
+               plan_rmce=(nll / N_PM).cpu().numpy(), loo_ce=(-lpl.gather(-1, zs[..., None])[..., 0]).mean(1).cpu().numpy(),
                colour_passes=npass.cpu().numpy(), zstar=zs.cpu().numpy().astype(np.int16),
                gates=(g > 0).cpu().numpy().astype(np.uint8))
     out["bound_g"] = out["rec_full"] + out["kl1g_slot"].sum(1) + out["kl2g_slot"].sum(1)
@@ -134,7 +136,7 @@ def stage_lik(a):
     dev = torch.device(a.device)
     job = None
     if a.device == "cuda":
-        gpu_guard(f"SD S1 lik s{a.seed}")
+        gpu_guard(f"SD S1 lik s{a.seed}", a.est_h)
         job = C.ledger.Job(f"HRC SD S1 lik s{a.seed}", mem_gib=C.MEM_EVAL)
     tok = C.load_tok("A_ovr", dev=a.device)
     ev = C.dev2()
@@ -160,7 +162,7 @@ def stage_lik(a):
         res["zstar_sem"] = np.concatenate([zstar_only(m, ctx[i:min(ns, i + a.bs)], codes[i:min(ns, i + a.bs)]) for i in range(0, ns, a.bs)])
         np.savez(q + ".tmp.npz", n=n, n_sem=ns, mode=mode, device=a.device, **res)
         os.replace(q + ".tmp.npz", q)
-        print("lik", arm, "plan_nll", float(res["plan_nll"].mean()), "bound_g", float(res["bound_g"].mean()),
+        print("lik", arm, "plan_rmce", float(res["plan_rmce"].mean()), "bound_g", float(res["bound_g"].mean()),
               "density", float(res["gates"][:, SD.OFFDIAG.numpy()].mean()), flush=True)
     if job is not None:
         job.close()
@@ -201,7 +203,7 @@ def stage_struct(a):
     dev = torch.device(a.device)
     job = None
     if a.device == "cuda":
-        gpu_guard(f"SD S1 struct s{a.seed}")
+        gpu_guard(f"SD S1 struct s{a.seed}", a.est_h)
         job = C.ledger.Job(f"HRC SD S1 struct s{a.seed}", mem_gib=C.MEM_EVAL)
     arm = arm_name("SDd", a.seed)
     q = os.path.join(odir(a.root, arm), "struct.npz")
@@ -410,7 +412,7 @@ def gen_config(m, mode, method, tok, ctx, n_val, n_cov, k_cov, keep_frames=True,
 
 
 def stage_gen(a):
-    gpu_guard(f"SD S1 gen s{a.seed}")
+    gpu_guard(f"SD S1 gen s{a.seed}", a.est_h)
     dev = torch.device("cuda")
     job = C.ledger.Job(f"HRC SD S1 gen s{a.seed}", mem_gib=C.MEM_EVAL)
     tick = lambda: job.tick(force=True)
@@ -467,7 +469,7 @@ def lik_summary(L):
     G = L["gates"][:, off].astype(np.float64)
     dens = G.mean(1)
     kl1, kl2 = L["kl1g_slot"], L["kl2g_slot"]
-    out = dict(plan_nll=float(L["plan_nll"].mean()), bound_g=float(L["bound_g"].mean()), bound_dense=float(L["bound_dense"].mean()),
+    out = dict(plan_rmce=float(L["plan_rmce"].mean()), bound_g=float(L["bound_g"].mean()), bound_dense=float(L["bound_dense"].mean()),
                rec_full=float(L["rec_full"].mean()), kl1g=float(kl1.sum(1).mean()), kl2g=float(kl2.sum(1).mean()),
                loo_ce=float(L["loo_ce"].mean()), colour_passes=float(L["colour_passes"].mean()),
                density=float(dens.mean()), density_std_over_contexts=float(dens.std()),
@@ -482,8 +484,30 @@ def lik_summary(L):
     return out
 
 
+OUTCOMES = {
+    1: "learned graph wins: RM-CE close to dense, better than matched random, selective density -> S2 justified",
+    2: "sparse but performs like random: sparsity alone is not enough; the model has not learned which dependencies matter -> no S2",
+    3: "performs well but (almost) fully connected (density > 0.90): dependencies help, no useful selectivity -> no S2",
+    4: "likelihood cost: RM-CE or gated bound more than 0.5 nats worse than dense -> no S2",
+    5: "gates collapsed (density < 0.02) -> no S2",
+}
+
+
+def outcome(R1, dens, R2):
+    """§14.4 outcome class of one seed, from the rule results (precedence 4, 3, 5, 2, 1)."""
+    lo, hi = RULE["density"]
+    if not R1:
+        return 4
+    if dens > hi:
+        return 3
+    if dens < lo:
+        return 5
+    return 1 if R2 else 2
+
+
 def decide(res):
-    """§14.4, mechanical. res[seed] needs lik contrasts and SDl's density. -> dict of per-seed rule results and GO_S2."""
+    """§14.4, mechanical. res[seed] needs lik contrasts and SDl's density. -> per-seed rule results, outcome class and
+    GO_S2 (unchanged rule: R1a, R1b, R2 and R3 at both seeds)."""
     out = {}
     for s in SEEDS:
         r = res.get(str(s))
@@ -493,13 +517,41 @@ def decide(res):
         c, dens = r["contrasts"], r["arms"]["SDl"]["density"]
         lo, hi = RULE["density"]
         R3 = bool(lo <= dens <= hi)
-        R1a = bool(c["plan_nll_L_minus_D"]["est"] <= RULE["plan_nll_L_minus_D_max"])
+        R1a = bool(c["plan_rmce_L_minus_D"]["est"] <= RULE["plan_rmce_L_minus_D_max"])
         R1b = bool(c["bound_g_L_minus_D"]["est"] <= RULE["bound_L_minus_D_max"])
-        rm = c.get("plan_nll_Rm_minus_L")
-        R2 = bool(rm is not None and rm["est"] >= RULE["plan_nll_Rm_minus_L_min"] and rm["ci95"][0] > 0)
-        out[str(s)] = dict(complete=True, R1a_plan_nll=R1a, R1b_bound=R1b, R2_beats_random=R2, R3_density=R3,
-                           Rm_trained=rm is not None, pass_all=R1a and R1b and R2 and R3)
+        rm = c.get("plan_rmce_Rm_minus_L")
+        R2 = bool(rm is not None and rm["est"] >= RULE["plan_rmce_Rm_minus_L_min"] and rm["ci95"][0] > 0)
+        k = outcome(R1a and R1b, dens, R2)
+        out[str(s)] = dict(complete=True, R1a_plan_rmce=R1a, R1b_bound=R1b, R2_beats_random=R2, R3_density=R3,
+                           Rm_trained=rm is not None, pass_all=R1a and R1b and R2 and R3, outcome=k, outcome_text=OUTCOMES[k])
     out["GO_S2"] = all(out[str(s)].get("pass_all", False) for s in SEEDS)
+    assert out["GO_S2"] == all(out[str(s)].get("outcome") == 1 for s in SEEDS)
+    return out
+
+
+def labels(r, rules):
+    """§14.4a / §14.5: the three structure claims of one seed, kept separate, plus the F4 and F5 labels.
+    predictive  = R2 (beats a matched random graph on RM-CE)
+    mechanistic = SDl pooled AUROC vs the dense model's measured I >= 0.60 with CI above 0.5, and SDr's CI includes 0.5
+    semantic    = SDl's CI of (cross-digit - within-digit open rate) entirely below 0, and SDr's is not"""
+    out = dict(predictive=bool(rules.get("R2_beats_random", False)) if rules.get("complete") else None)
+    st = r.get("structure", {})
+    l, rr = st.get("SDl"), st.get("SDr")
+    if l and rr and l.get("pooled") is not None and "pooled_ci95" in l:
+        r_ci = rr.get("pooled_ci95")
+        out["mechanistic"] = bool(l["pooled"] >= 0.60 and l["pooled_ci95"][0] > 0.5 and
+                                  (r_ci is None or r_ci[0] <= 0.5 <= r_ci[1]))
+    else:
+        out["mechanistic"] = None
+    se = r.get("semantic", {})
+    ls, rs = se.get("SDl", {}).get("cross_minus_within"), se.get("SDr", {}).get("cross_minus_within")
+    if ls is not None:
+        out["semantic"] = bool(ls["ci95"][1] < 0 and not (rs is not None and rs["ci95"][1] < 0))
+    else:
+        out["semantic"] = None
+    arm = r.get("arms", {}).get("SDl")
+    out["static_graph"] = bool(arm["edges_varying_over_contexts_share"] < 0.01) if arm else None
+    out["F5_architecture_confound"] = r.get("generation", {}).get("F5_architecture_confound")
     return out
 
 
@@ -542,7 +594,7 @@ def curves(models, arm):
     if not os.path.exists(p):
         return None
     rows = [json.loads(l)["eval"] for l in open(p) if '"eval"' in l]
-    return [{k: r.get(k) for k in ("step", "plan_density", "plan_plan_nll_ardm", "plan_loo_ce_per_slot", "video_rec_full", "video_bound")} for r in rows]
+    return [{k: r.get(k) for k in ("step", "plan_density", "plan_plan_rmce", "plan_loo_ce_per_slot", "video_rec_full", "video_bound")} for r in rows]
 
 
 def analyze(root, models, allow_small=False):
@@ -562,10 +614,10 @@ def analyze(root, models, allow_small=False):
             for k in L:
                 r["arms"][k]["code_agreement_with_SDd"] = float((L[k]["zstar"] == L["SDd"]["zstar"]).mean())
         if "SDl" in L and "SDd" in L:
-            c = dict(plan_nll_L_minus_D=boot(L["SDl"]["plan_nll"] - L["SDd"]["plan_nll"]),
+            c = dict(plan_rmce_L_minus_D=boot(L["SDl"]["plan_rmce"] - L["SDd"]["plan_rmce"]),
                      bound_g_L_minus_D=boot(L["SDl"]["bound_g"] - L["SDd"]["bound_g"]))
             if "SDr" in L:
-                c["plan_nll_Rm_minus_L"] = boot(L["SDr"]["plan_nll"] - L["SDl"]["plan_nll"])
+                c["plan_rmce_Rm_minus_L"] = boot(L["SDr"]["plan_rmce"] - L["SDl"]["plan_rmce"])
                 c["bound_g_Rm_minus_L"] = boot(L["SDr"]["bound_g"] - L["SDl"]["bound_g"])
             r["contrasts"] = c
         sp = os.path.join(root, arm_name("SDd", s), "struct.npz")
@@ -584,6 +636,11 @@ def analyze(root, models, allow_small=False):
         r["curves"] = {k: curves(models, arm_name(k, s)) for k in KINDS}
         res[str(s)] = r
     res["decision"] = decide(res)
+    for s in SEEDS:
+        if str(s) in res:
+            res[str(s)]["claims"] = labels(res[str(s)], res["decision"][str(s)])
+    res["terminology"] = ("plan_rmce = random-mask plan conditional cross-entropy (PROTOCOL_HRC.md §14.3): 24 x mean CE of the "
+                          "hidden slots given the visible ones, k ~ U{1..24}, 8 masks, on posterior-argmax codes; not a plan likelihood")
     res["label"] = "EXPLORATORY S1 of SD-HRC; rules preregistered in PROTOCOL_HRC.md §14 before any result"
     res["rule"] = dict(RULE, density=list(RULE["density"]))
     return res
@@ -610,11 +667,14 @@ def main(argv=None):
     ap.add_argument("--n_str", type=int, default=N_STR)
     ap.add_argument("--n_sem", type=int, default=N_SEM)
     ap.add_argument("--allow_small", action="store_true", help="tests only: analyze non-preregistered sizes")
+    ap.add_argument("--est_h", type=float, default=None, help="GPU stages: this job's union-hour estimate (default §14.6)")
     a = ap.parse_args(argv)
     if a.stage != "analyze" and a.seed is None:
         raise SystemExit("--seed is required")
     if a.stage in ("sem", "score", "analyze"):
         a.device = "cpu"
+    if a.est_h is None:
+        a.est_h = dict(lik=SD.S1_EST_H["lik_DL"], struct=SD.S1_EST_H["struct"], gen=SD.S1_EST_H["gen"]).get(a.stage, 0.0)
     {"lik": stage_lik, "struct": stage_struct, "sem": stage_sem, "gen": stage_gen, "score": stage_score,
      "analyze": stage_analyze}[a.stage](a)
 

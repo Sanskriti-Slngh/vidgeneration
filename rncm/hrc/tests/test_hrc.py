@@ -1091,7 +1091,19 @@ def sd_train_resume_cpu():
     r = run("--arm", "t_b", "--mode", "learned", "--out", os.path.join(tmp, "b"), *common)
     assert r.returncode == 0 and "resumed at 2" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
     A = torch.load(os.path.join(tmp, "a", "gen.pt")); B_ = torch.load(os.path.join(tmp, "b", "gen.pt"))
-    assert all(torch.equal(A[k], B_[k]) for k in A)
+    # exact resume: every tensor bit-identical, except at most 8 elements in total that may differ by <= 2 float32 ulps.
+    # (A fresh process can change the summation order of a CPU scatter-add backward, e.g. group_emb[gid]; seen once:
+    # 1 element of 1,280 off by 1 ulp, reproducible across resumed runs. A real resume bug - RNG, data, LR or
+    # optimizer state - moves essentially every parameter by far more.)
+    n_diff, n_all = 0, 0
+    for k in A:
+        n_all += A[k].numel()
+        if torch.equal(A[k], B_[k]):
+            continue
+        d = (A[k].double() - B_[k].double()).abs()
+        assert bool((d <= 2.4e-7 * A[k].double().abs().clamp_min(1e-30)).all()), (k, float(d.max()))
+        n_diff += int((d > 0).sum())
+    assert n_diff <= 8, n_diff
     torch.save(SD.random_graph(0.25, 1), os.path.join(tmp, "g.pt"))
     for mode, extra in (("dense", []), ("fixed", ["--graph", os.path.join(tmp, "g.pt")])):
         r = run("--arm", "t_" + mode, "--mode", mode, "--out", os.path.join(tmp, mode), *common[:2], "--steps", "2",
@@ -1099,8 +1111,8 @@ def sd_train_resume_cpu():
         assert r.returncode == 0, mode + r.stdout[-1500:] + r.stderr[-1500:]
     ev = [json.loads(l) for l in open(os.path.join(tmp, "a", "log.jsonl")) if '"eval"' in l][-1]["eval"]
     shutil.rmtree(tmp, ignore_errors=True)
-    assert "plan_density" in ev and "plan_plan_nll_ardm" in ev and "video_rec_full" in ev
-    return dict(eval_keys=sorted(ev)[:6])
+    assert "plan_density" in ev and "plan_plan_rmce" in ev and "video_rec_full" in ev
+    return dict(eval_keys=sorted(ev)[:6], resume_elements_differing=n_diff, resume_elements_total=n_all)
 
 
 @test
@@ -1128,13 +1140,30 @@ def sd_s1_metrics_cpu():
     assert sb["n_within_pairs"] == 4 and sb["n_cross_pairs"] == 8 and abs(sb["open_cross"] - 0.75) < 1e-12 and sb["open_within"] == 1.0
     ok = dict(est=2.0, ci95=[1.5, 2.5]); bad = dict(est=2.0, ci95=[-0.1, 4.0])
     mk = lambda rm, dens=0.3, pl=0.2: {str(s): dict(arms=dict(SDl=dict(density=dens)), contrasts=dict(
-        plan_nll_L_minus_D=dict(est=pl, ci95=[0, 1]), bound_g_L_minus_D=dict(est=0.1, ci95=[0, 1]), **({} if rm is None else dict(plan_nll_Rm_minus_L=rm)))) for s in SE.SEEDS}
+        plan_rmce_L_minus_D=dict(est=pl, ci95=[0, 1]), bound_g_L_minus_D=dict(est=0.1, ci95=[0, 1]), **({} if rm is None else dict(plan_rmce_Rm_minus_L=rm)))) for s in SE.SEEDS}
     assert SE.decide(mk(ok))["GO_S2"] and not SE.decide(mk(bad))["GO_S2"] and not SE.decide(mk(None))["GO_S2"]
     assert not SE.decide(mk(ok, dens=0.95))["GO_S2"] and not SE.decide(mk(ok, pl=0.6))["GO_S2"]
     one = mk(ok); del one["41"]
     d1 = SE.decide(one)
     assert d1["40"]["pass_all"] and not d1["41"]["complete"] and not d1["GO_S2"]
     assert torch.equal(SE.pm_masks(16)[5:9], SE.pm_masks(9)[5:9])
+    # outcome classes (user's Outcomes 1-3 + likelihood cost + collapse); GO_S2 <=> outcome 1 at both seeds
+    assert SE.decide(mk(ok))["40"]["outcome"] == 1
+    assert SE.decide(mk(bad))["40"]["outcome"] == 2 and SE.decide(mk(None))["40"]["outcome"] == 2
+    assert SE.decide(mk(ok, dens=0.95))["40"]["outcome"] == 3 and SE.decide(mk(bad, dens=0.95))["40"]["outcome"] == 3
+    assert SE.decide(mk(ok, pl=0.6))["40"]["outcome"] == 4 and SE.decide(mk(ok, dens=0.01))["40"]["outcome"] == 5
+    # the three claims are separate: predictive (R2) without mechanistic or semantic support
+    r = dict(structure=dict(SDl=dict(pooled=0.55, pooled_ci95=[0.52, 0.58]), SDr=dict(pooled=0.5, pooled_ci95=[0.48, 0.52])),
+             semantic=dict(SDl=dict(cross_minus_within=dict(est=-0.01, ci95=[-0.05, 0.02]))),
+             arms=dict(SDl=dict(edges_varying_over_contexts_share=0.2)))
+    lb = SE.labels(r, SE.decide(mk(ok))["40"])
+    assert lb["predictive"] is True and lb["mechanistic"] is False and lb["semantic"] is False and lb["static_graph"] is False
+    r["structure"]["SDl"] = dict(pooled=0.7, pooled_ci95=[0.65, 0.75]); r["semantic"]["SDl"]["cross_minus_within"]["ci95"] = [-0.2, -0.1]
+    lb = SE.labels(r, SE.decide(mk(bad))["40"])
+    assert lb["predictive"] is False and lb["mechanistic"] is True and lb["semantic"] is True
+    assert SE.labels({}, dict(complete=False)) == dict(predictive=None, mechanistic=None, semantic=None, static_graph=None, F5_architecture_confound=None)
+    import hrc_sd as SD
+    assert SD.s1_budget_check(7.85, 2.2)[0] and not SD.s1_budget_check(7.86, 2.2)[0] and not SD.s1_budget_check(9.6, 0.55)[0]
     return dict(auroc=round(brute, 4), attr=attr[:4].tolist(), gains0=np.round(gains[0], 3).tolist())
 
 
@@ -1195,7 +1224,7 @@ def sd_s1_eval_pipeline_cpu():
         for st in ("lik", "struct", "sem"):
             SE.main([st] + common)
         L = np.load(os.path.join(root, "SDl_s40", "lik.npz"))
-        assert L["plan_nll"].shape == (4,) and L["gates"].shape == (4, 24, 24) and L["zstar_sem"].shape == (16, 24)
+        assert L["plan_rmce"].shape == (4,) and L["gates"].shape == (4, 24, 24) and L["zstar_sem"].shape == (16, 24)
         assert np.allclose(L["bound_g"], L["rec_full"] + L["kl1g_slot"].sum(1) + L["kl2g_slot"].sum(1))
         Ld = np.load(os.path.join(root, "SDd_s40", "lik.npz"))
         assert Ld["gates"][:, SD.OFFDIAG.numpy()].all() and int(Ld["colour_passes"].max()) == 24
@@ -1207,7 +1236,7 @@ def sd_s1_eval_pipeline_cpu():
         SE.main(["analyze", "--root", root, "--models", models, "--res", res, "--allow_small"])
         out = json.load(open(os.path.join(res, "s1.json")))
         r = out["40"]
-        assert set(r["arms"]) == set(SE.KINDS) and "plan_nll_Rm_minus_L" in r["contrasts"]
+        assert set(r["arms"]) == set(SE.KINDS) and "plan_rmce_Rm_minus_L" in r["contrasts"]
         assert r["structure"]["SDl"]["pooled"] is not None and "attribution" in r["semantic"]["SDl"]
         assert out["decision"]["40"]["complete"] and not out["decision"]["41"]["complete"] and not out["decision"]["GO_S2"]
         for st in ("gen",):
@@ -1226,6 +1255,99 @@ def sd_s1_eval_pipeline_cpu():
         shutil.rmtree(tmp, ignore_errors=True)
     assert not torch.cuda.is_initialized()
     return dict(decision40=out["decision"]["40"], auroc_SDl=r["structure"]["SDl"]["pooled"], density_SDl=round(r["arms"]["SDl"]["density"], 3))
+
+
+@test
+def sd_s1_runner_cpu():
+    """S1 runner (fake launcher and ledger; no GPU): refuses without the approval marker; a GPU phase is not launched
+    when ledger + its estimate would exceed 10.05 h (nothing launched at all); the gpu_guard of hrc_sd_eval enforces the
+    same condition; a failing job stops the runner after its phase (no later phase launched); a full fake run follows
+    the §14.2 order, skips SDr at a seed whose SDl density fails R3, and skips phases whose outputs exist."""
+    import hrc_sd as SD
+    import hrc_sd_eval as SE
+    import hrc_sd_run_s1 as RN
+    assert RN.GEN_CFGS == SE.GEN_CFGS and RN.DENSITY == SE.RULE["density"] and RN.SEED_RM == SE.SEED_RM
+    tmp = tempfile.mkdtemp()
+    saved = (H.require_gpu_approval, SE.MARK)
+    try:
+        models, root = os.path.join(tmp, "models"), os.path.join(tmp, "root")
+        try:
+            RN.main(mark=os.path.join(tmp, "no_marker"), launch=lambda j: 1 / 0, total_fn=lambda: 0.0, models=models, root=root)
+            raise AssertionError("runner started without approval")
+        except SystemExit as e:
+            assert "refused" in str(e), e
+        H.require_gpu_approval = lambda what: None                          # test only: isolate the budget condition
+        SE.MARK = os.path.join(tmp, "marker"); open(SE.MARK, "w").close()
+        try:
+            SE.gpu_guard("x", 0.2, total_fn=lambda: 9.9)
+            raise AssertionError("gpu_guard ignored the estimate")
+        except SystemExit as e:
+            assert "> S1 limit" in str(e), e
+        SE.gpu_guard("x", 0.2, total_fn=lambda: 7.85)
+        launched = []
+
+        def fake_launch(fail=None, dens=None):
+            def launch(jobs):
+                out = []
+                for name, argv in jobs:
+                    launched.append(name)
+                    if name == fail:
+                        out.append((name, 1)); continue
+                    if "--arm" in argv:
+                        arm = argv[argv.index("--arm") + 1]
+                        os.makedirs(os.path.join(models, f"gen_{arm}"), exist_ok=True)
+                        torch.save({}, os.path.join(models, f"gen_{arm}", "gen.pt"))
+                    elif argv[2] in ("lik", "struct", "gen"):
+                        sd = argv[argv.index("--seed") + 1]
+                        for k in ("SDd", "SDl", "SDr"):
+                            if not os.path.exists(os.path.join(models, f"gen_{k}_s{sd}", "gen.pt")):
+                                continue
+                            d = os.path.join(root, f"{k}_s{sd}"); os.makedirs(d, exist_ok=True)
+                            if argv[2] == "lik":
+                                G = np.zeros((4, 24, 24), np.uint8)
+                                G[:, :, :int(round((dens or {}).get(sd, 0.3) * 24))] = 1
+                                np.savez(os.path.join(d, "lik.npz"), gates=G)
+                            elif argv[2] == "struct" and k == "SDd":
+                                np.savez(os.path.join(d, "struct.npz"), I=np.zeros(1))
+                            elif argv[2] == "gen":
+                                for kk, mm in RN.GEN_CFGS:
+                                    if kk == k:
+                                        torch.save({}, os.path.join(d, f"gen_{mm}.pt"))
+                    out.append((name, 0))
+                return out
+            return launch
+        st = os.path.join(root, "runner_status.json")
+        # (1) budget: 9.6 + 0.55 > 10.05 -> nothing launched
+        r = RN.run(RN.build_phases(models, root), fake_launch(), lambda: 9.6, st)
+        assert r["status"] == "budget_stop" and r["phase"] == "train_s40" and launched == [], r
+        # (2) a job fails in train_s41 -> its sibling still ran, nothing later launched
+        r = RN.run(RN.build_phases(models, root), fake_launch(fail="SDl_s41"), lambda: 7.85, st)
+        assert r["status"] == "failed" and r["phase"] == "train_s41" and [tuple(x) for x in r["failed_jobs"]] == [("SDl_s41", 1)], r
+        assert launched == ["SDd_s40", "SDl_s40", "SDd_s41", "SDl_s41"], launched
+        # (3) budget check uses the CURRENT ledger at each phase: stops at train_R when the ledger has grown
+        launched.clear()
+        ledger = iter([7.85, 8.5, 9.55])                                     # train_s41, lik_DL, train_R
+        r = RN.run(RN.build_phases(models, root), fake_launch(dens={"41": 0.95}), lambda: next(ledger), st)
+        assert r["status"] == "budget_stop" and r["phase"] == "train_R", r
+        assert launched == ["SDd_s41", "SDl_s41", "lik_s40", "lik_s41"], launched          # train_s40 skipped: outputs exist
+        assert os.path.exists(os.path.join(root, "SDr_s41_SKIPPED_R3.json")) and os.path.exists(os.path.join(root, "SDr_s40_graph.pt"))
+        g = torch.load(os.path.join(root, "SDr_s40_graph.pt"))
+        G = np.zeros((24, 24)); G[:, :7] = 1
+        assert torch.equal(g, SD.random_graph(float(G[SD.OFFDIAG.numpy()].mean()), RN.SEED_RM + 40))   # SDl's off-diagonal density
+        # (4) resume to completion: SDr only at seed 40; cpu phase finalize writes CPU_DONE
+        launched.clear()
+        fin = lambda: open(os.path.join(root, "CPU_DONE"), "w").close()
+        r = RN.run(RN.build_phases(models, root), fake_launch(), lambda: 7.85, st, finalize=fin)
+        assert r["status"] == "complete", r
+        assert launched[:2] == ["SDr_s40", "lik_s40"] and "SDr_s41" not in launched and launched[2:4] == ["struct_s40", "struct_s41"], launched
+        assert launched[4:6] == ["gen_s40", "gen_s41"] and sorted(launched[6:]) == ["score_s40", "score_s41", "sem_s40", "sem_s41"], launched
+        launched.clear()
+        assert RN.run(RN.build_phases(models, root), fake_launch(), lambda: 7.85, st, finalize=fin)["status"] == "complete" and launched == []
+    finally:
+        H.require_gpu_approval, SE.MARK = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(ok=True)
 
 
 def main():

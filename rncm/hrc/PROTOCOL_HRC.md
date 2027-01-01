@@ -1025,9 +1025,10 @@ confirm2, confirm3 and the Study 1 pool stay sealed. No §4, §11, §12 or §13 
 
 - **Design rationale:** `hrc/PROPOSAL_HRC_SELECTIVE.md` §2–§7.
 - **Code:**
-  - `hrc/hrc_sd.py` (model, gates, schedule, revision);
+  - `hrc/hrc_sd.py` (model, gates, schedule, revision, the S1 budget check);
   - `hrc/hrc_sd_train.py` (fine-tuning);
-  - `hrc/hrc_sd_eval.py` (this section's measurements and `decide`).
+  - `hrc/hrc_sd_eval.py` (this section's measurements, `decide`, `labels`);
+  - `hrc/hrc_sd_run_s1.py` (the runner: §14.2 order, §14.6 budget condition).
 - **Tests:** `tests/test_hrc.py::sd_*`, all CPU; all must pass before launch.
 
 ### 14.1 Question
@@ -1075,7 +1076,7 @@ Notation:
 
 | stage | device | contexts | what |
 |---|---|---|---|
-| `lik` | GPU | dev2 0..1023 | **(a) any-order plan NLL** of z*: 8 masks per context, k ~ U{1..24} hidden slots, nats per context = 24 × mean CE over the hidden slots, averaged over the masks. The masks come from a CPU generator seeded 62_001·10⁵ + context id, so they are identical for every arm and device. **(b) gated bound:** rec_full (dense video path, `hrc_lik.lik_stats`, E2's `item_lik` keys 44_001, 4 masks) + Σ KL(q1 ‖ p_G(z1 \| c)) + Σ KL(q2 ‖ p_G(z2 \| c, z1)) on the same posterior draws. **(c)** leave-one-out CE (graph colouring). **(d)** G, P(open), and z* on 0..2047 |
+| `lik` | GPU | dev2 0..1023 | **(a) random-mask plan conditional cross-entropy (RM-CE)** of z*: 8 masks per context, k ~ U{1..24} hidden slots, nats per context = 24 × mean CE over the hidden slots, averaged over the masks. The masks come from a CPU generator seeded 62_001·10⁵ + context id, so they are identical for every arm and device. **(b) gated bound:** rec_full (dense video path, `hrc_lik.lik_stats`, E2's `item_lik` keys 44_001, 4 masks) + Σ KL(q1 ‖ p_G(z1 \| c)) + Σ KL(q2 ‖ p_G(z2 \| c, z1)) on the same posterior draws. **(c)** leave-one-out CE (graph colouring). **(d)** G, P(open), and z* on 0..2047 |
 | `struct` | GPU, fp32 | dev2 0..255 | **SDd only:** I[c, i, j] = KL( p_D(z_j \| c, z*_{−j}) ‖ p_D(z_j \| c, z*_{−{i,j}}) ), exact over the 256 codes. This is the information slot i's value adds about slot j in the dense model of the same seed and fine-tune, in the leave-one-out configuration revision uses. 300 plan passes per context |
 | `sem` | CPU | probes on 0..2047, gates on 0..255 | **per-slot digit attribution** from the arm's own z*: ridge (α = 1, 2-fold by context parity). gain_d(s) = R²(lin + one-hot z*_s → digit d's positions at frames 5..14) − R²(lin → same), where lin is the standardized simulator state at frame 4 plus frame-4 positions. Slot s is attributed to digit d if gain_d ≥ 0.01 and gain_d ≥ 2·max(gain_other, 0); otherwise unattributed |
 | `gen` | GPU | E2's fwd2 protocol: 0..2047 (keys 41_001 / 41_501); COV on 0..255 × 16 (41_002 / 41_502) | configurations: SDl with SD-generate (≤ 4 plan passes, measured); SDl, SDd and SDr with the fixed 2 + 2 schedule on the gated plan prior; SDr with SD-generate. COV only for SDl·SD-generate, SDl·2+2 and SDd·2+2. All then use E2's 4-pass realization |
@@ -1085,10 +1086,24 @@ Notation:
 - The bound's prior terms use E2's factorization p(z1 | c)·p(z2 | c, z1): every slot of a level is predicted with that
   whole level hidden. So within-level edges and fine→coarse edges **cannot affect the bound**. A random graph and a
   learned graph could have the same bound.
-- The any-order plan NLL exercises every edge. It is therefore the structure test.
+- The RM-CE exercises every edge. It is therefore the structure test.
 - The gated bound is the guard against a likelihood cost of selectivity (and against posterior codes adapting so that
   the plan becomes trivially predictable).
 - The code agreement between arms (share of equal z*) is reported alongside.
+
+**What RM-CE is, and what it is not** (terminology fixed 2026-12-31, before any result; used in this section, in
+`s1.json` as `plan_rmce`, and in any write-up):
+
+RM-CE(c) = (1/8) Σ_m 24 · mean_{j ∈ H_m} −log p_G(z*_j | c, z*_{V_m}),   |H_m| ~ U{1..24}, H_m uniform given its size.
+
+- It predicts every hidden slot from the visible ones, in one pass per mask.
+- With this weighting it has the form of the any-order (ARDM) Monte-Carlo estimator of the order-averaged
+  autoregressive NLL. It is still **not reported as a plan likelihood**, for three reasons:
+  - it is evaluated on posterior-argmax codes, not as part of a bound on the data;
+  - the gated conditionals need not be consistent with a single joint distribution;
+  - 8 masks give a noisy per-context value.
+- R1a's and R2's thresholds (0.5 and 1.0 nats per context) are defined **for this estimator**.
+- Likelihood claims about the cost of learning dependencies rest on the gated bound (R1b), which is a bound.
 
 **Why SDd is the reference for I.** Under SDl's own gates, a closed edge has I = 0 by construction (test
 `sd_closed_edge_no_leak_cpu`). SDd is the same architecture and fine-tune with every edge available.
@@ -1099,15 +1114,48 @@ Per seed, with paired differences over contexts (bootstrap, 2,000 resamples, 95%
 
 | rule | statistic | pass if |
 |---|---|---|
-| **R1a** no plan cost | plan NLL(SDl) − plan NLL(SDd) | point estimate ≤ **+0.5** nats per context |
+| **R1a** no plan cost | RM-CE(SDl) − RM-CE(SDd) | point estimate ≤ **+0.5** nats per context |
 | **R1b** no bound cost | gated bound(SDl) − gated bound(SDd) | point estimate ≤ **+0.5** nats per context |
-| **R2** beats random structure | plan NLL(SDr) − plan NLL(SDl) | point estimate ≥ **+1.0** nats per context **and** CI lower bound > 0 |
+| **R2** beats random structure | RM-CE(SDr) − RM-CE(SDl) | point estimate ≥ **+1.0** nats per context **and** CI lower bound > 0 |
 | **R3** selective | SDl mean binary density, dev2 0..1023 | in **[0.02, 0.90]** |
 
 - **GO_S2** if R1a, R1b, R2 and R3 all pass at **both** seeds.
 - If SDr was not trained at a seed (R3 failed there), R2 fails at that seed.
 - **If GO_S2 is false:** S2 is not run. λ is not changed and nothing is re-run without approval. The results are
   reported as they are. Which of F1, F2, F4 or F5 occurred is stated from the readouts below.
+
+**Outcome classes** (per seed; `hrc_sd_eval.outcome`, evaluated in this order; added 2026-12-31 at the user's request,
+before any result; a restatement of the rule above, not a new threshold):
+
+| class | condition | reading | S2 |
+|---|---|---|---|
+| **4** likelihood cost | R1a or R1b fails | learning the structure costs more than 0.5 nats per context | no |
+| **3** almost fully connected | R1 passes; density > 0.90 | the model benefits from dependencies but has not learned useful selectivity | no |
+| **5** collapse | R1 passes; density < 0.02 | gates all closed (F1) | no |
+| **2** sparse but like random | R1 passes; density in [0.02, 0.90]; R2 fails | sparsity alone is not enough: the model has not learned *which* dependencies matter | no |
+| **1** learned graph wins | R1 passes; density in [0.02, 0.90]; R2 passes | RM-CE close to dense, better than matched random, selective | yes, if at both seeds |
+
+- GO_S2 ⇔ class 1 at both seeds. `decide` asserts this equivalence.
+- Seeds in different classes are reported separately.
+- For class 1, agreement with the measured dependencies (§14.4a, mechanistic) is hoped for but not required.
+
+### 14.4a What each result licenses (added 2026-12-31 at the user's request, before any result)
+
+GO_S2 is unchanged. It rests on *predictive* structure only. Three different findings are kept separate, in `s1.json`
+under `claims` (`hrc_sd_eval.labels`) and in any write-up:
+
+| claim | evidence | label true if |
+|---|---|---|
+| **predictive structure** | R2 | the learned graph predicts the plan better (RM-CE) than a random graph of equal density |
+| **mechanistic structure** | §14.5.1 | SDl's pooled AUROC against the dense model's measured I ≥ 0.60 with CI above 0.5, and SDr's CI includes 0.5 |
+| **semantic structure** | §14.5.2 | SDl's CI of (cross-digit − within-digit open rate) is entirely below 0, and SDr's is not |
+
+- A passing R2 licenses **only** the predictive claim.
+- The mechanistic and semantic claims are made only when their own labels are true.
+- In this exploratory experiment they remain secondary readouts and do not gate S2. No training arm is added for
+  them.
+- If S2 runs on a graph without mechanistic support, S2's results are reported as resting on predictive structure
+  alone.
 
 ### 14.5 Secondary readouts (reported; not gating; labels fixed here)
 
@@ -1140,29 +1188,60 @@ Per seed, with paired differences over contexts (bootstrap, 2,000 resamples, 95%
    - SDl vs SDr (both schedules);
    - SDd·2+2 vs E2's existing fwd2.
    - **F5 label "architecture change is a confound":** SDd·2+2 − E2 LEGAL < −0.03.
-6. **Training curves:** density, plan NLL, leave-one-out CE and video terms at every validation step.
+6. **Training curves:** density, RM-CE, leave-one-out CE and video terms at every validation step.
 7. **Also reported:** active slots (gated KL per slot > 0.1) and code agreement with SDd.
 
 **Prediction** (proposal §11, written before any result):
-- SDl ends at 10–40% density, with plan NLL within 0.5 nats of SDd and clearly better than SDr.
+- SDl ends at 10–40% density, with RM-CE within 0.5 nats of SDd and clearly better than SDr.
 - Cross-digit motion edges are mostly closed.
 
 ### 14.6 Compute and the approval requested
 
 **Estimate** (scaled from E2's measured 2.14 union h for 14,118 steps with 2 concurrent seeds, +12.5% for the L rows,
-plus a margin for the gated plan rows' explicit-softmax attention):
+plus a margin for the gated plan rows' explicit-softmax attention; both seeds' evaluation jobs run concurrently):
 
-| item | union GPU-h |
-|---|---|
-| training: 3 concurrent pairs × ≈ 0.5 | ≈ 1.5 |
-| `lik` + `struct` + `gen`, both seeds (B-opp's measured 0.21 h for ≈ 160k realization passes scales to ≈ 0.3 h here) | ≈ 0.3 |
-| **total** | **≈ 1.6–1.9** |
+| runner phase | jobs (concurrent) | estimate, union GPU-h (`hrc_sd.S1_EST_H`) |
+|---|---|---|
+| `train_s40` | SDd_s40 ‖ SDl_s40 | 0.55 |
+| `train_s41` | SDd_s41 ‖ SDl_s41 | 0.55 |
+| `lik_DL` | `lik` s40 ‖ s41 | 0.07 |
+| `train_R` | SDr_s40 ‖ SDr_s41 (seeds passing R3) | 0.55 |
+| `lik_R` | `lik` for those seeds | 0.04 |
+| `struct` | `struct` s40 ‖ s41 | 0.05 |
+| `gen` | `gen` s40 ‖ s41 (last: no rule depends on it) | 0.15 |
+| **total** | | **1.96** |
 
-**Allowance requested: 2.2 union GPU-h.**
-- The ledger was at 7.85 h when this section was written, so the **hard limit is 10.05 h**. Every GPU stage of
-  `hrc_sd_eval.py` refuses to start at or above it.
-- No job is launched if the ledger plus that job's estimate would exceed the limit. A running job finishes.
-- The 16-hour cap is unchanged. After S1, at most 5.95 h would remain.
+**Allowance requested: 2.2 union GPU-h.** The ledger was at 7.85 h when this section was written, so the **hard limit
+is 10.05 h**.
+
+**Enforcement** (strengthened 2026-12-31 at the user's request, before any launch):
+- A GPU job or phase starts **only if current ledger + its estimate ≤ 10.05 h** (`hrc_sd.s1_budget_check`). A
+  current ledger below the limit is not sufficient.
+- The condition is checked at three points:
+  - by the runner, before every GPU phase, against the ledger at that moment;
+  - by every GPU stage of `hrc_sd_eval.py` (`gpu_guard`, with the phase estimate passed as `--est_h`);
+  - by `hrc_sd_train.py` on the GPU (`--est_h`).
+- If the condition fails, the runner stops cleanly **before launching anything**.
+- A running job is not interrupted by the budget check.
+- The phases are ordered so the gating measurements (training, then `lik`) come first.
+- The approval-marker requirements are unchanged. The runner, the trainer and the evaluation's GPU stages all refuse
+  without `runs/hrc/SD_S1_APPROVED` (and the Phase B GPU approval).
+- **Failure:** if any job exits non-zero (e.g. the trainer's non-finite-loss stop), or a phase ends without its
+  outputs, the runner lets the other job of that phase finish, writes `runs/hrc/sd_s1/runner_status.json` and stops.
+  No later phase is launched.
+- Re-running the runner skips completed phases (training resumes from its checkpoint). It is re-run only with
+  approval.
+- CPU test: `sd_s1_runner_cpu`. It covers missing approval; a constructed ledger of 9.6 h where the next phase's
+  0.55 h would exceed the limit (nothing launched); a ledger that grows between phases (stop at `train_R`); a failing
+  job (no later phase); and skipping SDr where SDl fails R3.
+
+The 16-hour cap is unchanged. After S1, at most 5.95 h would remain.
+
+**Changes before launch** (all 2026-12-31, before any S1 result):
+1. "Plan NLL" renamed **RM-CE**; its definition and limits are stated in §14.3. Thresholds unchanged.
+2. §14.4a added: predictive, mechanistic and semantic claims kept separate. GO_S2 unchanged.
+3. The outcome classes were added to §14.4 (a restatement of the rule).
+4. The budget condition was strengthened to ledger + estimate ≤ limit, at every GPU job, and the runner was written.
 
 No threshold, size, key or rule in this section may change after any S1 result. Any change before launch is listed
 here with its date.

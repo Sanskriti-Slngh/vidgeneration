@@ -171,7 +171,7 @@ L = L_E2 + L_L + λ · E_c[ Σ_{i≠j} P(g_ij(c) ≠ 0) ]
 
 **Likelihood status.** The video likelihood bound (ARDM) is evaluated on video rows and is unaffected. The plan prior
 is still a set of any-order conditionals. With binary evaluation gates, it is a *restricted* conditional family whose
-log-likelihood is evaluated exactly as before, so plan NLL is comparable across arms. The λ-term is a structure prior,
+log-likelihood is evaluated exactly as before. The random-mask plan conditional cross-entropy (RM-CE; PROTOCOL §14.3) is therefore comparable across arms; it is not reported as a plan likelihood. The λ-term is a structure prior,
 not part of a bound.
 
 ---
@@ -228,7 +228,7 @@ realization passes, untargeted remasking.
 
 | # | failure | detection | response |
 |---|---|---|---|
-| F1 | gates all close (λ too strong) | density < 2%, plan NLL of L ≫ D | report; no re-tuning without approval |
+| F1 | gates all close (λ too strong) | density < 2%, RM-CE of L ≫ D | report; no re-tuning without approval |
 | F2 | gates all open (λ too weak) | density > 90% | report; selectivity untestable at this λ |
 | F3 | **redundancy shortcuts**: edges between redundant copies dominate | edge mass correlates with the slots' marginal code MI; ablating one of a redundant pair leaves NLL unchanged | report the share of edge mass on redundant pairs; interpret structure only on the rest |
 | F4 | static structure (G ignores c) | variance of σ(α_ij) over contexts ≈ 0 for all edges | report "static graph"; the z-dependent extension becomes a candidate |
@@ -261,7 +261,7 @@ All arms train the L role. D isolates the architecture change; Rm isolates *whic
 evaluation.
 
 *Measurements:*
-1. Plan NLL and the video ARDM bound on dev2 0..1023.
+1. RM-CE (random-mask plan conditional cross-entropy) and the video ARDM bound on dev2 0..1023.
 2. Gate density and context variability.
 3. **Structure validity:** AUROC of G_ij against the model's own measured I_ij(c, O). Exact over 256 codes; CPU;
    256 contexts.
@@ -272,7 +272,7 @@ evaluation.
    (L, D, E2).
 
 *Draft rule, to be preregistered as PROTOCOL §14 before launch:* S2 proceeds only if, at both seeds,
-- L's plan NLL ≤ D's + 0.5 nats per context;
+- L's RM-CE ≤ D's + 0.5 nats per context;
 - L beats Rm by ≥ 1.0 nat per context (CI > 0);
 - density is in [2%, 90%].
 
@@ -418,7 +418,7 @@ result (S1) alone is a modest, workshop-level contribution.
 - So S4 is likely needed for a main-track paper, and S1–S2 on the current domain are best read as the cheap
   feasibility gate.
 
-**Prediction, written before any result:** L ends at 10–40% density with plan NLL within 0.5 nats of D and clearly
+**Prediction, written before any result:** L ends at 10–40% density with RM-CE within 0.5 nats of D and clearly
 better than Rm. Cross-digit motion edges are mostly closed. S2 gives a small positive effect at most, below the +0.03
 margin over PLAN reranking, on this domain.
 
@@ -451,15 +451,21 @@ margin over PLAN reranking, on this domain.
   GPU stages refuse without `runs/hrc/SD_S1_APPROVED` and at or above the ledger limit of 10.05 h.
 - Tests: `sd_s1_metrics_cpu`, `sd_s1_dep_info_and_fixed22_cpu` and `sd_s1_eval_pipeline_cpu`.
 - **Changes from the §7 draft, all made before any result:**
-  - The structure test (R2) uses the any-order plan NLL. E2's factorized bound cannot see within-level or
+  - The structure test (R2) uses the RM-CE. E2's factorized bound cannot see within-level or
     fine→coarse edges, so a gated-bound guard (R1b) is added.
   - I_ij is measured on SDd, because SDl's own closed edges have I = 0 by construction.
   - Identity is dropped from the semantic attribution, because z contains no identity.
   - Hh is not part of S1.
   - The compute allowance is 2.2 h, not 1.7 h (§14.6).
 
+**Added after review (2026-12-31, before any result):**
+- "Plan NLL" is renamed RM-CE everywhere (the estimator is unchanged).
+- The predictive, mechanistic and semantic structure claims are kept separate (PROTOCOL §14.4a).
+- Outcome classes 1–5 are defined in §14.4; GO_S2 is class 1 at both seeds.
+- `hrc/hrc_sd_run_s1.py` is the S1 runner. A GPU phase starts only if the ledger plus its estimate is at most 10.05 h.
+  It stops cleanly on a failed job. Test: `sd_s1_runner_cpu`.
+
 **Not implemented yet:**
-- the S1 runner (the launch order of §14.2, with the ledger check before each job);
 - the S2 evaluation harness with its equal-pass controls;
 - the S3 value head.
 

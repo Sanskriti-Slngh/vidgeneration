@@ -37,6 +37,15 @@ N_L, W_L = 4, 1.0                       # leave-few-out rows per step; weight of
 B0 = 3.0                                # gate-logit initialization (P(open) ~ 0.99; eval gates all open)
 TAG_SD, TAG_RV = 840, 841
 MODES = ("dense", "learned", "fixed")
+# S1 compute protection (PROTOCOL_HRC.md §14.6): a GPU job may start only if ledger + its estimate <= the limit
+S1_LEDGER_LIMIT_H = 10.05       # ledger 7.85 h at preregistration + the S1 allowance of 2.2 union GPU-h
+S1_EST_H = dict(train_pair=0.55, lik_DL=0.07, lik_R=0.04, struct=0.05, gen=0.15)   # union h, both seeds concurrent
+
+
+def s1_budget_check(total_h, est_h, limit_h=S1_LEDGER_LIMIT_H):
+    """-> (ok, message). ok iff the current ledger plus the job's estimate stays within the S1 limit."""
+    ok = float(total_h) + float(est_h) <= float(limit_h) + 1e-9
+    return ok, f"ledger {float(total_h):.3f} h + estimate {float(est_h):.3f} h {'<=' if ok else '>'} S1 limit {float(limit_h):.2f} h"
 
 
 class PlanCalls:
@@ -443,7 +452,7 @@ def sd_revise(model, ctx, ids, z, commit, g, seed, tau_d=math.log(2), tau_r=math
 # ------------------------------------------------------------------------------------------------ evaluation statistics
 @torch.no_grad()
 def sd_plan_stats(model, ctx, codes, mode, seed=61_001, n_masks=2):
-    """plan prior statistics on posterior-argmax codes z*: ARDM plan NLL over the 24 slots (nats per context), the
+    """plan prior statistics on posterior-argmax codes z*: random-mask plan conditional cross-entropy (RM-CE) over the 24 slots (nats per context), the
     rates KL1 (z1 | c) and KL2 (z2 | c, z1*), the leave-one-out CE, binary gate density and context variability."""
     was = model.training
     model.eval()
@@ -472,7 +481,7 @@ def sd_plan_stats(model, ctx, codes, mode, seed=61_001, n_masks=2):
     loo = -lpl.gather(-1, z[..., None])[..., 0].mean(1)
     off = OFFDIAG.to(dev)
     dens = g[:, off].mean(1)
-    out = dict(plan_nll_ardm=float(nll.mean()), kl1=float(kl1.mean()), kl2=float(kl2.mean()), loo_ce_per_slot=float(loo.mean()),
+    out = dict(plan_rmce=float(nll.mean()), kl1=float(kl1.mean()), kl2=float(kl2.mean()), loo_ce_per_slot=float(loo.mean()),
                density=float(dens.mean()), density_std_over_contexts=float(dens.std()) if B > 1 else 0.0,
                colour_passes=float(npass.float().mean()))
     if mode == "learned":

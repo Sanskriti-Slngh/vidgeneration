@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2026-12-31 16:20:52",
+ "_at": "2026-12-31 17:03:52",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -346,35 +346,35 @@
   "result": {
    "ok": true
   },
-  "sec": 7.6
+  "sec": 3.3
  },
  "sd_dense_init_and_load_cpu": {
   "ok": true,
   "result": {
    "missing": 7
   },
-  "sec": 8.3
+  "sec": 2.5
  },
  "sd_gradient_paths_cpu": {
   "ok": true,
   "result": {
    "ok": true
   },
-  "sec": 20.8
+  "sec": 6.7
  },
  "sd_legacy_equivalence_cpu": {
   "ok": true,
   "result": {
    "loss": 11.521770477294922
   },
-  "sec": 10.6
+  "sec": 6.1
  },
  "sd_schedule_cpu": {
   "ok": true,
   "result": {
    "ok": true
   },
-  "sec": 8.8
+  "sec": 4.0
  },
  "sd_colouring_loo_exact_cpu": {
   "ok": true,
@@ -385,7 +385,7 @@
     7
    ]
   },
-  "sec": 37.2
+  "sec": 8.6
  },
  "sd_revise_rules_cpu": {
   "ok": true,
@@ -396,7 +396,7 @@
     2
    ]
   },
-  "sec": 16.5
+  "sec": 9.0
  },
  "sd_train_resume_cpu": {
   "ok": true,
@@ -408,9 +408,11 @@
     "plan_kl1",
     "plan_kl2",
     "plan_loo_ce_per_slot"
-   ]
+   ],
+   "resume_elements_differing": 0,
+   "resume_elements_total": 15497952
   },
-  "sec": 374.9
+  "sec": 386.3
  },
  "sd_s1_metrics_cpu": {
   "ok": true,
@@ -427,7 +429,7 @@
     -0.032
    ]
   },
-  "sec": 0.5
+  "sec": 0.4
  },
  "sd_s1_dep_info_and_fixed22_cpu": {
   "ok": true,
@@ -435,23 +437,32 @@
    "I_mean": 1e-05,
    "passes_sd": 4.0
   },
-  "sec": 183.6
+  "sec": 158.7
  },
  "sd_s1_eval_pipeline_cpu": {
   "ok": true,
   "result": {
    "decision40": {
     "complete": true,
-    "R1a_plan_nll": true,
+    "R1a_plan_rmce": true,
     "R1b_bound": true,
     "R2_beats_random": true,
     "R3_density": true,
     "Rm_trained": true,
-    "pass_all": true
+    "pass_all": true,
+    "outcome": 1,
+    "outcome_text": "learned graph wins: RM-CE close to dense, better than matched random, selective density -> S2 justified"
    },
    "auroc_SDl": 0.512253743104807,
    "density_SDl": 0.489
   },
-  "sec": 248.2
+  "sec": 264.0
+ },
+ "sd_s1_runner_cpu": {
+  "ok": true,
+  "result": {
+   "ok": true
+  },
+  "sec": 0.1
  }
 }
