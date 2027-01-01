@@ -529,26 +529,33 @@ def decide(res):
     return out
 
 
+def _est_ci(x, est_key):
+    """(estimate, ci95) of a readout, or None if either is missing."""
+    if not isinstance(x, dict) or x.get(est_key) is None or x.get("pooled_ci95" if est_key == "pooled" else "ci95") is None:
+        return None
+    return x[est_key], x["pooled_ci95" if est_key == "pooled" else "ci95"]
+
+
 def labels(r, rules):
     """§14.4a / §14.5: the three structure claims of one seed, kept separate, plus the F4 and F5 labels.
     predictive  = R2 (beats a matched random graph on RM-CE)
     mechanistic = SDl pooled AUROC vs the dense model's measured I >= 0.60 with CI above 0.5, and SDr's CI includes 0.5
-    semantic    = SDl's CI of (cross-digit - within-digit open rate) entirely below 0, and SDr's is not"""
+    semantic    = SDl's CI of (cross-digit - within-digit open rate) entirely below 0, and SDr's is not
+    A claim needs BOTH arms' estimates and CIs: a missing SDl or SDr (comparator) readout gives None, never True."""
     out = dict(predictive=bool(rules.get("R2_beats_random", False)) if rules.get("complete") else None)
     st = r.get("structure", {})
-    l, rr = st.get("SDl"), st.get("SDr")
-    if l and rr and l.get("pooled") is not None and "pooled_ci95" in l:
-        r_ci = rr.get("pooled_ci95")
-        out["mechanistic"] = bool(l["pooled"] >= 0.60 and l["pooled_ci95"][0] > 0.5 and
-                                  (r_ci is None or r_ci[0] <= 0.5 <= r_ci[1]))
-    else:
+    l, rr = _est_ci(st.get("SDl"), "pooled"), _est_ci(st.get("SDr"), "pooled")
+    if l is None or rr is None:
         out["mechanistic"] = None
-    se = r.get("semantic", {})
-    ls, rs = se.get("SDl", {}).get("cross_minus_within"), se.get("SDr", {}).get("cross_minus_within")
-    if ls is not None:
-        out["semantic"] = bool(ls["ci95"][1] < 0 and not (rs is not None and rs["ci95"][1] < 0))
     else:
+        out["mechanistic"] = bool(l[0] >= 0.60 and l[1][0] > 0.5 and rr[1][0] <= 0.5 <= rr[1][1])
+    se = r.get("semantic", {})
+    ls = _est_ci(se.get("SDl", {}).get("cross_minus_within"), "est")
+    rs = _est_ci(se.get("SDr", {}).get("cross_minus_within"), "est")
+    if ls is None or rs is None:
         out["semantic"] = None
+    else:
+        out["semantic"] = bool(ls[1][1] < 0 and not rs[1][1] < 0)
     arm = r.get("arms", {}).get("SDl")
     out["static_graph"] = bool(arm["edges_varying_over_contexts_share"] < 0.01) if arm else None
     out["F5_architecture_confound"] = r.get("generation", {}).get("F5_architecture_confound")

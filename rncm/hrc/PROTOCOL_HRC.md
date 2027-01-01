@@ -1151,6 +1151,8 @@ under `claims` (`hrc_sd_eval.labels`) and in any write-up:
 | **semantic structure** | §14.5.2 | SDl's CI of (cross-digit − within-digit open rate) is entirely below 0, and SDr's is not |
 
 - A passing R2 licenses **only** the predictive claim.
+- A mechanistic or semantic label needs **both** SDl's and SDr's estimates and CIs. A missing comparator gives
+  None (no claim), never a pass (user correction before launch, 2026-12-31).
 - The mechanistic and semantic claims are made only when their own labels are true.
 - In this exploratory experiment they remain secondary readouts and do not gate S2. No training arm is added for
   them.
@@ -1242,6 +1244,8 @@ The 16-hour cap is unchanged. After S1, at most 5.95 h would remain.
 2. §14.4a added: predictive, mechanistic and semantic claims kept separate. GO_S2 unchanged.
 3. The outcome classes were added to §14.4 (a restatement of the rule).
 4. The budget condition was strengthened to ledger + estimate ≤ limit, at every GPU job, and the runner was written.
+5. The mechanistic and semantic labels require both arms' estimates and CIs; a missing comparator gives None
+   (`labels`; test `sd_s1_metrics_cpu`).
 
 No threshold, size, key or rule in this section may change after any S1 result. Any change before launch is listed
 here with its date.

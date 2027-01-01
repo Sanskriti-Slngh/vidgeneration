@@ -1154,13 +1154,35 @@ def sd_s1_metrics_cpu():
     assert SE.decide(mk(ok, pl=0.6))["40"]["outcome"] == 4 and SE.decide(mk(ok, dens=0.01))["40"]["outcome"] == 5
     # the three claims are separate: predictive (R2) without mechanistic or semantic support
     r = dict(structure=dict(SDl=dict(pooled=0.55, pooled_ci95=[0.52, 0.58]), SDr=dict(pooled=0.5, pooled_ci95=[0.48, 0.52])),
-             semantic=dict(SDl=dict(cross_minus_within=dict(est=-0.01, ci95=[-0.05, 0.02]))),
+             semantic=dict(SDl=dict(cross_minus_within=dict(est=-0.01, ci95=[-0.05, 0.02])),
+                           SDr=dict(cross_minus_within=dict(est=0.0, ci95=[-0.03, 0.04]))),
              arms=dict(SDl=dict(edges_varying_over_contexts_share=0.2)))
     lb = SE.labels(r, SE.decide(mk(ok))["40"])
     assert lb["predictive"] is True and lb["mechanistic"] is False and lb["semantic"] is False and lb["static_graph"] is False
     r["structure"]["SDl"] = dict(pooled=0.7, pooled_ci95=[0.65, 0.75]); r["semantic"]["SDl"]["cross_minus_within"]["ci95"] = [-0.2, -0.1]
     lb = SE.labels(r, SE.decide(mk(bad))["40"])
     assert lb["predictive"] is False and lb["mechanistic"] is True and lb["semantic"] is True
+    # a missing comparator (SDr) readout, estimate or CI gives None, never True (user correction before launch)
+    import copy
+    for drop in ("arm", "est", "ci"):
+        q = copy.deepcopy(r)
+        if drop == "arm":
+            del q["structure"]["SDr"]; del q["semantic"]["SDr"]
+        elif drop == "est":
+            q["structure"]["SDr"]["pooled"] = None; del q["semantic"]["SDr"]["cross_minus_within"]["est"]
+        else:
+            del q["structure"]["SDr"]["pooled_ci95"]; q["semantic"]["SDr"]["cross_minus_within"]["ci95"] = None
+        lq = SE.labels(q, SE.decide(mk(ok))["40"])
+        assert lq["mechanistic"] is None and lq["semantic"] is None and lq["predictive"] is True, (drop, lq)
+        q = copy.deepcopy(r); del q["semantic"]["SDr"]["cross_minus_within"]              # comparator present, readout absent
+        assert SE.labels(q, SE.decide(mk(ok))["40"])["semantic"] is None
+    q = copy.deepcopy(r); del q["structure"]["SDl"]["pooled_ci95"]; q["semantic"]["SDl"] = {}
+    lq = SE.labels(q, SE.decide(mk(ok))["40"])
+    assert lq["mechanistic"] is None and lq["semantic"] is None                              # missing SDl side as well
+    q = copy.deepcopy(r); q["semantic"]["SDr"]["cross_minus_within"]["ci95"] = [-0.2, -0.1]  # SDr also suppressed
+    assert SE.labels(q, SE.decide(mk(ok))["40"])["semantic"] is False
+    q = copy.deepcopy(r); q["structure"]["SDr"]["pooled_ci95"] = [0.55, 0.6]                  # SDr also "matches"
+    assert SE.labels(q, SE.decide(mk(ok))["40"])["mechanistic"] is False
     assert SE.labels({}, dict(complete=False)) == dict(predictive=None, mechanistic=None, semantic=None, static_graph=None, F5_architecture_confound=None)
     import hrc_sd as SD
     assert SD.s1_budget_check(7.85, 2.2)[0] and not SD.s1_budget_check(7.86, 2.2)[0] and not SD.s1_budget_check(9.6, 0.55)[0]
