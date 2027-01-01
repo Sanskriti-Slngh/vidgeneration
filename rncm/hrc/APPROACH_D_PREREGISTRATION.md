@@ -1,5 +1,10 @@
 # Approach D: preregistration (SD-HRC)
 
+> **Post-result notice (added 2027-01-01, after D1).** D1 is complete: A PASS, A-SUFFICIENT not met, C1 PASS, C2 FAIL,
+> reading **R2**. D3 was not run, and no generative improvement has been established. The outcome is recorded in
+> **§10**, below everything else, and in `APPROACH_D_POSTMORTEM.md`. Nothing in §0–§9 was changed: they remain the
+> record as written before the results (the original status lines below included).
+
 - **Status:** APPROVED 2027-01-01 (option A, 1.90 union GPU-h; 2.20 after run 1; §0). Proposed 2026-12-31, branch `sd-approach-d`. Written after D0 (§15.4) and **before any Approach D
   training or result**.
 - **D0b pilot:** the arm set, including the block-matched control as the primary structural control, was fixed and
@@ -332,3 +337,61 @@ Never licensed by D:
 - Rules are applied mechanically by `decide()`. Its tests (`sd_d_decide_cpu`) are committed before any GPU phase.
 - The outcome section (§16.x of PROTOCOL_HRC.md) is written after all results, with nothing above it changed.
 - The D0 and S1 results and files are untouched.
+
+## 10. Post-result record (added 2027-01-01 after D1 was complete; nothing above was changed)
+
+This section is separate from the preregistration proper. It records what happened and how the rules above applied.
+It changes no hypothesis, threshold, set, key or rule.
+
+### 10.1 Execution
+
+- **Run 1:** every arm stopped at step 250 under the original §7.4. Preserved in `results/hrc/sd_d/run1_safety_stop/`.
+- **Amendment 1** (§0) then moved the damage decision to the final step.
+- **Run 2:** all 8 arms completed 1,000 steps. The final-step damage was −2.1 to −3.1 nats for every arm, so no arm
+  failed.
+- **Evaluation:** RM-CE, generation, scoring and analysis completed, with generation approved separately.
+- **Compute:** 1.1886 union GPU-h of the 2.20 h allowance (ledger 9.3672 → 10.5558 h).
+- **Superseded rules** (for readers of §0–§9):
+  - §7.4's step-250/500 trigger, replaced by amendment 1;
+  - §0's first D_LIMIT_H of 11.2672 h and §8's 1.90 h cap, replaced by 2.20 h and 11.5672 h;
+  - §3's "14 rows", which is 15 (clarification 1).
+
+### 10.2 Decisions (`results/hrc/sd_d/d1.json`, applied mechanically by `decide()`; reproduced independently in `results/hrc/sd_d/audit/audit_d1.json`)
+
+| rule | s40 | s41 | decision |
+|---|---|---|---|
+| A: Δ_RM(RANDB, MEAS) ≥ 1.0, CI lower bound > 0 | +1.71 [1.51, 1.90] | +2.10 [1.86, 2.36] | **PASS** |
+| A-SUFFICIENT: retention(MEAS) ≥ 0.75 | 0.718 | 0.808 | **not met** |
+| B (ADAPT) | — | — | **not run**: D3 not authorized (`SD_D3_APPROVED` absent; §0 clarification 2). `d1.json` shows `null` |
+| C1: LEGAL and VREF (MEAS − DENSE) lower bounds ≥ −0.03 | LEGAL −0.001, VREF +0.004 | LEGAL −0.025, VREF +0.007 | **PASS** |
+| C2: MEAS − RANDB and MEAS − EMPTY ≥ 0.02 with lower bound > 0 (self), lower bound > 0 (cross) | no contrast meets it | no contrast meets it | **FAIL** |
+| reading | | | **R2: predictive structure without generative benefit** |
+
+### 10.3 Interpretation and labels
+
+- **Licensed:** "the structure is real and sparse models lose no quality, but in this domain it does not change
+  generated videos" (§6.4, R2). Its next step is "S4 required for any generative claim". S4 is not approved.
+- **Not established:**
+  - any generative improvement from a selective graph;
+  - H-B (D3 not run);
+  - sufficiency of the measured graph (A-SUFFICIENT not met).
+- **Label pre-specified in `APPROACH_D_DESIGN.md` §7 row 10, not applied by `decide()`:**
+  - the sample-versus-argmax agreement was 0.708 (s40) and 0.600 (s41), below 0.9;
+  - C1 and C2 are therefore **"confounded by code mismatch"**.
+- **Post hoc reading (not a preregistered test):** the upper CI bounds of all eight C2 self-decoding contrasts are below
+  the 0.02 benefit margin (largest 0.0195). A benefit of the preregistered size is excluded at 95%, not merely
+  undetected.
+
+### 10.4 Limitations recorded after the result
+
+1. **The random-graph comparison uses one preregistered block-matched graph per seed.**
+   - Every CI is a bootstrap over **contexts**, not over random-graph draws, so A's uncertainty statement does not
+     include draw-to-draw variation.
+   - Untrained D0b draws varied by 0.17 and 0.32 nats, against gaps of 1.60 and 2.36.
+   - Trained variation was not measured.
+2. RANDB matches the block counts, not the degree sequence. At s40 the measured graph has hub sources: out-degree SD
+   3.76 against 1.38.
+3. Two seeds, each a full replication (model, graph, stream).
+4. The secondary metrics' CIs were not produced by the preregistered analysis. They were added with the same bootstrap
+   in `results/hrc/sd_d/d1_secondary_ci.json` and are not gating.
+5. The full audit (implementation, reproduction, bugs versus limitations) is in `APPROACH_D_POSTMORTEM.md`.

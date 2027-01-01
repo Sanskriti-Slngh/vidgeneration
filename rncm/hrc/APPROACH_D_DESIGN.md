@@ -1,6 +1,8 @@
 # Approach D for SD-HRC: design
 
-Status: design (2026-12-31), branch `sd-approach-d`. Not approved, not launched.
+Status (updated 2027-01-01): approved 2027-01-01 (option A; cap 2.20 union GPU-h after run 1); **D1 complete, reading
+R2** (A PASS, C1 PASS, C2 FAIL); D3 not run. See §9 and `APPROACH_D_POSTMORTEM.md`. Original status at writing: "design
+(2026-12-31), branch `sd-approach-d`. Not approved, not launched."
 Companion documents:
 - `APPROACH_D_PREREGISTRATION.md` (hypotheses, rules, budget)
 - `APPROACH_D_IMPLEMENTATION_PLAN.md` (files, tests, runtime)
@@ -292,3 +294,21 @@ ADAPT only, μ (ρ̂ − ρ*).
 - For C, it can establish *non-inferiority* (sparse does not hurt) but is unlikely to establish *benefit*.
 - Its main value for the paper is showing that the S1 collapse was an optimization failure, and that measured sparse
   structure is real and survives training. That makes S4's generative test credible.
+
+## 9. Post-result note (added 2027-01-01 after D1; §1–§8 unchanged)
+
+- **Outcome:** A PASS (+1.71 / +2.10 nats against RANDB), C1 PASS, C2 FAIL: reading R2. A-SUFFICIENT was not met
+  (retention 0.72 / 0.81). D3 was not run.
+- **§7 row 10 applies.** The sample-versus-argmax agreement was 0.71 / 0.60, below 0.9, so C is labelled "confounded by
+  code mismatch". The analysis code did not apply this label; it is recorded in PREREGISTRATION §10.
+- **§7 row 3 occurred as anticipated.** RM-CE improved and generation did not change: "predictive structure without
+  generative benefit". §8's expectation that "the most likely result is A passing and C2 inconclusive or negative" was
+  borne out. C2's upper CI bounds also exclude a benefit of 0.02 (post hoc).
+- **§5, the "14 rows":** the implemented rule gives 15 (PREREGISTRATION §0, clarification 1).
+- **What this design did not control,** found in the audit:
+  - one block-matched draw per seed, so CIs are over contexts only;
+  - RANDB does not match the degree sequence;
+  - graph selection used leave-one-out dependence, but evaluation averages random visibility;
+  - only a third of open edges carry information at a given mask.
+  See `APPROACH_D_POSTMORTEM.md` §3.3.
+- **Next direction (proposal only):** `CONTEXT_DEPENDENT_DEPENDENCIES_DESIGN.md`.

@@ -1,6 +1,15 @@
 # HRC protocol: Phase A (implemented, CPU) and Phase B (prepared, awaiting approval)
 
-**Status (2026-12-30).**
+**Current status (2027-01-01; the title and the 2026-12-30 block below are historical).**
+- This protocol has grown past Phase A / B: Phase B and the later studies §10–§16 were approved and run.
+- Latest completed stage: **Approach D, D1** (§16.5): reading R2, predictive structure without generative benefit.
+  D3 was not run. Nothing is currently running.
+- **Ledger:** `results/hrc/gpu_ledger.json`, cap 16.0 union GPU-h (raised from 8.0 by the user on 2026-12-30); 10.5558 h
+  used on 2027-01-01.
+- **Sealed:** confirm3, confirm2 and the Study 1 pool remain sealed.
+- **Proposed, not approved:** `hrc/CONTEXT_DEPENDENT_DEPENDENCIES_DESIGN.md`.
+
+**Status (2026-12-30; historical).**
 - Phase A is approved and implemented. All CPU correctness tests are in `results/hrc/tests_phaseA.json`.
 - **Phase B is not approved. No GPU training or evaluation has run.** Every GPU entry point refuses to start unless
   `runs/hrc/PHASE_B_APPROVED` exists; this is tested.
@@ -1419,9 +1428,11 @@ before this result (conversation, 2026-12-31), to be fixed in that preregistrati
 - concept encoder and codebook frozen during the fine-tune, so the graph must fit fixed concepts;
 - a matched random graph given the identical training budget.
 
-## 16. Approach D for SD-HRC: proposed preregistration (2026-12-31; written after D0, before any D training or result; NOT approved)
+## 16. Approach D for SD-HRC: preregistration (2026-12-31; written after D0, before any D training or result; approved 2027-01-01; D1 complete)
 
-**Status:** PROPOSED. Full texts:
+**Status (updated 2027-01-01):** approved 2027-01-01 (option A; cap raised to 2.20 union GPU-h after run 1). **D1
+complete: reading R2** (§16.5). D3 not run. The original heading said "proposed preregistration … NOT approved", and the
+original status line read "**Status:** PROPOSED." Full texts:
 - `hrc/APPROACH_D_PREREGISTRATION.md`: binding on approval;
 - `hrc/APPROACH_D_DESIGN.md`;
 - `hrc/APPROACH_D_IMPLEMENTATION_PLAN.md`.
@@ -1490,7 +1501,8 @@ untrained. Approach D asks three separate questions, with separate rules:
   - approval marker;
   - integrity aborts (encoder hash, graph hash, context < 256, non-finite loss);
   - per-arm decoder-damage stop (discovery-context video reconstruction more than 10 nats worse than at step 0, at
-    step 250 or 500);
+    step 250 or 500). **Superseded by amendment 1** (PREREGISTRATION §0, user-approved after run 1): decided once, at the
+    final step;
   - ADAPT constraint stop;
   - D3 only after A-PASS;
   - no performance-based early stopping.
@@ -1503,3 +1515,33 @@ untrained. Approach D asks three separate questions, with separate rules:
   - DENSE and EMPTY are trained at the same budget;
   - 3 keys per context are needed for power (CI about ±0.022 on LEGAL and VREF differences);
   - cross-decoding is added.
+- **Update (2027-01-01):** the cap was raised to 2.20 h after run 1 (D_LIMIT_H 11.5672 h). Approach D used 1.1886 h in
+  total (ledger 9.3672 → 10.5558 h).
+
+### 16.5 Outcome (written 2027-01-01, after all D1 results; nothing above changed except the status annotations)
+
+- **Source:** `results/hrc/sd_d/d1.json`, reproduced exactly by `hrc/audit_sd_d.py` (`results/hrc/sd_d/audit/audit_d1.json`).
+- **Full account:** `hrc/APPROACH_D_POSTMORTEM.md` and PREREGISTRATION §10.
+
+| rule | s40 | s41 | decision |
+|---|---|---|---|
+| A: RM-CE(RANDB) − RM-CE(MEAS) | +1.71 [1.51, 1.90] | +2.10 [1.86, 2.36] | PASS |
+| A-SUFFICIENT: retention(MEAS) | 0.72 | 0.81 | not met (< 0.75 at s40) |
+| B (ADAPT) | — | — | not run (D3 not authorized) |
+| C1: LEGAL / VREF (MEAS − DENSE) lower bounds ≥ −0.03 | −0.001 / +0.004 | −0.025 / +0.007 | PASS |
+| C2: MEAS better than RANDB and EMPTY by ≥ 0.02 | no | no | FAIL |
+
+- **Reading: R2, predictive structure without generative benefit.** The measured sparse structure is real and survives
+  identical training against a block-matched control. Sparse plan priors lose no video quality. In this domain the
+  graph does not change generated videos.
+- **C labels:**
+  - C1 and C2 carry the DESIGN §7 label "confounded by code mismatch": sample-versus-argmax agreement 0.71 / 0.60,
+    below 0.9;
+  - post hoc, every C2 self-decoding upper bound is below 0.02.
+- **Not established:**
+  - any generative improvement;
+  - H-B (D3 not run);
+  - "hierarchical" structure.
+- **Main limitation:** the random-graph control is a single preregistered draw per seed, and uncertainty is estimated
+  over contexts, not over random-graph draws.
+- **Next direction:** proposed in `hrc/CONTEXT_DEPENDENT_DEPENDENCIES_DESIGN.md`. Not approved.

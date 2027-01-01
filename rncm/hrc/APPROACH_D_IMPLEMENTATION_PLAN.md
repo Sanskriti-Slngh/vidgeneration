@@ -1,6 +1,9 @@
 # Approach D: implementation plan
 
-Status: plan only (2026-12-31), branch `sd-approach-d`. Nothing here is implemented, trained or launched.
+Status (updated 2027-01-01): implemented (commits 7e6e1f2 … 5fac21e) and run: D1 complete, D3 not run
+(`APPROACH_D_POSTMORTEM.md`). The cap in §5 below is the original 1.90 h; it was raised to 2.20 h after run 1
+(PREREGISTRATION §0). Original status at writing: "plan only (2026-12-31), branch `sd-approach-d`. Nothing here is
+implemented, trained or launched."
 Companion documents:
 - `APPROACH_D_DESIGN.md`
 - `APPROACH_D_PREREGISTRATION.md`

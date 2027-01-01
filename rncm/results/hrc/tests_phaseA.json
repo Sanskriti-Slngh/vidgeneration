@@ -128,7 +128,7 @@
   },
   "sec": 0.7
  },
- "_at": "2027-01-01 11:31:43",
+ "_at": "2027-01-01 14:38:08",
  "curve_visual_items_cpu": {
   "ok": true,
   "result": {
@@ -346,7 +346,7 @@
   "result": {
    "ok": true
   },
-  "sec": 3.3
+  "sec": 1.7
  },
  "sd_dense_init_and_load_cpu": {
   "ok": true,
@@ -360,7 +360,7 @@
   "result": {
    "ok": true
   },
-  "sec": 6.7
+  "sec": 5.3
  },
  "sd_legacy_equivalence_cpu": {
   "ok": true,
@@ -502,7 +502,7 @@
     "overlap_RANDB_MEAS": 56
    }
   },
-  "sec": 0.2
+  "sec": 0.1
  },
  "sd_d_discovery_only_cpu": {
   "ok": true,
@@ -520,7 +520,7 @@
    "max_abs_diff": 0.0,
    "chi2": 14.76
   },
-  "sec": 9.0
+  "sec": 4.2
  },
  "sd_d_identical_budget_cpu": {
   "ok": true,
@@ -528,14 +528,14 @@
    "steps": 1000,
    "lr": 0.00012
   },
-  "sec": 16.5
+  "sec": 11.0
  },
  "sd_d_trunk_shared_cpu": {
   "ok": true,
   "result": {
    "max_change": 3.3463234901428223
   },
-  "sec": 5.7
+  "sec": 1.7
  },
  "sd_d_decide_cpu": {
   "ok": true,
@@ -568,7 +568,7 @@
   "result": {
    "ok": true
   },
-  "sec": 19.2
+  "sec": 7.0
  },
  "sd_d_encoder_frozen_cpu": {
   "ok": true,
@@ -576,7 +576,7 @@
    "post_params": 107,
    "frozen": 107
   },
-  "sec": 310.3
+  "sec": 188.7
  },
  "sd_d_resume_cpu": {
   "ok": true,

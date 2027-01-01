@@ -1,6 +1,7 @@
 """Approach D for SD-HRC: library (APPROACH_D_DESIGN.md, APPROACH_D_PREREGISTRATION.md, APPROACH_D_IMPLEMENTATION_PLAN.md).
-Approved by the user on 2027-01-01 for up to 1.90 union GPU-hours (option A), with the conditions recorded in
-APPROACH_D_PREREGISTRATION.md §0. No GPU code path of its own: the trainer, evaluator and runner import this.
+Approved by the user on 2027-01-01 for up to 1.90 union GPU-hours (option A; 2.20 after run 1), with the conditions
+recorded in APPROACH_D_PREREGISTRATION.md §0. Status 2027-01-01: D1 complete (reading R2, results/hrc/sd_d/d1.json);
+D3 / ADAPT not run (not authorized); see APPROACH_D_POSTMORTEM.md. No GPU code path of its own: the trainer, evaluator and runner import this.
 
 Contents
   graphs       graph_for(arm, seed): MEAS (D0 measured_0.20), RANDB (block-matched random), RANDU (D0 random_0.20_0),
@@ -40,7 +41,8 @@ PLAN_ROLES = ("A", "B", "P")            # the rows recipe v2 assigns to A, B, P:
 VIDEO_ROLES = ("R", "R1", "R2", "R0", "RH")
 B_IN, B_OUT, ETA_MU = 3.0, -3.0, 0.05
 VAL_STEPS = (250, 500, 750, 1000)
-DAMAGE_NATS = 10.0                       # decoder-damage safety stop (§7.4), steps 250 and 500
+DAMAGE_NATS = 10.0                       # decoder-damage rule: decided once at the final step (amendment 1; the
+                                         # original §7.4 trigger at steps 250 / 500 was replaced after run 1)
 DENS_VALID, DENS_FINAL = (0.10, 0.30), (0.15, 0.25)
 STREAM = lambda seed: 1000 * int(seed) + 700
 

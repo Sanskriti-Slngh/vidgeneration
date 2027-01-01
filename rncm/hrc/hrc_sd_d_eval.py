@@ -15,7 +15,10 @@ Stages
              sdgen.pt           sparse arms and ADAPT: dependency-aware sd_generate (P_max 4), key 80_001 / 80_501 (exploratory)
              struct.npz         DENSE only: dependence map I on dev2 256..383
   score    (CPU) hrc_eval.score_det per generation file (LEGAL, VREF, DET_px, VREF_dist, IDN); COV; consistency
-  analyze  (CPU) -> results/hrc/sd_d/d1.json (or d.json with ADAPT), with decide() applying §6 mechanically
+  analyze  (CPU) -> results/hrc/sd_d/d1.json (or d.json with ADAPT), with decide() applying §6 mechanically.
+           Post-result notes (APPROACH_D_POSTMORTEM.md §3.3): seed_block reports secondary metrics as point estimates
+           only (their CIs: hrc_sd_d_secondary_ci.py); decide() does not apply DESIGN §7 row 10's 'confounded by code
+           mismatch' label (sample-vs-argmax agreement < 0.9), and returns B = None when ADAPT was not run.
 usage: venv python rncm/hrc/hrc_sd_d_eval.py gpu --seed 40 --arms MEAS,RANDB,DENSE,EMPTY --device cuda
        venv python rncm/hrc/hrc_sd_d_eval.py score --seed 40
        venv python rncm/hrc/hrc_sd_d_eval.py analyze"""

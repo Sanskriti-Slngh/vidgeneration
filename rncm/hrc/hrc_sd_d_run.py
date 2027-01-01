@@ -24,6 +24,7 @@ A trainer's safety stop (exit 4 decoder damage, exit 5 ADAPT constraint; FAILED.
 is not a runner failure: the siblings and later phases continue, and the arm's contrasts become None. Any other non-zero
 exit stops the runner after the phase (the sibling finishes). A phase whose outputs exist is skipped (resume).
 Nothing here launches S4 or any other experiment. Status: runs/hrc/sd_d/runner_status.json.
+Final state 2027-01-01: d1_complete_d3_awaiting_approval (D1 complete, reading R2; D3 not run; APPROACH_D_POSTMORTEM.md).
 usage: venv python rncm/hrc/hrc_sd_d_run.py"""
 import json, os, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
