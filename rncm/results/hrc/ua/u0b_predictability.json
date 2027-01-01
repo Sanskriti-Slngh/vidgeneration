@@ -1,0 +1,58 @@
+{
+ "note": "EXPLORATORY U0b: 5-fold CV ridge (alpha 1, standardized) R^2 of per-context fine gains from context features [U, n determined frames, state4, frame-4 positions]; p = share of 200 label permutations with R^2 >= observed",
+ "n_features": 14,
+ "s40": {
+  "oracle_traj_gain_px": {
+   "cv_r2": -0.034786477577206876,
+   "p_perm": 0.645,
+   "null_q95": -0.0063427342482692065
+  },
+  "generated_traj_gain_px": {
+   "cv_r2": -0.024302411670049207,
+   "p_perm": 0.29,
+   "null_q95": -0.0055401660491733
+  },
+  "oracle_LEGAL_gain": {
+   "cv_r2": -0.043156311303452544,
+   "p_perm": 0.8,
+   "null_q95": -0.00483069234059259
+  },
+  "generated_LEGAL_gain": {
+   "cv_r2": -0.057282988116151845,
+   "p_perm": 0.965,
+   "null_q95": -0.01023924504634896
+  },
+  "oracle_lik_gain_nats": {
+   "cv_r2": -0.0025537957820209733,
+   "p_perm": 0.015,
+   "null_q95": -0.01065502596787278
+  }
+ },
+ "s41": {
+  "oracle_traj_gain_px": {
+   "cv_r2": -0.02478675370526018,
+   "p_perm": 0.315,
+   "null_q95": -0.006959445340697479
+  },
+  "generated_traj_gain_px": {
+   "cv_r2": -0.01768611859073177,
+   "p_perm": 0.165,
+   "null_q95": -0.005748480927590821
+  },
+  "oracle_LEGAL_gain": {
+   "cv_r2": -0.038106833250251215,
+   "p_perm": 0.71,
+   "null_q95": -0.005187550183323369
+  },
+  "generated_LEGAL_gain": {
+   "cv_r2": -0.048114659169484764,
+   "p_perm": 0.955,
+   "null_q95": -0.0024219811630711526
+  },
+  "oracle_lik_gain_nats": {
+   "cv_r2": -0.041592476829499736,
+   "p_perm": 0.81,
+   "null_q95": -0.007282080154966709
+  }
+ }
+}
