@@ -1,0 +1,25 @@
+{
+ "40": {
+  "complete": true,
+  "R1a_plan_rmce": false,
+  "R1b_bound": false,
+  "R2_beats_random": false,
+  "R3_density": false,
+  "Rm_trained": false,
+  "pass_all": false,
+  "outcome": 4,
+  "outcome_text": "likelihood cost: RM-CE or gated bound more than 0.5 nats worse than dense -> no S2"
+ },
+ "41": {
+  "complete": true,
+  "R1a_plan_rmce": false,
+  "R1b_bound": true,
+  "R2_beats_random": false,
+  "R3_density": false,
+  "Rm_trained": false,
+  "pass_all": false,
+  "outcome": 4,
+  "outcome_text": "likelihood cost: RM-CE or gated bound more than 0.5 nats worse than dense -> no S2"
+ },
+ "GO_S2": false
+}

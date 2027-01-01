@@ -1,0 +1,5 @@
+I:\tiyavideoproj\vidgeneration\errorsource\venv\lib\site-packages\torch\nn\functional.py:2920: UserWarning: Mismatch dtype between input and weight: input dtype = struct c10::Half, weight dtype = float, Cannot dispatch to fused implementation. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\layer_norm.cpp:347.)
+  return torch.rms_norm(input, normalized_shape, weight, eps)
+lik SDd_s40 plan_rmce 15.540006637573242 bound_g 795.7872314453125 density 1.0
+lik SDl_s40 plan_rmce 24.943132400512695 bound_g 796.33251953125 density 0.0
+skip SDr_s40 (no model)

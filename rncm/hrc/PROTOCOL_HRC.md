@@ -1319,3 +1319,57 @@ the random graphs' spread; each seed's dense-over-empty span.
 Runs start once S1's `struct` output exists. No GPU, no training.
 
 No threshold, size, seed or rule in this section may change after any D0 result.
+
+### 14.7 S1 outcome (written 2026-12-31 after every S1 result; rules applied as preregistered; nothing above changed)
+
+**Source:** `results/hrc/sd_s1/s1.json`. The runner completed every phase (`runs/hrc/sd_s1/runner_status.json`).
+- **Ledger:** 7.85 → **9.37** union GPU-h, within the 10.05 h limit.
+- SDr was not trained at either seed, because SDl failed R3 (§14.2).
+- The approval marker was retired afterwards (`SD_S1_APPROVED.completed`).
+
+**What happened:**
+- SDl's learned gates closed **every** edge at both seeds **within the first 200 steps**. Sampled density went from
+  0.99 to 0.62 / 0.47 at step 100, and 0.004 / 0.003 at step 200. It stayed at 0 for the rest of the 3,000 steps.
+
+**Rules** (dev2 0..1023; paired bootstrap):
+
+| | s40 | s41 |
+|---|---|---|
+| RM-CE, SDl − SDd | **+9.40** [9.02, 9.77] | **+11.54** [11.14, 11.96] |
+| gated bound, SDl − SDd | +0.55 [−0.13, 1.21] | +0.02 [−0.74, 0.75] |
+| SDl density | 0.000 | 0.000 |
+| R1a / R1b / R2 / R3 | fail / fail / fail / fail | fail / pass / fail / fail |
+| outcome class (§14.4) | **4** (likelihood cost; the cause is gate collapse, F1) | **4** |
+
+**GO_S2 = false. S2 is not run.** λ was not changed and nothing was re-run.
+
+**Claims (§14.4a):**
+- predictive: false;
+- mechanistic: **None** (AUROC is undefined with no open edge);
+- semantic: **None**. No slot of either arm could be attributed to a digit: every per-slot gain was < 0.01 R²
+  (0 of 24 slots at both seeds).
+- static-graph label: true (trivially).
+
+**Secondary readouts:**
+- **The bound did not see the collapse.** Removing every edge changed the gated bound by +0.55 / +0.02 nats, against
+  +9.4 / +11.5 in RM-CE. This confirms §14.3: E2's factorized bound cannot see within-level or fine→coarse edges.
+- **Dense model's dependence map** (SDd, dev2 0..255): the top 10% of edges carry **37% / 31%** of the context-mean I
+  mass (uniform: 10%), so the value is moderately concentrated. D0 (§15) tests whether that concentration is usable.
+- **Generation** (fwd2 protocol, 2,048 contexts; LEGAL / VREF):
+
+| configuration | s40 | s41 | plan passes |
+|---|---|---|---|
+| SDl, SD-generate (empty graph) | 0.455 / 0.706 | 0.465 / 0.700 | 1 |
+| SDl, 2+2 | 0.474 / 0.707 | 0.456 / 0.707 | 4 |
+| SDd, 2+2 | 0.470 / 0.697 | 0.464 / 0.681 | 4 |
+| E2, fwd2 (reference) | 0.482 / 0.708 | 0.467 / 0.696 | 4 |
+
+  - Every LEGAL contrast among SDl·SD, SDl·2+2, SDd·2+2 and E2 has a CI including 0. So does every VREF contrast,
+    except SDl·2+2 − SDd·2+2 at s41: +0.026 [0.006, 0.045].
+  - **F5 is not flagged:** SDd·2+2 − E2 LEGAL is −0.012 / −0.002.
+  - **Reading:** the ~10 nats of plan-level dependence do **not** translate into LEGAL or VREF. An empty graph
+    generates videos as legal as the dense one, with a single plan pass.
+  - **COV / ceiling** is lower without edges: SDl 0.63–0.65 against SDd 0.71 / 0.70. This is descriptive; no CI was
+    preregistered for it. Dependencies may matter more for *diversity / coverage* than for legality. This is a
+    hypothesis, not a finding.
+- **Label:** EXPLORATORY. Prediction (§14.5) versus outcome: the predicted 10–40% density did not occur.
