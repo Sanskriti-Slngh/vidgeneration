@@ -1468,6 +1468,444 @@ def sd_d0_pipeline_cpu():
     return dict(rmce_dense=float(np.mean(Z["rmce_dense"])), rmce_empty=float(np.mean(Z["rmce_empty"])))
 
 
+# ------------------------------------------------------------------------------------------------ Approach D (SD-HRC)
+def _dd():
+    import hrc_sd as SD, hrc_sd_d as DD
+    return SD, DD
+
+
+def _d_train(out, *extra, arm="MEAS", seed=40, steps=4, batch=8):
+    script = os.path.join(HRC, "hrc_sd_d_train.py")
+    args = [PY, script, "--arm", arm, "--seed", str(seed), "--init", "random", "--steps", str(steps), "--batch", str(batch),
+            "--val_n", "8", "--val_steps", str(steps), "--ckpt_every", "2", "--device", "cpu", "--out", out, *extra]
+    return subprocess.run(args, capture_output=True, text=True, env=dict(os.environ, RNCM_THREADS="2"))
+
+
+@test
+def sd_d_graphs_cpu():
+    """MEAS = D0's stored measured_0.20; RANDU = D0's random_0.20_0; RANDB has MEAS's exact per-block counts, 110 edges,
+    no diagonal, and differs from MEAS; DENSE 552, EMPTY 0; hashes stable; RANDB reproducible and seed-specific."""
+    SD, DD = _dd()
+    out = {}
+    for s in DD.SEEDS:
+        st, _ = DD.d0_stored(s)
+        G = {a: DD.graph_for(a, s) for a in ("MEAS", "RANDB", "RANDU", "DENSE", "EMPTY", "ADAPT")}
+        assert torch.equal(G["MEAS"], st["measured_0.20"]) and torch.equal(G["RANDU"], st["random_0.20_0"])
+        assert torch.equal(G["ADAPT"], G["MEAS"])
+        for a in ("MEAS", "RANDB", "RANDU"):
+            assert int(G[a].sum()) == 110 and float(G[a].diagonal().sum()) == 0, a
+        assert DD.block_counts(G["RANDB"]) == DD.block_counts(G["MEAS"]) and not torch.equal(G["RANDB"], G["MEAS"])
+        assert int(G["DENSE"].sum()) == 552 and float(G["DENSE"].diagonal().sum()) == 0 and int(G["EMPTY"].sum()) == 0
+        assert torch.equal(DD.graph_for("RANDB", s), G["RANDB"]) and DD.graph_hash(G["RANDB"]) == DD.graph_hash(G["RANDB"].clone())
+        assert len({DD.graph_hash(G[a]) for a in ("MEAS", "RANDB", "RANDU", "DENSE", "EMPTY")}) == 5
+        out[s] = dict(blocks=DD.block_counts(G["MEAS"]), overlap_RANDB_MEAS=int((G["RANDB"] * G["MEAS"]).sum()))
+    assert not torch.equal(DD.graph_for("RANDB", 40), DD.graph_for("RANDB", 41))
+    t = torch.zeros(24, 24); t[0, 1] = t[9, 3] = t[2, 20] = t[10, 11] = t[12, 13] = 1
+    for sd in range(5):
+        b = DD.block_random(t, sd)
+        assert DD.block_counts(b) == DD.block_counts(t) and float(b.diagonal().sum()) == 0
+    return out
+
+
+@test
+def sd_d_discovery_only_cpu():
+    """graphs come from struct.npz (n = 256, contexts 0..255) only; every evaluation path refuses ids < 256; the primary
+    set is 1280..2047 and disjoint from discovery, D0b (256..511) and the secondary set; non-preregistered sets refused."""
+    SD, DD = _dd()
+    import hrc_sd_d_eval as E
+    for s in DD.SEEDS:
+        assert int(np.load(os.path.join(DD.SD1_ROOT, f"SDd_s{s}", "struct.npz"))["n"]) == 256
+    assert list(DD.PRIMARY) == list(range(1280, 2048)) and list(DD.DISC) == list(range(256))
+    assert not set(DD.PRIMARY) & (set(DD.DISC) | set(range(256, 512)) | set(DD.SECONDARY))
+    assert set(DD.COV_IDS) <= set(DD.PRIMARY) and not set(DD.STRUCT_IDS) & set(DD.PRIMARY) and min(DD.STRUCT_IDS) >= 256
+    for bad in ([0, 300], [255], list(range(100, 110))):
+        try:
+            DD.check_ids(bad); raise AssertionError("accepted a discovery context")
+        except ValueError as e:
+            assert "integrity" in str(e)
+    try:
+        E.main(["gpu", "--seed", "40", "--primary", "100:103", "--allow_small"]); raise AssertionError("eval accepted ids < 256")
+    except ValueError as e:
+        assert "integrity" in str(e)
+    try:
+        E.main(["gpu", "--seed", "40", "--primary", "1300:1303"]); raise AssertionError("non-preregistered set accepted")
+    except SystemExit as e:
+        assert "refused" in str(e)
+    src = open(os.path.join(HRC, "hrc_sd_d.py"), encoding="utf-8").read()
+    assert "struct.npz" in src and "lik.npz" not in src
+    return dict(primary=[1280, 2047])
+
+
+@test
+def sd_d_encoder_frozen_cpu():
+    """5 CPU training steps: every post.* parameter bit-identical to the init and absent from the optimizer; tokenizer
+    parameters and buffers (EMA codebooks) unchanged; with --no_freeze the D objective still leaves post.* unchanged (it
+    sends no gradient there: a second guarantee); positive control: one step of S1's objective changes post.* and the
+    encoder hash detects it."""
+    SD, DD = _dd()
+    import hrc_sd_d_train as T
+    tmp = tempfile.mkdtemp()
+    try:
+        r = _d_train(os.path.join(tmp, "f"), steps=5)
+        assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+        r2 = _d_train(os.path.join(tmp, "n"), "--no_freeze", steps=5)
+        assert r2.returncode == 0, r2.stdout[-1500:] + r2.stderr[-1500:]
+        torch.manual_seed(40); m0 = SD.SDGen()
+        A = torch.load(os.path.join(tmp, "f", "gen.pt")); B_ = torch.load(os.path.join(tmp, "n", "gen.pt"))
+        post = [k for k in A if k.startswith("post.")]
+        assert post and all(torch.equal(A[k], m0.state_dict()[k]) for k in post)
+        # second, independent guarantee: the D objective sends no gradient into post.* even when it is NOT frozen
+        assert all(torch.equal(B_[k], m0.state_dict()[k]) for k in post), "D objective reached the encoder"
+        # positive control of the detector: one step of S1's objective (which trains E) changes post.* and the hash
+        torch.manual_seed(40); mp = SD.SDGen().train(); h0 = DD.encoder_hash(mp)
+        op = torch.optim.AdamW(mp.parameters(), lr=1e-3)
+        lo, _ = SD.sd_step_loss(mp, torch.randn(8, 64, 5, 8, 8), torch.randint(0, Mo.VOCAB, (8, Mo.N_TOK)), mode="dense",
+                                shares=HL.RECIPES["v2"]["shares"])
+        lo.backward(); op.step()
+        assert DD.encoder_hash(mp) != h0, "positive control: the hash did not detect an encoder change"
+        assert any(not torch.equal(A[k], m0.state_dict()[k]) for k in A if k.startswith("tf.")), "trunk did not train"
+        done = json.load(open(os.path.join(tmp, "f", "DONE.json")))
+        cfg = json.load(open(os.path.join(tmp, "f", "config.json")))
+        assert done["encoder_hash"] == cfg["encoder_hash"] == DD.encoder_hash(m0)
+        tok = H.C.load_tok("A_ovr", dev="cpu")
+        assert done["tokenizer_hash"] == DD.module_hash(tok)
+        assert any(True for _ in tok.named_buffers()), "tokenizer has no buffers?"
+        m = SD.SDGen(); frozen = DD.freeze_encoder(m)
+        opt, tp, gp = T.build_opt(m)
+        ids = {id(p) for g in opt.param_groups for p in g["params"]}
+        assert not ids & {id(p) for p in m.post.parameters()} and len(frozen) == len(list(m.post.parameters()))
+        assert not list(m.post.named_buffers())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return dict(post_params=len(post), frozen=len(frozen))
+
+
+@test
+def sd_d_rmce_objective_cpu():
+    """the RM-row loss on a fixed mask equals the evaluation estimator (hrc_sd_precheck.rmce, one mask) to 1e-6; |H| is
+    uniform on 1..24 (chi-square over 1e5 draws, p > 0.01); the loss is exactly (video terms + 3 * RM term) / N with no
+    A, B, P, L or L0 terms; the plan rows are the 15 A / B / P rows of recipe v2."""
+    import re
+    SD, DD = _dd()
+    import hrc_sd_precheck as D0
+    torch.manual_seed(5)
+    m = SD.SDGen().eval()
+    ctx = torch.randn(6, 64, 5, 8, 8); zs = torch.randint(0, 256, (6, 24))
+    G = DD.graph_for("MEAS", 40)
+    hid = DD.rm_masks(6, "cpu", torch.Generator().manual_seed(3))
+    with torch.no_grad():
+        a = DD.rm_rows_ce(m, ctx, zs, hid, DD.graph_rows(G, 6, "cpu")).numpy()
+    b = D0.rmce(m, ctx, zs, hid[:, None], G)
+    assert np.allclose(a, b, atol=1e-6, rtol=0), np.abs(a - b).max()
+    k = DD.rm_masks(100_000, "cpu", torch.Generator().manual_seed(0)).sum(1).numpy()
+    cnt = np.bincount(k, minlength=25)[1:]
+    chi2 = float(((cnt - 1e5 / 24) ** 2 / (1e5 / 24)).sum())
+    assert cnt.min() > 0 and chi2 < 41.64, chi2                          # chi2(23) 0.99 quantile = 41.64
+    m.train(); DD.freeze_encoder(m)
+    codes = torch.randint(0, Mo.VOCAB, (32, Mo.N_TOK)); c32 = torch.randn(32, 64, 5, 8, 8)
+    torch.manual_seed(1)
+    loss, st, P = DD.rmce_step_loss(m, c32, codes, "fixed", return_parts=True)
+    assert len(P["ci"]) == 15 and set(P["terms"]) == set(DD.VIDEO_ROLES)
+    sh = HL.RECIPES["v2"]["shares"]
+    ref = (sum(HL.WEIGHTS[r] * P["terms"][r] for r in DD.VIDEO_ROLES if sh.get(r, 0) > 0) + 3.0 * P["term_plan"]) / HL.N
+    assert torch.equal(loss, ref)
+    assert torch.allclose(P["plan_rows"].mean(), P["term_plan"])
+    src = open(os.path.join(HRC, "hrc_sd_d.py"), encoding="utf-8").read().split("def rmce_step_loss")[1].split("\ndef ")[0]
+    assert not re.search(r"\bcat_kl\b|\blam\b|\bn_L\b|\bLAM\b|\brate_term\b", src), re.findall(r"\w*lam\w*|\w*n_L\w*", src)
+    return dict(max_abs_diff=float(np.abs(a - b).max()), chi2=round(chi2, 2))
+
+
+@test
+def sd_d_identical_budget_cpu():
+    """MEAS vs RANDB (same seed): identical initial state except fixed_graph; identical data batches; identical role
+    assignment, posterior draws and masks (graph-independent draws); identical optimizer settings and step count; with
+    the same graph the two losses are bit-identical, so the loss differs only through the graph."""
+    SD, DD = _dd()
+    import hrc_sd_d_train as T
+    import simcoupled as SIM
+    sds = []
+    for arm in ("MEAS", "RANDB"):
+        torch.manual_seed(40); m = SD.SDGen()
+        m.fixed_graph.copy_(DD.graph_for(arm, 40)); DD.freeze_encoder(m); sds.append(m)
+    a, b = sds[0].state_dict(), sds[1].state_dict()
+    assert all(torch.equal(a[k], b[k]) for k in a if k != "fixed_graph") and not torch.equal(a["fixed_graph"], b["fixed_graph"])
+    import hashlib
+    h = lambda src: [hashlib.sha1(np.ascontiguousarray(np.asarray(src.single(4))).tobytes()).hexdigest() for _ in range(3)]
+    assert h(SIM.Source(DD.STREAM(40))) == h(SIM.Source(DD.STREAM(40))) != h(SIM.Source(DD.STREAM(41)))
+    codes = torch.randint(0, Mo.VOCAB, (32, Mo.N_TOK)); ctx = torch.randn(32, 64, 5, 8, 8)
+    parts = []
+    for m in sds:
+        m.train(); torch.manual_seed(7)
+        parts.append(DD.rmce_step_loss(m, ctx, codes, "fixed", return_parts=True))
+    for k in ("role", "hid", "ci", "vi", "z1", "z2", "zs"):
+        assert torch.equal(parts[0][2][k], parts[1][2][k]), k
+    assert not torch.equal(parts[0][0], parts[1][0])
+    sds[1].fixed_graph.copy_(sds[0].fixed_graph)
+    torch.manual_seed(7); l2 = DD.rmce_step_loss(sds[1], ctx, codes, "fixed")[0]
+    assert torch.equal(l2, parts[0][0])
+    o = [T.build_opt(m)[0] for m in sds]
+    strip = lambda g: {k: v for k, v in g.items() if k != "params"}
+    assert [strip(g) for g in o[0].param_groups] == [strip(g) for g in o[1].param_groups]
+    assert [len(g["params"]) for g in o[0].param_groups] == [len(g["params"]) for g in o[1].param_groups]
+    return dict(steps=DD.D_STEPS, lr=DD.LR_TRUNK)
+
+
+@test
+def sd_d_trunk_shared_cpu():
+    """documents F7: one optimizer step on the RM rows alone changes the video path (forward_hrc) outputs."""
+    SD, DD = _dd()
+    torch.manual_seed(4)
+    m = SD.SDGen(); DD.freeze_encoder(m)
+    ctx = torch.randn(4, 64, 5, 8, 8); zs = torch.randint(0, 256, (4, 24))
+    v = torch.randint(0, Mo.VOCAB, (4, Mo.N_TOK)); vm = torch.rand(4, Mo.N_TOK) < 0.5
+    h1 = torch.zeros(4, HM.K1, dtype=torch.bool); h2 = torch.zeros(4, HM.K2, dtype=torch.bool)
+    f = lambda: m.forward_hrc(ctx, v, vm, m.embed_z(0, zs[:, :8]), h1, m.embed_z(1, zs[:, 8:]), h2)[0].detach().clone()
+    m.eval(); before = f()
+    opt = torch.optim.SGD([p for p in m.parameters() if p.requires_grad], lr=1e-2)
+    hid = DD.rm_masks(4, "cpu", torch.Generator().manual_seed(0))
+    DD.rm_rows_ce(m, ctx, zs, hid, DD.graph_rows(DD.graph_for("MEAS", 40), 4, "cpu")).mean().backward(); opt.step()
+    after = f()
+    assert not torch.equal(before, after)
+    return dict(max_change=float((before - after).abs().max()))
+
+
+@test
+def sd_d_xdec_cpu():
+    """cross-decoding realizes arm X's plans with the common decoder; with X = the common model it equals self-decoding
+    bit for bit; with another decoder the plans are identical and the videos differ."""
+    SD, DD = _dd()
+    import hrc_sd_d_eval as E
+    torch.manual_seed(40); m = SD.SDGen().eval(); m.fixed_graph.copy_(DD.graph_for("MEAS", 40))
+    torch.manual_seed(41); other = SD.SDGen().eval()
+    tok = H.C.load_tok("A_ovr", dev="cpu"); ev = H.C.dev2()
+    ids = torch.as_tensor([1280, 1281, 1282])
+    _, ctx = H.C.encode(tok, ev.frames[[1280, 1281, 1282]], bs=8, dev="cpu")
+    selfd = E.gen_item(tok, m, "fixed", m, ctx, ids, DD.PLAN_KEYS[0], DD.XDEC_KEY)
+    x_same = E.gen_item(tok, m, "fixed", m, ctx, ids, DD.PLAN_KEYS[0], DD.XDEC_KEY, z=selfd["z"])
+    x_oth = E.gen_item(tok, m, "fixed", other, ctx, ids, DD.PLAN_KEYS[0], DD.XDEC_KEY, z=selfd["z"])
+    assert torch.equal(selfd["codes"], x_same["codes"]) and torch.equal(selfd["det"], x_same["det"])
+    assert torch.equal(x_oth["z"], selfd["z"]) and not torch.equal(x_oth["codes"], selfd["codes"])
+    assert int(selfd["passes"].min()) == 4
+    return dict(ok=True)
+
+
+def _adapt_toy(price, lagrangian, steps=300, seed=0):
+    """gate network of ADAPT alone on random context summaries, logits +3 on MEAS and -3 elsewhere, the preregistered
+    optimizer (AdamW LR 3e-3, warm-up 100, cosine over 1,000 steps) and a fake task loss = S1 price * expected edges / N
+    (it favours 0 edges: S1's failure mode). -> expected density per step"""
+    SD, DD = _dd()
+    torch.manual_seed(seed)
+    G = DD.graph_for("MEAS", 40)
+    gn = SD.GateNet(64)
+    with torch.no_grad():
+        gn.b.copy_(torch.where(G > 0, torch.tensor(DD.B_IN), torch.tensor(DD.B_OUT))); gn.w.zero_()
+    opt = torch.optim.AdamW(gn.parameters(), lr=DD.LR_GATE, betas=(0.9, 0.95), weight_decay=0.0)
+    T_ = DD.D_STEPS
+    sch = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: min(1.0, (s + 1) / DD.WARM) * 0.5 * (1 + math.cos(math.pi * min(s, T_) / T_)))
+    A = DD.AdaptState(); off = SD.OFFDIAG; traj = []
+    for s in range(steps):
+        alpha = gn(torch.randn(15, 64))
+        pen = (SD.hc_p_open(alpha) * off).sum((1, 2))
+        rho = pen.mean() / 552
+        dens_s = float((SD.hc_sample(alpha)[:, off] > 0).float().mean())
+        loss = price * pen.mean() / HL.N + (A.term(rho) if lagrangian else 0)
+        opt.zero_grad(); loss.backward(); opt.step(); sch.step()
+        if lagrangian:
+            A.update(dens_s)
+        traj.append(rho.item())
+    return traj
+
+
+@test
+def sd_d_adapt_constraint_cpu():
+    """preregistered acceptance test of the D3 controller: with a fake loss favouring 0 edges, the Lagrangian holds the
+    expected density within +-0.02 of 0.20 after 300 steps; S1's lambda price alone collapses (positive control).
+    EXPECTED TO FAIL with the preregistered settings (found 2027-01-01, before any D result): D3 is blocked until the
+    user reviews a fix (runner needs runs/hrc/SD_D3_APPROVED)."""
+    price = _adapt_toy(0.02, False)
+    lag = _adapt_toy(0.02, True)
+    assert price[-1] < 0.01, ("positive control did not collapse", price[-1])
+    dev = max(abs(x - 0.20) for x in lag[250:300])
+    assert dev <= 0.02, dict(msg="Lagrangian does not hold the density", max_dev_steps_250_300=round(dev, 3),
+                             rho_at=[round(lag[i], 3) for i in (0, 49, 99, 149, 199, 249, 299)])
+    return dict(max_dev=dev)
+
+
+@test
+def sd_d_decide_cpu():
+    """§6 on constructed inputs: every rule at its boundaries, missing arms -> None (never a pass), readings R1-R4."""
+    import hrc_sd_d_eval as E
+    import hrc_sd_d as DD
+    bd = lambda est, lo, hi=None: dict(est=est, ci95=[lo, est + 1 if hi is None else hi])
+
+    def blk(dA=1.5, loA=0.2, ret=0.8, self_=None, xdec=None, adapt=None, failed=None):
+        c = {"dRM_RANDB_minus_MEAS": bd(dA, loA)} if dA is not None else {}
+        g = dict({"LEGAL.MEAS-DENSE": bd(0.0, -0.02), "VREF.MEAS-DENSE": bd(0.0, -0.02), "LEGAL.MEAS-RANDB": bd(0.0, -0.01),
+                  "VREF.MEAS-RANDB": bd(0.0, -0.01), "LEGAL.MEAS-EMPTY": bd(0.0, -0.01), "VREF.MEAS-EMPTY": bd(0.0, -0.01)}, **(self_ or {}))
+        x = dict({"LEGAL.MEAS-RANDB": bd(0.0, -0.01), "VREF.MEAS-RANDB": bd(0.0, -0.01), "LEGAL.MEAS-EMPTY": bd(0.0, -0.01),
+                  "VREF.MEAS-EMPTY": bd(0.0, -0.01)}, **(xdec or {}))
+        c.update({f"self.{k}": v for k, v in g.items()}); c.update({f"xdec.{k}": v for k, v in x.items()})
+        arms = dict(MEAS=dict(retention_trained=ret))
+        out = dict(arms=arms, contrasts=c, failed=failed or {})
+        if adapt:
+            arms["ADAPT"] = dict(density=adapt.get("final", 0.2))
+            out["adapt_training"] = dict(density_expected={s: adapt.get("dens", 0.2) for s in DD.VAL_STEPS})
+            c["dRM_MEAS_minus_ADAPT"] = bd(*adapt["d"])
+            c["self.LEGAL.ADAPT-MEAS"] = bd(0.0, adapt.get("ni", -0.02)); c["self.VREF.ADAPT-MEAS"] = bd(0.0, adapt.get("ni", -0.02))
+        return out
+    two = lambda a, b=None: {"40": a, "41": b if b is not None else a}
+    D = E.decide
+    r = D(two(blk()))
+    assert r["A"] == "PASS" and r["A_SUFFICIENT"] and r["C1"] == "PASS" and r["C2"] == "FAIL" and r["reading"] == "R2" and r["B"] is None
+    assert D(two(blk(dA=1.0, loA=1e-9)))["A"] == "PASS"
+    assert D(two(blk(dA=0.999)))["A"] == "FAIL" and D(two(blk(dA=0.999)))["reading"] == "R4"
+    assert D(two(blk(), blk(loA=0.0)))["A"] == "FAIL"
+    assert D(two(blk(), blk(dA=None)))["A"] is None and D(two(blk(), blk(dA=None)))["reading"] is None
+    assert D({"40": blk()})["complete"] is False
+    assert D(two(blk(ret=0.75)))["A_SUFFICIENT"] is True and D(two(blk(), blk(ret=0.7499)))["A_SUFFICIENT"] is False
+    assert D(two(blk(dA=0.5)))["B"].startswith("NOT_RUN")
+    c1b = dict(**{"LEGAL.MEAS-DENSE": bd(0.0, -0.0301)})
+    assert D(two(blk(self_=c1b)))["C1"] == "FAIL" and D(two(blk(self_=c1b)))["reading"] == "R3"
+    assert D(two(blk(self_={"VREF.MEAS-DENSE": bd(0.0, -0.03)})))["C1"] == "PASS"
+    win = {"LEGAL.MEAS-RANDB": bd(0.02, 0.001), "LEGAL.MEAS-EMPTY": bd(0.03, 0.01)}
+    xwin = {"LEGAL.MEAS-RANDB": bd(0.01, 0.001), "LEGAL.MEAS-EMPTY": bd(0.01, 0.001)}
+    assert D(two(blk(self_=win, xdec=xwin)))["C2"] == "PASS" and D(two(blk(self_=win, xdec=xwin)))["reading"] == "R1"
+    assert D(two(blk(self_=win)))["C2"] == "DECODER_ONLY" and D(two(blk(self_=win)))["reading"] == "R2"
+    assert D(two(blk(self_=win, xdec=xwin), blk(self_=win)))["C2"] == "DECODER_ONLY"
+    assert D(two(blk(self_={"LEGAL.MEAS-RANDB": bd(0.0199, 0.001), "LEGAL.MEAS-EMPTY": bd(0.03, 0.01)}, xdec=xwin)))["C2"] == "FAIL"
+    mixed = {"LEGAL.MEAS-RANDB": bd(0.03, 0.01), "VREF.MEAS-EMPTY": bd(0.03, 0.01)}
+    assert D(two(blk(self_=mixed, xdec=xwin)))["C2"] == "FAIL"                  # one metric must satisfy both contrasts
+    del_x = blk(self_=win, xdec=xwin); del del_x["contrasts"]["xdec.VREF.MEAS-EMPTY"]
+    assert D(two(del_x))["C2"] is None
+    ad = lambda **k: blk(adapt=k)
+    assert D(two(ad(d=(0.5, 0.01))))["B"] == "PASS"
+    assert D(two(ad(d=(0.5, 0.01)), ad(d=(0.49, 0.01))))["B"] == "NEUTRAL"
+    assert D(two(ad(d=(0.5, 0.01), ni=-0.031)))["B"] == "NEUTRAL"
+    assert D(two(ad(d=(0.1, -0.2)), ad(d=(-0.5, -0.9, -0.01))))["B"] == "WORSE"
+    assert D(two(ad(d=(-0.5, -0.9, 0.0))))["B"] == "NEUTRAL"
+    assert D(two(ad(d=(0.9, 0.1), dens=0.301)))["B"] == "FAIL" and D(two(ad(d=(0.9, 0.1), dens=0.10)))["B"] == "PASS"
+    assert D(two(ad(d=(0.9, 0.1), final=0.149)))["B"] == "FAIL" and D(two(ad(d=(0.9, 0.1), final=0.25)))["B"] == "PASS"
+    assert D(two(blk(failed={"ADAPT": {}}), ad(d=(0.9, 0.1))))["B"] == "FAIL"
+    assert D(two(blk(), ad(d=(0.9, 0.1))))["B"] is None
+    return dict(ok=True)
+
+
+@test
+def sd_d_budget_runner_cpu():
+    """runner (fake launcher and ledger): refuses without the marker; budget stop before launching when ledger + estimate
+    > D_LIMIT_H; the D1 order; a safety stop (exit 4) is not a runner failure; any other failure stops after the phase;
+    the gate skips D3 unless A-PASS, and without SD_D3_APPROVED stops after D1 even on A-PASS; resume skips done phases."""
+    import hrc_sd_d as DD, hrc_sd_d_run as RN, hrc_sd_d_eval as E
+    tmp = tempfile.mkdtemp()
+    saved = H.require_gpu_approval
+    try:
+        models = root = os.path.join(tmp, "root"); res = os.path.join(tmp, "res"); st = os.path.join(root, "status.json")
+        try:
+            RN.main(mark=os.path.join(tmp, "nomark"), launch=lambda j: 1 / 0, total_fn=lambda: 0.0, root=root, res=res)
+            raise AssertionError("runner started without approval")
+        except SystemExit as e:
+            assert "refused" in str(e)
+        H.require_gpu_approval = lambda what: None
+        mk = os.path.join(tmp, "mark"); open(mk, "w").close()
+        try:
+            DD.require_d_approval("x", 0.2, total_fn=lambda: DD.D_LIMIT_H - 0.1, mark=mk); raise AssertionError("budget ignored")
+        except SystemExit as e:
+            assert "> D limit" in str(e)
+        DD.require_d_approval("x", 0.2, total_fn=lambda: DD.LEDGER_AT_APPROVAL_H, mark=mk)
+        launched = []
+
+        def fake(fail=None, safety=None, A="PASS"):
+            def launch(jobs):
+                out = []
+                for name, argv in jobs:
+                    launched.append(name)
+                    if name == fail:
+                        out.append((name, 1)); continue
+                    if "--arm" in argv:
+                        d = argv[argv.index("--out") + 1]; os.makedirs(d, exist_ok=True)
+                        if name == safety:
+                            open(os.path.join(d, "FAILED.json"), "w").write("{}"); out.append((name, 4)); continue
+                        torch.save({}, os.path.join(d, "gen.pt"))
+                    elif argv[2] == "gpu":
+                        s = int(argv[argv.index("--seed") + 1]); arms = argv[argv.index("--arms") + 1].split(",")
+                        open(E.done_marker(root, s, arms), "w").write("{}")
+                    elif argv[2] == "analyze":
+                        os.makedirs(res, exist_ok=True)
+                        json.dump(dict(decision=dict(A=A)), open(os.path.join(res, argv[argv.index("--out_name") + 1]), "w"))
+                    out.append((name, 0))
+                return out
+            return launch
+        ph = lambda d3=None: RN.build_phases(models, root, res, d3_mark=d3 or os.path.join(tmp, "nod3"))
+        r = RN.run(ph(), fake(), lambda: DD.D_LIMIT_H - 0.2, st)
+        assert r["status"] == "budget_stop" and r["phase"] == "train_a_s40" and launched == []
+        r = RN.run(ph(), fake(fail="RANDB_s40"), lambda: 9.4, st)
+        assert r["status"] == "failed" and launched == ["MEAS_s40", "RANDB_s40"], (r, launched)
+        launched.clear()
+        r = RN.run(ph(), fake(safety="DENSE_s41", A="PASS"), lambda: 9.4, st)
+        assert r["status"] == "d1_complete_d3_awaiting_approval", r
+        assert launched == ["RANDB_s40", "DENSE_s40", "EMPTY_s40", "MEAS_s41", "RANDB_s41", "DENSE_s41", "EMPTY_s41",
+                            "eval_s40_MEAS-RANDB-DENSE-EMPTY", "eval_s41_MEAS-RANDB-DENSE-EMPTY", "score_s40", "score_s41",
+                            "analyze_d1.json"], launched                  # MEAS_s40 was done: not relaunched
+        assert os.path.exists(os.path.join(root, "gen_DENSE_s41", "FAILED.json"))
+        launched.clear()
+        os.remove(os.path.join(res, "d1.json"))
+        r = RN.run(ph(), fake(A="FAIL"), lambda: 9.4, st)
+        assert r["status"] == "complete_no_d3" and os.path.exists(os.path.join(root, "D3_SKIPPED.json")) and "ADAPT_s40" not in launched
+        launched.clear()
+        os.remove(os.path.join(res, "d1.json"))
+        d3 = os.path.join(tmp, "d3"); open(d3, "w").close()
+        r = RN.run(ph(d3), fake(A="PASS"), lambda: 9.4, st)
+        assert r["status"] == "complete", r
+        assert launched[:3] == ["score_s40", "score_s41", "analyze_d1.json"] and launched[3:5] == ["ADAPT_s40", "ADAPT_s41"], launched
+        launched.clear()
+        assert RN.run(ph(d3), fake(), lambda: 9.4, st)["status"] == "complete" and launched == []
+    finally:
+        H.require_gpu_approval = saved
+        shutil.rmtree(tmp, ignore_errors=True)
+    assert not torch.cuda.is_initialized()
+    return dict(d_limit_h=DD.D_LIMIT_H)
+
+
+@test
+def sd_d_resume_cpu():
+    """a run stopped after step 3 and resumed from ckpt.pt ends (ulp-level) identical to an uninterrupted run."""
+    tmp = tempfile.mkdtemp()
+    try:
+        r = _d_train(os.path.join(tmp, "a"), steps=5, batch=4)
+        assert r.returncode == 0, r.stdout[-1500:] + r.stderr[-1500:]
+        r = _d_train(os.path.join(tmp, "b"), "--stop_after", "3", steps=5, batch=4)
+        assert r.returncode == 3, r.stdout[-800:] + r.stderr[-1500:]
+        r = _d_train(os.path.join(tmp, "b"), steps=5, batch=4)
+        assert r.returncode == 0 and "resumed at 3" in r.stdout, r.stdout[-1500:] + r.stderr[-1500:]
+        A = torch.load(os.path.join(tmp, "a", "gen.pt")); B_ = torch.load(os.path.join(tmp, "b", "gen.pt"))
+        n_diff = 0
+        for k in A:
+            if torch.equal(A[k], B_[k]):
+                continue
+            d = (A[k].double() - B_[k].double()).abs()
+            assert bool((d <= 2.4e-7 * A[k].double().abs().clamp_min(1e-30)).all()), (k, float(d.max()))
+            n_diff += int((d > 0).sum())
+        assert n_diff <= 8, n_diff
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return dict(elements_differing=n_diff)
+
+
+@test
+def sd_d_no_sealed_cpu():
+    """no Approach D file can open a sealed pool: the only evaluation set any of them loads is dev2."""
+    import re
+    names = ("hrc_sd_d.py", "hrc_sd_d_train.py", "hrc_sd_d_eval.py", "hrc_sd_d_run.py")
+    for n in names:
+        src = open(os.path.join(HRC, n), encoding="utf-8").read()
+        code = "\n".join(l for l in src.splitlines() if not l.lstrip().startswith("#"))
+        body = code.split('"""', 2)[-1]
+        assert not re.search(r"confirm[23]|study1|pool1|mcal2|det2|EvalSet", body, re.I), n
+        calls = set(re.findall(r"\bC\.(\w+)\(", body))
+        assert calls <= {"dev2", "load_tok", "encode", "ledger"} | {"Job"}, (n, calls)
+    return dict(files=len(names))
+
+
 def main():
     names = sys.argv[1:] or list(RESULTS)
     out_p = os.path.join(H.RES, "tests_phaseA.json")

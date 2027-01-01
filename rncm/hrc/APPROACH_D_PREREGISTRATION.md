@@ -1,6 +1,6 @@
 # Approach D: preregistration (SD-HRC)
 
-- **Status:** PROPOSED, 2026-12-31, branch `sd-approach-d`. Written after D0 (§15.4) and **before any Approach D
+- **Status:** APPROVED 2027-01-01 (option A, 1.90 union GPU-h; §0). Proposed 2026-12-31, branch `sd-approach-d`. Written after D0 (§15.4) and **before any Approach D
   training or result**.
 - **D0b pilot:** the arm set, including the block-matched control as the primary structural control, was fixed and
   committed **before the D0b pilot's result was available**. D0b is an exploratory, untrained, CPU check; its result is
@@ -8,6 +8,43 @@
 - **What approval would start:** the approval marker `runs/hrc/SD_D_APPROVED` is NOT created. Nothing is launched.
 - **Freezing:** on approval, every number in this file is frozen. No threshold, size, seed, key or rule may change
   after any D result.
+
+## 0. Approval record and pre-result clarifications (added 2027-01-01, before any Approach D training or result)
+
+**Approval.** On 2027-01-01 the user approved Approach D, option A, for up to **1.90 union GPU-hours**, with these
+conditions (verbatim):
+1. Preserve all preregistered thresholds.
+2. Freeze the encoder and codebook exactly as specified.
+3. Use the block-matched random graph as the primary control.
+4. Keep the dense decoder identical across arms.
+5. If the structural criterion fails, stop before adaptive training.
+6. If structural success occurs but adaptive gates do not improve, report that honestly.
+7. Do not automatically launch S4 or spend the remaining budget.
+
+- **Ledger at approval:** 9.3672 union h. **D_LIMIT_H = 9.3672 + 1.90 = 11.2672 h**, enforced before every GPU
+  phase and every GPU job (`hrc_sd_d.D_LIMIT_H`).
+- **Condition 4** is implemented as the cross-decoding arm: every arm's plans (key 80_001) are realized by the same
+  untouched SDd_s<seed> decoder.
+
+**Clarification 1 (counting error, no design change).**
+- §3 says recipe v2 gives "14 rows" per batch to A, B and P. The actual count is
+  `hrc_loss.role_counts(32, v2)` = A 5 + B 5 + P 5 = **15** of 32.
+- The defining rule, "the rows recipe v2 assigns to A, B and P", is implemented, so there are 15 plan rows. The
+  plan-row weight w_plan = 3.0 is unchanged.
+
+**Clarification 2 (D3 controller defect, found by the preregistered CPU test before any result).**
+- `sd_d_adapt_constraint_cpu` (implementation plan §3, test 8) requires the Lagrangian to hold ADAPT's expected density
+  within ±0.02 of 0.20 after 300 steps, on a toy with a loss favouring 0 edges.
+- With the preregistered settings (logits +3/−3, η_μ = 0.05, gate LR 3e-3, AdamW), the test **fails**. Expected density
+  goes 0.33 → 0.16 → 0.14 → 0.35 → 0.16 → 0.04 → 0.09 over 1,000 steps; μ oscillates between about +1.1 and −2.5.
+  - Cause: dual ascent plus Adam momentum oscillates through the gate network's global `w` path.
+  - The positive control (S1's price alone) collapses to density 0 by step 250, as S1 did.
+  - The initial expected density is also 0.356, above the 0.30 ceiling: P(open) of a −3 logit is 0.198 for each of
+    442 edges.
+- Consequence: run as preregistered, ADAPT would very likely trip the §7.5 constraint stop or fail B-VALID (**B-FAIL**)
+  because of the controller, not the hypothesis.
+- **D1/D2 are unaffected.** D3 is blocked (the runner needs `runs/hrc/SD_D3_APPROVED`) until the user reviews a fix.
+  No D3 setting is changed without that review.
 
 ## 1. Hypotheses
 
