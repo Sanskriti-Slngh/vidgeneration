@@ -1,0 +1,46 @@
+{
+ "multiplicative_equals_log_bias": {
+  "max_abs": 1.7881393432617188e-07,
+  "ok": true
+ },
+ "closed_edge_no_leak": {
+  "closed_max_abs": 0.0,
+  "open_changes": 0.163019061088562,
+  "ok": true
+ },
+ "budgets": {
+  "per_arm": {
+   "LCI": true,
+   "LCD": true,
+   "LCDSHUF": true,
+   "LCIPP": true,
+   "CNT": true,
+   "RAND1": true,
+   "ORACLE": true,
+   "VIS": true
+  },
+  "ok": true
+ },
+ "st_gate": {
+  "binary": true,
+  "grad_closed": true,
+  "ok": true
+ },
+ "prepass_context_only": {
+  "ok": true
+ },
+ "world": {
+  "edges": [
+   24.0,
+   24.0,
+   24.0,
+   24.0
+  ],
+  "null_shared": true,
+  "pos_differ": true,
+  "union_pos": 70,
+  "marginal_tv_between_regimes": 0.3353502924827698,
+  "ok": true
+ },
+ "all_ok": true
+}

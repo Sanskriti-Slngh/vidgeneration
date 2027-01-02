@@ -1,0 +1,171 @@
+{
+ "status": "complete",
+ "job_hours": 0.073,
+ "limit_h": 0.145,
+ "cap_h": 0.15,
+ "mem_cap_gib": 8.0,
+ "peak_mem_gib": 5.322,
+ "units": [
+  {
+   "seed": 40,
+   "unit": "zstar_eval",
+   "s": 0.18,
+   "t_job_h": 0.0003
+  },
+  {
+   "seed": 40,
+   "unit": "samples_rank",
+   "s": 3.21,
+   "t_job_h": 0.0012
+  },
+  {
+   "seed": 40,
+   "unit": "samples_eval",
+   "s": 3.06,
+   "t_job_h": 0.0021
+  },
+  {
+   "seed": 40,
+   "unit": "maps_rank",
+   "s": 18.93,
+   "t_job_h": 0.0073
+  },
+  {
+   "seed": 40,
+   "unit": "maps_eval",
+   "s": 19.23,
+   "t_job_h": 0.0127
+  },
+  {
+   "seed": 40,
+   "unit": "graphs_primary",
+   "s": 0.03,
+   "t_job_h": 0.0127
+  },
+  {
+   "seed": 40,
+   "unit": "rmce_primary",
+   "s": 24.39,
+   "t_job_h": 0.0194
+  },
+  {
+   "seed": 41,
+   "unit": "zstar_eval",
+   "s": 0.02,
+   "t_job_h": 0.0194
+  },
+  {
+   "seed": 41,
+   "unit": "samples_rank",
+   "s": 3.11,
+   "t_job_h": 0.0203
+  },
+  {
+   "seed": 41,
+   "unit": "samples_eval",
+   "s": 3.13,
+   "t_job_h": 0.0212
+  },
+  {
+   "seed": 41,
+   "unit": "maps_rank",
+   "s": 18.55,
+   "t_job_h": 0.0263
+  },
+  {
+   "seed": 41,
+   "unit": "maps_eval",
+   "s": 18.62,
+   "t_job_h": 0.0315
+  },
+  {
+   "seed": 41,
+   "unit": "graphs_primary",
+   "s": 0.03,
+   "t_job_h": 0.0315
+  },
+  {
+   "seed": 41,
+   "unit": "rmce_primary",
+   "s": 23.93,
+   "t_job_h": 0.0382
+  },
+  {
+   "seed": 40,
+   "unit": "map_leaky_eval",
+   "s": 9.54,
+   "t_job_h": 0.0408
+  },
+  {
+   "seed": 40,
+   "unit": "graphs_secondary",
+   "s": 0.36,
+   "t_job_h": 0.0409
+  },
+  {
+   "seed": 40,
+   "unit": "rmce_secondary",
+   "s": 29.88,
+   "t_job_h": 0.0492
+  },
+  {
+   "seed": 40,
+   "unit": "prepass",
+   "s": 0.78,
+   "t_job_h": 0.0494
+  },
+  {
+   "seed": 40,
+   "unit": "samples_pairs",
+   "s": 3.12,
+   "t_job_h": 0.0503
+  },
+  {
+   "seed": 40,
+   "unit": "maps_pairs",
+   "s": 18.63,
+   "t_job_h": 0.0555
+  },
+  {
+   "seed": 41,
+   "unit": "map_leaky_eval",
+   "s": 9.32,
+   "t_job_h": 0.0581
+  },
+  {
+   "seed": 41,
+   "unit": "graphs_secondary",
+   "s": 0.3,
+   "t_job_h": 0.0581
+  },
+  {
+   "seed": 41,
+   "unit": "rmce_secondary",
+   "s": 30.76,
+   "t_job_h": 0.0667
+  },
+  {
+   "seed": 41,
+   "unit": "prepass",
+   "s": 0.79,
+   "t_job_h": 0.0669
+  },
+  {
+   "seed": 41,
+   "unit": "samples_pairs",
+   "s": 3.16,
+   "t_job_h": 0.0678
+  },
+  {
+   "seed": 41,
+   "unit": "maps_pairs",
+   "s": 18.8,
+   "t_job_h": 0.073
+  }
+ ],
+ "ledger": "I:/tiyavideoproj/vidgeneration/rncm/results/hrc/gpu_ledger.json",
+ "ledger_total_after": 10.637277890377575,
+ "t_encode_cpu_s": 32.27029776573181,
+ "fp32": true,
+ "keyed_noise": "cpu generators"
+}

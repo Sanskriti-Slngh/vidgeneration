@@ -1,0 +1,58 @@
+{
+ "fast_dep_info_equals_dep_info": {
+  "max_abs": 1.8328428268432617e-06,
+  "topk_identical": [
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "plan_lp_equal": {
+  "max_abs": 1.239776611328125e-05,
+  "ok": true
+ },
+ "rmce_equals_d1": {
+  "max_abs": {
+   "dense": 4.57763671875e-05,
+   "meas": 3.0517578125e-05
+  },
+  "ok": true
+ },
+ "sampler_equals_fixed22": {
+  "slot_agree": 1.0,
+  "ok": true
+ },
+ "first_bounce_matches": {
+  "agree": 1.0,
+  "ok": true
+ },
+ "pairs": {
+  "n_base": 64,
+  "nuis": true,
+  "same": true,
+  "struct": true,
+  "context_frames_differ": true,
+  "struct_into_or_out_of_window": 0.28125,
+  "ok": true
+ },
+ "graph_builders": {
+  "checks": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "seeds_fresh": {
+  "ok": true
+ },
+ "context_sets": {
+  "ok": true
+ },
+ "all_ok": true
+}
