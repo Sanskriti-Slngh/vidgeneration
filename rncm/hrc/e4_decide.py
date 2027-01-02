@@ -96,9 +96,14 @@ def load(world, seed, pipeline_ok):
     return R, None
 
 
-def decide(get):
-    """get(world, seed) -> (R or None, reason). Returns the rule table."""
+def decide(get, scope="full"):
+    """get(world, seed) -> (R or None, reason). Returns the rule table.
+    scope "full": §C4. scope "small" (option (b), §C7): 4C (exact, P_dyn = 3, matched FLOPs), 4D and 4E ruled on
+    SMALL-BIJ-H with SMALL-STATIC as null; 4A/4B computed the same way but REPORTED (absolute thresholds set for 13 x 8;
+    no small COPY world)."""
     out = {}
+    POS, NUL, COPY, PK = (("POS-BIJ-H", "STATIC-BIJ", "POS-COPY-H", "4") if scope == "full"
+                          else ("SMALL-BIJ-H", "SMALL-STATIC", "SMALL-COPY-H (absent)", "3"))
 
     def per_seed(world, fn):
         res, why = [], []
@@ -118,10 +123,10 @@ def decide(get):
         dd = ab(R)["d"][str(d)]["delta"]
         return worst(ge(dd["MEAS_CTX-MEAS_STATE"], 0.5, 0.0), ge(dd["MEAS_SHUF-MEAS_STATE"], 0.25, 0.0)), \
             f"CTX {dd['MEAS_CTX-MEAS_STATE']['est']:.3f}, SHUF {dd['MEAS_SHUF-MEAS_STATE']['est']:.3f}"
-    a_pos = {d: per_seed("POS-BIJ-H", lambda R, d=d: a_rule(R, d)) for d in (1, 2)}
+    a_pos = {d: per_seed(POS, lambda R, d=d: a_rule(R, d)) for d in (1, 2)}
 
     def a_null(R, d):
-        pos = [get("POS-BIJ-H", s)[0] for s in SEEDS]
+        pos = [get(POS, s)[0] for s in SEEDS]
         if any(p is None for p in pos):
             return "INCOMPLETE", "positive world missing"
         dd = ab(R)["d"][str(d)]["delta"]
@@ -130,26 +135,26 @@ def decide(get):
             tau = 0.1 * min(ab(p)["d"][str(d)]["delta"][key]["est"] for p in pos)
             outs.append(abs_le(dd[key], max(tau, 0.0)))
         return worst(*outs), "null within 10% of the positive effects"
-    a_nul = {d: per_seed("STATIC-BIJ", lambda R, d=d: a_null(R, d)) for d in (1, 2)}
+    a_nul = {d: per_seed(NUL, lambda R, d=d: a_null(R, d)) for d in (1, 2)}
     best_d = min((1, 2), key=lambda d: ORDER[worst(a_pos[d][0], a_nul[d][0])])
     out["4A_measurement"] = dict(outcome=worst(a_pos[best_d][0], a_nul[best_d][0]), d=best_d,
                                  positive={d: a_pos[d] for d in (1, 2)}, null={d: a_nul[d] for d in (1, 2)})
 
     # ---- 4B (learning, beyond copies)
-    sup = per_seed("POS-BIJ-H", lambda R: (ge(ab(R)["auroc"]["G_SRC_SUP"], 0.9), f"SUP AUROC {ab(R)['auroc']['G_SRC_SUP']['est']:.3f}"))
+    sup = per_seed(POS, lambda R: (ge(ab(R)["auroc"]["G_SRC_SUP"], 0.9), f"SUP AUROC {ab(R)['auroc']['G_SRC_SUP']['est']:.3f}"))
 
     def b_rule(R):
         au, dd = ab(R)["auroc"], ab(R)["d"]["1"]["delta"]
         return worst(ge(au["G_SRC_STATE"], 0.9), ge(dd["G_SRC_CTX-G_SRC_STATE"], 0.0, 0.0),
                      ge(dd["G_SRC_SHUF-G_SRC_STATE"], 0.25, 0.0)), \
             f"AUROC {au['G_SRC_STATE']['est']:.3f}, CTX {dd['G_SRC_CTX-G_SRC_STATE']['est']:.3f}, SHUF {dd['G_SRC_SHUF-G_SRC_STATE']['est']:.3f}"
-    b_pos = per_seed("POS-BIJ-H", b_rule)
+    b_pos = per_seed(POS, b_rule)
 
     def b_copy(R_bij):
         outs, notes = [], []
         for s in SEEDS:
-            Rc, reason = get("POS-COPY-H", s)
-            Rb, reason_b = get("POS-BIJ-H", s)
+            Rc, reason = get(COPY, s)
+            Rb, reason_b = get(POS, s)
             if Rc is None or Rb is None:
                 outs.append("INCOMPLETE"); notes.append(reason or reason_b); continue
             diff = abs(ab(Rb)["auroc"]["G_SRC_STATE"]["est"] - ab(Rc)["auroc"]["G_SRC_STATE"]["est"])
@@ -164,7 +169,7 @@ def decide(get):
     bc = b_copy(None)
 
     def b_null(R):
-        pos = [get("POS-BIJ-H", s)[0] for s in SEEDS]
+        pos = [get(POS, s)[0] for s in SEEDS]
         if any(p is None for p in pos):
             return "INCOMPLETE", "positive world missing"
         dd, outs = ab(R)["d"]["1"]["delta"], []
@@ -172,7 +177,7 @@ def decide(get):
             tau = max(0.1 * min(ab(p)["d"]["1"]["delta"][key]["est"] for p in pos), 0.0)
             outs.append(abs_le(dd[key], tau))
         return worst(*outs), "gate deltas within 10% of POS-BIJ's (v2: FULL-NULL as in 4A)"
-    b_nul = per_seed("STATIC-BIJ", b_null)
+    b_nul = per_seed(NUL, b_null)
     b_sup_gate = sup[0]
     b_out = worst(b_pos[0], bc[0], b_nul[0]) if b_sup_gate == "PASS" else ("INCOMPLETE" if b_sup_gate == "INCOMPLETE" else "INCONCLUSIVE")
     out["4B_learning"] = dict(outcome=b_out, sup_control=sup, positive=b_pos, beyond_copies=bc, null=b_nul,
@@ -180,20 +185,20 @@ def decide(get):
 
     # ---- 4C (dynamic vs static at matched compute), primary P_dyn = 4
     def c_rule(R):
-        row = R["4C"]["budgets"]["4"]["matched_flops"]
+        row = R["4C"]["budgets"][PK]["matched_flops"]
         ro, rnote = guarded_ratio(row["ratio_dyn_over_static_excess"])
         return worst(ge(row["D_static_star_minus_dyn"], 0.0, 0.0), ge(row["D_ctx_minus_dyn"], 0.0, 0.0),
                      ge(row["D_random_minus_dyn"], -0.01), ro), \
             f"D* {row['D_static_star_minus_dyn']['est']:.4f} (static* {row['static_star']}), D_ctx {row['D_ctx_minus_dyn']['est']:.4f}, ratio: {rnote}"
-    c_pos = per_seed("POS-BIJ-H", c_rule)
+    c_pos = per_seed(POS, c_rule)
 
     def c_null(R):
-        pos = [get("POS-BIJ-H", s)[0] for s in SEEDS]
+        pos = [get(POS, s)[0] for s in SEEDS]
         if any(p is None for p in pos):
             return "INCOMPLETE", "positive world missing"
-        tau = max(0.1 * min(p["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"]["est"] for p in pos), 0.0)
-        return abs_le(R["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"], tau), f"null |D| <= {tau:.4f} (10% of POS-BIJ)"
-    c_nul = per_seed("STATIC-BIJ", c_null)
+        tau = max(0.1 * min(p["4C"]["budgets"][PK]["matched_flops"]["D_static_star_minus_dyn"]["est"] for p in pos), 0.0)
+        return abs_le(R["4C"]["budgets"][PK]["matched_flops"]["D_static_star_minus_dyn"], tau), f"null |D| <= {tau:.4f} (10% of POS-BIJ)"
+    c_nul = per_seed(NUL, c_null)
 
     def c_small(R):
         row = R["4C"]["budgets"]["3"]["matched_flops"]
@@ -201,10 +206,10 @@ def decide(get):
             f"exact D* {row['D_static_star_minus_dyn']['est']:.4f}, D_ctx {row['D_ctx_minus_dyn']['est']:.4f}"
     c_sm = per_seed("SMALL-BIJ-H", c_small)
     def c_passes(R):
-        row = R["4C"]["budgets"]["4"]["matched_passes"]
+        row = R["4C"]["budgets"][PK]["matched_passes"]
         return worst(ge(row["D_static_star_minus_dyn"], 0.0, 0.0), ge(row["D_ctx_minus_dyn"], 0.0, 0.0)), \
             f"matched passes: D* {row['D_static_star_minus_dyn']['est']:.4f}, D_ctx {row['D_ctx_minus_dyn']['est']:.4f}"
-    c_mp = per_seed("POS-BIJ-H", c_passes)
+    c_mp = per_seed(POS, c_passes)
     out["4C_dynamic_vs_static"] = dict(outcome=worst(c_pos[0], c_nul[0]), primary="matched_flops", positive=c_pos, null=c_nul,
                                        matched_passes_reported=dict(outcome=c_mp[0], detail=c_mp[1]),
                                        exact_small_world=dict(outcome=c_sm[0], detail=c_sm[1], role="secondary (exact)"))
@@ -251,13 +256,18 @@ def decide(get):
         e3 = ge(E["development_gain_over_VIS_BAYES_k4_minus_k0"], 0.0, 0.0)
         return worst(e0, e1, e2, e3), (f"acc@4 {a4['est']:.3f} vs 0.8 x Bayes {0.8 * b4['est']:.3f}: {e0}; beats CTX/POS/VIS_BAYES/SHUF {e1}; "
                                        f"held-out {e2}; develops beyond elimination {e3}")
-    e_pos = per_seed("POS-BIJ-H", e_rule)
-    e_nul = per_seed("STATIC-BIJ", lambda R: (ge(dict(est=R["4E"]["by_k"]["0"]["G_GEN_STATE"]["abstain_rate"],
+    e_pos = per_seed(POS, e_rule)
+    e_nul = per_seed(NUL, lambda R: (ge(dict(est=R["4E"]["by_k"]["0"]["G_GEN_STATE"]["abstain_rate"],
                                                            ci95=[R["4E"]["by_k"]["0"]["G_GEN_STATE"]["abstain_rate"]] * 2), 0.8),
                                               f"abstain {R['4E']['by_k']['0']['G_GEN_STATE']['abstain_rate']:.3f} (margin 0.25); "
                                               f"{R['4E']['by_k']['0']['G_GEN_STATE'].get('abstain_rate_margin_0.5', float('nan')):.3f} "
                                               f"at 0.5 (sensitivity, reported)"))
     out["4E_discovery"] = dict(outcome=worst(e_pos[0], e_nul[0]), positive=e_pos, null=e_nul)
+    if scope == "small":
+        for key in ("4A_measurement", "4B_learning"):
+            out[key]["outcome_if_ruled"] = out[key]["outcome"]
+            out[key]["outcome"] = "REPORTED"
+        out["scope"] = "small (option (b), E4_V2_AMENDMENTS.md §C7)"
     return out
 
 
@@ -270,10 +280,11 @@ def main():
         if (world, seed) not in cache:
             cache[(world, seed)] = load(world, seed, pipeline_ok)
         return cache[(world, seed)]
-    out = decide(get)
+    scope = "small" if "--scope" in sys.argv and sys.argv[sys.argv.index("--scope") + 1] == "small" else "full"
+    out = decide(get, scope)
     out["pipeline_tests_all_ok"] = pipeline_ok
-    json.dump(out, open(os.path.join(RES, "e4_stage1_decision.json"), "w", encoding="utf-8", newline="\n"), indent=1)
-    print(json.dumps({k: v["outcome"] for k, v in out.items() if isinstance(v, dict)}, indent=1))
+    json.dump(out, open(os.path.join(RES, "e4_stage1_decision%s.json" % ("_small" if scope == "small" else "")), "w", encoding="utf-8", newline="\n"), indent=1)
+    print(json.dumps({k: v["outcome"] for k, v in out.items() if isinstance(v, dict) and "outcome" in v}, indent=1))
 
 
 if __name__ == "__main__":

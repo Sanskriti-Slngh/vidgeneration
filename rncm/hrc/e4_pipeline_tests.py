@@ -177,7 +177,7 @@ def synth(pos=True, ratio_den_lo=0.2, f_ratio=0.1, eq_copy=0.95):
     c4 = dict(D_static_star_minus_dyn=b(0.2, 0.1, 0.3) if pos else b(0.0, -0.01, 0.01), static_star="FIXED_BEST",
               D_ctx_minus_dyn=b(0.1, 0.05, 0.15), D_random_minus_dyn=b(0.2, 0.1, 0.3),
               ratio_dyn_over_static_excess=dict(est=0.3, ci95=[0.2, 0.45], den=dict(est=0.4, ci95=[ratio_den_lo, 0.6])))
-    c3 = dict(D_static_star_minus_dyn=b(0.1, 0.05, 0.15), D_ctx_minus_dyn=b(0.1, 0.05, 0.15))
+    c3 = copy.deepcopy(c4)
     R["4C"] = dict(budgets={"4": dict(matched_flops=c4, matched_passes=copy.deepcopy(c4)),
                             "3": dict(matched_flops=c3, matched_passes=copy.deepcopy(c3))})
     R["4D"] = dict(attribution_4_steps={"CONF-DEP": b(0.03, 0.02, 0.04), "SURPRISE-DEP": b(0.05, 0.04, 0.06),
@@ -232,7 +232,14 @@ def p6():
     sm = copy.deepcopy(good); sm["SMALL-BIJ-H"]["4D"]["attribution_4_steps"]["SURPRISE-DEP"] = dict(est=-0.03, ci95=[-0.04, -0.02])
     cases["surprise_beats_dep"] = run(sm)["4D_revision_attribution"]["outcome"]
     cases["matched_compute_loss_limits_claim"] = run(good)["4D_revision_attribution"]["claim_scope"]
-    expect = dict(discovery_explained_by_elimination="FAIL", values_not_used="INCONCLUSIVE", surprise_beats_dep="FAIL",
+    sm_worlds = {"SMALL-BIJ-H": synth(), "SMALL-STATIC": synth(pos=False)}
+    o_s = D.decide(lambda w_, s_: (sm_worlds[w_], None) if w_ in sm_worlds else (None, f"missing {w_}"), "small")
+    cases["small_scope"] = {k: v["outcome"] for k, v in o_s.items() if isinstance(v, dict) and "outcome" in v}
+    sm2 = copy.deepcopy(sm_worlds); sm2["SMALL-STATIC"]["4C"]["budgets"]["3"]["matched_flops"]["D_static_star_minus_dyn"] = dict(est=0.1, ci95=[0.08, 0.12])
+    cases["small_scope_null_leak"] = D.decide(lambda w_, s_: (sm2.get(w_), None if w_ in sm2 else "missing"), "small")["4C_dynamic_vs_static"]["outcome"]
+    expect = dict(small_scope={"4A_measurement": "REPORTED", "4B_learning": "REPORTED", "4C_dynamic_vs_static": "PASS",
+                               "4D_revision_attribution": "PASS", "4E_discovery": "PASS"}, small_scope_null_leak="FAIL",
+                  discovery_explained_by_elimination="FAIL", values_not_used="INCONCLUSIVE", surprise_beats_dep="FAIL",
                   matched_compute_loss_limits_claim=("dependency-guided selection beats confidence-only, surprise, random and no "
                                                      "revision per step; NOT a claim that revision is the better use of compute"),
                   null_world_gate_effect="FAIL", null_world_effect="FAIL", worse_than_random="FAIL", negative_denominator="INCONCLUSIVE", all_pass={k: "PASS" for k in cases["all_pass"]}, missing_copy_world="INCOMPLETE",
@@ -282,6 +289,7 @@ def p8():
            for w_ in ("SMALL-BIJ-H", "SMALL-STATIC", "POS-BIJ-H", "POS-COPY-H", "STATIC-BIJ")}
     Rs = {w_: json.load(open(f, encoding="utf-8")) for w_, f in fns.items() if os.path.exists(f)}
     out = D.decide(lambda w_, s_: (Rs.get(w_), None if w_ in Rs else "missing"))
+    out_small = D.decide(lambda w_, s_: (Rs.get(w_), None if w_ in Rs else "missing"), "small")
     missing = []
 
     def walk(o, path):
@@ -294,6 +302,7 @@ def p8():
         elif isinstance(o, str) and ("missing key" in o or o.startswith("missing")):
             missing.append("/".join(path) + ": " + o)
     walk(out, [])
+    walk({k_: v_ for k_, v_ in out_small.items() if k_ != "4B_learning"}, ["small"])   # 4B small: no COPY world by design
     return dict(outcomes={k_: v_["outcome"] for k_, v_ in out.items() if isinstance(v_, dict) and "outcome" in v_},
                 missing=missing, worlds=sorted(Rs), ok=bool(len(Rs) == 5 and not missing))
 

@@ -47,9 +47,25 @@
    "discovery_explained_by_elimination": "FAIL",
    "values_not_used": "INCONCLUSIVE",
    "surprise_beats_dep": "FAIL",
-   "matched_compute_loss_limits_claim": "dependency-guided selection beats confidence-only, surprise, random and no revision per step; NOT a claim that revision is the better use of compute"
+   "matched_compute_loss_limits_claim": "dependency-guided selection beats confidence-only, surprise, random and no revision per step; NOT a claim that revision is the better use of compute",
+   "small_scope": {
+    "4A_measurement": "REPORTED",
+    "4B_learning": "REPORTED",
+    "4C_dynamic_vs_static": "PASS",
+    "4D_revision_attribution": "PASS",
+    "4E_discovery": "PASS"
+   },
+   "small_scope_null_leak": "FAIL"
   },
   "expected": {
+   "small_scope": {
+    "4A_measurement": "REPORTED",
+    "4B_learning": "REPORTED",
+    "4C_dynamic_vs_static": "PASS",
+    "4D_revision_attribution": "PASS",
+    "4E_discovery": "PASS"
+   },
+   "small_scope_null_leak": "FAIL",
    "discovery_explained_by_elimination": "FAIL",
    "values_not_used": "INCONCLUSIVE",
    "surprise_beats_dep": "FAIL",
@@ -146,6 +162,20 @@
     "P8"
    ],
    "seconds": 0.0
+  },
+  {
+   "only": [
+    "P6",
+    "P8"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "only": [
+    "P5",
+    "P8"
+   ],
+   "seconds": 521.3
   }
  ],
  "P1": {
@@ -250,16 +280,16 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 282.4,
+   "seconds": 170.2,
    "timings": {
-    "F": 4.0,
-    "F_adequacy": 24.8,
-    "4AB": 37.9,
-    "gen_dataset": 38.8,
-    "gen_gates": 39.6,
-    "4C": 244.1,
-    "4D": 270.8,
-    "4E": 277.1
+    "F": 2.7,
+    "F_adequacy": 13.7,
+    "4AB": 22.4,
+    "gen_dataset": 23.0,
+    "gen_gates": 23.7,
+    "4C": 145.9,
+    "4D": 158.9,
+    "4E": 166.4
    },
    "stderr_tail": ""
   },
@@ -267,16 +297,16 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 165.9,
+   "seconds": 87.8,
    "timings": {
-    "F": 4.8,
-    "F_adequacy": 26.5,
-    "4AB": 40.6,
-    "gen_dataset": 44.4,
-    "gen_gates": 47.7,
-    "4C": 129.9,
-    "4D": 156.9,
-    "4E": 160.1
+    "F": 2.4,
+    "F_adequacy": 12.0,
+    "4AB": 19.5,
+    "gen_dataset": 20.0,
+    "gen_gates": 20.8,
+    "4C": 65.2,
+    "4D": 79.1,
+    "4E": 84.1
    },
    "stderr_tail": ""
   },
@@ -284,15 +314,15 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 167.6,
+   "seconds": 82.0,
    "timings": {
-    "F": 5.6,
-    "F_adequacy": 6.2,
-    "4AB": 30.2,
-    "gen_dataset": 34.7,
-    "gen_gates": 35.7,
-    "4C": 144.6,
-    "4E": 161.7
+    "F": 2.5,
+    "F_adequacy": 2.7,
+    "4AB": 15.0,
+    "gen_dataset": 17.3,
+    "gen_gates": 18.1,
+    "4C": 63.2,
+    "4E": 78.6
    },
    "stderr_tail": ""
   },
@@ -300,15 +330,15 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 257.6,
+   "seconds": 102.0,
    "timings": {
-    "F": 5.6,
-    "F_adequacy": 5.9,
-    "4AB": 32.6,
-    "gen_dataset": 41.5,
-    "gen_gates": 42.6,
-    "4C": 228.3,
-    "4E": 251.6
+    "F": 2.5,
+    "F_adequacy": 2.7,
+    "4AB": 15.4,
+    "gen_dataset": 19.9,
+    "gen_gates": 20.8,
+    "4C": 76.7,
+    "4E": 98.5
    },
    "stderr_tail": ""
   },
@@ -316,21 +346,21 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 132.1,
+   "seconds": 75.9,
    "timings": {
-    "F": 5.0,
-    "F_adequacy": 5.4,
-    "4AB": 36.6,
-    "gen_dataset": 42.4,
-    "gen_gates": 43.6,
-    "4C": 117.9,
-    "4E": 127.0
+    "F": 2.5,
+    "F_adequacy": 2.7,
+    "4AB": 14.6,
+    "gen_dataset": 16.9,
+    "gen_gates": 17.8,
+    "4C": 60.4,
+    "4E": 72.4
    },
    "stderr_tail": ""
   },
   "full_run_refused_without_approval": true,
   "ok": true,
-  "seconds": 1010.1
+  "seconds": 521.3
  },
  "P7": {
   "max_abs_dev_location_posterior": 8.215650382226158e-15,
@@ -357,6 +387,6 @@
    "STATIC-BIJ"
   ],
   "ok": true,
-  "seconds": 0.0
+  "seconds": 521.3
  }
 }

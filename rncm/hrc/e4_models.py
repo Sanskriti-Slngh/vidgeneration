@@ -81,7 +81,7 @@ def canon_classes(x, vis):
 class Gate(nn.Module):
     def __init__(self, n, V, CD=8, D=48, H=4, L=2, mode="state", dg=32):
         super().__init__()
-        assert mode in ("state", "ctx", "eq")
+        assert mode in ("state", "ctx", "eq", "noval")
         self.n, self.V, self.mode = n, V, mode
         self.tok = Tokens(n, (n if mode == "eq" else V), CD, D)
         self.blocks = nn.ModuleList([Block(D, H) for _ in range(L)])
@@ -93,7 +93,8 @@ class Gate(nn.Module):
     def forward(self, c, x, vis):
         if self.mode == "ctx":
             vis = torch.zeros_like(vis)
-        ids = canon_classes(x, vis) if self.mode == "eq" else x
+        # noval: sees WHICH variables are committed but not their values (value-withholding control)
+        ids = canon_classes(x, vis) if self.mode == "eq" else (torch.zeros_like(x) if self.mode == "noval" else x)
         h = self.tok(c, ids, vis)
         for b in self.blocks:
             h = b(h)

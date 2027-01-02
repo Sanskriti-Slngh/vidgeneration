@@ -189,7 +189,7 @@ def train_gen_gates(ds, w, S, seed, out_dir):
     n = w.n
     gates, traces = {}, {}
     for name, mk in (("G_GEN_STATE", lambda: M.Gate(n, w.V, mode="state")), ("G_GEN_CTX", lambda: M.Gate(n, w.V, mode="ctx")),
-                     ("G_GEN_POS", lambda: M.GatePos(n))):
+                     ("G_GEN_POS", lambda: M.GatePos(n)), ("G_GEN_NOVAL", lambda: M.Gate(n, w.V, mode="noval"))):
         tr = []
         gates[name] = K.train_gate(mk(), ds, S["GEN_STEPS"], batch=128, seed=1000 * seed + 41, trace=tr)
         traces[name] = trace_summary(tr)
@@ -208,6 +208,7 @@ def policies_4c(Fm, w, gates, P_dyn, bud, fixed_assign, ci_eval, B, key):
             "CTX_LEARNED": K.Scored(gates["G_GEN_CTX"], bud["CTX_LEARNED"], ETA, static=True),
             "FIXED_BEST": K.Fixed(torch.tensor(fixed_assign[bud["FIXED_BEST"]]), bud["FIXED_BEST"]),
             "RANDOM": K.Fixed(K.random_assign(B, w.n, bud["RANDOM"], key), bud["RANDOM"]),
+            "DYN_NOVAL": K.Scored(gates["G_GEN_NOVAL"], P_dyn, ETA),     # reported: dynamic, generated values withheld
             "SEQ": K.Seq(w.n),
             "ORACLE_ROLE": K.Oracle(w, ci_eval)}
 
@@ -273,6 +274,8 @@ def compare_4c(kl, st):
                 D_fixed_minus_dyn=K.boot(kl["FIXED_BEST"] - kl["DYN_LEARNED"]),
                 D_random_minus_dyn=K.boot(kl["RANDOM"] - kl["DYN_LEARNED"]),
                 D_oracle_role_minus_dyn=K.boot(kl["ORACLE_ROLE"] - kl["DYN_LEARNED"]),
+                D_noval_minus_dyn=K.boot(kl["DYN_NOVAL"] - kl["DYN_LEARNED"]),
+                D_static_star_minus_noval=K.boot(kl[st] - kl["DYN_NOVAL"]),
                 ratio_dyn_over_static_excess=K.boot_ratio(kl["DYN_LEARNED"] - kl["SEQ"], kl[st] - kl["SEQ"]))
 
 
@@ -420,7 +423,7 @@ def disc_states(w, rng, N, k):
 def run_4e(Fm, w, S, seed, gates):
     held = held_out(w)
     res = dict(held_out_configs=held, by_k={})
-    for k in (0, 2, 4):
+    for k in (0, 2, 3, 4):                      # k = 3: the small world's actual adaptive decision point (after pass 1)
         c, ci, x, vis = disc_states(w, np.random.default_rng(88_970 + 10 * seed + k), S["N_DISC"], k)
         hid = ~vis
         # controls for candidate elimination (amendment B10): every scorer's argmax is over the same hidden
@@ -430,7 +433,7 @@ def run_4e(Fm, w, S, seed, gates):
         perm = torch.roll(torch.arange(len(c)), 1)
         x_shuf = torch.where(vis, x[perm], x)
         with torch.no_grad():
-            sc = {g: gates[g](c, x, vis)[0] for g in ("G_GEN_STATE", "G_GEN_CTX", "G_GEN_POS")}
+            sc = {g: gates[g](c, x, vis)[0] for g in ("G_GEN_STATE", "G_GEN_CTX", "G_GEN_POS", "G_GEN_NOVAL")}
             sc["G_GEN_SHUF"] = gates["G_GEN_STATE"](c, x_shuf, vis)[0]
 
         def loc_prob(post):
@@ -467,10 +470,15 @@ def run_4e(Fm, w, S, seed, gates):
                 mx = s.max(1).values.numpy()
                 r["abstain_rate"] = float((mx <= MARGIN).mean())              # development-calibrated margin 0.25
                 r["abstain_rate_margin_0.5"] = float((mx <= 0.5).mean())       # sensitivity: v2's original margin
+                # forced choice (acc, above) vs selective: accuracy among the states where the gate commits
+                com = mx > MARGIN
+                r["coverage"] = float(com.mean())
+                r["acc_when_committing"] = K.boot(corr[com]) if com.any() else None
             row[name] = r
         a_ = corr_of["G_GEN_STATE"]
         row["paired"] = {f"STATE-{b_}": K.boot(a_ - corr_of[k_]) for b_, k_ in
-                         (("CTX", "G_GEN_CTX"), ("POS", "G_GEN_POS"), ("SHUF", "G_GEN_SHUF"), ("VIS_BAYES", "VIS_BAYES"))}
+                         (("CTX", "G_GEN_CTX"), ("POS", "G_GEN_POS"), ("SHUF", "G_GEN_SHUF"), ("VIS_BAYES", "VIS_BAYES"),
+                          ("NOVAL", "G_GEN_NOVAL"))}
         row["gain_over_VIS_BAYES_per_state"] = a_ - corr_of["VIS_BAYES"]          # for the development rule (dropped below)
         if w.mode == "pos" and held and hd.any() and (~hd).any():
             for b_, k_ in (("POS", "G_GEN_POS"), ("VIS_BAYES", "VIS_BAYES"), ("SHUF", "G_GEN_SHUF")):
@@ -480,7 +488,13 @@ def run_4e(Fm, w, S, seed, gates):
     # development beyond candidate elimination: the gain over the value-blind optimum grows from k = 0 to k = 4
     # (independent samples per k: a two-sample bootstrap)
     g0, g4 = res["by_k"]["0"].pop("gain_over_VIS_BAYES_per_state"), res["by_k"]["4"].pop("gain_over_VIS_BAYES_per_state")
+    g3 = res["by_k"]["3"].pop("gain_over_VIS_BAYES_per_state")
     res["by_k"]["2"].pop("gain_over_VIS_BAYES_per_state", None)
+    rb3 = np.random.default_rng(1)
+    bs3 = [g3[rb3.integers(0, len(g3), len(g3))].mean() - g0[rb3.integers(0, len(g0), len(g0))].mean() for _ in range(2000)]
+    res["development_gain_over_VIS_BAYES_k3_minus_k0_reported"] = dict(est=float(g3.mean() - g0.mean()),
+                                                                       ci95=[float(v) for v in np.percentile(bs3, [2.5, 97.5])])
+    res["scheduler_states"] = scheduler_states(Fm, w, S, seed, gates)
     rb = np.random.default_rng(0)
     bs = [g4[rb.integers(0, len(g4), len(g4))].mean() - g0[rb.integers(0, len(g0), len(g0))].mean() for _ in range(2000)]
     res["development_gain_over_VIS_BAYES_k4_minus_k0"] = dict(est=float(g4.mean() - g0.mean()),
@@ -489,6 +503,63 @@ def run_4e(Fm, w, S, seed, gates):
                                  "right ceiling on both splits, because no scorer is told the split. BAYES_SPLIT_KNOWN "
                                  "(prior restricted to the row's split) is reported as a reference only.")
     return res
+
+
+@torch.no_grad()
+def scheduler_states(Fm, w, S, seed, gates, P_dyn=None):
+    """discovery on the states the schedulers actually produce (reported; amendment B12). Each policy is run for its
+    first P - 1 passes, (a) teacher-forced on p-samples (true switch known) and (b) free-running from F (values drawn
+    from F; scored by p's exact posterior over the location, since a q-sample has no true configuration). Recorded
+    per decision pass t: the fraction of rows whose switch was committed at pass t, and, on rows where it is still
+    hidden, whether the gate's top-1 hidden candidate is the switch (forced choice) against BAYES_CEILING / VIS_BAYES."""
+    n = w.n
+    P_dyn = P_dyn or (3 if n <= 8 else 4)
+    N = S["N_DISC"]
+    c, ci, x = w.sample(np.random.default_rng(88_975 + seed), N)
+    c, x = K.tt(c), K.tt(x)
+    sw = torch.tensor([w.configs[int(a)][0] for a in ci])
+    prior = torch.from_numpy(np.exp(w.log_prior(c.numpy()))).float()
+    out = {}
+    for mode_ in ("teacher_forced", "free_running"):
+        g = torch.Generator().manual_seed(88_976 + seed)
+        res = {}
+        for name, gname in (("DYN_LEARNED", "G_GEN_STATE"), ("DYN_NOVAL", "G_GEN_NOVAL"), ("CTX_LEARNED", "G_GEN_CTX")):
+            pol = K.Scored(gates[gname], P_dyn, ETA, static=(name == "CTX_LEARNED"))
+            xs = x.clone()
+            vis = torch.zeros(N, n, dtype=torch.bool)
+            cost = K.Cost()
+            per = []
+            for t in range(P_dyn - 1):
+                s_gate = gates[gname](c, xs, vis if name != "CTX_LEARNED" else torch.zeros_like(vis))[0]
+                post = w.posterior_config_partial(xs.numpy(), vis.numpy(), c.numpy()).float()
+                locp = torch.zeros(N, n); vb = torch.zeros(N, n)
+                for cfg, s_ in enumerate(w.configs):
+                    locp[:, s_[0]] += post[:, cfg]; vb[:, s_[0]] += prior[:, cfg]
+                hid = ~vis
+                top = lambda sc: torch.where(hid, torch.nan_to_num(sc, nan=-1e9), torch.full_like(sc, -float("inf"))).argmax(1)
+                tg, tb, tv = top(s_gate), top(locp), top(vb)
+                if mode_ == "teacher_forced":
+                    alive = hid[torch.arange(N), sw]
+                    acc = lambda tt_: K.boot((tt_ == sw)[alive].float().numpy()) if alive.any() else None
+                    row = dict(t=t, switch_hidden_frac=float(alive.float().mean()), acc_gate=acc(tg), acc_bayes=acc(tb), acc_vis_bayes=acc(tv))
+                else:
+                    pm = lambda tt_: K.boot(locp[torch.arange(N), tt_].numpy())     # p's posterior mass on the choice
+                    row = dict(t=t, post_mass_gate=pm(tg), post_mass_bayes=pm(tb), post_mass_vis_bayes=pm(tv))
+                A = pol.choose(c, xs, vis, t, cost) & ~vis
+                if mode_ == "teacher_forced":
+                    row["switch_committed_this_pass"] = float(A[torch.arange(N), sw].float().mean())
+                else:
+                    lp = K.logp(Fm, c, xs, vis)
+                    smp = torch.multinomial(lp.exp().reshape(-1, Fm.V), 1, generator=g).view(N, n)
+                    xs = torch.where(A, smp, xs)
+                    row["bayes_location_mass_committed_this_pass"] = float((locp * A.float()).sum(1).mean())
+                vis = vis | A
+                per.append(row)
+            res[name] = per
+        out[mode_] = res
+    out["P_dyn"] = P_dyn
+    out["random_commit_rate_pass0"] = float(math.ceil(n / P_dyn) / n)
+    return out
 
 
 def count_nonfinite(o):
