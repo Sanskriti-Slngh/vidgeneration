@@ -1549,3 +1549,6 @@ untrained. Approach D asks three separate questions, with separate rules:
 - **D3 closed as NOT RUN** (2027-01-01, user decision): the adaptive-gate controller was neither repaired nor launched
   (PREREGISTRATION §10.5). The next stages are CD0 and CD1 of `hrc/CONTEXT_DEPENDENT_EXPERIMENT_MATRIX.md`
   (approved, CPU except CD0's plan passes, see its §5).
+- **CD0 / CD1 outcome (2027-01-01):** CD0 STOP (no exploitable context-dependent structure in D1 DENSE); CD1 NO-GO
+  (the top-k straight-through gate recovers no graph in the toy). See `hrc/CD0_CD1_DECISION_REPORT.md`. No GPU work is
+  pending or approved.

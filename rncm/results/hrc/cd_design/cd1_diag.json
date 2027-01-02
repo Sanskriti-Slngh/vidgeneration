@@ -1,0 +1,42 @@
+{
+ "pos_s40_DENSE": {
+  "auroc_per_context_gradient": 0.5716797628520447,
+  "auroc_global_mean_gradient": 0.541528018904321,
+  "auroc_regime_mean_gradient": 0.8752893518518516
+ },
+ "pos_s40_ORACLE": {
+  "auroc_per_context_gradient": 0.732873233748071,
+  "auroc_global_mean_gradient": 0.8366951648099923,
+  "auroc_regime_mean_gradient": 0.9997106481481481
+ },
+ "pos_s41_DENSE": {
+  "auroc_per_context_gradient": 0.5647907021604939,
+  "auroc_global_mean_gradient": 0.5390489366319444,
+  "auroc_regime_mean_gradient": 0.8160686728395061
+ },
+ "pos_s41_ORACLE": {
+  "auroc_per_context_gradient": 0.7347061722366899,
+  "auroc_global_mean_gradient": 0.8384327829619986,
+  "auroc_regime_mean_gradient": 1.0
+ },
+ "null_s40_DENSE": {
+  "auroc_per_context_gradient": 0.52032470703125,
+  "auroc_global_mean_gradient": 0.5979938271604938,
+  "auroc_regime_mean_gradient": 0.5006751543209877
+ },
+ "null_s40_ORACLE": {
+  "auroc_per_context_gradient": 0.7495252821180556,
+  "auroc_global_mean_gradient": 1.0,
+  "auroc_regime_mean_gradient": 1.0
+ },
+ "null_s41_DENSE": {
+  "auroc_per_context_gradient": 0.5099909276138117,
+  "auroc_global_mean_gradient": 0.5331790123456789,
+  "auroc_regime_mean_gradient": 0.5139853395061728
+ },
+ "null_s41_ORACLE": {
+  "auroc_per_context_gradient": 0.7561671881028165,
+  "auroc_global_mean_gradient": 1.0,
+  "auroc_regime_mean_gradient": 1.0
+ }
+}

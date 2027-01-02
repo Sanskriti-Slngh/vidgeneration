@@ -273,3 +273,16 @@ Nothing in §1–§4 was changed. No threshold, hypothesis, context set or decis
   - context therefore moves the marginals in both toys.
 - **The positive and null toys differ only in the partition:** one per regime versus one shared.
 - Everything else in §5.3 is unchanged: arms, training, evaluation and the GO rule as applied.
+
+## 6. Outcomes (2027-01-01; full record in `CD0_CD1_DECISION_REPORT.md`)
+
+- **CD0: STOP.** "No exploitable context-dependent structure in this representation."
+  - Δ(G-global − G-oracle) is −2.9 to −3.2 nats at both seeds and both densities.
+  - Δ(G-shuf − G-oracle) is 0.08–0.30, with CIs spanning 0.
+  - Reliability r = 0.048 / 0.060.
+  - GPU 0.073 h, peak 5.32 GiB; the CPU re-computation gives the same decision.
+- **CD1: NO-GO.** "Redesign the gate or the controls; no GPU request."
+  - AUROC(LCD) is 0.513 / 0.496.
+  - Δ(LCI − LCD) is −3.04 / −3.51.
+  - LCI is no better than random graphs.
+- CD2 and CD3 are not requested.
