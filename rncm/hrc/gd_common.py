@@ -73,14 +73,15 @@ def s3_slots(ids, B, dev, key=87_300):
 
 
 @torch.no_grad()
-def partial_plan(m, ctx, ids, key, state="S2"):
-    """-> z (B, S) with the visible part filled, V (B, S) bool."""
+def partial_plan(m, ctx, ids, key, state="S2", w=None):
+    """-> z (B, S) with the visible part filled, V (B, S) bool. w (S3 only): the z2 slot mask to fill instead of the
+    context's own (amendment A4: a donor context's plan drawn at the recipient's visibility pattern)."""
     B, dev = ctx.shape[0], ctx.device
     z = torch.zeros(B, S, dtype=torch.long, device=dev)
     hid = torch.ones(B, S, dtype=torch.bool, device=dev)
     z, hid = fill(m, ctx, z, hid, pass_masks(ids, key, 0, B, dev), ids, key, HS.TAG_Z1)
     if state == "S3":
-        z, hid = fill(m, ctx, z, hid, [s3_slots(ids, B, dev)], ids, key, TAG_W)
+        z, hid = fill(m, ctx, z, hid, [s3_slots(ids, B, dev) if w is None else w.to(dev)], ids, key, TAG_W)
     z = torch.where(hid, torch.zeros_like(z), z)
     return z, ~hid
 
@@ -207,6 +208,20 @@ def select_degree(score, V, d):
     return G.float()
 
 
+def eligible_nonfinite(score, V):
+    """number of usable (visible -> hidden) entries of score that are not finite (must be 0 before selection)."""
+    return int((~torch.isfinite(score.float()) & usable(V.to(score.device))).sum())
+
+
+def fill_undefined(vis):
+    """VIS (S, S) with nan where no ranking state had the edge usable (possible only at S3): fill with the mean of
+    the defined sources of the same target; a target with none gets 0. -> filled, number filled."""
+    nan = torch.isnan(vis)
+    col = torch.nanmean(vis, 0, keepdim=True).expand_as(vis)
+    out = torch.where(nan, torch.nan_to_num(col, nan=0.0), vis)
+    return out, int(nan.sum())
+
+
 def rand_scores(ids, key, B, dev):
     return torch.stack([torch.rand(S, S, generator=torch.Generator().manual_seed(int(key) * 1_000_003 + int(c)))
                         for c in torch.as_tensor(ids).tolist()]).to(dev)
@@ -239,6 +254,49 @@ def vc3(X):
     msp = R * ((mcp - mc[:, None]) ** 2).sum((0, 1)) / (C * (P - 1))
     msc = P * R * ((mc - mc.mean(0)) ** 2).sum(0) / (C - 1)
     return (msc - msp) / (P * R), (msp - msr) / R, msr
+
+
+def vc3_crossed(X):
+    """(context, plan, completion) with the completion draws SHARED across the plans of a context (coupled keys: draw r
+    of every plan uses the same random numbers). Within a context, plan x draw is a crossed two-way random design
+    without replication: E[MS_P] = s2_e + R s2_p, E[MS_R] = s2_e + P s2_r, E[MS_E] = s2_e (Hoeffding decomposition of
+    f(c, p, u_r)). -> sigma2_c, sigma2_p, sigma2_r (draw main effect), sigma2_e (plan x draw residual)."""
+    C, P, R, _ = X.shape
+    mcp, mcr = X.mean(2), X.mean(1)
+    mc = X.mean((1, 2))
+    msp = R * ((mcp - mc[:, None]) ** 2).sum((0, 1)) / (C * (P - 1))
+    msr = P * ((mcr - mc[:, None]) ** 2).sum((0, 1)) / (C * (R - 1))
+    res = X - mcp[:, :, None] - mcr[:, None] + mc[:, None, None]
+    mse = (res ** 2).sum((0, 1, 2)) / (C * (P - 1) * (R - 1))
+    msc = P * R * ((mc - mc.mean(0)) ** 2).sum(0) / (C - 1)
+    # E[MS_C] = s2_e + R s2_p + P s2_r + P R s2_c  ->  s2_c = (MS_C - MS_P - MS_R + MS_E) / (P R)
+    return (msc - msp - msr + mse) / (P * R), (msp - mse) / R, (msr - mse) / P, mse
+
+
+def render(pos, glyphs):
+    """positions (n, T, 2, 2) int (x, y top-left) and glyphs (n, 2, 32, 32) -> frames (n, T, 64, 64), exactly as
+    simcoupled.simulate draws them (sum, then clip to [0, 1])."""
+    import simcoupled as SC
+    pos = np.asarray(pos).astype(np.int64); gl = np.asarray(glyphs, np.float32)
+    n, T = pos.shape[:2]
+    f = np.zeros((n, T, SC.IMG, SC.IMG), np.float32)
+    ar, bi = np.arange(SC.DIGIT), np.arange(n)[:, None, None]
+    for s in range(T):
+        for d in range(2):
+            sx, sy = pos[:, s, d, 0], pos[:, s, d, 1]
+            f[bi, s, (sy[:, None] + ar)[:, :, None], (sx[:, None] + ar)[:, None, :]] += gl[:, d]
+    return np.clip(f, 0.0, 1.0)
+
+
+def alt_future_frames(ev, idx, m_ref=0):
+    """an independently sampled valid future of the same context: recorded frames 0..4 (the context; frame 4 shows the
+    clamped position, identical in every reference future) + frames 5..14 rendered from reference future m_ref
+    (EvalSet.refs: every draw from frame 4's wall check on redrawn)."""
+    idx = list(idx)
+    fr = ev.frames[idx].clone()
+    assert bool((ev.refs[idx, m_ref, 0] == ev.pos[idx, 0]).all()), "reference future disagrees at frame 4"
+    fr[:, 5:] = torch.from_numpy(render(ev.refs[idx, m_ref, 1:].numpy(), ev.glyphs[idx].numpy()))
+    return fr
 
 
 def pdi(sc, sp):

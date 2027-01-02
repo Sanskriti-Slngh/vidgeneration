@@ -28,18 +28,26 @@ def main():
     seeds = [int(s) for s in a.seeds.split(",")]
     load = lambda t, s: json.load(open(os.path.join(RP.RUNS, f"{t}_s{s}_smoke", f"cd1_repair_{t}_s{s}_smoke.json") if a.smoke
                                        else os.path.join(RP.RES, f"cd1_repair_{t}_s{s}.json"), encoding="utf-8"))
-    R = {(t, s): load(t, s) for t in ("pos", "null") for s in seeds}
+    R, missing = {}, []
+    for t in ("pos", "null"):
+        for s_ in seeds:
+            try:
+                R[t, s_] = load(t, s_)
+            except FileNotFoundError:
+                missing.append(f"{t}_s{s_}")
     fam = {}
     for f, (lcd, lci) in FAMILIES.items():
-        per = {s: rule(R["pos", s], R["null", s], lcd, lci) for s in seeds}
-        fam[f] = dict(per_seed=per, GO=all(v["ok"] for v in per.values()))
-    refs = {f"{t}_s{s}": {k: R[t, s]["variants"][k]["rmce"]["est"] for k in ("F-DENSE", "F-EMPTY", "F-ORACLE")} for t, s in R}
+        per = {s_: rule(R["pos", s_], R["null", s_], lcd, lci) for s_ in seeds if ("pos", s_) in R and ("null", s_) in R}
+        status = "INCOMPLETE" if missing else ("GO" if all(v["ok"] for v in per.values()) else "NO-GO")
+        fam[f] = dict(per_seed=per, status=status, GO=status == "GO")
+    refs = {f"{t}_s{s_}": {k: R[t, s_]["variants"][k]["rmce"]["est"] for k in ("F-DENSE", "F-EMPTY", "F-ORACLE")} for t, s_ in R}
+    traces = {f"{t}_s{s_}": {k: {q: v[q]["last100"] for q in v} for k, v in R[t, s_].get("train_trace", {}).items()} for t, s_ in R}
     out = dict(rule=dict(auroc_min=AUROC_MIN, null_fraction=NULL_FRAC, source="cd1_decide.py, unchanged"),
-               families=fam, frozen_predictor_refs=refs, smoke=a.smoke,
+               families=fam, missing_runs=missing, frozen_predictor_refs=refs, final_training_losses=traces, smoke=a.smoke,
                note="3a is a positive control (direct edge supervision) and is reported separately from 3b/3c")
     fn = os.path.join(RP.RUNS, "cd1_repair_results_smoke.json") if a.smoke else os.path.join(RP.RES, "cd1_repair_results.json")
     json.dump(out, open(fn, "w", encoding="utf-8", newline="\n"), indent=1)
-    print({f: v["GO"] for f, v in fam.items()}, "->", fn)
+    print({f: v["status"] for f, v in fam.items()}, "->", fn)
 
 
 if __name__ == "__main__":

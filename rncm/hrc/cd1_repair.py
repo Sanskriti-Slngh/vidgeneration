@@ -48,6 +48,23 @@ class GateConst(nn.Module):
         return self.s.expand(len(c), S, S)
 
 
+TRACES = {}                     # training-loss traces (A6 / F5 qualification: optimisation failure vs representation)
+
+
+def trace(name, **losses):
+    t = TRACES.setdefault(name, {})
+    for k, v in losses.items():
+        t.setdefault(k, []).append(float(v))
+
+
+def summarize_traces():
+    out = {}
+    for name, t in TRACES.items():
+        out[name] = {k: dict(first50=float(np.mean(v[:50])), last100=float(np.mean(v[-100:])),
+                             every250=[float(np.mean(v[i:i + 25])) for i in range(0, len(v), 250)]) for k, v in t.items()}
+    return out
+
+
 def sup_loss(s, true):
     return F_.binary_cross_entropy_with_logits(s[:, T.OFF], true[:, T.OFF])
 
@@ -68,8 +85,11 @@ def train_sup_shared(name, world, seed, toy, steps):
         c, r, z = world.sample(rng, T.BATCH)
         hid = T.rm_masks(rng, T.BATCH)[:, 0]
         g, extra, s = arm(m, c, r, hid)
-        loss = T.rmce(m.plan(c, z, hid, g, extra=extra), z, hid).mean() + LAMBDA * sup_loss(s, world.true[r])
+        lr_ = T.rmce(m.plan(c, z, hid, g, extra=extra), z, hid).mean()
+        ls = sup_loss(s, world.true[r])
+        loss = lr_ + LAMBDA * ls
         opt.zero_grad(); loss.backward(); opt.step()
+        trace(name, rmce=lr_.item(), bce=ls.item())
     m.eval()
     return m, arm
 
@@ -91,6 +111,7 @@ def train_sup_sep(kind, world, seed, toy, steps):
         g = T.hard_topk(s.detach(), K)
         lp = T.rmce(pred.plan(c, z, hid, g), z, hid).mean()
         op.zero_grad(); lp.backward(); op.step()
+        trace(f"SUP-SEP-{kind}", bce=lg.item(), rmce=lp.item())
     gate.eval(); pred.eval()
     return gate, pred
 
@@ -108,6 +129,7 @@ def train_frozen_predictor(world, seed, toy, steps):
         g = (torch.from_numpy(rng.random((T.BATCH, S, S))).float() < q).float() * OFFf
         loss = T.rmce(f.plan(c, z, hid, g), z, hid).mean()
         opt.zero_grad(); loss.backward(); opt.step()
+        trace("F", rmce=loss.item())
     f.eval()
     for p in f.parameters():
         p.grad = None                                                         # drop the last training step's grads
@@ -142,6 +164,10 @@ def train_utility_gate(kind, f, world, seed, toy, steps):
         s = gate(c)
         loss = ((s - torch.nan_to_num(u)) ** 2 * valid).sum() / valid.sum().clamp_min(1)
         opt.zero_grad(); loss.backward(); opt.step()
+        with torch.no_grad():
+            uv, sv = u[valid], s.detach()[valid]
+            trace(f"U-{kind}", mse=loss.item(), target_var=float(uv.var()),
+                  corr=float(torch.corrcoef(torch.stack([uv, sv]))[0, 1]) if sv.std() > 0 else 0.0)
     gate.eval()
     return gate
 
@@ -157,6 +183,7 @@ def train_st_gate(kind, f, world, seed, toy, steps):
         g = T.topk_st(gate(c), K)
         loss = T.rmce(f.plan(c, z, hid, g), z, hid).mean()
         opt.zero_grad(); loss.backward(); opt.step()
+        trace(f"ST-SEP-{kind}", rmce=loss.item())
     gate.eval()
     return gate
 
@@ -242,6 +269,7 @@ def main():
     res["delta"] = {f"{x}-{y}": d(x, y) for x, y in (
         ("SUP-LCI", "SUP-LCD"), ("SUP-SEP-LCI", "SUP-SEP-LCD"), ("U-LCI", "U-LCD"), ("ST-SEP-LCI", "ST-SEP-LCD"),
         ("U-LCD", "F-ORACLE"), ("F-EMPTY", "U-LCD"), ("ST-SEP-LCD", "U-LCD"))}
+    res["train_trace"] = summarize_traces()
     res["train_s"] = round(time.time() - t0, 1)
     os.makedirs(RES, exist_ok=True)
     fn = os.path.join(RES if not a.smoke else os.path.join(RUNS, tag), f"cd1_repair_{tag}.json")

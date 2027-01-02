@@ -1,0 +1,100 @@
+{
+ "A1_budget": {
+  "used_h": 0.16666666666666669,
+  "expected_h": 0.16666666666666669,
+  "checks": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "ok": true
+ },
+ "A2_estimators": {
+  "truth": 0.25,
+  "nested_independent": 0.2484113288132049,
+  "crossed_coupled": 0.2470156775663791,
+  "crossed_independent": 0.2485581839434112,
+  "nested_coupled_biased": -0.0040676755791508494,
+  "checks": [
+   "True",
+   "True",
+   "True",
+   "True",
+   "True",
+   "True"
+  ],
+  "ok": true
+ },
+ "A2_keys": {
+  "coupled_identical": true,
+  "independent_differ_rows": 6,
+  "comp_keys_distinct": true,
+  "comp_keys_disjoint_from_coupled": true,
+  "m3_keys_distinct": true,
+  "ok": true
+ },
+ "A3_alt_future": {
+  "render_reproduces_recorded": true,
+  "context_frames_identical": true,
+  "context_encoding_identical": true,
+  "futures_differ": 6,
+  "zstar_rows_differ": 6,
+  "ok": true
+ },
+ "A4_s3_ctxshuf": {
+  "donor_V_equals_recipient": true,
+  "donor_values_from_donor": true,
+  "w_override_equals_default": true,
+  "nonfinite_eligible": {
+   "PLAN": 0,
+   "PLANSHUF": 0,
+   "CTX": 0,
+   "CTXSHUF_new": 0,
+   "VIS": 0,
+   "POSTMATCH": 0,
+   "RAND": 0
+  },
+  "vis_filled": 275,
+  "old_construction_nonfinite": 427,
+  "counter_counts_only_eligible": true,
+  "ok": true
+ },
+ "sampler_rerun": {
+  "equals_f22": true,
+  "ok": true
+ },
+ "A6_missing_outputs": {
+  "got": {
+   "both_pass": [
+    "PASS",
+    "PASS",
+    "PASS"
+   ],
+   "seed_missing": [
+    "INCOMPLETE",
+    "INCOMPLETE",
+    "INCOMPLETE"
+   ],
+   "e1_fail_e2_missing": [
+    "FAIL",
+    "INCOMPLETE",
+    "FAIL"
+   ],
+   "r2_missing": [
+    "INCOMPLETE",
+    "PASS",
+    "INCOMPLETE"
+   ]
+  },
+  "completions_missing_label": null,
+  "ok": true
+ },
+ "keys_fresh": {
+  "n_keys": 174,
+  "ok": true
+ },
+ "all_ok": true
+}

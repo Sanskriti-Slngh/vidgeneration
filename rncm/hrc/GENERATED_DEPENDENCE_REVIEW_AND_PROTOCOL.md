@@ -189,10 +189,10 @@ rests on that model, not on an earlier one.
 | finding | falsifies |
 |---|---|
 | F1. The plan-level share of the state map's variance is < 0.2 (PDI, §3.2) at both seeds | "generated values materially change dependence" in this representation |
-| F2. The held-out R² of plan-level map deviations from the generated values has a CI including 0 at either seed | systematicity: the value-dependence is idiosyncratic (measure or approximation effects, §1.1 sources 2–3) |
+| F2. The held-out R² of plan-level map deviations from the generated values has a CI including 0 at either seed | systematicity **as detected by this probe** (ridge on the model's code embeddings, 128 contexts × 8 plans). Reads "not shown to be systematic", not "unpredictable": a richer probe or more data could still find structure (amendment A6) |
 | F3. PLAN does not beat BEST (the better of VIS and CTX) by ≥ 0.5 nat (CI lower bound > 0), or does not beat PLAN-SHUF by ≥ 0.25 (CI lower bound > 0), at both seeds and at the same d, on posterior plans | usefulness |
 | F4. F1–F3 are negative **and** Experiment 0 confirms the distributed code | the hypothesis *in this representation*; the general hypothesis stays open (§1.3) |
-| F5. The supervised toy control (3a) fails the CD1 rule | the gate architecture cannot represent the structure; no learned-gate experiment is interpretable until it is redesigned |
+| F5. The supervised toy control (3a) fails the CD1 rule | that **this gate, optimiser and budget** did not recover the structure. Read with the training traces: a supervision loss that does not fall points to optimisation, one that falls points to selection or evaluation. It does not prove the architecture cannot represent the structure. No learned-gate experiment is interpretable until the control passes (amendment A6) |
 | F6. 3a passes but the utility gate (3b) fails | measured utility is not a sufficient learning signal at this budget |
 
 **H-GD is supported (in this representation) only if** the Experiment 1 rule **and** the Experiment 2 rule both pass
@@ -354,7 +354,7 @@ masks, swap derangement and the CD1 rule. The failed CD1 results are reused, not
 | pass | pass | fail | the straight-through estimator was the failure; the utility estimator is viable |
 | pass | pass | pass | the shared trunk was the failure |
 | pass | fail | — | the measured utility is insufficient at this budget (F6) |
-| fail | — | — | the gate architecture cannot represent the structure (F5); redesign before anything else |
+| fail | — | — | this gate / optimiser / budget did not recover the structure (F5, qualified by the training traces); fix the control before anything else |
 
 ### 3.5 Experiment 4: a generated-state toy (proposed; not implemented until approved)
 
@@ -486,3 +486,155 @@ uses 2,048).
 
 Experiment 4 (the generated-state toy) is proposed only. Its cost will be projected when it is implemented, if that is
 approved.
+
+## 6. Amendments before any full run (2027-01-01, the user's conditions 1–7)
+
+Recorded and committed with their regression tests (`gd_amend_tests.py` → `results/hrc/gd/gd_amend_tests.json`,
+all_ok) **before any full output exists**. The numerical thresholds of §3.7 are unchanged. Earlier verdicts (CD0
+STOP, CD1 NO-GO, D3 NOT RUN) are unchanged, and no sealed pool is touched.
+
+**Approved devices and budget.**
+- E0 and E3 run on CPU.
+- E1–2 run on the TITAN RTX: **0.3 GPU-hours total across both seeds and every retry**, 8 GiB.
+- Independent CPU and GPU work run concurrently.
+
+**A1. Combined GPU allowance.**
+- Both seeds run in one process and one ledger job (`gd_run.py --seeds 40,41 --device cuda`).
+- Every GD GPU job's label starts with `GD E1-2 GPU`.
+- At start, the runner sums the hours of all earlier such jobs in the main HRC ledger (retries and smoke runs
+  included).
+  - A job not marked done counts to its last tick plus 60 s.
+  - One that ticked within 5 min may still be running, so the runner refuses.
+- The run stops (between chunks of seconds) when prior hours plus its own elapsed time reach 0.3 − 0.005 h. It also
+  refuses to start if nothing is left.
+- Units are saved as they finish, so a retry resumes and spends only the remaining allowance.
+- **Phases run primary-first for both seeds:**
+  - A: S2, E1-U and E2;
+  - B: S3, then E1-M1 / E1-M3;
+  - C: coupled M1.
+
+  A budget stop can therefore only remove secondary outputs.
+- **Tests:** accounting of earlier, crashed and live jobs; the stop condition; refusal; one allowance shared by both
+  seeds' runners.
+
+**A2. Completion randomness (audit and fix).**
+- **E1-M1 (audit).** The original keys 87_101 + r were shared by every plan of a context: completion r of plan p and
+  of plan q used the same random numbers. The nested estimator assumes independent draws.
+  - Under shared draws, the draw effect cancels from the plan means but not from the within-cell variance.
+  - So σ²_plan is biased down. In the synthetic test it is 0.00 against a true 0.25.
+- **E1-M1 (fix).**
+  - **Primary:** independent keys 87_700 + 16p + r (shuffled values: p = 8), with the preregistered nested
+    estimator. Synthetic test: 0.25.
+  - **Coupled draws kept as a secondary** (`m1c`, keys 87_101 + r), analysed with a crossed estimator.
+    - `vc3_crossed`: within a context, plan × draw is a two-way random design without replication.
+    - E[MS_P] = σ²_e + Rσ²_p, E[MS_R] = σ²_e + Pσ²_r, E[MS_E] = σ²_e, by the Hoeffding decomposition of
+      f(c, p, u_r). So σ²_p = (MS_P − MS_E)/R.
+    - Validated on synthetic data: 0.25 on coupled and on independent draws.
+    - The nested estimator on the coupled draws is reported only as a bias diagnostic.
+- **E1-M3.** Key 87_201 was shared by the plans of a context, so Monte Carlo noise was correlated across plans and the
+  σ²_e/2 correction over-subtracted. Fixed with keys 87_210 + p (shuffled: 87_219), so the noise is independent
+  across plans and contexts and the correction is valid.
+- **E2 completions.** Shared keys do not bias the paired policy contrasts, because the bootstrap is over contexts,
+  the independent unit. They now use the independent keys for consistency. No selection uses them.
+- **Tests:**
+  - coupled keys give identical completions of identical partial plans, and independent keys do not (6/6 rows
+    differ);
+  - the keys are distinct and fresh against `tools/splits.py`;
+  - the estimator checks above.
+
+**A3. Posterior-matched control (POSTMATCH).**
+- **The confound.** On posterior plans, PLAN scores with the map at (c, z*_V), while PLAN-SHUF (kept exactly as
+  specified) scores with the map of a *prior* partial plan. A PLAN advantage can therefore come from plan-specific
+  dependence or from the prior/posterior mismatch.
+- **The control.** POSTMATCH scores with the map at (c, z*alt_V, same V). z*alt is the posterior plan of an
+  **independently sampled valid future of the same context**:
+  - dev2's stored reference future 0 (`EvalSet.refs`: every draw from frame 4's wall check onward redrawn);
+  - rendered with the context's glyphs and appended to the recorded frames 0–4.
+- **Tests:**
+  - rendering the recorded positions reproduces the recorded frames exactly;
+  - the context frames and the context encoding are identical;
+  - the futures and their z* differ.
+- **Reported (posterior only):** Δ(POSTMATCH − PLAN) and Δ(PLAN-SHUF − POSTMATCH), each with its M2 analogue.
+- **Label, not a rule change.** If the E2 rule passes but PLAN does not beat POSTMATCH (CI lower bound > 0) at both
+  seeds for the passing d, the result is labelled "PLAN's advantage over PLAN-SHUF is not distinguished from the
+  prior/posterior mismatch".
+- **Remaining limitation.** VIS and CTX are still built from prior plans. There is no posterior-matched analogue of
+  the comparator BEST.
+- **Cost:** two map sets, about 8k rows per seed.
+
+**A4. S3 shuffled-context comparison.**
+- **The bug.** At S3, V differs between contexts, so the donor's CTX scores were undefined (nan) on recipient-eligible
+  edges. Selection then fell back to index order. The test reproduces it: 427 non-finite eligible scores on 6
+  contexts.
+- **The fix.** The donor context π(c) (derangement 87_401) draws P − 1 = 3 plans (keys 87_001..003, the donor's own
+  noise) **at the recipient's visibility pattern**. Its maps are computed at the donor context, and CTX-SHUF is their
+  mean, so the donor and the recipient have identical V.
+- **Before every selection,** each policy's score must be finite on every eligible (visible → hidden) entry, or the
+  run raises.
+- **VIS at S3** averages over ranking states where the edge was usable (V varies). An eligible edge that no ranking
+  state had usable is filled with the mean of the defined sources of the same target. The count is recorded; it is 0
+  at S2 and expected to be about 0 at full S3 size.
+- **Tests:**
+  - donor V equals the recipient's;
+  - the donor's z1 comes from the donor;
+  - the override equals the default for the recipient's own pattern;
+  - every policy has 0 non-finite eligible scores;
+  - the pre-amendment construction fails.
+
+**A5. Protocol and implementation reconciled.**
+- **S3 sizes:**
+  - evaluation: 128 contexts (1024..1151) × 4 partial plans;
+  - ranking: 128 × 2;
+  - completions: 128 × 2 plans × 1 draw;
+  - CTX at S3 averages the other 3 plans;
+  - E1 at S3 uses the same 128 × 4.
+- **S2 as specified:**
+  - E1: 128 × 8;
+  - E2: 256 contexts, 8 plans, ranking 256 × 4, completions 256 × 2 × 2.
+- **z\*:** computed once per seed.
+- **Secondary M2 policy comparison, now implemented:**
+  - VIS-M2, CTX-M2, PLAN-M2, PLAN-SHUF-M2 and (posterior) POSTMATCH-M2;
+  - the same evaluations and d ∈ {1, 2};
+  - contrasts Δ(BEST-M2 − PLAN-M2), Δ(PLAN-SHUF-M2 − PLAN-M2), Δ(PLAN-M2 − PLAN);
+  - not part of any rule.
+- **Shuffled-value conditions of E1-M1 and E1-M3** (computed before, never analysed) are now reported descriptively:
+  the 1 − r distance of the shuffled-value map to the context's real-plan mean, against real plans' leave-one-out
+  distance.
+- **Missing outputs:**
+  - A rule whose primary outputs are missing at either seed (budget stop or crash) is **INCOMPLETE**: no conclusion,
+    neither a pass nor a falsification.
+  - H-GD is FAIL if either rule FAILs, PASS if both PASS, and INCOMPLETE otherwise.
+  - Missing completion outputs give "robust to plan source: unknown".
+  - In E3, a missing run makes every family INCOMPLETE.
+  - Tests cover these four cases.
+
+**A6. Qualifications.**
+- F2 and F5 are reworded in §2, and the F5 row of the §3.4 table to match. Thresholds are unchanged.
+- E3 now records training-loss traces for every trained network, so a failed control can be read as an optimisation
+  failure or otherwise:
+  - the supervision BCE;
+  - RM-CE;
+  - utility MSE, with the target variance and the correlation between scores and utility.
+
+**Tests: reused and rerun.**
+- **Reused:** `gd_tests.json` T2–T7 (state maps, leakage, degree matching, M3 Monte Carlo, statistics). Their code
+  is unchanged.
+- **Rerun:**
+  - the T1 sampler check `equals_f22` (`partial_plan` gained an argument);
+  - the key-freshness check, for the amended key set (174 keys);
+  - `cd1_repair_tests.py` (the trainers gained traces).
+- **New:** `gd_amend_tests.py`.
+- **CPU smoke:** both seeds, all phases, then the analysis and the E3 decision. Plumbing only; not analysed.
+
+**Projected cost (amended).**
+- **GPU:** about 278k plan rows per seed, about 556k for both, about 0.22 h at 700 rows/s plus model loading.
+  - Phase A, the primary, is about 0.1 h for both seeds.
+  - If the 0.3 h allowance is reached, the coupled-M1 secondary (phase C) is the first output lost.
+  - Peak memory is expected to be about 5 GiB, with an 8 GiB limit.
+- **CPU:** E0 takes minutes. E3 takes about 2–3 h wall for 4 runs at 2 threads each, concurrent with the GPU job.
+- **Replay check after the GPU job:** the first 8 evaluation contexts of each seed recomputed on CPU:
+  - identical plans and completions;
+  - map agreement;
+  - top-d swaps;
+  - RM-CE differences.
+
