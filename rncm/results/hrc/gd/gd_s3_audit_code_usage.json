@@ -1,0 +1,38 @@
+{
+ "40": {
+  "posterior": {
+   "codes_used": 7,
+   "top1_code_share": 0.251,
+   "top5_share": 0.89,
+   "modal_share_within_plan": 0.634,
+   "distinct_modal_codes_across_plans": 7,
+   "most_common_modal_code_frac": 0.297
+  },
+  "prior_completion": {
+   "codes_used": 7,
+   "top1_code_share": 0.247,
+   "top5_share": 0.898,
+   "modal_share_within_plan": 0.482,
+   "distinct_modal_codes_across_plans": 6,
+   "most_common_modal_code_frac": 0.305
+  }
+ },
+ "41": {
+  "posterior": {
+   "codes_used": 6,
+   "top1_code_share": 0.241,
+   "top5_share": 0.912,
+   "modal_share_within_plan": 0.668,
+   "distinct_modal_codes_across_plans": 6,
+   "most_common_modal_code_frac": 0.266
+  },
+  "prior_completion": {
+   "codes_used": 6,
+   "top1_code_share": 0.233,
+   "top5_share": 0.898,
+   "modal_share_within_plan": 0.481,
+   "distinct_modal_codes_across_plans": 6,
+   "most_common_modal_code_frac": 0.277
+  }
+ }
+}

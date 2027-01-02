@@ -1,0 +1,34 @@
+{
+ "40": {
+  "posterior": {
+   "eq_random_visible_fine_pair": 0.5049715909090909,
+   "any_visible_fine_equals_target": 0.8813920454545454,
+   "eq_VISM2_choice": 0.6960227272727273,
+   "eq_PLAN_fine_choice": 0.7244819646968534,
+   "distinct_codes_among_16_fine": 2.984375
+  },
+  "comp_p0": {
+   "eq_random_visible_fine_pair": 0.3223011363636364,
+   "any_visible_fine_equals_target": 0.8622159090909091,
+   "eq_VISM2_choice": 0.5078125,
+   "eq_PLAN_fine_choice": 0.6633663366336634,
+   "distinct_codes_among_16_fine": 4.234375
+  }
+ },
+ "41": {
+  "posterior": {
+   "eq_random_visible_fine_pair": 0.5607954545454545,
+   "any_visible_fine_equals_target": 0.8686079545454546,
+   "eq_VISM2_choice": 0.7329545454545454,
+   "eq_PLAN_fine_choice": 0.7710663683818046,
+   "distinct_codes_among_16_fine": 2.7109375
+  },
+  "comp_p0": {
+   "eq_random_visible_fine_pair": 0.33636363636363636,
+   "any_visible_fine_equals_target": 0.8586647727272727,
+   "eq_VISM2_choice": 0.5007102272727273,
+   "eq_PLAN_fine_choice": 0.6859706362153344,
+   "distinct_codes_among_16_fine": 4.0078125
+  }
+ }
+}
