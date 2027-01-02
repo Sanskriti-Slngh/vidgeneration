@@ -1,0 +1,285 @@
+{
+ "P4": {
+  "per_variable_parameters": {
+   "tok.pos": [
+    13,
+    64
+   ],
+   "gate.pb": [
+    13,
+    13
+   ],
+   "gate.tok.pos": [
+    13,
+    48
+   ]
+  },
+  "allowed": [
+   "gate.pb",
+   "gate.tok.pos",
+   "tok.pos"
+  ],
+  "shared_vocab_and_head": true,
+  "permutation_equivariance_max_err": 3.5762786865234375e-07,
+  "ok": true,
+  "seconds": 0.0
+ },
+ "P6": {
+  "cases": {
+   "all_pass": {
+    "4A_measurement": "PASS",
+    "4B_learning": "PASS",
+    "4C_dynamic_vs_static": "PASS",
+    "4D_revision_attribution": "PASS",
+    "4E_discovery": "PASS"
+   },
+   "missing_copy_world": "INCOMPLETE",
+   "unresolved_ratio_denominator": "INCONCLUSIVE",
+   "resolved_failure": "FAIL",
+   "pass_side_ci_not_clear": "INCONCLUSIVE",
+   "sup_control_fails": "INCONCLUSIVE",
+   "eq_control_invalid": "INCONCLUSIVE",
+   "F_inadequate": "INCOMPLETE",
+   "null_world_effect": "FAIL",
+   "worse_than_random": "FAIL",
+   "negative_denominator": "INCONCLUSIVE",
+   "null_world_gate_effect": "FAIL"
+  },
+  "expected": {
+   "null_world_gate_effect": "FAIL",
+   "null_world_effect": "FAIL",
+   "worse_than_random": "FAIL",
+   "negative_denominator": "INCONCLUSIVE",
+   "all_pass": {
+    "4A_measurement": "PASS",
+    "4B_learning": "PASS",
+    "4C_dynamic_vs_static": "PASS",
+    "4D_revision_attribution": "PASS",
+    "4E_discovery": "PASS"
+   },
+   "missing_copy_world": "INCOMPLETE",
+   "unresolved_ratio_denominator": "INCONCLUSIVE",
+   "resolved_failure": "FAIL",
+   "pass_side_ci_not_clear": "INCONCLUSIVE",
+   "sup_control_fails": "INCONCLUSIVE",
+   "eq_control_invalid": "INCONCLUSIVE",
+   "F_inadequate": "INCOMPLETE"
+  },
+  "ok": true,
+  "seconds": 0.0
+ },
+ "all_ok": true,
+ "rerun_log": [
+  {
+   "only": [
+    "P4",
+    "P6"
+   ],
+   "seconds": 0.1
+  },
+  {
+   "only": [
+    "P1",
+    "P2",
+    "P3"
+   ],
+   "seconds": 156.2
+  },
+  {
+   "only": [
+    "P1"
+   ],
+   "seconds": 128.9
+  },
+  {
+   "only": [
+    "P1"
+   ],
+   "seconds": 132.0
+  },
+  {
+   "only": [
+    "P5"
+   ],
+   "seconds": 865.7
+  },
+  {
+   "only": [
+    "P6"
+   ],
+   "seconds": 0.0
+  }
+ ],
+ "P1": {
+  "sums": {
+   "Seq": {
+    "sum": 0.9999999630093621,
+    "mean_passes": 7.0
+   },
+   "Fixed": {
+    "sum": 0.9999999809426802,
+    "mean_passes": 3.0
+   },
+   "Random": {
+    "sum": 0.9999998250574551,
+    "mean_passes": 3.0
+   },
+   "ScoredStatic": {
+    "sum": 0.9999999419213288,
+    "mean_passes": 3.0
+   },
+   "ScoredDynamic": {
+    "sum": 0.9999999041685648,
+    "mean_passes": 3.0
+   },
+   "Measured": {
+    "sum": 1.000000035923755,
+    "mean_passes": 3.0
+   },
+   "OracleMixture": {
+    "sum": 0.999999980682407
+   }
+  },
+  "measured_invariance": {
+   "batch_permutation": 0.0,
+   "hidden_values": 0.0
+  },
+  "keyed_sampler": {
+   "freq": [
+    0.20077,
+    0.50016,
+    0.29907
+   ],
+   "max_dev": 0.0009300119209289526
+  },
+  "ok": true,
+  "history": "first run: Measured q summed to 0.988 (MC draws from a shared generator made its schedule depend on batch position); fixed by state-keyed noise (e4_core.state_key)",
+  "seconds": 132.0
+ },
+ "P2": {
+  "chi2": 2075.9526140045273,
+  "df": 2185,
+  "z": -1.6495844003637654,
+  "ok": true,
+  "seconds": 151.6
+ },
+ "P3": {
+  "kinds": {
+   "UNIFORM": {
+    "detailed_balance": 2.710505431213761e-20,
+    "stationarity": 8.673617379884035e-19,
+    "row_sum_dev": 2.220446049250313e-16,
+    "min_entry": 0.0
+   },
+   "CONF": {
+    "detailed_balance": 2.710505431213761e-20,
+    "stationarity": 1.734723475976807e-18,
+    "row_sum_dev": 2.220446049250313e-16,
+    "min_entry": 0.0
+   },
+   "DEP": {
+    "detailed_balance": 5.421010862427522e-20,
+    "stationarity": 1.734723475976807e-18,
+    "row_sum_dev": 2.220446049250313e-16,
+    "min_entry": 0.0
+   },
+   "DEPCONF": {
+    "detailed_balance": 5.421010862427522e-20,
+    "stationarity": 8.673617379884035e-19,
+    "row_sum_dev": 3.3306690738754696e-16,
+    "min_entry": 0.0
+   }
+  },
+  "neural_F_brook_inconsistency": 1.4077524374481603,
+  "ok": true,
+  "note": "pi = F's own sequential joint q_SEQ (a coherent reference), distinct from the simulator p",
+  "seconds": 156.2
+ },
+ "P5": {
+  "SMALL-BIJ-H": {
+   "returncode": 0,
+   "complete": true,
+   "nonfinite": 0,
+   "seconds": 195.8,
+   "timings": {
+    "F": 4.0,
+    "F_adequacy": 26.8,
+    "4AB": 42.2,
+    "gen_dataset": 43.2,
+    "gen_gates": 44.2,
+    "4C": 162.8,
+    "4D": 184.6,
+    "4E": 190.2
+   },
+   "stderr_tail": ""
+  },
+  "SMALL-STATIC": {
+   "returncode": 0,
+   "complete": true,
+   "nonfinite": 0,
+   "seconds": 126.6,
+   "timings": {
+    "F": 5.1,
+    "F_adequacy": 29.0,
+    "4AB": 40.7,
+    "gen_dataset": 41.7,
+    "gen_gates": 42.8,
+    "4C": 95.4,
+    "4D": 116.3,
+    "4E": 120.6
+   },
+   "stderr_tail": ""
+  },
+  "POS-BIJ-H": {
+   "returncode": 0,
+   "complete": true,
+   "nonfinite": 0,
+   "seconds": 158.4,
+   "timings": {
+    "F": 4.7,
+    "F_adequacy": 5.1,
+    "4AB": 24.4,
+    "gen_dataset": 30.8,
+    "gen_gates": 32.6,
+    "4C": 137.1,
+    "4E": 152.3
+   },
+   "stderr_tail": ""
+  },
+  "POS-COPY-H": {
+   "returncode": 0,
+   "complete": true,
+   "nonfinite": 0,
+   "seconds": 214.3,
+   "timings": {
+    "F": 5.7,
+    "F_adequacy": 6.1,
+    "4AB": 29.8,
+    "gen_dataset": 39.0,
+    "gen_gates": 40.5,
+    "4C": 183.0,
+    "4E": 208.5
+   },
+   "stderr_tail": ""
+  },
+  "STATIC-BIJ": {
+   "returncode": 0,
+   "complete": true,
+   "nonfinite": 0,
+   "seconds": 164.8,
+   "timings": {
+    "F": 5.8,
+    "F_adequacy": 6.2,
+    "4AB": 27.9,
+    "gen_dataset": 32.1,
+    "gen_gates": 33.2,
+    "4C": 147.6,
+    "4E": 158.7
+   },
+   "stderr_tail": ""
+  },
+  "full_run_refused_without_approval": true,
+  "ok": true,
+  "seconds": 865.7
+ }
+}
