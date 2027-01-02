@@ -1,0 +1,25 @@
+{
+ "plans_S2_identical": true,
+ "zstar_identical": true,
+ "zstar_alt_identical": true,
+ "completion_S2_identical": true,
+ "maps_S2_max_abs": {
+  "U": 1.4677643775939941e-06,
+  "M2": 6.603077054023743e-07,
+  "U_post": 1.4007091522216797e-06,
+  "M2_post": 5.112960934638977e-07
+ },
+ "plan_topd_edge_swaps": {
+  "d1": 0,
+  "d2": 0
+ },
+ "plan_rmce_max_abs_diff": {
+  "d1": 1.52587890625e-05,
+  "d2": 9.5367431640625e-06
+ },
+ "plans_S3_identical": true,
+ "maps_S3_max_abs_U": 5.543231964111328e-06,
+ "m1_max_abs_I": 2.592802047729492e-06,
+ "m3_max_abs": 3.635883331298828e-06,
+ "ok": true
+}
