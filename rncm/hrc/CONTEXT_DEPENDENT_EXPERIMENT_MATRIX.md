@@ -260,3 +260,16 @@ Nothing in §1–§4 was changed. No threshold, hypothesis, context set or decis
   - LCD − LCD-shuf, LCD − CNT, LCD − LCI-PP, LCD − VIS and LCD − RAND, in both toys;
   - the density series;
   - the AUROC of LCI and LCD-shuf.
+
+### 5.4 Erratum to §5.3 (2027-01-01, before any CD1 run; no rule or threshold changed)
+
+- **The flaw.** §5.3 said the regime-dependent offsets δ "move the marginals". They do not: with g ~ U{0..7},
+  (g + δ) mod 8 is uniform whatever δ is. As written, context would have changed the *conditionals* of the null toy,
+  not its marginals, contrary to the design's null ("one fixed graph, context effects on marginals only").
+- **Corrected toy world (both toys):**
+  - δ_slot is fixed per slot, the same in every regime;
+  - the shared group value is drawn from a regime-specific distribution: g ~ π_r, with π_r ~ Dirichlet(1, …, 1)
+    drawn once (seed 86_000);
+  - context therefore moves the marginals in both toys.
+- **The positive and null toys differ only in the partition:** one per regime versus one shared.
+- Everything else in §5.3 is unchanged: arms, training, evaluation and the GO rule as applied.
