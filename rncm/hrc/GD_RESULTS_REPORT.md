@@ -55,15 +55,18 @@ committed b98568a before any full output).
 **(c) Do they improve held-out prediction?**
 - **Primary (S2, posterior plans): no** (E2 FAIL).
 - **S2 completions:** PLAN beats the best comparator by 0.86 / 0.42 (d1) and 0.46 / 0.37 (d2), with CIs above 0.
-- **Secondary S3** (z1 plus 5 fine slots visible): large gains (§3). They are largely explained by redundant
-  encoding of the fine level (§3, item 4).
+- **Secondary S3** (z1 plus 5 fine slots visible): gains of 0.13 nats per target on posterior plans and 0.46–0.54 on
+  generated plans (§3). *Revised 2027-01-01:* an earlier version said redundant encoding largely explained them. The
+  discrepancy audit (§3b) does not support that. PLAN and VIS-M2 copy the target's code equally often, and about 40%
+  of PLAN's posterior gain comes from targets where neither selector's source holds the target's code.
 
 **(d) Does the learning mechanism work?** In its repaired form, yes, in the CD1 toy (§4): a separate gate regressing measured removal utility passes the original CD1 rule at both seeds (3b GO). Straight-through fails (3c NO-GO), and the shared-trunk supervised control failed to optimise (3a NO-GO).
 
 ## 3. The S3 audit (post hoc, exploratory; saved states only; no verdict changes)
 
-All numbers are nats per state on the 24/|H| scale (11 hidden fine targets at S3). **Divide by about 2.2 for nats per
-target.**
+All numbers are nats per state on the 24/|H| scale (11 hidden fine targets at S3). The state score is 24 × the mean
+target loss, so **divide by 24 for mean nats per target**. (Corrected 2027-01-01: an earlier version of this report
+said "divide by about 2.2", which was wrong.)
 
 **Item 1: PLAN-U against the strongest comparators** (paired, Δ = X − PLAN-U; > 0 means PLAN is better):
 
@@ -76,7 +79,7 @@ target.**
 
 - VIS-M2 is far stronger than the preregistered comparator (VIS-U), which mostly picked coarse sources (22% / 44%
   fine).
-- Against VIS-M2, the **real-data (posterior)** S3 advantage is about 3 nats at d1 (about 0.14 nats per target).
+- Against VIS-M2, the **real-data (posterior)** S3 advantage is about 3 nats at d1 (3.21 / 3.03 ÷ 24 = **0.13 nats per target**).
   At d2 it is not established.
 - At S2 every comparator ties PLAN on posterior plans. VIS-M2 is even better at d2 for seed 41
   (−0.20 [−0.40, −0.00]).
@@ -90,7 +93,9 @@ target.**
   and RANDOM 39%.
 - Every strong policy reads fine sources. What distinguishes PLAN is *which* fine source.
 
-**Item 3: per-target routing versus one informative source** (three S3 state sets, d1):
+**Item 3: per-target routing versus one informative source** (three S3 state sets pooled, d1). *These numbers pool
+posterior and generated states and were not bootstrapped by context. They are descriptive only. §3b supersedes them
+for inference.*
 
 | policy | RM-CE on the 11 targets (40 / 41) |
 |---|---|
@@ -107,7 +112,8 @@ target.**
   - about **30% comes from target-specific routing** (PLAN beats ONE-PLAN by 2.5 / 3.4).
 - The assignment matters: PERM loses 6.6 / 7.9.
 
-**Item 4: redundancy.** This largely explains the S3 result.
+**Item 4: redundancy.** *(Revised 2027-01-01: an earlier heading said "This largely explains the S3 result". §3b shows
+it does not.)*
 - **The fine level is collapsed.** Across all plans the 16 fine slots use only **6–7 of 256 codes**. One plan's 16
   fine slots hold about **3 distinct codes** (2.7–3.0 on posterior plans, about 4 on prior completions). The modal
   code fills 63–67% of a posterior plan's fine slots.
@@ -119,18 +125,18 @@ target.**
 - **One source nearly suffices.** It recovers a median 96–97% of the dense gain per target (fine sources), against
   28–50% for coarse sources.
 
-**Reading.**
-- The S3 effect is mostly **copy routing**: send each hidden fine slot to a visible fine slot that holds the same code.
-- *Which* slots share a code is decided by the generated values. PLAN-SHUF, POSTMATCH and S2 cannot anticipate it,
-  so this is genuinely generated-state dependence.
-- It is dependence within a low-entropy, redundant code (slots grouped by a shared value), not interaction between
-  distinct concepts.
-- It is consistent with E0's failed distributed-code criterion: single slots already carry most of the probe
-  information.
+**Reading (revised 2027-01-01; the earlier reading is withdrawn).**
+- *Withdrawn:* "the S3 effect is mostly copy routing". PLAN's copy rate equals VIS-M2's on posterior plans
+  (0.670 / 0.734 vs 0.696 / 0.733), yet PLAN is better by 0.13 nats per target. A copy-rate story cannot explain a
+  gain at equal copy rates. §3b decomposes it.
+- *Still supported:* which slots share a code is decided by the generated values. PLAN-SHUF, POSTMATCH and S2 cannot
+  anticipate it, so the routing is generated-state dependence.
+- *Still supported:* E0's distributed-code criterion failed. Single slots carry most of the probe information.
 - Real posterior plans are *more* redundant than the model's own samples (about 3 vs about 4 distinct codes), so the
   prior over-disperses the fine level.
 
-**Item 5: decomposition** (the same 11 targets throughout; three state sets; 40 / 41):
+**Item 5: decomposition** (the same 11 targets throughout; three state sets pooled; 40 / 41). *Descriptive only, as
+item 3.*
 
 | condition | RM-CE |
 |---|---|
@@ -148,6 +154,155 @@ target.**
 - **Caveat.** The D1 model was trained with dense graphs, so every sparse graph is off its training distribution.
   For example, S3 coarse-only PLAN (25.8) beats coarse-only DENSE (27.6). Absolute levels of sparse conditions
   should be read with care.
+
+## 3b. Discrepancy audit: PLAN versus VIS-M2 at equal copy rates (post hoc; CPU; saved states)
+
+`hrc/gd_s3_discrepancy.py` → `results/hrc/gd/gd_s3_discrepancy.json`.
+- **Units:** mean nats **per target**.
+- **States:** S3, d = 1. Posterior plans (128 contexts, 1,408 targets) and the two generated completions per context
+  (2,816 targets) are reported **separately**.
+- **CIs:** a bootstrap over contexts (2,000 draws) that keeps all of a context's states together.
+- "Copy" means the selected source holds the target's true code.
+
+**1. The arithmetic is verified.**
+
+| posterior (40 / 41) | PLAN | VIS-M2 |
+|---|---|---|
+| fine-source rate | 0.925 / 0.952 | 1.000 / 1.000 |
+| copy rate given a fine source | 0.724 / 0.771 | 0.696 / 0.733 |
+| **copy rate** | **0.670 / 0.734** | **0.696 / 0.733** |
+| VIS-M2 − PLAN per target | **+0.134 [0.095, 0.172] / +0.126 [0.079, 0.174]** (= 3.21 / 24, 3.03 / 24) | |
+
+**2. Where the gain comes from** (posterior; gain = VIS-M2 − PLAN per target; share of targets; share of total gain):
+
+| case | targets (40 / 41) | gain per target | share of total gain |
+|---|---|---|---|
+| both copy, same source | 27% / 25% | 0 | 0 |
+| both copy, different sources | 32% / 40% | +0.00 / +0.02 (CIs include 0) | 0% / 7% |
+| **neither copies** (PLAN's source fine) | 18% / 17% | **+0.29 [0.20, 0.38] / +0.34 [0.20, 0.48]** | **40% / 44%** |
+| only PLAN copies | 7.6% / 7.8% | +1.48 / +1.53 | 84% / 94% |
+| only VIS-M2 copies | 7.1% / 5.3% | −0.65 / −0.91 | −34% / −38% |
+| PLAN reads a coarse source | 7.5% / 4.8% | +0.19 [0.00, 0.37] / −0.18 [−0.48, 0.13] | 11% / −7% |
+
+- At equal copy rates, PLAN and VIS-M2 copy on *different* targets. The copy-related cases net about 50% / 63% of
+  the gain.
+- About 40% comes from targets where **neither** source holds the target's code.
+
+**3. No visible fine slot holds the target's code** (12% / 13% of posterior targets):
+
+| posterior (40 / 41) | X − PLAN per target |
+|---|---|
+| VIS-M2 | +0.31 [0.19, 0.42] / +0.37 [0.20, 0.55] |
+| PRED-COPY | +0.39 / +0.14 |
+| EMPTY | −0.11 [−0.31, 0.08] / −0.03 [−0.18, 0.12] |
+| DENSE | +0.02 / −0.02 (CIs include 0) |
+
+- PLAN still beats VIS-M2 here, but it only ties EMPTY and DENSE.
+- So PLAN's gain on these targets is **avoiding a misleading source**. VIS-M2's source costs about 0.4 nats against
+  reading nothing. PLAN does not add information that EMPTY lacks.
+
+**4. Controls** (X − PLAN per target, all targets):
+
+| | posterior (40 / 41) | generated (40 / 41) |
+|---|---|---|
+| PRED-COPY (copy rate 0.775 / 0.784 posterior) | +0.20 [0.16, 0.25] / +0.12 [0.08, 0.16] | +0.22 / +0.14 |
+| VALUE-GROUP | +0.32 / +0.29 | +0.42 / +0.45 |
+| MATCH-PLAN: PLAN's source swapped for another visible fine slot with the **same code** | +0.18 [0.14, 0.22] / +0.15 [0.11, 0.19] | +0.11 / +0.12 |
+| DENSE | −0.11 / −0.07 | −0.12 / −0.10 |
+| EMPTY | +0.78 / +0.71 | +0.49 / +0.52 |
+
+- PRED-COPY copies **more often** than PLAN (0.78 vs 0.67–0.73) and is **worse**. The utility map prefers sources
+  whose predictive distribution is better in expectation, not the most likely copy.
+- VALUE-GROUP, the pure redundancy selector, is the weakest informed control.
+
+**5. Slot identity beyond the code value.**
+- Where a same-code alternative exists (80–84% of posterior targets), swapping PLAN's source for it costs
+  **0.23 [0.18, 0.27] / 0.18 [0.13, 0.22]** per target.
+- On targets where PLAN copies, it costs 0.25 / 0.19.
+- So, for the plan predictor F, the *position* of a source carries information beyond its code.
+- It is not proximity: PLAN's sources are slightly farther from their targets than VIS-M2's (mean slot distance
+  5.4–5.5 vs 5.1–5.2).
+- For VIS-M2 the same swap costs 0.14 / 0.08 on posterior plans. On generated plans it *helps* (−0.08 / −0.21):
+  VIS-M2's choice is worse than a random same-code slot there.
+
+**6. Generated plans** (reported separately, as asked):
+- The gain is larger: 0.46 [0.41, 0.52] / 0.54 [0.48, 0.61] per target.
+- PLAN copies more than VIS-M2 (0.53 / 0.60 vs 0.51 / 0.50), and it reads coarse sources more often (21% / 13% of
+  targets, gaining 0.6 there).
+- "Neither copies" still contributes 23% / 30% of the gain.
+- The completion targets are the model's own samples, so these remain in-model numbers.
+
+**Reading.**
+- Redundancy does not explain most of the S3 advantage.
+- At the same copy rate, PLAN gains by:
+  - copying on the right targets (about half, net);
+  - reading a non-copy source that helps, or at least does not mislead, when no good copy is available (about 40%);
+  - using source positions (MATCH-PLAN).
+- The last is a relationship between specific slots, not code identity.
+- What PLAN's source position buys is small in absolute terms: 0.13 nats per target on posterior plans.
+
+## 3c. Fine-code diversity and decoder sensitivity (post hoc; CPU)
+
+`hrc/gd_fine_code_audit.py` → `results/hrc/gd/gd_fine_code_audit.json`.
+- D1 DENSE z* on dev2 0–2047 (the E0 contexts).
+- The decoder rows use GD evaluation contexts 1024–1151, one state per context, with a context bootstrap.
+
+**Codebook under-use versus information collapse (item 6).**
+
+| (40 / 41) | value |
+|---|---|
+| fine codes used (per slot and in total) | 7 / 6 of 256 |
+| per-slot entropy | 2.0–2.6 bits (the maximum for 7 codes is 2.81) |
+| distinct full fine tuples among 2,048 plans | 1,320 / 1,231 |
+| collision (Rényi-2) entropy, fine tuple | 8.1 / 7.4 bits |
+| collision entropy, fine *arrangement* (codes relabelled by first appearance) | 6.7 / 5.5 bits |
+| collision entropy, coarse tuple | 1.5 / 3.6 bits |
+| distinct codes per plan | 2.9 / 2.7 |
+
+- The fine level is **codebook under-use, not information collapse**. It uses only 7 codes, but its joint state is
+  diverse: at least 7–8 bits of collision entropy over 2,048 plans, more than the coarse level.
+- The plug-in entropies (9.4–9.6 bits) are sample-limited (log₂ 2048 = 11), so the collision values are lower bounds
+  on diversity that is not resolved at this sample size.
+
+**What is predictable from it** (held-out R² gain over E0's linear baseline, digit 0 / digit 1 future positions):
+
+| features | seed 40 | seed 41 |
+|---|---|---|
+| fine, real | 0.142 / 0.143 | 0.130 / 0.145 |
+| fine, arrangement shuffled within the plan (code frequencies kept) | 0.137 / 0.136 | 0.115 / 0.120 |
+| fine, codes relabelled (arrangement kept) | −0.04 / −0.06 | −0.04 / −0.05 |
+| arrangement only (120 equality indicators) | 0.05 / 0.05 | −0.01 / 0.00 |
+| coarse | 0.08 / 0.07 | 0.08 / 0.08 |
+| all 24 | 0.16 / 0.16 | 0.16 / 0.17 |
+
+- The linearly predictable information is in **which codes a plan uses, and how often**. Shuffling positions keeps
+  85–96% of it. Relabelling codes with the arrangement intact destroys it.
+- A linear probe can miss nonlinear arrangement information. This is a lower bound on what the arrangement carries.
+
+**Decoder sensitivity to the plan itself, not to the graph (item 7).**
+- Measure: ARDM reconstruction NLL of the recorded future tokens, in nats per video. Own plan: 784.6 / 818.2.
+- The rows are decoder − own:
+
+| plan given to the decoder | seed 40 | seed 41 |
+|---|---|---|
+| fine level hidden | +7.0 [3.8, 10.5] | +8.0 [5.1, 11.4] |
+| all hidden | +10.9 [6.5, 15.9] | +11.7 [6.9, 17.6] |
+| z* of an independent valid future of the same context | +25.8 [14.3, 38.4] | +28.8 [16.5, 44.2] |
+| a prior (S2-completion) plan of the same context | +20.8 [12.4, 30.2] | +25.5 [15.1, 37.2] |
+| another context's z* | +43.3 [28.2, 59.5] | +56.1 [35.5, 78.4] |
+| another context's fine level (own coarse) | +29.1 [17.9, 40.9] | +36.0 [21.9, 52.5] |
+| fine codes relabelled (arrangement kept) | +30.0 [16.8, 45.6] | +21.8 [12.9, 31.6] |
+| **fine arrangement shuffled (code frequencies kept)** | **+0.27 [−0.09, 0.67]** | **+0.24 [0.07, 0.43]** |
+
+- **The decoder is sensitive to the plan.** A wrong plan, even one that is valid for the same context, costs 21–56
+  nats per video. That is more than hiding the plan (7–12).
+- EMPTY ≈ DENSE in generation (S1, D1) therefore shows insensitivity to the **graph used to generate the plan**, not
+  to the plan.
+- **The decoder treats the fine level as a bag of codes.** Shuffling the fine arrangement changes about half of the
+  fine slots' values, yet costs 0.24–0.27 nats per video. Changing which codes appear costs 22–36.
+- **Consequence for §3b.** The slot-position information that gives PLAN part of its advantage (MATCH-PLAN) lives in
+  the plan model's own statistics. The decoder does not use it. An S3 routing gain, confirmed or not, can matter for
+  video only through the code multiset.
 
 ## 4. Experiment 3 (CD1 learning mechanism repair; CPU; CD1 rule unchanged)
 
@@ -237,7 +392,8 @@ it).**
 **Cost.** The measured selection costs 2 + 2|V| plan passes per state: 28 at S3.
 
 **Cheap candidates, in order of cost:**
-1. **PRED-COPY / VALUE-GROUP.** One pass or none. Given item 4, these may capture most of PLAN's gain.
+1. **PRED-COPY / VALUE-GROUP.** One pass or none. *Measured in §3b:* they do **not** capture PLAN's gain.
+   PRED-COPY is 0.12–0.22 nats per target worse, and VALUE-GROUP is 0.29–0.45 worse.
 2. **A learned scorer.**
    - A small attention scorer over (c, V, z_V) → the edge-score map.
    - Trained by regression on measured U / M2 maps, the E3b estimator. The saved GD maps provide about 3k S3 and about
@@ -252,8 +408,9 @@ it).**
   - posterior-plan NLL under the parallel sampler;
   - fine-level code statistics, which item 4 shows are over-dispersed in the prior.
 - **Then videos,** with the existing validity and coverage metrics.
-- **Caveat.** The D1 decoder is insensitive to the plan (EMPTY generates as well as DENSE; S1, D1). A null video
-  result would be uninformative until a plan-sensitive decoder exists.
+- **Caveat (revised 2027-01-01).** The D1 decoder *is* sensitive to the plan (§3c). It is insensitive to the graph
+  used to generate the plan, and to the fine *arrangement*. A selector that changes only the arrangement cannot change
+  the video. The video test must measure the plans' code multisets first.
 
 ## 7. What the evidence says about the broader hypothesis (organization discovered during generation)
 
@@ -262,8 +419,12 @@ it).**
   values.
 - A state-specific sparse reading then recovers about 96% of the dense information per target.
 - That organization could not be read from the context (CTX-SHUF ≈ CTX at S3) or from the coarse level (S2).
-- **Qualification:** it is largely an organization of *copies* in a collapsed code (6–7 codes in use), not of
-  independent concepts.
+- **Qualification (revised 2027-01-01).**
+  - The earlier "largely copies" reading is withdrawn (§3b). About half of PLAN's gain is copying on the right
+    targets. About 40% comes from non-copy sources, often by avoiding a misleading one. Part is slot-specific.
+  - The code is **under-used, not collapsed** (§3c): 7 codes, 7–8 bits of joint collision entropy.
+  - The organization lives in the fine **arrangement**, which the decoder ignores (§3c). So it is organization of the
+    plan model's representation, not yet of anything the video depends on.
 
 **Across levels: not supported in this model.**
 - Coarse→fine dependence is essentially static: at S2, PLAN ties VIS and CTX.
@@ -277,6 +438,7 @@ it).**
 
 **Not established.**
 - Any generative payoff.
-- Whether the copy structure reflects video content or tokenizer / code collapse.
+- Whether the arrangement structure reflects video content. The decoder ignores it (§3c), which points to a
+  property of the representation.
 - Whether a model trained with sparse, state-dependent graphs would organize the same way (the D1 model was trained
   dense).

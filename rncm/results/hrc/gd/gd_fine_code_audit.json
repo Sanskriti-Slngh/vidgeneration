@@ -1,0 +1,369 @@
+{
+ "note": "POST-HOC EXPLORATORY; CPU; no verdict changes",
+ "seeds": {
+  "40": {
+   "fine_slot_codes_used": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "fine_slot_entropy_bits": [
+    2.311,
+    2.204,
+    2.238,
+    2.189,
+    2.309,
+    2.385,
+    2.006,
+    2.558,
+    2.234,
+    2.392,
+    2.217,
+    2.568,
+    2.145,
+    2.164,
+    2.194,
+    2.394
+   ],
+   "coarse_slot_entropy_bits": [
+    0.288,
+    0.708,
+    0.258,
+    0.865,
+    0.982,
+    0.38,
+    0.631,
+    0.449
+   ],
+   "fine_codes_used_total": 7,
+   "fine_tuple": {
+    "distinct": 1320,
+    "n": 2048,
+    "renyi2_bits": 8.13317559372034,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 9.62162085983957
+   },
+   "fine_arrangement": {
+    "distinct": 1120,
+    "n": 2048,
+    "renyi2_bits": 6.725572623605748,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 9.026155028002735
+   },
+   "fine_multiset": {
+    "distinct": 1079,
+    "n": 2048,
+    "renyi2_bits": 7.967421911903551,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 9.26476483916152
+   },
+   "coarse_tuple": {
+    "distinct": 16,
+    "n": 2048,
+    "renyi2_bits": 1.4950078580852892,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 2.2794379039942276
+   },
+   "fine_distinct_codes_per_plan_mean": 2.94873046875,
+   "probe_r2_gain_digit0_digit1": {
+    "fine_real": [
+     0.14159418735197543,
+     0.14317838216540002
+    ],
+    "fine_arrangement_shuffled": [
+     0.13744078744690652,
+     0.1364100344192941
+    ],
+    "fine_codes_relabelled": [
+     -0.042425219120183544,
+     -0.058948299960167816
+    ],
+    "fine_arrangement_only": [
+     0.05196247807917315,
+     0.05408198225732863
+    ],
+    "coarse": [
+     0.0770445666555159,
+     0.0690768067404649
+    ],
+    "all24": [
+     0.15982352840919117,
+     0.1594745235706463
+    ]
+   },
+   "decoder_rec_nll_nats_per_video": {
+    "own": 784.636344909668,
+    "fine_hidden": 791.6786527633667,
+    "all_hidden": 795.5177989006042,
+    "alt_future_same_context": 810.4681997299194,
+    "prior_plan_same_context": 805.4366106987,
+    "other_context": 827.902937412262,
+    "fine_arrangement_shuffled": 784.9101285934448,
+    "fine_codes_relabelled": 814.6548800468445,
+    "other_context_fine": 813.7128734588623
+   },
+   "decoder_minus_own": {
+    "fine_hidden": {
+     "est": 7.0423078536987305,
+     "ci95": [
+      3.794391429424286,
+      10.533049869537352
+     ],
+     "n": 128
+    },
+    "all_hidden": {
+     "est": 10.88145399093628,
+     "ci95": [
+      6.458475649356842,
+      15.87098851203918
+     ],
+     "n": 128
+    },
+    "alt_future_same_context": {
+     "est": 25.831854820251465,
+     "ci95": [
+      14.336736130714417,
+      38.38312649726867
+     ],
+     "n": 128
+    },
+    "prior_plan_same_context": {
+     "est": 20.800265789031982,
+     "ci95": [
+      12.353941786289216,
+      30.201401197910307
+     ],
+     "n": 128
+    },
+    "other_context": {
+     "est": 43.266592502593994,
+     "ci95": [
+      28.190572583675383,
+      59.49163618087767
+     ],
+     "n": 128
+    },
+    "fine_arrangement_shuffled": {
+     "est": 0.27378368377685547,
+     "ci95": [
+      -0.08558272123336792,
+      0.665570247173309
+     ],
+     "n": 128
+    },
+    "fine_codes_relabelled": {
+     "est": 30.018535137176514,
+     "ci95": [
+      16.769120001792906,
+      45.648948085308064
+     ],
+     "n": 128
+    },
+    "other_context_fine": {
+     "est": 29.076528549194336,
+     "ci95": [
+      17.85026236772537,
+      40.876245188713064
+     ],
+     "n": 128
+    }
+   },
+   "alt_future_plans_identical": 5
+  },
+  "41": {
+   "fine_slot_codes_used": [
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "fine_slot_entropy_bits": [
+    2.396,
+    2.45,
+    2.319,
+    2.529,
+    2.214,
+    2.338,
+    2.389,
+    2.289,
+    2.267,
+    2.415,
+    2.091,
+    2.062,
+    2.364,
+    2.283,
+    2.333,
+    2.355
+   ],
+   "coarse_slot_entropy_bits": [
+    1.776,
+    1.959,
+    1.786,
+    1.897,
+    1.75,
+    1.951,
+    1.975,
+    1.835
+   ],
+   "fine_codes_used_total": 6,
+   "fine_tuple": {
+    "distinct": 1231,
+    "n": 2048,
+    "renyi2_bits": 7.368459488072109,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 9.364582455974118
+   },
+   "fine_arrangement": {
+    "distinct": 1080,
+    "n": 2048,
+    "renyi2_bits": 5.505408673058928,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 8.701780927209384
+   },
+   "fine_multiset": {
+    "distinct": 932,
+    "n": 2048,
+    "renyi2_bits": 7.227599597173389,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 8.880678342170146
+   },
+   "coarse_tuple": {
+    "distinct": 253,
+    "n": 2048,
+    "renyi2_bits": 3.6246464215615184,
+    "renyi2_lower_bound_bits": null,
+    "plugin_bits": 5.1433553662298195
+   },
+   "fine_distinct_codes_per_plan_mean": 2.72021484375,
+   "probe_r2_gain_digit0_digit1": {
+    "fine_real": [
+     0.12994620307869725,
+     0.14538788683017356
+    ],
+    "fine_arrangement_shuffled": [
+     0.1148369534029347,
+     0.12029099437112156
+    ],
+    "fine_codes_relabelled": [
+     -0.03968205640373246,
+     -0.046703796211307436
+    ],
+    "fine_arrangement_only": [
+     -0.007426479229981853,
+     -0.000685769966866423
+    ],
+    "coarse": [
+     0.07715924256321077,
+     0.08003516299583635
+    ],
+    "all24": [
+     0.1584852661602159,
+     0.166395032732503
+    ]
+   },
+   "decoder_rec_nll_nats_per_video": {
+    "own": 818.2193059921265,
+    "fine_hidden": 826.1805467605591,
+    "all_hidden": 829.9680337905884,
+    "alt_future_same_context": 847.0426912307739,
+    "prior_plan_same_context": 843.7272367477417,
+    "other_context": 874.2847409248352,
+    "fine_arrangement_shuffled": 818.4577913284302,
+    "fine_codes_relabelled": 840.0473589897156,
+    "other_context_fine": 854.229010105133
+   },
+   "decoder_minus_own": {
+    "fine_hidden": {
+     "est": 7.961240768432617,
+     "ci95": [
+      5.086907613277435,
+      11.446790623664855
+     ],
+     "n": 128
+    },
+    "all_hidden": {
+     "est": 11.748727798461914,
+     "ci95": [
+      6.9263153076171875,
+      17.57123407125473
+     ],
+     "n": 128
+    },
+    "alt_future_same_context": {
+     "est": 28.82338523864746,
+     "ci95": [
+      16.49560477733612,
+      44.21891107559204
+     ],
+     "n": 128
+    },
+    "prior_plan_same_context": {
+     "est": 25.507930755615234,
+     "ci95": [
+      15.128269040584565,
+      37.20497089624404
+     ],
+     "n": 128
+    },
+    "other_context": {
+     "est": 56.06543493270874,
+     "ci95": [
+      35.493389058113095,
+      78.42500762939453
+     ],
+     "n": 128
+    },
+    "fine_arrangement_shuffled": {
+     "est": 0.23848533630371094,
+     "ci95": [
+      0.06508642435073853,
+      0.4260597109794613
+     ],
+     "n": 128
+    },
+    "fine_codes_relabelled": {
+     "est": 21.82805299758911,
+     "ci95": [
+      12.912946438789367,
+      31.645957696437833
+     ],
+     "n": 128
+    },
+    "other_context_fine": {
+     "est": 36.00970411300659,
+     "ci95": [
+      21.90333346128464,
+      52.4800151467323
+     ],
+     "n": 128
+    }
+   },
+   "alt_future_plans_identical": 3
+  }
+ }
+}
