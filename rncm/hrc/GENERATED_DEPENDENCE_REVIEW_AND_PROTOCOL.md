@@ -311,7 +311,8 @@ rests on that model, not on an earlier one.
   - paired bootstrap over contexts (2,000 resamples).
 - **Secondary:**
   - the removal measure M2 as the selection score;
-  - S1 random masks with z*_V (the CD0 setting, usable-edge matched).
+  - S1 random masks with z*_V (the CD0 setting, usable-edge matched). **Deferred (recorded before any data, for
+    cost; see §5).** It is not implemented and no conclusion depends on it.
 
 ### 3.4 Experiment 3: repairing the CD1 learning mechanism (CPU; the CD1 toy and settings unchanged)
 
@@ -419,4 +420,69 @@ masks, swap derangement and the CD1 rule. The failed CD1 results are reused, not
 
 ## 5. Projected compute
 
-(Filled in from the smoke timings; see §5 below this line once written.)
+Recorded after the CPU smoke runs and before any full run. No full run has been made and no data has been analysed.
+
+### 5.1 Implementation notes (recorded before data)
+
+- **Files.** `gd_common.py`, `gd_run.py`, `gd_analyze.py`, `gd_tests.py` (Experiments 0–2); `cd1_repair.py`,
+  `cd1_repair_decide.py`, `cd1_repair_tests.py` (Experiment 3).
+- **SUP-SEP.** It is implemented in both forms (SUP-SEP-LCD, an MLP on c; SUP-SEP-LCI, a constant score matrix), so the
+  CD1 rule can be applied to it as a pair, as §3.4 requires.
+- **References for 3b / 3c.** The frozen predictor F is also evaluated under the dense, empty and true graphs
+  (F-DENSE, F-EMPTY, F-ORACLE). These are descriptive and do not enter the rule.
+- **Experiment 3 rule.** `cd1_repair_decide.py` imports AUROC_MIN and NULL_FRAC from `cd1_decide.py` unchanged.
+  It applies the rule to each family (3a SUP, 3a SUP-SEP, 3b U, 3c ST-SEP) separately.
+- **Full-run guard.** Both runners refuse a full run unless `runs/hrc/GD_RUN_APPROVED` exists.
+  `gd_run.py` refuses a CUDA device unless `runs/hrc/GD_GPU_APPROVED` exists. With CUDA it also writes a ledger job
+  to the main checkout's HRC ledger and stops at the approved budget.
+
+### 5.2 Experiments 0–2 (`gd_run.py`)
+
+**Plan forwards per seed, FULL configuration:**
+
+| block | rows |
+|---|---|
+| S2 | ≈ 109.6k |
+| S3 | ≈ 34.6k |
+| M1 | ≈ 34.6k |
+| M3 | ≈ 41.3k |
+| **total** | **≈ 220k per seed, ≈ 440k for two seeds** |
+
+**Option A, CPU only:**
+- at the measured 25.7 rows/s with 4 threads, about 4.8 h per seed;
+- both seeds run as two parallel processes: about 5 h wall;
+- 7–9 h wall if the machine is contended (the smoke ran at 18–19 rows/s).
+- No GPU.
+
+**Option B, GPU forwards only** (sampling keyed on CPU, FP32, as in the CD0 amendment):
+- at about 700 rows/s, about 0.175 h of compute for both seeds in one job, about 0.2 h with overhead;
+- **requested cap 0.3 GPU-h and 8 GiB** (the expected peak is about 5 GiB, as in CD0);
+- the ledger stands at 10.64 h of 16 h, so the cap would leave at least 5.06 h;
+- graph construction, statistics and decisions stay on CPU;
+- a CPU replay check on a subset, as for CD0: identical samples, map agreement, top-d edge swaps.
+
+**Experiment 0 (representation audit):** CPU only, a few minutes (the 64-context smoke took 11.6 s; the full run
+uses 2,048).
+
+**Analysis (`gd_analyze.py`):** CPU only, under 30 min.
+
+### 5.3 Experiment 3 (`cd1_repair.py`; CPU only, no GPU requested)
+
+**Measured cost per step** (batch 256, 4 threads):
+
+| training | s/step |
+|---|---|
+| SUP shared | 0.22 |
+| SUP-SEP | 0.094 |
+| F | 0.090 |
+| U gate (13 passes) | 0.35 |
+| ST-SEP gate | 0.052 |
+
+- One run (one toy and one seed) trains two SUP, two SUP-SEP, one F, two U and two ST-SEP models, at 2,000 steps
+  each: about 0.85 h of training plus evaluation, so about 1 h at 4 threads.
+- Four runs (pos and null, seeds 40 and 41), two or four at a time: **about 2–2.5 h wall** (3–4 h if contended).
+
+### 5.4 Not included
+
+Experiment 4 (the generated-state toy) is proposed only. Its cost will be projected when it is implemented, if that is
+approved.

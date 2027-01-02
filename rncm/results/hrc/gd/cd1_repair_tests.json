@@ -1,0 +1,26 @@
+{
+ "utility_one_pass_per_source": {
+  "max_abs": 0.0,
+  "valid_only_visible_to_hidden": true,
+  "ok": true
+ },
+ "frozen_predictor": {
+  "unchanged": true,
+  "no_grad": true,
+  "gate_params_disjoint": true,
+  "st_gate_gets_gradient": true,
+  "ok": true
+ },
+ "supervision": {
+  "loss_at_truth": 3.7475519909513366e-10,
+  "loss_at_zero": 0.6931471824645996,
+  "edges_per_graph": [
+   24.0
+  ],
+  "ok": true
+ },
+ "sup_sep_isolation": {
+  "ok": true
+ },
+ "all_ok": true
+}
