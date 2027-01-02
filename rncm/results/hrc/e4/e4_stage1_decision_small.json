@@ -1,0 +1,149 @@
+{
+ "4A_measurement": {
+  "outcome": "REPORTED",
+  "d": 1,
+  "positive": {
+   "1": [
+    "PASS",
+    [
+     "s40: CTX 1.677, SHUF 1.701",
+     "s41: CTX 1.606, SHUF 1.607"
+    ]
+   ],
+   "2": [
+    "PASS",
+    [
+     "s40: CTX 1.920, SHUF 2.023",
+     "s41: CTX 1.887, SHUF 1.928"
+    ]
+   ]
+  },
+  "null": {
+   "1": [
+    "FAIL",
+    [
+     "s40: null within 10% of the positive effects",
+     "s41: null within 10% of the positive effects"
+    ]
+   ],
+   "2": [
+    "FAIL",
+    [
+     "s40: null within 10% of the positive effects",
+     "s41: null within 10% of the positive effects"
+    ]
+   ]
+  },
+  "outcome_if_ruled": "FAIL"
+ },
+ "4B_learning": {
+  "outcome": "REPORTED",
+  "sup_control": [
+   "FAIL",
+   [
+    "s40: SUP AUROC 0.756",
+    "s41: SUP AUROC 0.754"
+   ]
+  ],
+  "positive": [
+   "FAIL",
+   [
+    "s40: AUROC 0.562, CTX 0.002, SHUF 0.015",
+    "s41: AUROC 0.553, CTX -0.053, SHUF 0.002"
+   ]
+  ],
+  "beyond_copies": [
+   "INCOMPLETE",
+   [
+    "missing e4_SMALL-COPY-H (absent)_s40.json",
+    "missing e4_SMALL-COPY-H (absent)_s41.json"
+   ]
+  ],
+  "null": [
+   "INCONCLUSIVE",
+   [
+    "s40: gate deltas within 10% of POS-BIJ's (v2: FULL-NULL as in 4A)",
+    "s41: gate deltas within 10% of POS-BIJ's (v2: FULL-NULL as in 4A)"
+   ]
+  ],
+  "note": "if the SUP positive control does not PASS, 4B is INCONCLUSIVE (gate design), not FAIL",
+  "outcome_if_ruled": "INCONCLUSIVE"
+ },
+ "4C_dynamic_vs_static": {
+  "outcome": "FAIL",
+  "primary": "matched_flops",
+  "positive": [
+   "FAIL",
+   [
+    "s40: D* -0.0973 (static* CTX_LEARNED), D_ctx -0.0973, ratio: resolved",
+    "s41: D* -0.0771 (static* FIXED_BEST), D_ctx -0.1116, ratio: resolved"
+   ]
+  ],
+  "null": [
+   "FAIL",
+   [
+    "s40: null |D| <= 0.0000 (10% of POS-BIJ)",
+    "s41: null |D| <= 0.0000 (10% of POS-BIJ)"
+   ]
+  ],
+  "matched_passes_reported": {
+   "outcome": "INCONCLUSIVE",
+   "detail": [
+    "s40: matched passes: D* 0.0005, D_ctx 0.0005",
+    "s41: matched passes: D* -0.0072, D_ctx -0.0072"
+   ]
+  },
+  "exact_small_world": {
+   "outcome": "FAIL",
+   "detail": [
+    "s40: exact D* -0.0973, D_ctx -0.0973",
+    "s41: exact D* -0.0771, D_ctx -0.1116"
+   ],
+   "role": "secondary (exact)"
+  }
+ },
+ "4D_revision_attribution": {
+  "outcome": "PASS",
+  "matched_steps": [
+   "PASS",
+   [
+    "s40: CONF-DEP 0.0466, SURPRISE-DEP 0.0722, UNIFORM-DEP 0.0122, NONE-DEP 0.4767",
+    "s41: CONF-DEP 0.0418, SURPRISE-DEP 0.0694, UNIFORM-DEP 0.0097, NONE-DEP 0.4603"
+   ]
+  ],
+  "matched_compute_reported": [
+   "FAIL",
+   [
+    "s40: UNIFORM@11 FAIL, CONF@5 PASS, SURPRISE@5 PASS, IMPROB@5 PASS, DEPCONF@4 PASS",
+    "s41: UNIFORM@11 FAIL, CONF@5 PASS, SURPRISE@5 PASS, IMPROB@5 PASS, DEPCONF@4 PASS"
+   ]
+  ],
+  "vs_improved_forward_reported": [
+   "FAIL",
+   [
+    "s40: SEQ forward 0.0938 vs DEP@4 0.1853 (conservative interval)",
+    "s41: SEQ forward 0.1026 vs DEP@4 0.1934 (conservative interval)"
+   ]
+  ],
+  "claim_scope": "dependency-guided selection beats confidence-only, surprise, random and no revision per step; NOT a claim that revision is the better use of compute"
+ },
+ "4E_discovery": {
+  "outcome": "FAIL",
+  "positive": [
+   "FAIL",
+   [
+    "s40: acc@4 0.340 vs 0.8 x Bayes 0.575: FAIL; beats CTX/POS/VIS_BAYES/SHUF FAIL; held-out FAIL; develops beyond elimination FAIL",
+    "s41: acc@4 0.333 vs 0.8 x Bayes 0.578: FAIL; beats CTX/POS/VIS_BAYES/SHUF FAIL; held-out FAIL; develops beyond elimination FAIL"
+   ]
+  ],
+  "null": [
+   "PASS",
+   [
+    "s40: abstain 1.000 (margin 0.25); 1.000 at 0.5 (sensitivity, reported)",
+    "s41: abstain 1.000 (margin 0.25); 1.000 at 0.5 (sensitivity, reported)"
+   ]
+  ]
+ },
+ "scope": "small (option (b), E4_V2_AMENDMENTS.md \u00a7C7)",
+ "pipeline_tests_all_ok": true
+}
