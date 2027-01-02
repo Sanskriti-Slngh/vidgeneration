@@ -264,13 +264,18 @@ path, so no shortcut depends on the gating mechanism.
 | 4,000 | 0.247 | 0.706 (5.56 ± 0.08) |
 | 6,000 | 0.175 | 0.687 (5.41 ± 0.08) |
 | 8,000 | 0.143 | 0.663 (5.23 ± 0.07) |
-| 10,000 | 0.109 | (running) |
-| 12,000 | 0.091 | (running) |
-| 16,000 | (running) | (running) |
+| 10,000 | 0.109 | — |
+| 12,000 | 0.091 | 0.627 (4.94 ± 0.07) |
+| 14,000 | 0.075 | 0.620 (4.88 ± 0.07) |
+| 16,000 | **0.069** | **0.613 (4.83 ± 0.07)** |
 
-- **Small world:** F is adequate after 4,000 steps.
-- **Full world:** F is far from adequate and improving slowly. **At 16,000 steps, every full-size rule is expected
-  to be INCOMPLETE** under the 0.25 prerequisite. The threshold has not been changed. Options are in §E.
+- **Small world:** F is adequate after 4,000 steps, and at 0.069 after 16,000.
+- **Full world:** 0.613 after 16,000 steps, against the 0.25 prerequisite. The gain over the last 8,000 steps was only
+  0.05. **With this F, every full-size Stage 1 rule would be INCOMPLETE.** The threshold has not been changed.
+  Options are in §E.
+- About 39% of the full world's total correlation is captured (1 − 0.613). The unmodelled part is plausibly the
+  mixture over hidden locations, the higher-order structure the study is about. A 64-wide, 3-layer F appears too
+  small to represent it at n = 13, V = 8.
 
 ### B9. Pipeline tests (`e4_pipeline_tests.py`, CPU)
 
@@ -486,8 +491,8 @@ model's own conditionals, not on labels.
 
 ## E. Requests for review
 
-1. **Full-size F adequacy (needs a decision before Stage 1).** The full-world F is at 0.66 after 8,000 of 16,000
-   steps, declining by about 0.02 per 2,000 steps, against a 0.25 requirement. Options:
+1. **Full-size F adequacy (needs a decision before Stage 1).** The full-world F ends at 0.613 after 16,000 steps
+   (0.663 at 8,000), against a 0.25 requirement. Options:
    - (a) approve a larger F for the full worlds (for example D = 128, L = 4), re-probed CPU-only before Stage 1.
      This is an architecture change, not a threshold change;
    - (b) keep F as it is, accept that the full-size rules will likely be INCOMPLETE, and read only the small-world
