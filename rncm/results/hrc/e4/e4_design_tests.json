@@ -1,0 +1,327 @@
+{
+ "T1_likelihood_and_sampler": {
+  "per_transform": {
+   "copy": {
+    "normalization": 1.0000000000000004,
+    "chi2_over_df": 1.054696845410863,
+    "ok": 1.0
+   },
+   "shift": {
+    "normalization": 1.0000000000000004,
+    "chi2_over_df": 1.0397951988372085,
+    "ok": 1.0
+   },
+   "bijection": {
+    "normalization": 1.0000000000000004,
+    "chi2_over_df": 1.0176934157812574,
+    "ok": 1.0
+   },
+   "sum": {
+    "normalization": 1.0,
+    "chi2_over_df": 1.0192403781713812,
+    "ok": 1.0
+   },
+   "full_size_group_tables_sum_to_1": true
+  },
+  "ok": true
+ },
+ "T2_null_worlds": {
+  "res": {
+   "none": {
+    "I_switch_content": 0.3415774927371752,
+    "max_cross_group_cmi_given_switch": 1.4875603198405277e-16
+   },
+   "structure": {
+    "I_switch_content": 0.13202494454626498,
+    "max_cross_group_cmi_given_switch": null
+   },
+   "full": {
+    "I_switch_content": 9.709707071097105e-17,
+    "max_cross_group_cmi_given_switch": null
+   },
+   "full_size_full_null_params_shared": true,
+   "full_size_structure_null_pi_differs": true
+  },
+  "ok": true,
+  "note": "'structure' is the CD1-style null that E4 v1 proposed: the switch still moves the content"
+ },
+ "T3_kl_estimation": {
+  "chain_q_sums_to_1": 1.0000000000000004,
+  "sequential_F_equals_p_KL": 1.4749700961355733e-16,
+  "switch_late_fixed_KL_exact": 0.2639225883391454,
+  "mc_estimate": 0.2566734549915321,
+  "mc_se": 0.010828677520432995,
+  "plugin_KL_of_exact_samples_full_world": 7.411448763936793,
+  "plugin_distinct_states": 3968,
+  "ok": true
+ },
+ "T4_hidden_hidden": {
+  "commit_repredict_vs_exact_max_abs": 4.440892098500626e-16,
+  "pairs": {
+   "1,2": {
+    "I": 0.07669794501247873,
+    "I_given_switch": 0.11909012657379724,
+    "parallel_pair_KL": 0.07669794501247874
+   },
+   "1,4": {
+    "I": 0.07669794501247881,
+    "I_given_switch": 0.1190901265737973,
+    "parallel_pair_KL": 0.07669794501247873
+   },
+   "2,6": {
+    "I": 0.005020215155070472,
+    "I_given_switch": 1.4875603198405277e-16,
+    "parallel_pair_KL": 0.005020215155070947
+   },
+   "3,5": {
+    "I": 0.07669794501247904,
+    "I_given_switch": 0.11909012657379735,
+    "parallel_pair_KL": 0.07669794501247887
+   }
+  },
+  "parallel_triple_KL": 0.2374730211246144,
+  "TC_triple": 0.23747302112461435,
+  "synergy_sum_world": {
+   "I_ac_given_switch": -2.3438041630975528e-16,
+   "I_bc_given_switch": -1.4802973661668746e-16,
+   "TC_abc_given_switch": 0.1750696855800985
+  },
+  "ok": true,
+  "note": "the E2 U map scores visible -> hidden edges only; parallel commits need hidden-hidden I and, for synergy (sum world), set-level TC"
+ },
+ "T5_dep_mh": {
+  "deterministic_trigger": {
+   "proposal_mass_with_zero_reverse_probability": 0.42838226871036106,
+   "prob_chain_moves_per_step": 0.022273626467978248,
+   "raw_stationary_KL_from_p": 672.5305947019883,
+   "raw_pK_minus_p": 0.12905597351528772
+  },
+  "stochastic_selection_mh": {
+   "detailed_balance_max_abs": 1.3010426069826053e-18,
+   "stationarity_max_abs": 6.938893903907228e-17,
+   "prob_moves": 0.09231779270868024,
+   "incoherent_F_target_q_switch_first": {
+    "detailed_balance_max_abs": 2.6020852139652106e-18,
+    "stationarity_max_abs": 2.498001805406602e-16
+   }
+  },
+  "incoherence": {
+   "brook_path_inconsistency_coherent": 2.6645352591003757e-15,
+   "brook_path_inconsistency_incoherent": 4.106109176603488,
+   "KL_q_switch_first_vs_q_switch_last": 0.32389622830921494,
+   "KL_pseudo_gibbs_stationary_vs_q_switch_first": 0.265125952167103,
+   "KL_pseudo_gibbs_stationary_vs_q_switch_last": 0.15875248276520898,
+   "coherent_pseudo_gibbs_equals_p_KL": -1.2028958994396909e-16
+  },
+  "ok": 1.0
+ },
+ "T6_switch_first_and_revision": {
+  "res": {
+   "switch_first_recompute": {
+    "KL_p_q": 1.0769774086839265e-16,
+    "KL_q_p": -1.0769774086839251e-16,
+    "expected_passes": 4.000000000000009
+   },
+   "switch_late_fixed": {
+    "KL_p_q": 0.2639225883391454,
+    "KL_q_p": 0.3119782220826257,
+    "expected_passes": 3.9999999999999876
+   },
+   "switch_late_recompute": {
+    "KL_p_q": 1.8699288218410433e-16,
+    "KL_q_p": -1.8699288218410416e-16,
+    "expected_passes": 7.000000000000023
+   },
+   "sequential": {
+    "KL_p_q": 1.4749700961355733e-16,
+    "KL_q_p": -1.474970096135572e-16,
+    "expected_passes": 6.999999999999998
+   },
+   "revision_mh_KL_q_p_by_sweep": [
+    0.3119782220826257,
+    0.2554056170591409,
+    0.2151839203978679,
+    0.18494647855677304,
+    0.16139836448453238,
+    0.14255812981656135
+   ],
+   "revision_mh_moves_per_step": 0.10190555122104321
+  },
+  "ok": true,
+  "note": "one MH 'sweep' here is one kernel step; cost accounting in the design, \u00a75"
+ },
+ "T7_discovery": {
+  "res": {
+   "positive_switch_at_3": {
+    "switch_index": [
+     3
+    ],
+    "dTC": [
+     0.06727,
+     0.187802,
+     0.187802,
+     -0.027363,
+     0.187802,
+     0.06727,
+     0.187802
+    ],
+    "dTC_top": 1,
+    "passes_after_committing_i_first": [
+     6.0,
+     6.0,
+     6.0,
+     4.0,
+     6.5,
+     6.0,
+     6.5
+    ],
+    "passes_top": 3
+   },
+   "full_null_switch_at_3": {
+    "switch_index": [
+     3
+    ],
+    "dTC": [
+     0.148227,
+     0.148227,
+     0.148227,
+     0.0,
+     0.148227,
+     0.148227,
+     0.148227
+    ],
+    "dTC_top": 1,
+    "passes_after_committing_i_first": [
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0,
+     4.0
+    ],
+    "passes_top": 6
+   },
+   "structure_null_switch_at_3": {
+    "switch_index": [
+     3
+    ],
+    "dTC": [
+     0.308335,
+     0.308335,
+     0.308335,
+     0.182189,
+     0.308335,
+     0.308335,
+     0.308335
+    ],
+    "dTC_top": 0,
+    "passes_after_committing_i_first": [
+     6.0,
+     6.0,
+     6.0,
+     4.0,
+     7.0,
+     6.0,
+     6.0
+    ],
+    "passes_top": 3
+   },
+   "distributed_switch": {
+    "switch_index": [
+     3,
+     4
+    ],
+    "dTC": [
+     0.014901,
+     0.135433,
+     0.135433,
+     -0.341577,
+     -0.341577,
+     0.135433,
+     0.014901,
+     0.135433
+    ],
+    "dTC_top": 1,
+    "passes_after_committing_i_first": [
+     6.0,
+     6.0,
+     6.0,
+     7.0,
+     7.0,
+     6.5,
+     6.0,
+     6.5
+    ],
+    "passes_top": 6,
+    "passes_after_committing_switch_pair_first": 4.000000000000006,
+    "passes_after_best_content_pair_first": 4.999999999999964
+   }
+  },
+  "dTC_candidate_identifies_switch": false,
+  "ok": 1.0,
+  "note": "dTC (the planned criterion) is NOT a valid structural-importance score: committing the switch raises the remaining TC (it sharpens within-group dependence), so dTC_switch < 0. The pass-count criterion is used instead."
+ },
+ "T8_transformations": {
+  "res": {
+   "copy": {
+    "utility_choice_in_group": true,
+    "copy_heuristic_choice_in_group": true,
+    "P_equal_in_group": 0.8150000000000002,
+    "P_equal_cross_group": 0.5572857863407634,
+    "I_in_group": 0.2381802531475945,
+    "I_cross_group": -5.5422147713865046e-17
+   },
+   "shift": {
+    "utility_choice_in_group": true,
+    "copy_heuristic_choice_in_group": true,
+    "P_equal_in_group": 0.45375,
+    "P_equal_cross_group": 0.3333333333333333,
+    "I_in_group": 0.2381802531475946,
+    "I_cross_group": 1.873823247259683e-16
+   },
+   "bijection": {
+    "utility_choice_in_group": true,
+    "copy_heuristic_choice_in_group": true,
+    "P_equal_in_group": 0.41141912195174174,
+    "P_equal_cross_group": 0.32964752790440477,
+    "I_in_group": 0.23818025314759456,
+    "I_cross_group": -1.149361609654895e-16
+   },
+   "sum": {
+    "utility_choice_in_group": false,
+    "copy_heuristic_choice_in_group": true,
+    "P_equal_in_group": 0.33333333333333326,
+    "P_equal_cross_group": 0.33333333333333326,
+    "I_in_group": 3.7007434154171913e-17,
+    "I_cross_group": 2.467162276944792e-17,
+    "I_target_a": 7.401486830834375e-17,
+    "I_target_b": 7.395570986446986e-32,
+    "I_target_given_pair_ab": 0.3501393711601976
+   },
+   "seed_sweep_12": {
+    "shift": {
+     "utility_in_group_rate": 1.0,
+     "copy_heuristic_in_group_rate": 0.5833333333333334
+    },
+    "bijection": {
+     "utility_in_group_rate": 1.0,
+     "copy_heuristic_in_group_rate": 0.6666666666666666
+    }
+   }
+  },
+  "ok": true,
+  "note": "Under shift/bijection, P(equal) is informative only by accident of the value distribution (the copy heuristic finds the group in 7/12 and 8/12 seeds); exact MI always does. The sum-world copy_heuristic flag is a tie (all P = 1/3). In the sum world no single source informs the target (pairwise I = 0) while the pair does: a one-source copy gate cannot work there."
+ },
+ "T9_noise_agreement": {
+  "exact_P_agreement_1_2_3": [
+   0.039867187500000026,
+   0.3044179687500001,
+   0.65571484375
+  ],
+  "ok": true,
+  "note": "perfect within-group agreement has probability < 1 under the simulator"
+ },
+ "all_ok": true,
+ "seconds": 105.0
+}
