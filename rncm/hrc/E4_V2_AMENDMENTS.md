@@ -279,6 +279,115 @@ path, so no shortcut depends on the gating mechanism.
   mixture over hidden locations, the higher-order structure the study is about. A 64-wide, 3-layer F appears too
   small to represent it at n = 13, V = 8.
 
+### B8b. Where the full-size F's error comes from (`e4_f_diagnose.py`; approved diagnosis)
+
+**Method.**
+- The original F (D = 64, L = 3) was retrained with the same seed: `--tag full_D64L3_rerun`. It reproduces the
+  original probe **bit-identically**: ratio 0.6134933668039217 at 16,000 steps. Its weights are saved.
+- F's conditionals are compared with the **exact simulator conditionals**
+  p(x_i | x_V, c) = Σ_cfg p(cfg | c) p(x_V, x_i | cfg) / Σ_cfg p(cfg | c) p(x_V | cfg). These are computable at full
+  size because hidden content slots integrate out group by group.
+- **Validity.**
+  - The exact conditionals normalize to 6e-15.
+  - The chain-rule sum of the per-position sequential KLs (4.735) agrees with the probe's MC KL(p ‖ q_SEQ)
+    (4.833 ± 0.07, on a different sample size).
+  - On an untrained F, the chain-rule sum (10.81 ± 0.20) matches the directly computed KL on the same states
+    (11.08 ± 0.56).
+- **Samples.** 256 p-states for each number visible (k = 0–12, all hidden targets; 23,296 targets), plus 1,024
+  states at every sequential position.
+- **Metric.** The *share captured* = 1 − KL / (log V − H_exact): the fraction of the information available in x_V
+  that F's conditional recovers. Raw KL is not comparable across conditions whose exact conditionals differ.
+
+**Results, final original F (step 16,000; step 4,000 in brackets).**
+
+| breakdown | KL (nats per target) | share captured | share of total error |
+|---|---|---|---|
+| all targets | 0.206 (0.243) | 0.43 (0.33) | 1.00 |
+| 1 visible | 0.01 | 0.88 | — |
+| 4 visible | 0.13 | 0.57 | — |
+| 8 visible | 0.57 | 0.35 | — |
+| 12 visible | 0.75 | 0.38 | — |
+| target is the switch | 0.35 | **0.05** | 0.13 |
+| switch visible, 0 mates visible | 0.11 | **−0.13** (worse than uniform) | 0.05 |
+| switch visible, 2 mates visible | 0.60 | 0.45 | 0.27 |
+| switch hidden, 2 mates visible | 0.36 | 0.52 | 0.11 |
+| exact configuration posterior < 0.5 | 0.04 | 0.68 | 0.09 |
+| exact configuration posterior ≥ 0.99 | 0.74 | 0.34 | 0.35 |
+| distractor test: mates only visible | 0.020 | **0.86** | — |
+| distractor test: switch + mates only | 0.137 | 0.69 | — |
+| distractor test: full visible set (7.5) | 0.501 | 0.43 | — |
+
+- Sequential positions mirror the number-visible profile. KL per position rises from 0.00 (t = 0) to 0.82
+  (t = 12). There is no position effect beyond how many variables are visible.
+
+**What the error is.**
+1. **Pairwise structure is learned; higher-order structure is not.**
+   - With only a target's group-mates visible, F recovers 86% of the available information. That case needs only
+     the fixed pairwise bijections.
+   - The more the exact prediction depends on *identifying the partition* from the joint configuration of many
+     visible values, the less F recovers. That identification means choosing among 13 locations × 4 regimes = 52
+     random partitions by checking which one the visible values are consistent with. F recovers 35–38% of the
+     information at 8 or more visible.
+2. **The switch's own value is essentially not predicted** (5% captured). It is determined only through the
+   identified partition; by construction no pairwise cue exists.
+3. **With the switch visible and no mate visible, F is worse than uniform.** It commits to dependence on variables
+   that are not mates: a wrong partition, asserted confidently.
+4. **Cases that are exact-identified are not easy for F.** When the exact posterior over configurations is ≥ 0.99,
+   F still recovers only 34%. Certainty for exact Bayes does not mean the computation is easy for F.
+5. **More training improves every category proportionally.** From step 4,000 to 16,000 the profile is unchanged.
+   The limitation is in learning the high-order consistency computation, not in one slow-to-learn category.
+
+**What this means for E4.** F's failure is precisely the capacity E4 asks about: recognizing which decision organizes
+the rest from higher-order structure. At full size the plan model does not have it, so a learned gate measured
+through F's conditionals would inherit the gap. This is why the adequacy prerequisite exists, and why it is not
+relaxed.
+
+### B11. The approved larger F (option (a)): D = 128, L = 4
+
+- Identical training distribution, seed, 16,000 steps, batch 512, schedule and evaluation (`--tag full_D128L4`).
+- Parameters: 802,312, against 154,568 for the original (5.2×). Throughput: 0.52–0.61 s/step at 3 threads, against 0.26 for the
+  original.
+
+| steps | D = 64, L = 3 (original) | D = 128, L = 4 |
+|---|---|---|
+| 2,000 | 0.793 | 0.897 |
+| 4,000 | 0.706 | 0.713 |
+| 6,000 | 0.687 | 0.691 |
+| 8,000 | 0.663 | 0.670 |
+| 10,000 | 0.643 | 0.644 |
+| 12,000 | 0.627 | 0.622 |
+| 14,000 | 0.620 | 0.608 |
+| 16,000 | 0.613 | **0.601** (KL 4.74 ± 0.07 against 4.83 ± 0.07) |
+
+**Verdict: FAIL.** 0.601 is far above 0.25. A 5.2× larger F recovered 0.10 nats of a 4.8-nat gap. As instructed,
+no further scaling is proposed and the fallback, option (b), applies (§C7).
+
+**Diagnosis of the larger F** (same tool, same samples, `e4_f_diagnose_full_D128L4.json`).
+
+| breakdown | D = 64, L = 3 | D = 128, L = 4 |
+|---|---|---|
+| all targets: KL / share captured | 0.206 / 0.43 | 0.204 / 0.44 |
+| 8 visible: share captured | 0.35 | 0.37 |
+| target is the switch: share captured | 0.05 | 0.05 |
+| switch visible, 0 mates: share captured | −0.13 | −0.14 |
+| exact posterior ≥ 0.99: share captured | 0.34 | 0.35 |
+| mates only visible: share captured | 0.86 | 0.87 |
+| chain-rule sum of the sequential KLs | 4.735 | 4.625 |
+
+**What this rules out, and what it does not.**
+- The two models learn **essentially the same function**, category by category, and their adequacy ratios are equal
+  at every checkpoint from step 4,000 on (within 0.013).
+- Width and depth are therefore not what limits the fit at this training budget. The bottleneck is learning the
+  high-order partition-consistency computation (B8b) under this objective: uniformly random masks, 16,000 steps of
+  512 p-samples.
+- The identical per-step trajectories are consistent with a learning-rate-of-progress limit that is the same at
+  both sizes. **Not excluded:** that far longer training, a different masking distribution or a structural inductive
+  bias would fit. Each of those is further scaling, or an architecture or objective change. **None is proposed**,
+  per the instruction to stop and diagnose before proposing further scaling.
+- The result is scientifically informative for E4. A generic any-order transformer trained by masked prediction
+  does not acquire, at this scale, the higher-order "which decision organizes the rest" structure that E4 asks a
+  gate to discover through it.
+
 ### B9. Pipeline tests (`e4_pipeline_tests.py`, CPU)
 
 | test | checks | result |
@@ -560,6 +669,82 @@ with this protocol.
 - 0 GPU-hours.
 - With option E1(a) (a larger F), F training would roughly double, adding about 1 h per full run.
 
+### C6b. Corrected full-size runtime (for the record; full-size runs are not proposed)
+
+Recomputed from primitives timed on this machine. 4A/4B gate training computes removal utility on every batch
+(4 gates × 2,000 steps); §C6 had undercounted this.
+
+| stage (minutes) | D = 64, L = 3 | D = 128, L = 4 |
+|---|---|---|
+| F | 70 | 165 |
+| 4A/4B | 42 | 68 |
+| generation targets + gates | 13 | 29 |
+| 4C | 28 | 68 |
+| 4E | 7 | 18 |
+| **per full run** | **about 2.7 h** | **about 5.8 h** |
+
+### C7. Stage 1 under option (b): the exact small-world experiments (for approval)
+
+**Why this is the fallback.** The small-world F is adequate (0.069 at seed 40). The small world is enumerable, so
+4C and 4D use exact KL. Full-size rules would be INCOMPLETE under both F sizes tested.
+
+**Runs.**
+- SMALL-BIJ-H (positive; 2 held-out locations) and SMALL-STATIC (null), × seeds 40 and 41: **4 runs**, CPU only.
+- `F_ARCH["small"] = (64, 3)`, unchanged. Seed 41's F must also pass the hard adequacy stop; if it fails, every rule
+  is INCOMPLETE.
+
+**Ruled (the same rules as §C4, with the §B10 corrections, moved to the small worlds).**
+- **4C, exact, P_dyn = 3** (the larger small budget, in the role P_dyn = 4 has at full size), matched FLOPs:
+  - KL(static\*) − KL(DYN) > 0 and KL(CTX_LEARNED) − KL(DYN) > 0, each with CI lower bound > 0;
+  - the guarded ρ_4C ≤ 0.5 with CI upper bound < 1;
+  - KL(DYN) ≤ KL(RANDOM) + 0.01;
+  - SMALL-STATIC: |KL(static\*) − KL(DYN)| ≤ 10% of SMALL-BIJ-H's.
+  - Matched passes and P_dyn = 2 are reported.
+- **4D, exact:** as specified in §C4 with §B10.3. Matched steps are ruled: DEP beats CONF, SURPRISE, UNIFORM and
+  none. Matched compute and improved forward ordering are reported and limit the claim.
+  - **Prediction, from T11b and stated before the run:** DEP wins at matched steps and loses to uniform revision at
+    matched compute.
+- **4E:** its rule is scale-free: 80% of the Bayes ceiling; paired differences > 0; development beyond VIS_BAYES
+  > 0; null abstain ≥ 0.8. It therefore moves to SMALL-BIJ-H, with SMALL-STATIC as null, unchanged.
+  - The small world has 7 candidate locations, and only 2 are held out. The held-out split is therefore small
+    (about 2/7 of states), and its CIs will be wide.
+
+**Reported, not ruled.**
+- **4A and 4B.** Their thresholds are absolute nats (0.5, 0.25) that were set for the 13 × 8 world, whose TC is
+  7.9 nats; the small world's TC is 1.4 nats. 4B's "beyond copies" also needs a COPY world, and no small one
+  exists. Re-deriving thresholds would be a new preregistration. If you want 4A/4B ruled, approve a rule before the
+  runs; for example, thresholds scaled by TC_small / TC_full = 0.18, plus a SMALL-COPY-H world (2 more runs).
+- Both switch conditions, all split results, the margin-0.5 sensitivity, and the MC-versus-exact checks.
+
+**What (b) can and cannot conclude.**
+- **Can:** in an exactly analysable world with no designated roles, does a learned state-dependent schedule beat
+  the best static schedule at matched compute (4C)? Does dependency-guided revision beat confidence-only and
+  surprise-guided revision per step (4D)? Does a learned gate find the organizing decision beyond candidate
+  elimination, including on held-out locations (4E)?
+- **Cannot:** any claim at the full (13 × 8) size. And, from B8b/B11, nothing about a plan model that fails to
+  represent the higher-order structure.
+
+**Runtime.** From the P5 smoke timings scaled to the full settings (64 exact contexts, 512 validation states,
+2,000 gate steps), and the small probe's F speed (0.19 s/step):
+
+| stage | minutes |
+|---|---|
+| F | 50 |
+| 4A/4B | 20 |
+| generation targets + gates | 6 |
+| 4C exact (2 budgets × 2 matchings) | 75 |
+| 4D exact (6 revisers, 17 steps, 64 contexts) | 10 |
+| 4E | 5 |
+| **per run** | **about 2.8 h** |
+
+- 4 runs ≈ 11 CPU-hours. **About 6 h wall time** at 2 concurrent runs of 3 threads (±40%; the machine is shared).
+- 0 GPU-hours.
+
+**Implementation still needed after approval** (small, CPU-only, tested before any run):
+- `e4_decide --scope small`, which rules 4C, 4D and 4E on SMALL-BIJ-H / SMALL-STATIC and marks 4A/4B reported;
+- P6 cases for it;
+- the approval flag file.
+
 ## D. Transfer to the video generator (proposal; not designed)
 
 **What would transfer if Stage 1 passes.** A cheap learned gate that reads the partially generated state and decides
@@ -574,6 +759,10 @@ model's own conditionals, not on labels.
      video, and nothing more is built.
    - The GD audit (§3c) adds a constraint: the D1 decoder ignores the fine arrangement. The measured decision must
      change which codes appear, not only their arrangement.
+   - **Lesson from B8b/B11:** a masked-prediction plan model can fit pairwise structure and still miss the
+     higher-order structure a gate would need. Before trusting its measured dependence on video latents, check its
+     held-out conditional NLL as a function of the number of committed latents. The exact-conditional diagnosis
+     has no video analogue.
 2. **Distill into a gate.**
    - Train a small gate (γ ≤ 0.4 of the plan model) on those measured targets, as in E3 3b U, the mechanism that
      passed.
@@ -586,14 +775,15 @@ model's own conditionals, not on labels.
 
 ## E. Requests for review
 
-1. **Full-size F adequacy (needs a decision before Stage 1).** The full-world F ends at 0.613 after 16,000 steps
-   (0.663 at 8,000), against a 0.25 requirement. Options:
-   - (a) approve a larger F for the full worlds (for example D = 128, L = 4), re-probed CPU-only before Stage 1.
-     This is an architecture change, not a threshold change;
-   - (b) keep F as it is, accept that the full-size rules will likely be INCOMPLETE, and read only the small-world
-     rules (exact 4C, 4D);
-   - (c) shrink the full world (for example n = 10, V = 6).
-   No option is taken without approval. Thresholds stay as written.
-2. **Approve the NEW rules in §C4** (4C static\* and CTX comparisons, guarded ratio; 4D attribution; 4E relative to the
-   Bayes ceiling) and MARGIN = 0.25.
-3. **Approve Stage 1 execution**: 10 CPU runs, no GPU, no sealed pools.
+*(The first round of requests is superseded: option (a) was approved and has now been tested; §B11.)*
+
+1. **Approve Stage 1 under option (b)** (§C7): 4 CPU runs (SMALL-BIJ-H and SMALL-STATIC × seeds 40 and 41), about
+   6 h wall time. No GPU, no sealed pools, no video training.
+2. **Approve the rule changes carried into (b)**:
+   - 4C at P_dyn = 3 in the small world;
+   - 4D requires DEP > SURPRISE;
+   - 4E on the small worlds;
+   - 4A/4B reported, not ruled, unless you approve a re-derived rule (§C7) before the runs.
+3. **No further F scaling is proposed.** The diagnosis (B8b, B11) shows that width and depth are not the
+   bottleneck. Whether any F can be made adequate at full size is a separate question that would need its own
+   approval.
