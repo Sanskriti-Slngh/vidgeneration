@@ -247,6 +247,7 @@ def run_4c(Fm, w, S, seed, gates, small, out_dir):
             fixed_assign[p] = torch.arange(n)                              # a budget of n passes: sequential
     for P_dyn in P_list:
         row = dict(P_dyn=P_dyn, dyn_compute_units=P_dyn + (P_dyn - 1) * gam)
+        meas_cache = {}                          # MEAS_REF does not depend on the static budgets: computed once per P_dyn
         for match in ("matched_flops", "matched_passes"):
             bud = static_budgets(P_dyn, gam, n, match)
             e = dict(budgets=bud)
@@ -260,7 +261,7 @@ def run_4c(Fm, w, S, seed, gates, small, out_dir):
             if small:
                 e.update(exact_4c(Fm, w, S, gates, P_dyn, bud, fixed_assign, e["static_star"], gam))
             else:
-                e.update(mc_4c(Fm, w, S, seed, gates, P_dyn, bud, fixed_assign, e["static_star"], gam))
+                e.update(mc_4c(Fm, w, S, seed, gates, P_dyn, bud, fixed_assign, e["static_star"], gam, meas_cache))
             row[match] = e
         res["budgets"][str(P_dyn)] = row
     return res, fixed_assign
@@ -275,7 +276,7 @@ def compare_4c(kl, st):
                 ratio_dyn_over_static_excess=K.boot_ratio(kl["DYN_LEARNED"] - kl["SEQ"], kl[st] - kl["SEQ"]))
 
 
-def mc_4c(Fm, w, S, seed, gates, P_dyn, bud, fixed_assign, st, gam):
+def mc_4c(Fm, w, S, seed, gates, P_dyn, bud, fixed_assign, st, gam, meas_cache):
     c, ci, x = w.sample(np.random.default_rng(88_950 + seed), S["N_EVAL"])
     lp = w.log_p(x, c).numpy()
     c, x = K.tt(c), K.tt(x)
@@ -285,9 +286,11 @@ def mc_4c(Fm, w, S, seed, gates, P_dyn, bud, fixed_assign, st, gam):
         kl[name] = lp - lq.numpy(); passes[name] = float(ps.mean())
         cost[name] = dict(F_calls=cs.F, gate_calls=cs.G, units=realized_units(cs, gam))
     m = S["N_MEAS"]
-    lq, ps, cs = K.teacher_forced_logq(Fm, K.Measured(Fm, P_dyn, ETA, S["M_CH"], S["M_I"]), c[:m], x[:m])
-    kl["MEAS_REF"] = lp[:m] - lq.numpy(); passes["MEAS_REF"] = float(ps.mean())
-    cost["MEAS_REF"] = dict(F_calls=cs.F, gate_calls=0, units=None, note="measurement F calls not counted: not cost-matched")
+    if "MEAS_REF" not in meas_cache:
+        lq, ps, cs = K.teacher_forced_logq(Fm, K.Measured(Fm, P_dyn, ETA, S["M_CH"], S["M_I"]), c[:m], x[:m])
+        meas_cache["MEAS_REF"] = (lp[:m] - lq.numpy(), float(ps.mean()), cs.F)
+    kl["MEAS_REF"], passes["MEAS_REF"], fcalls = meas_cache["MEAS_REF"]
+    cost["MEAS_REF"] = dict(F_calls=fcalls, gate_calls=0, units=None, note="measurement F calls not counted: not cost-matched")
     out = dict(exact=False, KL={k: K.boot(v) for k, v in kl.items()}, passes=passes, realized_cost=cost,
                static_compute_ge_dyn={k: cost[k]["units"] >= cost["DYN_LEARNED"]["units"] - 1e-9 for k in GATE_CALLS_STATIC})
     out.update(compare_4c(kl, st))

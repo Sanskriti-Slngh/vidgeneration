@@ -129,7 +129,9 @@ def diagnose(tag, n_per_k=256, n_seq=1024, seed=88_470):
         v = kl[mask]
         if mask.sum() == 0:
             return None
+        info = math.log(V) - float(H[mask].mean())                  # information available beyond the uniform marginal
         return dict(kl_mean=float(v.mean()), kl_se=float(v.std() / math.sqrt(len(v))) if len(v) > 1 else None,
+                    info_available=info, share_captured=(1 - float(v.mean()) / info) if info > 1e-6 else None,
                     share_of_total_kl=float(v.sum() / total), H_exact_mean=float(H[mask].mean()), ce_F_mean=float(ce[mask].mean()),
                     info_in_partition_beyond_xV=float(kl_known[mask].mean()), n=int(mask.sum()))
     res["validity"] = dict(exact_conditional_normalization_max_dev=norm_dev,
@@ -145,6 +147,34 @@ def diagnose(tag, n_per_k=256, n_seq=1024, seed=88_470):
                                  (("<0.5", 0, .5), ("0.5-0.9", .5, .9), ("0.9-0.99", .9, .99), (">=0.99", .99, 1.01))},
         by_switch_visibility_and_n_visible={f"{'vis' if s else 'hid'}_k{k}": block((sw_vis == s) & (nvis == k) & ~tgt_sw)
                                             for s in (True, False) for k in range(0, n, 2)})
+    # ---- distractor test: is the error in FINDING the group-mates among the visible variables, or in APPLYING the
+    # within-group relation? Same targets (switch visible, >= 1 visible mate), same exact reference, three visible sets:
+    # full (as sampled), switch + visible mates only (distractors removed), visible mates only (switch hidden too).
+    sel = torch.nonzero(sw_vis & ~tgt_sw & (mates >= 1))[:, 0]
+    sel = sel[torch.randperm(len(sel), generator=torch.Generator().manual_seed(0))[:4000]]
+    bs, is_ = b[sel], i[sel]
+    v_mates = torch.zeros(len(sel), n, dtype=torch.bool)
+    for m, (bb, ii) in enumerate(zip(bs.tolist(), is_.tolist())):
+        cfg = int(ci[bb]); r_ = w.regime(cfg, x[bb].numpy()); g = w.group_of(cfg, r_)
+        for pos in w.parts[cfg, r_, g[ii]]:
+            if pos != ii and vis[bb, pos]:
+                v_mates[m, pos] = True
+    v_sw = v_mates.clone(); v_sw[torch.arange(len(sel)), sw[bs]] = True
+    cs_, xs_ = c[bs.numpy()], x[bs]
+    dist = {}
+    for lab, vv in (("full", vis[bs]), ("switch_and_mates_only", v_sw), ("mates_only", v_mates)):
+        lp_ = exact_cond(w, cs_, xs_, vv, torch.arange(len(sel)), is_)
+        lq_ = K.logp(Fm, K.tt(cs_), xs_, vv)[torch.arange(len(sel)), is_].double()
+        kk = kl_rows(lp_, lq_)
+        Hm = float((-(lp_.exp() * lp_).sum(-1)).mean())
+        dist[lab] = dict(kl_mean=float(kk.mean()), kl_se=float(kk.std() / math.sqrt(len(kk))), H_exact_mean=Hm,
+                         info_available=math.log(V) - Hm, share_captured=1 - float(kk.mean()) / (math.log(V) - Hm),
+                         n_visible_mean=float(vv.sum(1).float().mean()))
+    res["distractor_test"] = dict(conditions=dist, n=int(len(sel)),
+                                  note="targets with the switch and >= 1 group-mate visible. Removing the other visible "
+                                       "variables also removes what identifies the switch LOCATION (being visible does not mark "
+                                       "a variable as the switch), so the exact conditional changes too: compare share_captured "
+                                       "= 1 - KL / (log V - H_exact), not raw KL")
     res["seconds_random"] = round(time.time() - t0, 1)
 
     # ---- sequential positions (the adequacy KL's chain-rule terms)
@@ -159,8 +189,9 @@ def diagnose(tag, n_per_k=256, n_seq=1024, seed=88_470):
         lq = K.logp(Fm, K.tt(c), x, vis)[:, t].double()
         kl = kl_rows(lp, lq)
         s_before = torch.from_numpy(sw < t); s_is = torch.from_numpy(sw == t)
-        per_t.append(dict(t=t, kl_mean=float(kl.mean()), kl_se=float(kl.std() / math.sqrt(n_seq)),
-                          H_exact=float((-(lp.exp() * lp).sum(-1)).mean()),
+        Ht = float((-(lp.exp() * lp).sum(-1)).mean())
+        per_t.append(dict(t=t, kl_mean=float(kl.mean()), kl_se=float(kl.std() / math.sqrt(n_seq)), H_exact=Ht,
+                          share_captured=(1 - float(kl.mean()) / (math.log(V) - Ht)) if math.log(V) - Ht > 1e-6 else None,
                           kl_switch_already_generated=float(kl[s_before].mean()) if s_before.any() else None,
                           kl_switch_not_yet=float(kl[~s_before & ~s_is].mean()) if (~s_before & ~s_is).any() else None,
                           kl_target_is_switch=float(kl[s_is].mean()) if s_is.any() else None))
