@@ -43,9 +43,17 @@
    "null_world_effect": "FAIL",
    "worse_than_random": "FAIL",
    "negative_denominator": "INCONCLUSIVE",
-   "null_world_gate_effect": "FAIL"
+   "null_world_gate_effect": "FAIL",
+   "discovery_explained_by_elimination": "FAIL",
+   "values_not_used": "INCONCLUSIVE",
+   "surprise_beats_dep": "FAIL",
+   "matched_compute_loss_limits_claim": "dependency-guided selection beats confidence-only, surprise, random and no revision per step; NOT a claim that revision is the better use of compute"
   },
   "expected": {
+   "discovery_explained_by_elimination": "FAIL",
+   "values_not_used": "INCONCLUSIVE",
+   "surprise_beats_dep": "FAIL",
+   "matched_compute_loss_limits_claim": "dependency-guided selection beats confidence-only, surprise, random and no revision per step; NOT a claim that revision is the better use of compute",
    "null_world_gate_effect": "FAIL",
    "null_world_effect": "FAIL",
    "worse_than_random": "FAIL",
@@ -106,6 +114,36 @@
   {
    "only": [
     "P6"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "only": [
+    "P6"
+   ],
+   "seconds": 0.0
+  },
+  {
+   "only": [
+    "P7"
+   ],
+   "seconds": 0.1
+  },
+  {
+   "only": [
+    "P3"
+   ],
+   "seconds": 49.8
+  },
+  {
+   "only": [
+    "P5"
+   ],
+   "seconds": 1010.1
+  },
+  {
+   "only": [
+    "P8"
    ],
    "seconds": 0.0
   }
@@ -173,6 +211,18 @@
    },
    "CONF": {
     "detailed_balance": 2.710505431213761e-20,
+    "stationarity": 8.673617379884035e-19,
+    "row_sum_dev": 2.220446049250313e-16,
+    "min_entry": 0.0
+   },
+   "SURPRISE": {
+    "detailed_balance": 2.710505431213761e-20,
+    "stationarity": 1.734723475976807e-18,
+    "row_sum_dev": 2.220446049250313e-16,
+    "min_entry": 0.0
+   },
+   "IMPROB": {
+    "detailed_balance": 2.710505431213761e-20,
     "stationarity": 1.734723475976807e-18,
     "row_sum_dev": 2.220446049250313e-16,
     "min_entry": 0.0
@@ -193,23 +243,23 @@
   "neural_F_brook_inconsistency": 1.4077524374481603,
   "ok": true,
   "note": "pi = F's own sequential joint q_SEQ (a coherent reference), distinct from the simulator p",
-  "seconds": 156.2
+  "seconds": 49.8
  },
  "P5": {
   "SMALL-BIJ-H": {
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 195.8,
+   "seconds": 282.4,
    "timings": {
     "F": 4.0,
-    "F_adequacy": 26.8,
-    "4AB": 42.2,
-    "gen_dataset": 43.2,
-    "gen_gates": 44.2,
-    "4C": 162.8,
-    "4D": 184.6,
-    "4E": 190.2
+    "F_adequacy": 24.8,
+    "4AB": 37.9,
+    "gen_dataset": 38.8,
+    "gen_gates": 39.6,
+    "4C": 244.1,
+    "4D": 270.8,
+    "4E": 277.1
    },
    "stderr_tail": ""
   },
@@ -217,16 +267,16 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 126.6,
+   "seconds": 165.9,
    "timings": {
-    "F": 5.1,
-    "F_adequacy": 29.0,
-    "4AB": 40.7,
-    "gen_dataset": 41.7,
-    "gen_gates": 42.8,
-    "4C": 95.4,
-    "4D": 116.3,
-    "4E": 120.6
+    "F": 4.8,
+    "F_adequacy": 26.5,
+    "4AB": 40.6,
+    "gen_dataset": 44.4,
+    "gen_gates": 47.7,
+    "4C": 129.9,
+    "4D": 156.9,
+    "4E": 160.1
    },
    "stderr_tail": ""
   },
@@ -234,15 +284,15 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 158.4,
+   "seconds": 167.6,
    "timings": {
-    "F": 4.7,
-    "F_adequacy": 5.1,
-    "4AB": 24.4,
-    "gen_dataset": 30.8,
-    "gen_gates": 32.6,
-    "4C": 137.1,
-    "4E": 152.3
+    "F": 5.6,
+    "F_adequacy": 6.2,
+    "4AB": 30.2,
+    "gen_dataset": 34.7,
+    "gen_gates": 35.7,
+    "4C": 144.6,
+    "4E": 161.7
    },
    "stderr_tail": ""
   },
@@ -250,15 +300,15 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 214.3,
+   "seconds": 257.6,
    "timings": {
-    "F": 5.7,
-    "F_adequacy": 6.1,
-    "4AB": 29.8,
-    "gen_dataset": 39.0,
-    "gen_gates": 40.5,
-    "4C": 183.0,
-    "4E": 208.5
+    "F": 5.6,
+    "F_adequacy": 5.9,
+    "4AB": 32.6,
+    "gen_dataset": 41.5,
+    "gen_gates": 42.6,
+    "4C": 228.3,
+    "4E": 251.6
    },
    "stderr_tail": ""
   },
@@ -266,20 +316,47 @@
    "returncode": 0,
    "complete": true,
    "nonfinite": 0,
-   "seconds": 164.8,
+   "seconds": 132.1,
    "timings": {
-    "F": 5.8,
-    "F_adequacy": 6.2,
-    "4AB": 27.9,
-    "gen_dataset": 32.1,
-    "gen_gates": 33.2,
-    "4C": 147.6,
-    "4E": 158.7
+    "F": 5.0,
+    "F_adequacy": 5.4,
+    "4AB": 36.6,
+    "gen_dataset": 42.4,
+    "gen_gates": 43.6,
+    "4C": 117.9,
+    "4E": 127.0
    },
    "stderr_tail": ""
   },
   "full_run_refused_without_approval": true,
   "ok": true,
-  "seconds": 865.7
+  "seconds": 1010.1
+ },
+ "P7": {
+  "max_abs_dev_location_posterior": 8.215650382226158e-15,
+  "argmax_agreement": 1.0,
+  "n": 72,
+  "ok": true,
+  "note": "the run's ceiling (posterior with all configurations, argmax over hidden candidates) equals the brute-force posterior that conditions on the selection of the visible set",
+  "seconds": 0.1
+ },
+ "P8": {
+  "outcomes": {
+   "4A_measurement": "FAIL",
+   "4B_learning": "INCONCLUSIVE",
+   "4C_dynamic_vs_static": "INCONCLUSIVE",
+   "4D_revision_attribution": "PASS",
+   "4E_discovery": "FAIL"
+  },
+  "missing": [],
+  "worlds": [
+   "POS-BIJ-H",
+   "POS-COPY-H",
+   "SMALL-BIJ-H",
+   "SMALL-STATIC",
+   "STATIC-BIJ"
+  ],
+  "ok": true,
+  "seconds": 0.0
  }
 }

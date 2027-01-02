@@ -322,16 +322,31 @@ def loo_tables(F, n):
 
 
 def site_weights(kind, F, X, shape, before, eps=0.05, theta=None, d0=0.05):
-    """selection weights w[state, site] (Pr(i | x) = w_i / sum w), functions of the full state only.
-    UNIFORM: 1.  CONF: eps + (1 - F(x_i | x_-i)).  DEP: eps + 1 - exp(-d_i / d0), d_i(x) = KL(F(. | x_-i) ||
-    F(. | x_before(i))), which does not depend on x_i.  DEPCONF: eps + product of the two non-eps parts."""
+    """selection weights w[state, site] (Pr(i | x) = w_i / sum w), functions of the full state only; every weight is
+    strictly positive, so the MH kernel (which includes the reverse selection probability) is reversible for any of
+    them, including weights that depend on the committed value x_i (pipeline test P3 checks each kind).
+    UNIFORM: 1.
+    CONF (confidence only; value-independent): eps + 1 - max_v F(v | x_-i).
+    SURPRISE (committed value): eps + (-log F(x_i | x_-i)).
+    IMPROB (committed value; the T11 'CONF', renamed): eps + 1 - F(x_i | x_-i).
+    DEP: eps + 1 - exp(-d_i / d0), d_i(x) = KL(F(. | x_-i) || F(. | x_before(i))), which does not depend on x_i.
+    DEPCONF: eps + dep * (1 - F(x_i | x_-i)) (the T11 definition, unchanged)."""
     N, n = X.shape
     fl = W.ravel(X, shape)
     if kind == "UNIFORM":
         return np.ones((N, n))
     conf = np.stack([F.single(i, [i]).reshape(-1)[fl] for i in range(n)], 1)
-    if kind == "CONF":
+    if kind == "IMPROB":
         return eps + (1 - conf)
+    if kind == "SURPRISE":
+        return eps - np.log(np.maximum(conf, 1e-300))
+    if kind == "CONF":
+        mx = np.zeros((N, n))
+        for i in range(n):
+            L = F.single(i, [i])
+            mx[:, i] = np.max(np.stack([L.reshape(-1)[W.ravel(np.where(np.arange(n) == i, v, X), shape)]
+                                        for v in range(shape[i])], 1), 1)
+        return eps + (1 - mx)
     d = np.zeros((N, n))
     for i in range(n):
         A = [k for k in range(n) if k not in before[i]]                 # x_before(i) visible, everything else hidden
@@ -374,4 +389,4 @@ def single_site_mh_kernel(F, pi, w, shape):
 def revision_cost(kind, n):
     """F passes per MH step: proposal (the LOO conditional at the chosen site) 1, target q_sigma at x' n, and the
     selection weights at x': CONF n LOO passes, DEP n LOO + n 'before' passes."""
-    return 1 + n + {"UNIFORM": 0, "CONF": n, "DEP": 2 * n, "DEPCONF": 2 * n}[kind]
+    return 1 + n + {"UNIFORM": 0, "CONF": n, "SURPRISE": n, "IMPROB": n, "DEP": 2 * n, "DEPCONF": 2 * n}[kind]

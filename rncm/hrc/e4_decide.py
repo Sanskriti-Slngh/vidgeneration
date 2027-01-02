@@ -56,6 +56,11 @@ def abs_le(b, tau):
     return "INCONCLUSIVE"
 
 
+def ab(R):
+    """the ruled 4A/4B block: the switch-visible condition (v2 §8, amendment B10); switch_hidden is reported."""
+    return R["4AB"][R["4AB"].get("primary", "switch_visible")]
+
+
 def guarded_ratio(r, tau=0.5, den_min=0.05):
     """ratio criterion est <= tau with CI upper < 1, only when the denominator is resolved (CI lower >= den_min)."""
     if r is None or r.get("den") is None:
@@ -78,6 +83,8 @@ def load(world, seed, pipeline_ok):
         R = json.load(open(fn, encoding="utf-8"))
     except Exception as e:                                             # noqa: BLE001
         return None, f"unreadable {os.path.basename(fn)}: {e}"
+    if R.get("stopped"):
+        return None, f"{world} s{seed}: {R['stopped']}"
     if R.get("smoke") or not R.get("complete"):
         return None, f"{world} s{seed}: smoke or incomplete"
     if R.get("nonfinite", 1) != 0:
@@ -108,7 +115,7 @@ def decide(get):
 
     # ---- 4A (measurement), some d at both seeds
     def a_rule(R, d):
-        dd = R["4AB"]["d"][str(d)]["delta"]
+        dd = ab(R)["d"][str(d)]["delta"]
         return worst(ge(dd["MEAS_CTX-MEAS_STATE"], 0.5, 0.0), ge(dd["MEAS_SHUF-MEAS_STATE"], 0.25, 0.0)), \
             f"CTX {dd['MEAS_CTX-MEAS_STATE']['est']:.3f}, SHUF {dd['MEAS_SHUF-MEAS_STATE']['est']:.3f}"
     a_pos = {d: per_seed("POS-BIJ-H", lambda R, d=d: a_rule(R, d)) for d in (1, 2)}
@@ -117,10 +124,10 @@ def decide(get):
         pos = [get("POS-BIJ-H", s)[0] for s in SEEDS]
         if any(p is None for p in pos):
             return "INCOMPLETE", "positive world missing"
-        dd = R["4AB"]["d"][str(d)]["delta"]
+        dd = ab(R)["d"][str(d)]["delta"]
         outs = []
         for key in ("MEAS_CTX-MEAS_STATE", "MEAS_SHUF-MEAS_STATE"):
-            tau = 0.1 * min(p["4AB"]["d"][str(d)]["delta"][key]["est"] for p in pos)
+            tau = 0.1 * min(ab(p)["d"][str(d)]["delta"][key]["est"] for p in pos)
             outs.append(abs_le(dd[key], max(tau, 0.0)))
         return worst(*outs), "null within 10% of the positive effects"
     a_nul = {d: per_seed("STATIC-BIJ", lambda R, d=d: a_null(R, d)) for d in (1, 2)}
@@ -129,10 +136,10 @@ def decide(get):
                                  positive={d: a_pos[d] for d in (1, 2)}, null={d: a_nul[d] for d in (1, 2)})
 
     # ---- 4B (learning, beyond copies)
-    sup = per_seed("POS-BIJ-H", lambda R: (ge(R["4AB"]["auroc"]["G_SRC_SUP"], 0.9), f"SUP AUROC {R['4AB']['auroc']['G_SRC_SUP']['est']:.3f}"))
+    sup = per_seed("POS-BIJ-H", lambda R: (ge(ab(R)["auroc"]["G_SRC_SUP"], 0.9), f"SUP AUROC {ab(R)['auroc']['G_SRC_SUP']['est']:.3f}"))
 
     def b_rule(R):
-        au, dd = R["4AB"]["auroc"], R["4AB"]["d"]["1"]["delta"]
+        au, dd = ab(R)["auroc"], ab(R)["d"]["1"]["delta"]
         return worst(ge(au["G_SRC_STATE"], 0.9), ge(dd["G_SRC_CTX-G_SRC_STATE"], 0.0, 0.0),
                      ge(dd["G_SRC_SHUF-G_SRC_STATE"], 0.25, 0.0)), \
             f"AUROC {au['G_SRC_STATE']['est']:.3f}, CTX {dd['G_SRC_CTX-G_SRC_STATE']['est']:.3f}, SHUF {dd['G_SRC_SHUF-G_SRC_STATE']['est']:.3f}"
@@ -145,14 +152,14 @@ def decide(get):
             Rb, reason_b = get("POS-BIJ-H", s)
             if Rc is None or Rb is None:
                 outs.append("INCOMPLETE"); notes.append(reason or reason_b); continue
-            diff = abs(Rb["4AB"]["auroc"]["G_SRC_STATE"]["est"] - Rc["4AB"]["auroc"]["G_SRC_STATE"]["est"])
+            diff = abs(ab(Rb)["auroc"]["G_SRC_STATE"]["est"] - ab(Rc)["auroc"]["G_SRC_STATE"]["est"])
             inv = "PASS" if diff <= 0.05 else "FAIL"
-            eq_valid = ge(Rc["4AB"]["auroc"]["G_SRC_EQ"], 0.9)
-            eq_fail = le(Rb["4AB"]["auroc"]["G_SRC_EQ"], 0.7, hi_lt=None)
+            eq_valid = ge(ab(Rc)["auroc"]["G_SRC_EQ"], 0.9)
+            eq_fail = le(ab(Rb)["auroc"]["G_SRC_EQ"], 0.7, hi_lt=None)
             eq = eq_fail if eq_valid == "PASS" else ("INCONCLUSIVE" if eq_valid != "INCOMPLETE" else "INCOMPLETE")
             outs.append(worst(inv, eq))
-            notes.append(f"s{s}: |AUROC BIJ - COPY| {diff:.3f}; EQ copy {Rc['4AB']['auroc']['G_SRC_EQ']['est']:.3f} (validity), "
-                         f"EQ bij {Rb['4AB']['auroc']['G_SRC_EQ']['est']:.3f}")
+            notes.append(f"s{s}: |AUROC BIJ - COPY| {diff:.3f}; EQ copy {ab(Rc)['auroc']['G_SRC_EQ']['est']:.3f} (validity), "
+                         f"EQ bij {ab(Rb)['auroc']['G_SRC_EQ']['est']:.3f}")
         return worst(*outs), notes
     bc = b_copy(None)
 
@@ -160,9 +167,9 @@ def decide(get):
         pos = [get("POS-BIJ-H", s)[0] for s in SEEDS]
         if any(p is None for p in pos):
             return "INCOMPLETE", "positive world missing"
-        dd, outs = R["4AB"]["d"]["1"]["delta"], []
+        dd, outs = ab(R)["d"]["1"]["delta"], []
         for key in ("G_SRC_CTX-G_SRC_STATE", "G_SRC_SHUF-G_SRC_STATE"):
-            tau = max(0.1 * min(p["4AB"]["d"]["1"]["delta"][key]["est"] for p in pos), 0.0)
+            tau = max(0.1 * min(ab(p)["d"]["1"]["delta"][key]["est"] for p in pos), 0.0)
             outs.append(abs_le(dd[key], tau))
         return worst(*outs), "gate deltas within 10% of POS-BIJ's (v2: FULL-NULL as in 4A)"
     b_nul = per_seed("STATIC-BIJ", b_null)
@@ -173,7 +180,7 @@ def decide(get):
 
     # ---- 4C (dynamic vs static at matched compute), primary P_dyn = 4
     def c_rule(R):
-        row = R["4C"]["budgets"]["4"]
+        row = R["4C"]["budgets"]["4"]["matched_flops"]
         ro, rnote = guarded_ratio(row["ratio_dyn_over_static_excess"])
         return worst(ge(row["D_static_star_minus_dyn"], 0.0, 0.0), ge(row["D_ctx_minus_dyn"], 0.0, 0.0),
                      ge(row["D_random_minus_dyn"], -0.01), ro), \
@@ -184,29 +191,36 @@ def decide(get):
         pos = [get("POS-BIJ-H", s)[0] for s in SEEDS]
         if any(p is None for p in pos):
             return "INCOMPLETE", "positive world missing"
-        tau = max(0.1 * min(p["4C"]["budgets"]["4"]["D_static_star_minus_dyn"]["est"] for p in pos), 0.0)
-        return abs_le(R["4C"]["budgets"]["4"]["D_static_star_minus_dyn"], tau), f"null |D| <= {tau:.4f} (10% of POS-BIJ)"
+        tau = max(0.1 * min(p["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"]["est"] for p in pos), 0.0)
+        return abs_le(R["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"], tau), f"null |D| <= {tau:.4f} (10% of POS-BIJ)"
     c_nul = per_seed("STATIC-BIJ", c_null)
 
     def c_small(R):
-        row = R["4C"]["budgets"]["3"]
+        row = R["4C"]["budgets"]["3"]["matched_flops"]
         return worst(ge(row["D_static_star_minus_dyn"], 0.0, 0.0), ge(row["D_ctx_minus_dyn"], 0.0, 0.0)), \
             f"exact D* {row['D_static_star_minus_dyn']['est']:.4f}, D_ctx {row['D_ctx_minus_dyn']['est']:.4f}"
     c_sm = per_seed("SMALL-BIJ-H", c_small)
-    out["4C_dynamic_vs_static"] = dict(outcome=worst(c_pos[0], c_nul[0]), positive=c_pos, null=c_nul,
+    def c_passes(R):
+        row = R["4C"]["budgets"]["4"]["matched_passes"]
+        return worst(ge(row["D_static_star_minus_dyn"], 0.0, 0.0), ge(row["D_ctx_minus_dyn"], 0.0, 0.0)), \
+            f"matched passes: D* {row['D_static_star_minus_dyn']['est']:.4f}, D_ctx {row['D_ctx_minus_dyn']['est']:.4f}"
+    c_mp = per_seed("POS-BIJ-H", c_passes)
+    out["4C_dynamic_vs_static"] = dict(outcome=worst(c_pos[0], c_nul[0]), primary="matched_flops", positive=c_pos, null=c_nul,
+                                       matched_passes_reported=dict(outcome=c_mp[0], detail=c_mp[1]),
                                        exact_small_world=dict(outcome=c_sm[0], detail=c_sm[1], role="secondary (exact)"))
 
-    # ---- 4D (revision attribution; exact, enumerable world)
+    # ---- 4D (revision attribution; exact, enumerable world). Matched STEPS is ruled (which selection rule targets
+    # revision best); matched COMPUTE is reported separately and limits the claim (amendment B10).
     def d_rule(R):
-        at, mc = R["4D"]["attribution_4_steps"], R["4D"]["matched_cost"]
-        central = worst(ge(at["CONF-DEP"], 0.0, 0.0), ge(at["UNIFORM-DEP"], 0.0, 0.0), ge(at["NONE-DEP"], 0.0, 0.0))
-        cost = ge(mc["UNIFORM@matched-DEP@4"], 0.0, 0.0)
-        return central, f"CONF-DEP {at['CONF-DEP']['est']:.4f}, UNIFORM-DEP {at['UNIFORM-DEP']['est']:.4f}; matched cost: {cost}"
+        at = R["4D"]["attribution_4_steps"]
+        keys = ("CONF-DEP", "SURPRISE-DEP", "UNIFORM-DEP", "NONE-DEP")
+        return worst(*(ge(at[k], 0.0, 0.0) for k in keys)), ", ".join(f"{k} {at[k]['est']:.4f}" for k in keys)
     d_c = per_seed("SMALL-BIJ-H", d_rule)
 
     def d_cost(R):
-        mc = R["4D"]["matched_cost"]
-        return ge(mc["UNIFORM@matched-DEP@4"], 0.0, 0.0), f"UNIFORM@{mc['UNIFORM_steps']} - DEP@4 {mc['UNIFORM@matched-DEP@4']['est']:.4f}"
+        mc = R["4D"]["matched_compute"]["by_kind"]
+        outs = {k: ge(v["minus_DEP_at_4"], 0.0, 0.0) for k, v in mc.items() if k != "DEP"}
+        return worst(*outs.values()), ", ".join(f"{k}@{mc[k]['steps']} {outs[k]}" for k in outs)
     d_m = per_seed("SMALL-BIJ-H", d_cost)
 
     def d_fwd(R):
@@ -214,32 +228,35 @@ def decide(get):
         b = dict(est=fw["SEQ"]["KL_p"]["est"] - rv["est"], ci95=[fw["SEQ"]["KL_p"]["ci95"][0] - rv["ci95"][1], fw["SEQ"]["KL_p"]["ci95"][1] - rv["ci95"][0]])
         return ge(b, 0.0, 0.0), f"SEQ forward {fw['SEQ']['KL_p']['est']:.4f} vs DEP@4 {rv['est']:.4f} (conservative interval)"
     d_f = per_seed("SMALL-BIJ-H", d_fwd)
-    out["4D_revision_attribution"] = dict(outcome=d_c[0], dependency_vs_confidence_and_random=d_c, matched_cost_vs_uniform=d_m,
-                                          vs_improved_forward=d_f,
-                                          note="central = dependency-guided beats confidence-only, random matched-count and no "
-                                               "revision at 4 steps (exact KL to p); the cost comparisons are reported separately")
+    out["4D_revision_attribution"] = dict(outcome=d_c[0], matched_steps=d_c, matched_compute_reported=d_m,
+                                          vs_improved_forward_reported=d_f,
+                                          claim_scope=("dependency-guided selection beats confidence-only, surprise, random and "
+                                                       "no revision per step" + ("" if d_m[0] == "PASS" else
+                                                       "; NOT a claim that revision is the better use of compute")) if d_c[0] == "PASS" else None)
 
     # ---- 4E (discovery)
     def e_rule(R):
-        """NEW (amendment B1/B2): the switch location is hidden, so accuracy is capped by the Bayes ceiling; v2's 80%
-        becomes 80% of the ceiling. E1 state gate beats the context-only and position-only gates (paired, CI > 0);
-        E2 the same on held-out switch locations; E3 accuracy rises as decisions develop (k = 0 -> 4)."""
-        k4, k0 = R["4E"]["by_k"]["4"], R["4E"]["by_k"]["0"]
+        """NEW (amendments B2, B10): the location is hidden, so accuracy is capped by the Bayes ceiling (v2's 80% becomes
+        80% of the ceiling). E1: the state gate beats the context-only and position-only gates, the exact value-blind
+        optimum over the same candidates (VIS_BAYES) and itself on shuffled visible values (paired, CI > 0). E2: the
+        same on held-out locations. E3: the gain over VIS_BAYES grows from k = 0 to k = 4, i.e. discovery improves
+        beyond what eliminating candidates explains."""
+        E = R["4E"]; k4 = E["by_k"]["4"]
         a4, b4 = k4["G_GEN_STATE"]["acc"], k4["BAYES_CEILING"]["acc"]
         e0 = ge(a4, 0.8 * b4["est"])
-        e1 = worst(ge(k4["paired"]["STATE-CTX"], 0.0, 0.0), ge(k4["paired"]["STATE-POS"], 0.0, 0.0))
+        e1 = worst(*(ge(k4["paired"][f"STATE-{b_}"], 0.0, 0.0) for b_ in ("CTX", "POS", "VIS_BAYES", "SHUF")))
         bh, sh = k4["BAYES_CEILING"].get("acc_held_out_configs"), k4["G_GEN_STATE"].get("acc_held_out_configs")
-        e2 = "INCOMPLETE" if bh is None or sh is None else worst(ge(sh, 0.8 * bh["est"]), ge(k4["paired"].get("STATE-POS_held_out"), 0.0, 0.0))
-        a0 = k0["G_GEN_STATE"]["acc"]
-        se = ((a4["ci95"][1] - a4["ci95"][0]) ** 2 + (a0["ci95"][1] - a0["ci95"][0]) ** 2) ** 0.5 / 3.92
-        dv = a4["est"] - a0["est"]
-        e3 = ge(dict(est=dv, ci95=[dv - 1.96 * se, dv + 1.96 * se]), 0.0, 0.0)
-        return worst(e0, e1, e2, e3), (f"acc@4 {a4['est']:.3f} vs 0.8 x Bayes {0.8 * b4['est']:.3f}: {e0}; beats CTX/POS {e1}; "
-                                       f"held-out {e2}; develops {e3}")
+        e2 = "INCOMPLETE" if bh is None or sh is None else worst(
+            ge(sh, 0.8 * bh["est"]), *(ge(k4["paired"].get(f"STATE-{b_}_held_out"), 0.0, 0.0) for b_ in ("POS", "VIS_BAYES")))
+        e3 = ge(E["development_gain_over_VIS_BAYES_k4_minus_k0"], 0.0, 0.0)
+        return worst(e0, e1, e2, e3), (f"acc@4 {a4['est']:.3f} vs 0.8 x Bayes {0.8 * b4['est']:.3f}: {e0}; beats CTX/POS/VIS_BAYES/SHUF {e1}; "
+                                       f"held-out {e2}; develops beyond elimination {e3}")
     e_pos = per_seed("POS-BIJ-H", e_rule)
     e_nul = per_seed("STATIC-BIJ", lambda R: (ge(dict(est=R["4E"]["by_k"]["0"]["G_GEN_STATE"]["abstain_rate"],
                                                            ci95=[R["4E"]["by_k"]["0"]["G_GEN_STATE"]["abstain_rate"]] * 2), 0.8),
-                                              f"abstain {R['4E']['by_k']['0']['G_GEN_STATE']['abstain_rate']:.3f}"))
+                                              f"abstain {R['4E']['by_k']['0']['G_GEN_STATE']['abstain_rate']:.3f} (margin 0.25); "
+                                              f"{R['4E']['by_k']['0']['G_GEN_STATE'].get('abstain_rate_margin_0.5', float('nan')):.3f} "
+                                              f"at 0.5 (sensitivity, reported)"))
     out["4E_discovery"] = dict(outcome=worst(e_pos[0], e_nul[0]), positive=e_pos, null=e_nul)
     return out
 

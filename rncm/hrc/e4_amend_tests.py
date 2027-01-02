@@ -241,7 +241,9 @@ def t10(w, cs, Ps):
     return out
 
 
-def t11(w, cs, Ps, fixed_assign):
+def t11(w, cs, Ps, fixed_assign, kinds=("UNIFORM", "CONF", "DEP", "DEPCONF"), steps=(0, 1, 2, 4, 8, 16)):
+    """T11 (committed result: kinds UNIFORM/CONF/DEP/DEPCONF, where 'CONF' was 1 - F(x_i | x_-i), now named IMPROB).
+    T11b (amendment B10): six kinds, every step 0..16, matched-step and matched-compute attribution kept separate."""
     n = 7
     shape = Ps[0].shape
     Xs = W.states(shape)
@@ -249,10 +251,10 @@ def t11(w, cs, Ps, fixed_assign):
     P_ = max(fixed_assign) + 1
     for i in range(n):
         before[i] = [k for k in range(n) if fixed_assign[k] < fixed_assign[i]]
-    steps = (0, 1, 2, 4, 8, 16)
     out = {}
+    i4 = steps.index(4)
     for fam, eps_F in (("coherent_F", 0.0), ("incoherent_F", 0.6)):
-        rows = {kind: {"KL_p": [], "KL_pi": []} for kind in ("UNIFORM", "CONF", "DEP", "DEPCONF")}
+        rows = {kind: {"KL_p": [], "KL_pi": []} for kind in kinds}
         fwd = {"KL_p": [], "KL_pi": []}
         for P in Ps:
             F = W.TableF(P, eps=eps_F, seed=88_430)
@@ -274,9 +276,17 @@ def t11(w, cs, Ps, fixed_assign):
             summ[kind] = dict(KL_p_by_step=dict(zip(map(str, steps), np.mean(d["KL_p"], 0).tolist())),
                               KL_pi_by_step=dict(zip(map(str, steps), np.mean(d["KL_pi"], 0).tolist())),
                               cost_per_step=X.revision_cost(kind, n))
-        k = str(steps[3])
-        diffs = {f"{a}-DEP@{k}": np.array(rows[a]["KL_p"])[:, 3] - np.array(rows["DEP"]["KL_p"])[:, 3] for a in ("UNIFORM", "CONF", "DEPCONF")}
+        k = str(steps[i4])
+        diffs = {f"{a}-DEP@{k}": np.array(rows[a]["KL_p"])[:, i4] - np.array(rows["DEP"]["KL_p"])[:, i4] for a in kinds if a != "DEP"}
         summ["attribution_at_4_steps_KL_p"] = {a: dict(mean=float(v.mean()), min=float(v.min()), max=float(v.max())) for a, v in diffs.items()}
+        if len(steps) == max(steps) + 1:                                  # every step recorded: exact affordable counts
+            budget = 4 * X.revision_cost("DEP", n)
+            mc = {}
+            for a in kinds:
+                ka = min(budget // X.revision_cost(a, n), max(steps))
+                v = np.array(rows[a]["KL_p"])[:, ka] - np.array(rows["DEP"]["KL_p"])[:, i4]
+                mc[a] = dict(steps=int(ka), minus_DEP_at_4=dict(mean=float(v.mean()), min=float(v.min()), max=float(v.max())))
+            summ["matched_compute_vs_DEP_at_4_KL_p"] = dict(budget_F_passes=int(budget), by_kind=mc)
         summ["forward"] = dict(start_assign=list(fixed_assign), KL_p_start_and_sequential=np.mean(fwd["KL_p"], 0).tolist(),
                                KL_pi_start_and_sequential=np.mean(fwd["KL_pi"], 0).tolist(), sequential_cost_passes=n)
         out[fam] = summ
@@ -347,6 +357,14 @@ def main():
         R["T13_equalization"] = t13(); print("T13", R["T13_equalization"]["ok"], round(time.time() - t0), flush=True)
     if only in (None, "T7b"):
         R["T7b_discovery_exhaustive"] = t7b(); print("T7b", R["T7b_discovery_exhaustive"]["ok"], round(time.time() - t0), flush=True)
+    if only == "T11b":
+        w = Q.EqWorld(**SMALL)
+        cs = contexts(6)
+        Ps = build_context_tables(w, cs)
+        fa = tuple(R["T10_dynamic_vs_static"]["passes=2"]["FIXED_BEST"]["assign"])
+        R["T11b_revision_attribution"] = t11(w, cs, Ps, fa, kinds=("UNIFORM", "CONF", "SURPRISE", "IMPROB", "DEP", "DEPCONF"),
+                                             steps=tuple(range(17)))
+        print("T11b done", round(time.time() - t0), flush=True)
     if only is None:
         w = Q.EqWorld(**SMALL)
         cs = contexts(6)

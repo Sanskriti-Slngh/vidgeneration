@@ -8,7 +8,9 @@ role-freeness of the models, end-to-end smoke runs of every Stage 1 world, and u
   P4  role-freeness: shared embedding / vocabulary / head; position is the only per-variable parameter; permuting
       variables together with their position parameters permutes the outputs exactly
   P5  smoke runs of all five Stage 1 worlds (complete, no non-finite values) and their timings
-  P6  decision rules on synthetic inputs (PASS / FAIL / INCONCLUSIVE / INCOMPLETE, the ratio guard, precedence)"""
+  P6  decision rules on synthetic inputs (PASS / FAIL / INCONCLUSIVE / INCOMPLETE, the ratio guard, precedence)
+  P7  4E's Bayes ceiling equals brute-force enumeration with the visible-set selection effect (small world)
+  P8  the decision rules find every key they read in real runner output (the P5 smoke JSONs)"""
 import copy, itertools, json, os, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -107,7 +109,7 @@ def p3(w, Fm):
     before = {i: [k for k in range(7) if a[k] < a[i]] for i in range(7)}
     Xs = W.states(w.cards)
     out, ok = {}, True
-    for kind in ("UNIFORM", "CONF", "DEP", "DEPCONF"):
+    for kind in ("UNIFORM", "CONF", "SURPRISE", "IMPROB", "DEP", "DEPCONF"):
         wts = X.site_weights(kind, F, Xs, w.cards, before)
         Km = X.single_site_mh_kernel(F, pi, wts, w.cards)
         p = pi.reshape(-1)
@@ -165,23 +167,29 @@ def synth(pos=True, ratio_den_lo=0.2, f_ratio=0.1, eq_copy=0.95):
     b = lambda est, lo, hi: dict(est=est, ci95=[lo, hi], n=100)
     R = dict(smoke=False, complete=True, nonfinite=0, F_adequacy=dict(ratio=f_ratio))
     big = 0.8 if pos else 0.0
-    R["4AB"] = dict(d={str(d): dict(delta={"MEAS_CTX-MEAS_STATE": b(big, big - 0.2, big + 0.2) if pos else b(0.01, -0.05, 0.07),
+    R["4AB"] = dict(primary="switch_visible")
+    R["4AB"]["switch_visible"] = dict(d={str(d): dict(delta={"MEAS_CTX-MEAS_STATE": b(big, big - 0.2, big + 0.2) if pos else b(0.01, -0.05, 0.07),
                                            "MEAS_SHUF-MEAS_STATE": b(big, big - 0.2, big + 0.2) if pos else b(0.0, -0.05, 0.05),
                                            "G_SRC_CTX-G_SRC_STATE": b(0.3, 0.1, 0.5) if pos else b(0.01, -0.02, 0.04),
                                            "G_SRC_SHUF-G_SRC_STATE": b(0.5, 0.3, 0.7) if pos else b(0.0, -0.03, 0.03)})
                           for d in (1, 2)},
                     auroc=dict(G_SRC_SUP=b(0.97, 0.96, 0.98), G_SRC_STATE=b(0.95, 0.94, 0.96), G_SRC_EQ=b(eq_copy if not pos else 0.55, 0.5, 0.6)))
-    R["4C"] = dict(budgets={"4": dict(D_static_star_minus_dyn=b(0.2, 0.1, 0.3) if pos else b(0.0, -0.01, 0.01), static_star="FIXED_BEST",
-                                      D_ctx_minus_dyn=b(0.1, 0.05, 0.15), D_random_minus_dyn=b(0.2, 0.1, 0.3),
-                                      ratio_dyn_over_static_excess=dict(est=0.3, ci95=[0.2, 0.45], den=dict(est=0.4, ci95=[ratio_den_lo, 0.6]))),
-                            "3": dict(D_static_star_minus_dyn=b(0.1, 0.05, 0.15), D_ctx_minus_dyn=b(0.1, 0.05, 0.15))})
-    R["4D"] = dict(attribution_4_steps={"CONF-DEP": b(0.03, 0.02, 0.04), "UNIFORM-DEP": b(0.01, 0.005, 0.02), "NONE-DEP": b(0.4, 0.3, 0.5)},
-                   matched_cost={"UNIFORM@matched-DEP@4": b(-0.04, -0.05, -0.03), "UNIFORM_steps": 8},
+    c4 = dict(D_static_star_minus_dyn=b(0.2, 0.1, 0.3) if pos else b(0.0, -0.01, 0.01), static_star="FIXED_BEST",
+              D_ctx_minus_dyn=b(0.1, 0.05, 0.15), D_random_minus_dyn=b(0.2, 0.1, 0.3),
+              ratio_dyn_over_static_excess=dict(est=0.3, ci95=[0.2, 0.45], den=dict(est=0.4, ci95=[ratio_den_lo, 0.6])))
+    c3 = dict(D_static_star_minus_dyn=b(0.1, 0.05, 0.15), D_ctx_minus_dyn=b(0.1, 0.05, 0.15))
+    R["4C"] = dict(budgets={"4": dict(matched_flops=c4, matched_passes=copy.deepcopy(c4)),
+                            "3": dict(matched_flops=c3, matched_passes=copy.deepcopy(c3))})
+    R["4D"] = dict(attribution_4_steps={"CONF-DEP": b(0.03, 0.02, 0.04), "SURPRISE-DEP": b(0.05, 0.04, 0.06),
+                                        "UNIFORM-DEP": b(0.01, 0.005, 0.02), "NONE-DEP": b(0.4, 0.3, 0.5)},
+                   matched_compute=dict(budget_F_passes=88, by_kind={"UNIFORM": dict(steps=11, minus_DEP_at_4=b(-0.04, -0.05, -0.03)),
+                                                                     "DEP": dict(steps=4, minus_DEP_at_4=b(0.0, 0.0, 0.0))}),
                    forward=dict(SEQ=dict(KL_p=b(0.0, 0.0, 0.0))), revisers=dict(DEP=dict(KL_p={"4": b(0.05, 0.04, 0.06)})))
     k = lambda acc: dict(acc=b(acc, acc - 0.05, acc + 0.05), acc_held_out_configs=b(acc - 0.1, acc - 0.2, acc), abstain_rate=0.9)
-    R["4E"] = dict(by_k={"4": dict(G_GEN_STATE=k(0.85), BAYES_CEILING=k(0.9), paired={"STATE-CTX": b(0.3, 0.2, 0.4), "STATE-POS": b(0.4, 0.3, 0.5),
+    R["4E"] = dict(by_k={"4": dict(G_GEN_STATE=k(0.85), BAYES_CEILING=k(0.9), paired={"STATE-CTX": b(0.3, 0.2, 0.4), "STATE-POS": b(0.4, 0.3, 0.5), "STATE-SHUF": b(0.4, 0.3, 0.5),
+                                                                                  "STATE-VIS_BAYES": b(0.2, 0.1, 0.3), "STATE-VIS_BAYES_held_out": b(0.2, 0.1, 0.3),
                                                                                   "STATE-POS_held_out": b(0.4, 0.3, 0.5)}),
-                         "0": dict(G_GEN_STATE=k(0.3))})
+                         "0": dict(G_GEN_STATE=k(0.3))}, development_gain_over_VIS_BAYES_k4_minus_k0=b(0.15, 0.1, 0.2))
     return R
 
 
@@ -191,37 +199,103 @@ def p6():
     def run(worlds):
         return D.decide(lambda w, s: (worlds[w], None) if worlds.get(w) is not None else (None, f"missing {w}"))
     good = {"POS-BIJ-H": synth(), "POS-COPY-H": synth(pos=True, eq_copy=0.95), "STATIC-BIJ": synth(pos=False), "SMALL-BIJ-H": synth()}
-    good["POS-COPY-H"]["4AB"]["auroc"]["G_SRC_EQ"] = dict(est=0.95, ci95=[0.94, 0.96])
+    good["POS-COPY-H"]["4AB"]["switch_visible"]["auroc"]["G_SRC_EQ"] = dict(est=0.95, ci95=[0.94, 0.96])
     o = run(good)
     cases["all_pass"] = {k: v["outcome"] for k, v in o.items()}
     miss = dict(good); miss.pop("POS-COPY-H")
     cases["missing_copy_world"] = run(miss)["4B_learning"]["outcome"]
-    unres = copy.deepcopy(good); unres["POS-BIJ-H"]["4C"]["budgets"]["4"]["ratio_dyn_over_static_excess"]["den"]["ci95"][0] = 0.01
+    unres = copy.deepcopy(good); unres["POS-BIJ-H"]["4C"]["budgets"]["4"]["matched_flops"]["ratio_dyn_over_static_excess"]["den"]["ci95"][0] = 0.01
     cases["unresolved_ratio_denominator"] = run(unres)["4C_dynamic_vs_static"]["outcome"]
-    fail = copy.deepcopy(good); fail["POS-BIJ-H"]["4C"]["budgets"]["4"]["D_static_star_minus_dyn"] = dict(est=-0.1, ci95=[-0.2, -0.05])
+    fail = copy.deepcopy(good); fail["POS-BIJ-H"]["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"] = dict(est=-0.1, ci95=[-0.2, -0.05])
     cases["resolved_failure"] = run(fail)["4C_dynamic_vs_static"]["outcome"]
-    inc = copy.deepcopy(good); inc["POS-BIJ-H"]["4C"]["budgets"]["4"]["D_static_star_minus_dyn"] = dict(est=0.2, ci95=[-0.01, 0.4])
+    inc = copy.deepcopy(good); inc["POS-BIJ-H"]["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"] = dict(est=0.2, ci95=[-0.01, 0.4])
     cases["pass_side_ci_not_clear"] = run(inc)["4C_dynamic_vs_static"]["outcome"]
-    sup = copy.deepcopy(good); sup["POS-BIJ-H"]["4AB"]["auroc"]["G_SRC_SUP"] = dict(est=0.6, ci95=[0.55, 0.65])
+    sup = copy.deepcopy(good); sup["POS-BIJ-H"]["4AB"]["switch_visible"]["auroc"]["G_SRC_SUP"] = dict(est=0.6, ci95=[0.55, 0.65])
     cases["sup_control_fails"] = run(sup)["4B_learning"]["outcome"]
-    eqi = copy.deepcopy(good); eqi["POS-COPY-H"]["4AB"]["auroc"]["G_SRC_EQ"] = dict(est=0.6, ci95=[0.55, 0.65])
+    eqi = copy.deepcopy(good); eqi["POS-COPY-H"]["4AB"]["switch_visible"]["auroc"]["G_SRC_EQ"] = dict(est=0.6, ci95=[0.55, 0.65])
     cases["eq_control_invalid"] = run(eqi)["4B_learning"]["outcome"]
     inadequate = copy.deepcopy(good); inadequate["POS-BIJ-H"]["F_adequacy"]["ratio"] = 0.5
     fn_in = lambda w, s: ((None, "F inadequate") if (w == "POS-BIJ-H" and inadequate[w]["F_adequacy"]["ratio"] > D.F_ADEQ) else (inadequate[w], None))
     cases["F_inadequate"] = D.decide(fn_in)["4C_dynamic_vs_static"]["outcome"]
-    nul = copy.deepcopy(good); nul["STATIC-BIJ"]["4C"]["budgets"]["4"]["D_static_star_minus_dyn"] = dict(est=0.1, ci95=[0.08, 0.12])
+    nul = copy.deepcopy(good); nul["STATIC-BIJ"]["4C"]["budgets"]["4"]["matched_flops"]["D_static_star_minus_dyn"] = dict(est=0.1, ci95=[0.08, 0.12])
     cases["null_world_effect"] = run(nul)["4C_dynamic_vs_static"]["outcome"]
-    rnd = copy.deepcopy(good); rnd["POS-BIJ-H"]["4C"]["budgets"]["4"]["D_random_minus_dyn"] = dict(est=-0.05, ci95=[-0.07, -0.03])
+    rnd = copy.deepcopy(good); rnd["POS-BIJ-H"]["4C"]["budgets"]["4"]["matched_flops"]["D_random_minus_dyn"] = dict(est=-0.05, ci95=[-0.07, -0.03])
     cases["worse_than_random"] = run(rnd)["4C_dynamic_vs_static"]["outcome"]
-    neg = copy.deepcopy(good); neg["POS-BIJ-H"]["4C"]["budgets"]["4"]["ratio_dyn_over_static_excess"]["den"] = dict(est=-0.01, ci95=[-0.02, 0.0])
+    neg = copy.deepcopy(good); neg["POS-BIJ-H"]["4C"]["budgets"]["4"]["matched_flops"]["ratio_dyn_over_static_excess"]["den"] = dict(est=-0.01, ci95=[-0.02, 0.0])
     cases["negative_denominator"] = run(neg)["4C_dynamic_vs_static"]["outcome"]
-    bn = copy.deepcopy(good); bn["STATIC-BIJ"]["4AB"]["d"]["1"]["delta"]["G_SRC_SHUF-G_SRC_STATE"] = dict(est=0.3, ci95=[0.2, 0.4])
+    bn = copy.deepcopy(good); bn["STATIC-BIJ"]["4AB"]["switch_visible"]["d"]["1"]["delta"]["G_SRC_SHUF-G_SRC_STATE"] = dict(est=0.3, ci95=[0.2, 0.4])
     cases["null_world_gate_effect"] = run(bn)["4B_learning"]["outcome"]
-    expect = dict(null_world_gate_effect="FAIL", null_world_effect="FAIL", worse_than_random="FAIL", negative_denominator="INCONCLUSIVE", all_pass={k: "PASS" for k in cases["all_pass"]}, missing_copy_world="INCOMPLETE",
+    el = copy.deepcopy(good); el["POS-BIJ-H"]["4E"]["development_gain_over_VIS_BAYES_k4_minus_k0"] = dict(est=-0.05, ci95=[-0.1, -0.01])
+    cases["discovery_explained_by_elimination"] = run(el)["4E_discovery"]["outcome"]
+    sp = copy.deepcopy(good); sp["POS-BIJ-H"]["4E"]["by_k"]["4"]["paired"]["STATE-SHUF"] = dict(est=0.0, ci95=[-0.02, 0.02])
+    cases["values_not_used"] = run(sp)["4E_discovery"]["outcome"]
+    sm = copy.deepcopy(good); sm["SMALL-BIJ-H"]["4D"]["attribution_4_steps"]["SURPRISE-DEP"] = dict(est=-0.03, ci95=[-0.04, -0.02])
+    cases["surprise_beats_dep"] = run(sm)["4D_revision_attribution"]["outcome"]
+    cases["matched_compute_loss_limits_claim"] = run(good)["4D_revision_attribution"]["claim_scope"]
+    expect = dict(discovery_explained_by_elimination="FAIL", values_not_used="INCONCLUSIVE", surprise_beats_dep="FAIL",
+                  matched_compute_loss_limits_claim=("dependency-guided selection beats confidence-only, surprise, random and no "
+                                                     "revision per step; NOT a claim that revision is the better use of compute"),
+                  null_world_gate_effect="FAIL", null_world_effect="FAIL", worse_than_random="FAIL", negative_denominator="INCONCLUSIVE", all_pass={k: "PASS" for k in cases["all_pass"]}, missing_copy_world="INCOMPLETE",
                   unresolved_ratio_denominator="INCONCLUSIVE", resolved_failure="FAIL", pass_side_ci_not_clear="INCONCLUSIVE",
                   sup_control_fails="INCONCLUSIVE", eq_control_invalid="INCONCLUSIVE", F_inadequate="INCOMPLETE")
     ok = all(cases[k] == v for k, v in expect.items())
     return dict(cases=cases, expected=expect, ok=bool(ok))
+
+
+def p7():
+    """4E's Bayes ceiling against brute-force enumeration on the small world, including the selection effect (the
+    visible set is drawn among non-switch positions): p(loc | x_V, V, c) = sum over full states consistent with x_V
+    of p(x, cfg | c) p(V | cfg), with p(V | cfg) = 0 when the switch is visible."""
+    import math as _m
+    import e4_run as RUN
+    w = Q.EqWorld(**RUN.WORLDS["SMALL-BIJ-H"])
+    grid = grid_of(w).numpy()
+    lpg = w.log_p_given_config(torch.from_numpy(grid)).numpy()                    # (G, C)
+    out, worst_dev, agree, tot = {}, 0.0, 0, 0
+    for k in (0, 2, 4):
+        c, ci, x, vis = RUN.disc_states(w, np.random.default_rng(88_990 + k), 24, k)
+        post = w.posterior_config_partial(x.numpy(), vis.numpy(), c.numpy()).numpy()
+        for b in range(len(c)):
+            pri = np.exp(w.log_prior(c[b:b + 1].numpy()))[0]
+            v = vis[b].numpy()
+            cons = (grid[:, v] == x[b].numpy()[v]).all(1)
+            sel = np.array([0.0 if v[list(sw)].any() else 1.0 / _m.comb(w.n - len(sw), k) for sw in w.configs])
+            pc = (np.exp(lpg[cons]) * pri[None]).sum(0) * sel
+            pc /= pc.sum()
+            loc_bf = np.zeros(w.n); loc_run = np.zeros(w.n)
+            for cfg, sw in enumerate(w.configs):
+                loc_bf[sw[0]] += pc[cfg]; loc_run[sw[0]] += post[b, cfg]
+            loc_run = np.where(v, 0.0, loc_run); loc_run /= loc_run.sum()             # the run scores hidden candidates only
+            worst_dev = max(worst_dev, float(np.abs(loc_bf - loc_run).max()))
+            agree += int(loc_bf.argmax() == loc_run.argmax()); tot += 1
+        out[str(k)] = dict(n=len(c))
+    return dict(max_abs_dev_location_posterior=worst_dev, argmax_agreement=agree / tot, n=tot,
+                ok=bool(worst_dev < 1e-9 and agree == tot),
+                note="the run's ceiling (posterior with all configurations, argmax over hidden candidates) equals the "
+                     "brute-force posterior that conditions on the selection of the visible set")
+
+
+def p8():
+    """the decision rules read every key they need from REAL runner output (the P5 smoke JSONs, smoke flag ignored;
+    outcomes are meaningless at smoke size, only 'missing key' matters). Seed 41 reuses seed 40's smoke output."""
+    fns = {w_: os.path.join(ROOT, "runs", "hrc", "e4", f"{w_}_s40_smoke", f"e4_{w_}_s40_smoke.json")
+           for w_ in ("SMALL-BIJ-H", "SMALL-STATIC", "POS-BIJ-H", "POS-COPY-H", "STATIC-BIJ")}
+    Rs = {w_: json.load(open(f, encoding="utf-8")) for w_, f in fns.items() if os.path.exists(f)}
+    out = D.decide(lambda w_, s_: (Rs.get(w_), None if w_ in Rs else "missing"))
+    missing = []
+
+    def walk(o, path):
+        if isinstance(o, dict):
+            for k_, v_ in o.items():
+                walk(v_, path + [str(k_)])
+        elif isinstance(o, (list, tuple)):
+            for v_ in o:
+                walk(v_, path)
+        elif isinstance(o, str) and ("missing key" in o or o.startswith("missing")):
+            missing.append("/".join(path) + ": " + o)
+    walk(out, [])
+    return dict(outcomes={k_: v_["outcome"] for k_, v_ in out.items() if isinstance(v_, dict) and "outcome" in v_},
+                missing=missing, worlds=sorted(Rs), ok=bool(len(Rs) == 5 and not missing))
 
 
 def main():
@@ -232,12 +306,12 @@ def main():
     if need_F:
         w, Fm, gs, gc = small_F()
     for name, fn in (("P1", lambda: p1(w, Fm, gs, gc)), ("P2", lambda: p2(w, Fm, gs)), ("P3", lambda: p3(w, Fm)),
-                     ("P4", p4), ("P5", p5), ("P6", p6)):
+                     ("P4", p4), ("P5", p5), ("P6", p6), ("P7", p7), ("P8", p8)):
         if only and name not in only:
             continue
         R[name] = fn(); R[name]["seconds"] = round(time.time() - t0, 1)
         print(name, R[name]["ok"], R[name]["seconds"], flush=True)
-    R["all_ok"] = all(R.get(k, {}).get("ok", False) for k in ("P1", "P2", "P3", "P4", "P5", "P6"))
+    R["all_ok"] = all(R.get(k, {}).get("ok", False) for k in ("P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8"))
     R.setdefault("rerun_log", []).append(dict(only=sorted(only) or "all", seconds=round(time.time() - t0, 1)))
     json.dump(R, open(OUT, "w", encoding="utf-8", newline="\n"), indent=1, default=float)
     print("written", OUT, R["all_ok"])

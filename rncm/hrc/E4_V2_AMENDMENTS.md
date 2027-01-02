@@ -130,6 +130,8 @@ pairwise greedy cannot see it. The set-level greedy above replaces it. The failu
 
 - **Matched compute.** γ = gate FLOPs / F FLOPs per row, measured from the models (0.378 in the smoke runs). A dynamic
   policy with P passes is compared to static policies with P_s = ⌈P (1 + γ)⌉ passes, which counts every gate call.
+  **Superseded (§B10.2):** the dynamic scheduler makes P − 1 gate calls, and the context-only gate makes one.
+  Budgets now come from the counted calls, and matched passes and matched FLOPs are both reported.
 - **static\*** is the best static policy on held-in validation (chosen from FIXED_BEST, CTX_LEARNED and RANDOM before
   evaluation).
 - **Balanced passes.** Adaptive policies commit exactly ⌈|H| / passes left⌉ per pass (`take_balanced`), so none can
@@ -159,7 +161,7 @@ pairwise greedy cannot see it. The set-level greedy above replaces it. The failu
   | reviser | site weight |
   |---|---|
   | UNIFORM | constant (the random matched-count reviser) |
-  | CONF | 1 − max F(· \| x_−i) (uncertainty only) |
+  | CONF | 1 − max F(· \| x_−i) (uncertainty only). **Superseded (§B10.3):** the code implemented 1 − F(x_i \| x_−i), the committed value's improbability; T11's "CONF" column is that rule, now named IMPROB |
   | DEP | d_i(x) = KL(F(· \| x_−i) ‖ F(· \| x_before(i))): how much the rest of the state changed site i's conditional (dependency only; independent of x_i, which keeps the kernel reversible) |
   | DEPCONF | DEP × CONF |
 
@@ -303,6 +305,98 @@ Two earlier fixes, from before the smoke runs:
 - adaptive policies under-used the pass budget (`take_balanced`);
 - JSON int64 serialization failed (`count_nonfinite`, `loss.item()`).
 
+### B10. Corrections after the independent code review (before any Stage 1 run)
+
+These were approved in principle with the scientific objectives of 4C, 4D and 4E. All were implemented before any
+Stage 1 run; no Stage 1 quantity had been observed.
+
+**1. 4A/4B switch condition.**
+- The code evaluated only switch-visible states; §C2 said the switch was hidden. Both conditions are now evaluated
+  with the same gates, which are trained on a 50/50 mix (`run_4ab` → `switch_visible`, `switch_hidden`).
+- **Primary (ruled): switch visible.** This is v2 §8's specification ("z_0 visible"). The question: once the
+  organizing decision has been generated, is the dependence of the remaining variables on the generated ones
+  state-dependent and measurable (4A), and can a gate learn it (4B)? Only here is the dependence graph a function of
+  the visible state, so "source selection" has a correct answer in the state.
+- **Secondary (reported): switch hidden.** Is that dependence detectable before the organizing decision is
+  committed? The graph is then a posterior mixture over partitions. This is the question 4E asks directly, so here
+  it is reported, not ruled.
+- This designation was made before any outcome was observed.
+
+**2. 4C compute matching.**
+- Counted calls: DYN_LEARNED makes P F calls and P − 1 gate calls, because the last pass commits the remainder
+  without a gate call. CTX_LEARNED makes 1 gate call; FIXED and RANDOM make none.
+- **Matched FLOPs (primary, ruled).** Each static policy gets the smallest P_s with P_s + g_s γ ≥ P + (P − 1) γ, where
+  g_s is its own gate-call count. Static is never given less compute than dynamic.
+- **Matched passes (reported).** P_s = P.
+- `realized_cost` records each policy's counted F and gate calls. `static_compute_ge_dyn` checks the FLOP matching
+  on the realized counts.
+- γ is measured from the models actually used. With the D = 128, L = 4 F it would be about 0.07, against 0.38 with
+  D = 64, L = 3.
+
+**3. 4D.**
+- Every step 0–16 is recorded. Matched compute uses the **exact** affordable counts at DEP's 4-step budget of 88 F
+  passes: UNIFORM 11 steps, not the 8 of the old recorded grid; CONF, SURPRISE and IMPROB 5; DEPCONF 4.
+- **Matched steps and matched compute are separate conclusions.** The rule uses matched steps. Matched compute is
+  reported and limits the claim: if DEP loses there, the claim is "dependency-guided selection targets revision
+  better" and not "revision is the better use of compute".
+- **Selection rules now separated.**
+
+  | rule | weight | depends on |
+  |---|---|---|
+  | CONF | 1 − max_v F(v \| x_−i) | uncertainty only (value-independent) |
+  | SURPRISE (new control) | −log F(x_i \| x_−i) | the committed value |
+  | IMPROB | 1 − F(x_i \| x_−i) | the committed value (the old "CONF", kept for continuity) |
+
+- **Compatibility.** The kernel's acceptance ratio includes the reverse selection probability Pr(i | x′), so any
+  strictly positive weight gives a reversible kernel, value-dependent ones included. P3 confirms detailed balance
+  (≤ 5e-20) for all six kinds with the neural F.
+- **T11b (exact, coherent F, 6 contexts; KL(q_t ‖ p)).**
+
+  | reviser | 1 step | 4 steps | 5 steps | 11 steps | cost/step |
+  |---|---|---|---|---|---|
+  | UNIFORM | 0.247 | 0.062 | 0.044 | **0.009** | 8 |
+  | CONF | 0.290 | 0.103 | 0.080 | — | 15 |
+  | SURPRISE | 0.335 | 0.128 | 0.099 | — | 15 |
+  | IMPROB | 0.298 | 0.093 | 0.069 | — | 15 |
+  | DEP | 0.240 | **0.059** | 0.042 | — | 22 |
+  | DEPCONF | 0.280 | 0.079 | 0.057 | — | 22 |
+
+  - At matched steps, DEP is best. It beats CONF by 0.044, SURPRISE by 0.069 and UNIFORM by 0.003.
+  - At matched compute, UNIFORM at 11 steps beats DEP at 4 by 0.050 (0.085 with an incoherent F). The other
+    revisers at their affordable counts lose to DEP.
+  - IMPROB at 4 steps reproduces T11's "CONF" exactly (0.0928).
+- **Rule (NEW, for approval).** The central matched-step rule now also requires DEP to beat SURPRISE.
+
+**4. 4E candidate elimination.**
+- Every scorer's argmax is over the same hidden candidates. Two controls are added:
+  - **VIS_BAYES:** the exact value-blind optimum, the context prior over those candidates. No procedure that ignores
+    the visible values can beat it.
+  - **G_GEN_SHUF:** the state gate on the same visibility pattern, with another state's visible values.
+- **Rule (NEW, for approval).**
+  - At k = 4, STATE beats CTX, POS, VIS_BAYES and SHUF (paired, CI > 0); on held-out locations it beats POS and
+    VIS_BAYES.
+  - The development criterion is now the **gain over VIS_BAYES from k = 0 to k = 4** (two-sample bootstrap), so
+    candidate elimination cannot produce it. Raw accuracy growth is reported only.
+- **Bayes ceiling by split.** BAYES_CEILING is the exact posterior over locations with every configuration in the
+  prior. It is the right ceiling on both splits, because no scorer is told the split.
+  - P7 checks it against brute-force enumeration that conditions on how the visible set was drawn (among non-switch
+    positions): maximum deviation 8e-15, argmax agreement 72 of 72.
+  - BAYES_SPLIT_KNOWN, with the prior restricted to the row's split, is reported as a reference.
+
+**5. What "held out" means.** Held-out switch locations are held out from **gate training only**. F is trained on
+p, so it has seen every location, held-out ones included. A held-out result therefore shows that the *gate*
+generalizes to locations it was not trained on. It does not show that the system generalizes to structure the plan
+model never saw.
+
+**6. Hard adequacy stop.** `e4_run` computes F adequacy right after training F. If the ratio exceeds 0.25, the run
+stops before any downstream stage, writes `complete: false` with the reason, and `e4_decide` returns INCOMPLETE.
+Smoke runs record that the stop would have fired and continue.
+
+**7. Abstention margin.** 0.25 is accepted as a **development-calibrated** threshold (§B2). The original 0.5 is
+reported beside every abstain rate (`abstain_rate_margin_0.5`) as a sensitivity analysis. It is not ruled.
+
+All earlier verdicts (E1–E3) and all committed test results (T1–T13, P0–P6) are preserved unchanged.
+
 ## C. Finalized Stage 1 protocol
 
 ### C1. Worlds and seeds
@@ -327,7 +421,8 @@ Two earlier fixes, from before the smoke runs:
 ### C2. Procedure per (world, seed) (`e4_run.py`)
 
 1. **Train F:** 16,000 steps, batch 512, cosine schedule. Then the F-adequacy prerequisite.
-2. **4A/4B.** Removal utility at states with the switch hidden and a random visible set.
+2. **4A/4B.** Removal utility at states with a random visible set. **Corrected (§B10.1):** the code evaluated only
+   switch-visible states; both conditions are now evaluated, and switch-visible is primary.
    - Measured: MEAS_STATE, MEAS_CTX (mean over 7 other states of the same context), MEAS_SHUF.
    - Gates: G_SRC_STATE, CTX, EQ, POS and SUP.
    - Source loss at d = 1 and 2, with DENSE, EMPTY and ORACLE references; AUROC against the true dependence; both

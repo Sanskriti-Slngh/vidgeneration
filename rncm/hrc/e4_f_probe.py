@@ -2,7 +2,12 @@
 no gate, schedule, revision or discovery quantity is computed, so no Stage 1 rule is observed. Used to fix F's
 training budget before Stage 1. Adequacy ratio = KL(p || q_SEQ) / TC_p with TC_p = E_p log p(x | c) + n log V
 (exact: every marginal is uniform). Small world: exact over 16 contexts; full world: MC over 2,048 p-samples.
-  python e4_f_probe.py small|full -> results/hrc/e4/e4_f_probe_<size>.json"""
+  python e4_f_probe.py small|full -> results/hrc/e4/e4_f_probe_<size>.json   (the original D = 64, L = 3 probe)
+  python e4_f_probe.py full --D 128 --L 4 --tag full_D128L4 -> e4_f_probe_full_D128L4.json (approved option (a))
+  python e4_f_probe.py full --tag full_D64L3_rerun            -> a same-seed reproduction of the original, saved for
+                                                                 the error breakdown (e4_f_diagnose.py)
+Weights are saved to runs/hrc/e4/fprobe_<tag>.pt at every checkpoint when --tag is given. Training distribution,
+steps, batch, schedule and the adequacy evaluation are identical in every variant."""
 import itertools, json, math, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -15,6 +20,7 @@ import e4_eq as Q  # noqa: E402
 import e4_models as M  # noqa: E402
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "hrc", "e4")
+RUNS = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "runs", "hrc", "e4")
 
 
 def adequacy(Fm, w, size, rng):
@@ -38,15 +44,25 @@ def adequacy(Fm, w, size, rng):
 
 
 def main():
-    size = sys.argv[1]
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("size", choices=["small", "full"])
+    ap.add_argument("--D", type=int, default=64)
+    ap.add_argument("--L", type=int, default=3)
+    ap.add_argument("--tag", default=None)
+    a = ap.parse_args()
+    size, tag = a.size, a.tag or a.size
+    if a.tag is None and (a.D, a.L) != (64, 3):
+        raise SystemExit("a non-default F needs --tag (the original probe's JSON is preserved)")
     w = Q.EqWorld(n=7, V=3, R=3, kappa_L=1.5, seed=88_301) if size == "small" else Q.EqWorld()
     steps, batch, lr, every = 16_000, 512, 2e-3, 2000
     torch.manual_seed(40)
-    Fm = M.FullNet(w.n, w.V)
+    Fm = M.FullNet(w.n, w.V, D=a.D, L=a.L)
     opt = torch.optim.AdamW(Fm.parameters(), lr=lr)
     sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: 0.05 + 0.95 * 0.5 * (1 + math.cos(math.pi * min(s, steps) / steps)))
     rng = np.random.default_rng(40_011)
-    res = dict(size=size, steps=steps, batch=batch, lr=lr, schedule="cosine to 0.05 lr", checkpoints=[])
+    res = dict(size=size, D=a.D, L=a.L, n_params=M.n_params(Fm), steps=steps, batch=batch, lr=lr,
+               schedule="cosine to 0.05 lr", threads=torch.get_num_threads(), checkpoints=[])
     t0 = time.time()
     for s in range(1, steps + 1):
         c, _, x = w.sample(rng, batch)
@@ -57,10 +73,12 @@ def main():
         opt.zero_grad(); loss.backward(); opt.step(); sched.step()
         if s % every == 0:
             Fm.eval()
-            a = adequacy(Fm, w, size, rng); a.update(step=s, seconds=round(time.time() - t0, 1))
-            res["checkpoints"].append(a); print(a, flush=True)
+            ad = adequacy(Fm, w, size, rng); ad.update(step=s, seconds=round(time.time() - t0, 1))
+            res["checkpoints"].append(ad); print(ad, flush=True)
             Fm.train()
-            json.dump(res, open(os.path.join(OUT, f"e4_f_probe_{size}.json"), "w", encoding="utf-8", newline="\n"), indent=1)
+            json.dump(res, open(os.path.join(OUT, f"e4_f_probe_{tag}.json"), "w", encoding="utf-8", newline="\n"), indent=1)
+            if a.tag:
+                torch.save(dict(state=Fm.state_dict(), D=a.D, L=a.L, step=s), os.path.join(RUNS, f"fprobe_{tag}.pt"))
 
 
 if __name__ == "__main__":
