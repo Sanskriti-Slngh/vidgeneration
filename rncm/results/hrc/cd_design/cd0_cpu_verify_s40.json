@@ -1,0 +1,90 @@
+{
+ "seed": 40,
+ "zstar_slot_agree": 1.0,
+ "z1_rank_slot_agree": 1.0,
+ "z1_rank_contexts_identical": 256,
+ "I1_rank": {
+  "max_abs": 5.9604644775390625e-06,
+  "mean_abs": 1.4193943798090913e-07,
+  "max_rel": 0.0008553615189157426,
+  "top55_swaps_total": 1,
+  "top110_swaps_total": 0,
+  "top55_contexts_with_swap": 1,
+  "top110_contexts_with_swap": 0
+ },
+ "z2_rank_slot_agree": 1.0,
+ "z2_rank_contexts_identical": 256,
+ "I2_rank": {
+  "max_abs": 7.510185241699219e-06,
+  "mean_abs": 1.4126590031082742e-07,
+  "max_rel": 0.0008201458840630949,
+  "top55_swaps_total": 0,
+  "top110_swaps_total": 1,
+  "top55_contexts_with_swap": 0,
+  "top110_contexts_with_swap": 1
+ },
+ "z1_eval_slot_agree": 1.0,
+ "z1_eval_contexts_identical": 256,
+ "I1_eval": {
+  "max_abs": 6.139278411865234e-06,
+  "mean_abs": 1.4314919383195956e-07,
+  "max_rel": 0.0008459828095510602,
+  "top55_swaps_total": 0,
+  "top110_swaps_total": 0,
+  "top55_contexts_with_swap": 0,
+  "top110_contexts_with_swap": 0
+ },
+ "z2_eval_slot_agree": 1.0,
+ "z2_eval_contexts_identical": 256,
+ "I2_eval": {
+  "max_abs": 5.364418029785156e-06,
+  "mean_abs": 1.4303421380645887e-07,
+  "max_rel": 0.0008431815658695996,
+  "top55_swaps_total": 0,
+  "top110_swaps_total": 0,
+  "top55_contexts_with_swap": 0,
+  "top110_contexts_with_swap": 0
+ },
+ "go_graph_contexts_differing": {
+  "global_0.10": 0,
+  "oracle_0.10": 0,
+  "shuf_0.10": 0,
+  "global_0.20": 0,
+  "oracle_0.20": 0,
+  "shuf_0.20": 0,
+  "dense": 0,
+  "empty": 0
+ },
+ "rmce_cpu_graphs_minus_gpu_mean": {
+  "global_0.10": 0.0,
+  "oracle_0.10": 0.0,
+  "shuf_0.10": 0.0,
+  "global_0.20": 0.0,
+  "oracle_0.20": 0.0,
+  "shuf_0.20": 0.0,
+  "dense": 0.0,
+  "empty": 0.0
+ },
+ "rmce_subset_max_abs": {
+  "global_0.10": 8.0108642578125e-05,
+  "oracle_0.10": 9.918212890625e-05,
+  "shuf_0.10": 0.000133514404296875,
+  "global_0.20": 6.103515625e-05,
+  "oracle_0.20": 6.103515625e-05,
+  "shuf_0.20": 6.866455078125e-05,
+  "dense": 6.103515625e-05,
+  "empty": 4.9591064453125e-05,
+  "leaky_0.10": 8.392333984375e-05,
+  "count_0.10": 6.103515625e-05,
+  "cluster_0.10": 8.0108642578125e-05,
+  "vis_0.10": 6.866455078125e-05,
+  "viseff_0.10": 6.103515625e-05,
+  "leaky_0.20": 4.57763671875e-05,
+  "count_0.20": 6.103515625e-05,
+  "cluster_0.20": 6.866455078125e-05,
+  "vis_0.20": 3.910064697265625e-05,
+  "viseff_0.20": 6.103515625e-05
+ },
+ "rmce_subset_n": 64,
+ "cpu_s": 2939.6
+}

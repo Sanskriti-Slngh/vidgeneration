@@ -1,0 +1,90 @@
+{
+ "seed": 41,
+ "zstar_slot_agree": 1.0,
+ "z1_rank_slot_agree": 1.0,
+ "z1_rank_contexts_identical": 256,
+ "I1_rank": {
+  "max_abs": 4.559755325317383e-06,
+  "mean_abs": 1.4587085672701505e-07,
+  "max_rel": 0.0011349329724907875,
+  "top55_swaps_total": 0,
+  "top110_swaps_total": 0,
+  "top55_contexts_with_swap": 0,
+  "top110_contexts_with_swap": 0
+ },
+ "z2_rank_slot_agree": 1.0,
+ "z2_rank_contexts_identical": 256,
+ "I2_rank": {
+  "max_abs": 3.635883331298828e-06,
+  "mean_abs": 1.4422072069919523e-07,
+  "max_rel": 0.001240579760633409,
+  "top55_swaps_total": 0,
+  "top110_swaps_total": 1,
+  "top55_contexts_with_swap": 0,
+  "top110_contexts_with_swap": 1
+ },
+ "z1_eval_slot_agree": 1.0,
+ "z1_eval_contexts_identical": 256,
+ "I1_eval": {
+  "max_abs": 4.172325134277344e-06,
+  "mean_abs": 1.4359289934873232e-07,
+  "max_rel": 0.00105284561868757,
+  "top55_swaps_total": 1,
+  "top110_swaps_total": 1,
+  "top55_contexts_with_swap": 1,
+  "top110_contexts_with_swap": 1
+ },
+ "z2_eval_slot_agree": 1.0,
+ "z2_eval_contexts_identical": 256,
+ "I2_eval": {
+  "max_abs": 5.602836608886719e-06,
+  "mean_abs": 1.4676982118544402e-07,
+  "max_rel": 0.0010162475518882275,
+  "top55_swaps_total": 0,
+  "top110_swaps_total": 0,
+  "top55_contexts_with_swap": 0,
+  "top110_contexts_with_swap": 0
+ },
+ "go_graph_contexts_differing": {
+  "global_0.10": 0,
+  "oracle_0.10": 1,
+  "shuf_0.10": 1,
+  "global_0.20": 0,
+  "oracle_0.20": 1,
+  "shuf_0.20": 1,
+  "dense": 0,
+  "empty": 0
+ },
+ "rmce_cpu_graphs_minus_gpu_mean": {
+  "global_0.10": 0.0,
+  "oracle_0.10": 0.0013064906233921647,
+  "shuf_0.10": 0.0010249982587993145,
+  "global_0.20": 0.0,
+  "oracle_0.20": -0.0023441449739038944,
+  "shuf_0.20": 0.00011210981756448746,
+  "dense": 0.0,
+  "empty": 0.0
+ },
+ "rmce_subset_max_abs": {
+  "global_0.10": 5.7220458984375e-05,
+  "oracle_0.10": 4.57763671875e-05,
+  "shuf_0.10": 6.103515625e-05,
+  "global_0.20": 6.67572021484375e-05,
+  "oracle_0.20": 4.57763671875e-05,
+  "shuf_0.20": 5.340576171875e-05,
+  "dense": 5.91278076171875e-05,
+  "empty": 5.7220458984375e-05,
+  "leaky_0.10": 5.7220458984375e-05,
+  "count_0.10": 4.57763671875e-05,
+  "cluster_0.10": 5.7220458984375e-05,
+  "vis_0.10": 5.7220458984375e-05,
+  "viseff_0.10": 5.91278076171875e-05,
+  "leaky_0.20": 3.62396240234375e-05,
+  "count_0.20": 4.38690185546875e-05,
+  "cluster_0.20": 7.62939453125e-05,
+  "vis_0.20": 4.57763671875e-05,
+  "viseff_0.20": 5.91278076171875e-05
+ },
+ "rmce_subset_n": 64,
+ "cpu_s": 2955.8
+}

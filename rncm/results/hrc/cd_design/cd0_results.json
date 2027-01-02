@@ -640,6 +640,40 @@
    "graph_overlap": {
     "jaccard_oracle_vs_global_0.10": 0.2826211859048343,
     "jaccard_oracle_vs_global_0.20": 0.3907954221849139
+   },
+   "delta_cpu_graphs": {
+    "global-oracle_0.10": {
+     "est": -2.911514928345696,
+     "ci95": [
+      -3.4919232643283635,
+      -2.393197086024168
+     ],
+     "n": 256
+    },
+    "global-oracle_0.20": {
+     "est": -2.8663919115896306,
+     "ci95": [
+      -3.407441136950203,
+      -2.373623830587482
+     ],
+     "n": 256
+    },
+    "shuf-oracle_0.10": {
+     "est": 0.19265364625562142,
+     "ci95": [
+      -0.40267780818430765,
+      0.7932155994330626
+     ],
+     "n": 256
+    },
+    "shuf-oracle_0.20": {
+     "est": 0.29639754419110886,
+     "ci95": [
+      -0.2361319066150486,
+      0.8656391957476998
+     ],
+     "n": 256
+    }
    }
   },
   "41": {
@@ -1282,10 +1316,80 @@
    "graph_overlap": {
     "jaccard_oracle_vs_global_0.10": 0.2709285535327586,
     "jaccard_oracle_vs_global_0.20": 0.4280132679687436
+   },
+   "delta_cpu_graphs": {
+    "global-oracle_0.10": {
+     "est": -3.1252562050358392,
+     "ci95": [
+      -3.7070423989012853,
+      -2.540507441000045
+     ],
+     "n": 256
+    },
+    "global-oracle_0.20": {
+     "est": -3.1503092997372732,
+     "ci95": [
+      -3.666500889773579,
+      -2.6176396045189905
+     ],
+     "n": 256
+    },
+    "shuf-oracle_0.10": {
+     "est": 0.07804348084755475,
+     "ci95": [
+      -0.5465674039991427,
+      0.6729003486609144
+     ],
+     "n": 256
+    },
+    "shuf-oracle_0.20": {
+     "est": 0.14054650549769576,
+     "ci95": [
+      -0.39224579129809173,
+      0.6254056957989174
+     ],
+     "n": 256
+    }
    }
   }
  },
  "decision": {
+  "per_rho": {
+   "0.10": {
+    "per_seed": {
+     "40": {
+      "global_oracle": false,
+      "shuf_oracle": false
+     },
+     "41": {
+      "global_oracle": false,
+      "shuf_oracle": false
+     }
+    },
+    "ok": false
+   },
+   "0.20": {
+    "per_seed": {
+     "40": {
+      "global_oracle": false,
+      "shuf_oracle": false
+     },
+     "41": {
+      "global_oracle": false,
+      "shuf_oracle": false
+     }
+    },
+    "ok": false
+   }
+  },
+  "reliability_ok": {
+   "40": false,
+   "41": false
+  },
+  "GO": false,
+  "verdict": "STOP: no exploitable context-dependent structure in this representation"
+ },
+ "decision_cpu_graphs": {
   "per_rho": {
    "0.10": {
     "per_seed": {
