@@ -430,8 +430,8 @@ v1's thresholds are carried over unchanged where they apply. Rules marked **NEW*
 
 | component | status | size |
 |---|---|---|
-| `e4_world.py`: worlds, exact likelihoods, table machinery, kernels | done | about 330 lines |
-| `e4_tests.py`: T1–T9 | done | about 330 lines; 105 s |
+| `e4_world.py`: worlds, exact likelihoods, table machinery, kernels | done | about 400 lines |
+| `e4_tests.py`: T1–T9 | done | about 315 lines; 105 s |
 | parametric F and the gates (G-SRC, G-HH, G-STRUCT, SUP, G-CTX, SHUF, G-EQ); reuses `cd1_repair`'s gate and utility code | to do | about 350 lines |
 | measurement: removal and add-one U, (5), C(S), exact log q (2) with teacher forcing | to do | about 300 lines |
 | generation and revision: schedules, SET-CHECK, DEP-MH, ALL-MH, D_LB (3), agreement profile, noise floors | to do | about 350 lines |
